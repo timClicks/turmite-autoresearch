@@ -133,3 +133,11 @@ not excluded"; "structure sets the amplitude" -> hypothesis (no replica depth wa
 measured); "no change at r = 32" -> "within error of no change". Open for Stage 2 (not registered): record replica depth to measure the
 shuffled exponent; a random-walk interior in the same sampler for a same-territory mean-time comparison; rotor seeds at matched
 area through this pipeline; distinct cells per excursion (compact vs diffusive) from the existing `seen` set; a test of the theta_h gap.
+
+### 2026-10-24 10:08 (+1300) · 3804556 · decision
+End of session. Built and executed `notebook.ipynb` (`scripts/build_notebook.py`, reads only committed results/); added a
+pointer in `notes/ACTIVE.md` step 2. Deliberately NOT done: an evidence-ledger claim (the catalogue pins one common
+`source_revision`, so a later-commit claim changes its design: left for the user), a blog post, a Stage 2 registration
+(depends on which of the open options is chosen), and any fresh-seed / fresh-family confirmation. No claim here has been attacked
+with the falsification harness (the statements are about interior-excursion statistics, not a classification). Tests were not rerun
+(no change to src/). Clock for this session was read with date.

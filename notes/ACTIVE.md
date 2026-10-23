@@ -39,6 +39,12 @@ priorities, not a preregistered protocol or new scientific results.
    failed calibration; detailed contexts rarely repeated; richer states did not
    independently predict mean returns. Stop or revise an inadequate design
    rather than adding features or trajectories without a discrimination argument.
+   **Stage 1 done (2026-10-24, development cohort only):** `experiments/2026-10-24-excursion-transit/`. Registered H-D/H-B/H-R test on
+   the existing return-map departures: nu (T given max depth) 1.91 [1.76, 2.17], rho 0.82, shuffle `Q(0)` 0.32 [0.21, 0.52]; H-D and H-B
+   not supported, H-R excluded for h >= 4. Post hoc: the registered range holds only 4.9% of the interior time (87.5% sits at h > L);
+   nu stays ~1.85 out to 2L, near a simple random walk in a disc (2.0), but theta_h is lower (0.80 vs 1.1-1.2). "Diffusive" is not separated
+   from rotor-like compact exploration, and "structure sets the amplitude" is untested (no replica depth recorded). The explanation is not
+   yet predictive: no Stage 2 is registered. Options are in that README's Amendment 2 and NOTEBOOK; choose one before any new run.
 4. **Run one confirmation study only if the gates pass.** Register the protocol,
    seeds, windows, compute budget and stopping criteria in its experiment README;
    maintain its lab and shareable notebooks. Report transitions, escapes, caps and
