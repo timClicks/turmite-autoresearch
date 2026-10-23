@@ -51,15 +51,16 @@ def ls_slope(x, y):
     return float(np.polyfit(x, y, 1)[0]) if len(x) >= 2 else float("nan")
 
 
-def stats(a: dict, normalise: bool = False) -> dict:
+def stats(a: dict, normalise: bool = False, fac: float = 0.5, edges=None) -> dict:
+    edges = H_EDGES if edges is None else edges
     w = a["w"].copy()
     if normalise:  # post hoc sensitivity: every run counts once
         _, inv = np.unique(a["run"], return_inverse=True)
         w = w / np.bincount(inv, weights=w)[inv]
-    inr = (a["cens"] == 0) & (a["h"] >= 4) & (a["h"] <= a["L"] / 2)
+    inr = (a["cens"] == 0) & (a["h"] >= 4) & (a["h"] <= a["L"] * fac)
     lh, lt = np.log2(np.maximum(a["h"], 1)), np.log2(np.maximum(a["T"], 1))
     xs, ys, nb = [], [], []
-    for lo, hi in zip(H_EDGES[:-1], H_EDGES[1:]):
+    for lo, hi in zip(edges[:-1], edges[1:]):
         m = inr & (a["h"] >= lo) & (a["h"] < hi)
         if m.sum() >= MIN_N:
             xs.append(np.average(lh[m], weights=w[m]))
@@ -67,8 +68,8 @@ def stats(a: dict, normalise: bool = False) -> dict:
             nb.append(int(m.sum()))
     nu = ls_slope(xs, ys)
     sx, sy = [], []
-    for h0 in H_EDGES[:-1]:
-        ok = a["L"] / 2 >= h0
+    for h0 in edges[:-1]:
+        ok = a["L"] * fac >= h0
         hit = ok & (a["h"] >= h0)
         if hit.sum() >= MIN_N and w[ok].sum() > 0:
             sx.append(np.log2(h0))

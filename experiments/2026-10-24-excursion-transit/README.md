@@ -220,3 +220,42 @@ The identity check passes, as it must.
   prediction, kappa level (the 0.81 x uniform deficit is untouched), drift, or the 26% large-drift rules; nothing about larger A0.
   This is a development cohort that had been inspected in other respects; a fresh-seed and fresh-family confirmation has not
   been run. `nu` is a finite-range slope over about one decade of h.
+
+## Amendment 2 (POST HOC, 2026-10-24 10:06 +1300; nothing here was registered; data `results/posthoc_range.json`, script `scripts/posthoc_range.py`)
+
+**Why.** Review of the Results above raised a possibility I could check from the committed table: the registered range
+(4 <= h <= L/2) might not contain the excursions that carry the time. It does not. Weighted share of interior time
+`sum(w T)` by maximum depth, all runs: h < 4: **0.6%**; 4 <= h <= L/2 (the registered fit range): **4.9%**; L/2 < h <= L: **6.9%**;
+h > L: **87.5%** (bands 0/1: 85%/88% in h > L). Departures with h > L/2 are 1.7% of all. The registered verdict table above is
+unchanged as computed, but "what carries the time budget" is **not answered by the registered `nu`**, which describes 5% of it.
+Also: H-R ("excluded") was excluded only for h >= 4, and a rim-runner at h < 4 is outside the filter; but h < 4 holds 0.6% of
+the time, so rim-running at shallow depth cannot be what carries the budget in this cohort.
+
+**Post hoc extension** (same estimator, bins to 512, range h <= fac x L; the disc column applies the identical estimator
+unstratified to the simple-random-walk-in-a-disc world, L = 56.7, max depth 1.80 L; the disc's `rho` of 0 is an artefact, its
+displacement is not recorded):
+
+| range | cohort `nu` (95% family bootstrap) | cohort `theta_h` | disc `nu` | disc `theta_h` | cohort `rho` |
+|---|---|---|---|---|---|
+| fac 0.5 (registered, reproduced) | 1.91 [1.76, 2.17] | 0.86 | 1.96 | 1.06 | 0.82 [0.74, 1.09] |
+| fac 1 (h <= L) | 1.84 [1.70, 2.13] | 0.82 | 2.00 | 1.09 | 0.78 [0.71, 0.88] |
+| fac 2 (h <= 2L, about everything) | 1.86 [1.82, 2.18] | 0.80 | 2.04 | 1.16 | 0.80 [0.72, 0.94] |
+
+Reading (post hoc): where the time actually is, the ants' T given h still scales like h^2 within the interval of the random-walk-in-a-disc
+value. The ants' `theta_h` is lower (0.80 against 1.1-1.2 for the disc): deep excursions are somewhat more probable than for a
+random walk. Not tested: whether that difference is real (no interval was computed for `theta_h` at the extended ranges),
+and the deepest bins hold few departures (148 in the top fac-2 bin).
+
+### Corrections to the Results interpretation above (appended; the earlier text is left unedited)
+
+1. **"The ants are depth diffusers" is too strong.** Anything that covers an h-sized patch with O(1) visits per cell gives
+   T ~ h^2, P(reach h) ~ 1/h and rho ~ 1. The rotor (the project's own t^(1/3) reference) is such a compact explorer, and its `Q(0)` (0.26,
+   too few departures for `nu`) is close to the ants' 0.32. Existing frontier notes also record that a memoryless walker does not
+   reproduce the cube-root growth. Correct reading: the ants are **random-walk-like on these three summaries** (`nu`, `theta_h`,
+   `rho`); compact rotor-like exploration is not excluded.
+2. **"Structure sets the amplitude, not the exponent" (Results, third bullet) was not measured.** The replica files carry no
+   replica depth (their `h` column is arrival heading), so no exponent was ever measured for shuffled fields. `Q(0)` cannot tell
+   "same h^2 law with a smaller amplitude" from "a different law under the shuffle". The sentence is a **hypothesis** for Stage 2.
+3. **"Not at all at r = 32"** should read: within error of no change (95% interval 0.68-1.19; a lower bound by up to ~6% because of capping).
+4. The ant-versus-simple-random-walk comparison covers `nu`, `theta_h` and `rho` only; mean excursion time was not compared with a random
+   walk on the same territories.

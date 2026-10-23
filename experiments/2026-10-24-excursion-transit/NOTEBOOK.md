@@ -114,3 +114,22 @@ reference than a true random walk on the same territory, so "3x" is a statement 
 relative to a random walker; (c) a few rule classes carry most of the effect (departure-weighted pooling; the
 run-normalised variant agrees). Next test that separates (a)/(b): a random-walk interior in the same sampler, and a
 per-rule amplitude c_T = median T / h^2 in h in [8, 16) as a candidate predictor for the held-out kappa (Stage 2).
+
+### 2026-10-24 10:06 (+1300) · 4db2f35 · surprise
+Review prompted a check I should have done before registering the range: 87.5% of the weighted interior time sits at
+max depth h > L, 6.9% at L/2 < h <= L, only 4.9% inside the registered fit range (4 <= h <= L/2); departures with h > L/2 are
+1.7% of the total. The median long excursion reaches h ~ 0.86 L and the 90th percentile 2 L. The L/2 cutoff, copied from the
+"territory depth" intuition, was wrong for this purpose (a disc has max depth ~ 1.8 L). Registered verdicts stand as computed
+but the headline claim about the time budget is not supported by the registered nu.
+
+### 2026-10-24 10:06 (+1300) · 4db2f35 · observation
+Post hoc extension (`posthoc_range.py`, seed 2026102403): nu 1.84 [1.70, 2.13] (h <= L) and 1.86 [1.82, 2.18] (h <= 2L), against
+the same estimator on the random-walk disc 2.00 and 2.04; theta_h 0.82 / 0.80 against 1.09 / 1.16. So the h^2 law persists
+over the range that holds the time. The deviation in theta_h is not yet tested (no interval at extended range).
+
+### 2026-10-24 10:06 (+1300) · 4db2f35 · interpretation
+Downgraded in README "Corrections" 1-4: "diffusers" -> "random-walk-like on three summaries, rotor-like compact exploration
+not excluded"; "structure sets the amplitude" -> hypothesis (no replica depth was recorded, so shuffled-field exponent never
+measured); "no change at r = 32" -> "within error of no change". Open for Stage 2 (not registered): record replica depth to measure the
+shuffled exponent; a random-walk interior in the same sampler for a same-territory mean-time comparison; rotor seeds at matched
+area through this pipeline; distinct cells per excursion (compact vs diffusive) from the existing `seen` set; a test of the theta_h gap.
