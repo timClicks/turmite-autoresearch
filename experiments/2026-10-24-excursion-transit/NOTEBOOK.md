@@ -79,3 +79,13 @@ times were guessed, not read from the clock (`date` reads 09:59 when the amendme
 true times are therefore about 09:59-10:00 for both; order of events is unchanged and verifiable from git history:
 registration 7383a35, estimator details b635bd2, controls + amendment 67c3e2f, cohort statistic still not run.
 All later timestamps in this experiment come from `date`.
+
+### 2026-10-24 10:00 (+1300) · 784275d · observation
+Ran `scripts/calibrate.py all` (seed 2026102402, 200 replicates x 72 runs, 15 s; `results/calibration_all.json`).
+C-A: weighted `nu_hat` bias vs planted +0.002 (1.0), +0.003 (1.5), +0.008 (2.0), sd 0.016-0.025: passes (<= 0.15).
+Naive (unweighted in the stratified sample) bias -0.069, +0.075, -0.065: below the registered 0.2 line, so the
+stratification trap is **moot for this estimator** (it bins on h, which removes most of the T-selection); I
+reported it as moot, not as a rescue. C-B (simple random walk in a disc, L = 56.7, 0 censored of 60000): unstratified
+truth `nu` = 1.957 (in [1.6, 2.4]), `theta_h` = 1.07 (the H-D prediction is 1), weighted bias vs truth -0.002 (<= 0.2):
+passes. So H-D's bracket [1.7, 2.3] is a sound reference for a depth-walk in this finite range, and the amended gate
+is met. The cohort analysis is about to be run for the first time.
