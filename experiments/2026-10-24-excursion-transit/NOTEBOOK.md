@@ -89,3 +89,28 @@ reported it as moot, not as a rescue. C-B (simple random walk in a disc, L = 56.
 truth `nu` = 1.957 (in [1.6, 2.4]), `theta_h` = 1.07 (the H-D prediction is 1), weighted bias vs truth -0.002 (<= 0.2):
 passes. So H-D's bracket [1.7, 2.3] is a sound reference for a depth-walk in this finite range, and the amended gate
 is met. The cohort analysis is about to be run for the first time.
+
+### 2026-10-24 10:02 (+1300) · 2cb2cb1 · deviation
+The first `analyze.py cohort` run printed all numbers but withheld the verdict: the script still applied the original
+rw-nu gate instead of Amendment 1's gate. This was my code lagging the registered amendment, not an outcome-driven
+change. I had **seen the printed pooled numbers** (nu 1.91, Q0 0.32, rho 0.82) before fixing it; the fix only changes which
+registered gate is evaluated and adds the two registered named cases, so no verdict logic depends on the numbers seen.
+Rerun gives `gate_amendment1_met = true`.
+
+### 2026-10-24 10:02 (+1300) · 2cb2cb1 · observation
+Cohort (`results/dev_analysis.json`): pooled nu 1.91 [1.76, 2.17], theta_h 0.86, nu - theta_h 1.04, rho 0.82 [0.74, 1.09],
+Q(0) 0.32 [0.21, 0.52], Q(8) 0.53, Q(32) 0.85. Bands agree. Replica cap-censoring 0 at r = 0. Verdict by the registered
+table: H-D no (Q), H-B no (nu), H-R excluded; the named case "diffusive depth but needs ordered structure" holds.
+
+### 2026-10-24 10:02 (+1300) · 2cb2cb1 · surprise
+nu is **higher** than my recorded expectation (1.3-1.8) and sits on the simple-random-walk value; I had guessed
+tortuous or Levy-like transit. Q(0) was as expected. The combination (random-walk exponents, 3x shorter times when the
+arrangement is destroyed) is what makes this informative: structure sets an amplitude, not an exponent.
+
+### 2026-10-24 10:02 (+1300) · 2cb2cb1 · interpretation
+Reading, confidence moderate: depth diffusion with a field-set amplitude. Alternatives not excluded: (a) the shuffle
+changes the *entry* law (which departures go deep) rather than the interior diffusivity; (b) the shuffled field is a worse
+reference than a true random walk on the same territory, so "3x" is a statement about the shuffle, not about the ant
+relative to a random walker; (c) a few rule classes carry most of the effect (departure-weighted pooling; the
+run-normalised variant agrees). Next test that separates (a)/(b): a random-walk interior in the same sampler, and a
+per-rule amplitude c_T = median T / h^2 in h in [8, 16) as a candidate predictor for the held-out kappa (Stage 2).

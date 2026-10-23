@@ -168,3 +168,55 @@ weights `N_s/n_s`) and pooled over 72 simulated runs per replicate, 200 replicat
 C-A passes, and C-B (ii) passes. A failure of C-B (i) triggers the re-registration above, not a silent change.
 
 *Correction (2026-10-24 09:59 (+1300)): the heading time of Amendment 1 ("10:40") was not read from the clock; the commit 67c3e2f was made at about 09:59 +13:00. Order of events is as described there.*
+
+## Results (appended 2026-10-24 10:02 +1300; registered text above is unedited; data: `results/dev_analysis.json`, `calibration_all.json`, `ctl_analysis.json`)
+
+Commands (WSL, repository root, scripts have inline dependencies; git HEAD recorded in `results/*_inputs.json`):
+`build.py RAW dev`, `build.py PILOT ctl_rw --only rw`, `build.py PILOT ctl_rotor --only rotor`, `analyze.py controls`,
+`calibrate.py all`, `analyze.py cohort`. Cohort: 36 rules, 12 families, 144 runs (72 spec files x 2 bands), 8252 sampled
+departures, seeds 202610208001-2, bootstrap over the 12 families, 2000 resamples, seed 2026102401.
+
+**Gate (Amendment 1): met.** rw identity `Q = 1` exactly (0/89 violations); C-A weighted bias +0.002/+0.003/+0.008 against planted 1.0/1.5/2.0 (naive
+estimator off by 0.065-0.075, below the 0.2 line, so the stratification trap is moot for this binned estimator); C-B simple
+random walk in a disc: unstratified truth `nu` 1.957, `theta_h` 1.07, weighted bias -0.002. The rw `nu` control as originally
+registered remained not evaluable (territory too ragged). Diagnostics: no stratum with population but no sample; 2 of 19928
+stratum-3 departures (0.01%) have T >= 2^22 and cannot be sampled; baseline censored weighted share 0; replica cap-censoring 0
+at r = 0, <= 1% of the mass at r = 8, <= 6% at r = 32 (so Q(32) is a lower bound by up to ~6%).
+
+| Quantity (pooled, 95% family-bootstrap interval) | Value | Band 0 / Band 1 |
+|---|---|---|
+| O1 `nu` (T given max depth h) | **1.91** [1.76, 2.17] | 1.86 [1.66, 2.20] / 1.91 [1.77, 2.16] |
+| O2 `theta_h` | 0.86 [0.76, 1.21] | 0.97 / 0.87 |
+| `nu - theta_h` (identity check) | 1.04 [0.87, 1.21] | 0.90 / 1.04 |
+| O3 `rho` = (\|dx\|+\|dy\|)/h, T >= 512 | 0.82 [0.74, 1.09] | 0.83 / 0.82 |
+| O4 `Q(0)` (shuffle everything but the departure cell) | **0.32** [0.21, 0.52] | 0.33 / 0.32 |
+| O4 `Q(8)` | 0.53 [0.38, 0.78] | 0.79 / 0.50 |
+| O4 `Q(32)` | 0.85 [0.68, 1.19] | 1.17 / 0.82 |
+
+Post hoc sensitivity (every run weighted equally rather than by departure count): `nu` 1.95 [1.78, 2.18], `Q(0)` 0.27 [0.18, 0.41],
+`Q(8)` 0.55, `Q(32)` 1.04, `rho` 0.78. Same reading.
+
+**Registered verdict.** H-D: **not supported** (`nu` is in range, but `Q(0)` is far below [0.7, 1.4]). H-B: **not supported** (`nu` far
+from [0.8, 1.3]). H-R: **excluded** (`rho` upper bound 1.09 <= 3). The result falls in the registered named case
+"diffusive depth statistics that nevertheless need ordered structure": `nu` within [1.7, 2.3] and `Q(0)` upper bound 0.52 <= 0.6.
+The identity check passes, as it must.
+
+**Against my recorded expectation:** I expected `nu` in 1.3-1.8 (wrong: 1.91, interval [1.76, 2.17]) and `Q(0)` below 0.7 (right: 0.32).
+
+### What this shows and does not show
+
+* Observation: in depth, the ants' interior excursions are statistically indistinguishable from a **simple random walk in a disc of the
+  same size** (calibration: `nu` 1.96, `theta_h` 1.07): T grows as about h^2, the probability of reaching depth h falls as about 1/h, lateral
+  displacement is of order h. Directed transit and rim-running are not what carries the time budget at A0 <= 2^17 in this cohort.
+* Observation: the within-depth-class shuffle shortens the population-mean excursion time by a factor of about three at `r = 0`
+  (the trapping bias acts the other way, so the effect is at least this large), about two at `r = 8`, and not at all at `r = 32`
+  (comparable to L = 45-100). The colour *multiset* at each depth does not fix the mean excursion time; the spatial arrangement of the
+  colours out to a fraction of L does.
+* Together: **the exponent of the diffusive law is not what the structure sets; its amplitude is.** The ants look like depth
+  diffusers whose effective diffusivity (or entry probability) is set by the arrangement of the field out to about L/2. That is a
+  reading, not a test: the simple random walk comparison is for `nu`, `theta_h` and `rho` only. The mean time itself was not compared
+  with a random walk on the *same* territories (a random-walk interior inside the ant sampler would do that).
+* Not shown: *which* structure (stripes, crystal regions, sparse gates; RD-04/RD-05 still apply), any statement about occupation
+  prediction, kappa level (the 0.81 x uniform deficit is untouched), drift, or the 26% large-drift rules; nothing about larger A0.
+  This is a development cohort that had been inspected in other respects; a fresh-seed and fresh-family confirmation has not
+  been run. `nu` is a finite-range slope over about one decade of h.

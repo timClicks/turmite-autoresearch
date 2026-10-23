@@ -156,8 +156,12 @@ def controls() -> None:
 
 def cohort() -> None:
     ctl = json.loads((RES / "ctl_analysis.json").read_text())
+    cal = json.loads((RES / "calibration_all.json").read_text())
+    # README "Amendment 1": rw identity + C-A weighted + C-B (i) and (ii); the original rw-nu gate is not evaluable
+    gate = bool(sum(ctl["rw_identity_violations_by_r"].values()) == 0 and cal["C_A_weighted_pass"]
+                and cal["C_B_i_truth_in_1.6_2.4"] and cal["C_B_ii_weighted_bias_le_0.2"])
     d = load("dev")
-    out = dict(diagnostics=diagnostics("dev", d), control_status=ctl["rw_status"], seed=SEED, nboot=NBOOT)
+    out = dict(diagnostics=diagnostics("dev", d), gate_amendment1_met=gate, rw_nu_control=ctl["rw_status"], seed=SEED, nboot=NBOOT)
     fams = {f: arrays(d.filter(pl.col("family") == f)) for f in sorted(d["family"].unique())}
     out["n_families"] = len(fams)
     def block(label, dd, norm=False, cluster="family"):
@@ -177,8 +181,11 @@ def cohort() -> None:
         "H-R": bool(np.isfinite(rho[0]) and rho[0] >= 5),
         "H-R_excluded": bool(np.isfinite(rho[1]) and rho[1] <= 3),
         "identity_check_nu_minus_theta_within_0.3_of_1": bool(abs(out["pooled"]["point"]["nu_minus_theta"] - 1) <= 0.3),
+        # named mixed cases of the registered table
+        "named_diffusive_depth_but_needs_ordered_structure": bool(within(nu, 1.7, 2.3) and np.isfinite(q0[1]) and q0[1] <= 0.6),
+        "named_intermediate_nu_1.3_1.7": bool(within(nu, 1.3, 1.7)),
     }
-    out["verdict"] = verdict if ctl["rw_pass"] else "WITHHELD: rw control did not pass (registered gate)"
+    out["verdict"] = verdict if gate else "WITHHELD: Amendment 1 gate not met"
     (RES / "dev_analysis.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))
 
