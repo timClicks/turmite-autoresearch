@@ -166,3 +166,5 @@ weights `N_s/n_s`) and pooled over 72 simulated runs per replicate, 200 replicat
 
 **Amended gate for the cohort verdict.** The cohort verdict table is produced only if the rw identity passed (done),
 C-A passes, and C-B (ii) passes. A failure of C-B (i) triggers the re-registration above, not a silent change.
+
+*Correction (2026-10-24 09:59 (+1300)): the heading time of Amendment 1 ("10:40") was not read from the clock; the commit 67c3e2f was made at about 09:59 +13:00. Order of events is as described there.*

@@ -72,3 +72,10 @@ Rotor `Q0` far below 1 hints that the within-depth-class shuffle shortens rotor 
 rewritten, so this is not a surprise for the rotor). Whether the ant behaves like that is exactly O4. I am noting my
 guess here (ants closer to 0.3-0.7 than to 1.0) without it being a prediction; the registered expectation stays
 as in the README.
+
+### 2026-10-24 09:59 (+1300) · 67c3e2f · deviation
+corrects: the "2026-10-24 10:12" and "2026-10-24 10:40" entries and the README "Amendment 1" heading time. Those
+times were guessed, not read from the clock (`date` reads 09:59 when the amendment was committed in 67c3e2f). The
+true times are therefore about 09:59-10:00 for both; order of events is unchanged and verifiable from git history:
+registration 7383a35, estimator details b635bd2, controls + amendment 67c3e2f, cohort statistic still not run.
+All later timestamps in this experiment come from `date`.
