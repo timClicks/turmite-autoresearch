@@ -1,0 +1,138 @@
+# What carries the interior time budget? Diffusive depth, directed transit, or rim-running
+
+Created 2026-10-24 09:58 +13:00, base `11994d0397612939d1c8afd7e93c920a0bd2e94d`.
+Status: **REGISTERED, nothing measured yet.** Everything under "Registered predictions" is fixed before any
+statistic below is computed from the development data.
+
+## Question
+
+Boundary access in the blob regime is `kappa ~ const`, equivalently `E[T] ~ L` for the interior return time
+(`L = A/P`) with flat boundary dwell. The evidence ledger (`notes/evidence-ledger.md`, BO-01, RD-02, RD-04) is
+clear that this is *accounting*: any walker with roughly uniform occupation has `E[T] ~ A/P` (Kac), so the
+constraint cannot tell a diffusive walker from a ballistic one. The time-weighted shuffle reach is also about `L`
+(RD-04) and does not say what kind of motion crosses that distance. The open question here is the **kind of
+motion that makes up the long interior excursions**, which carry the time budget.
+
+## Three explanations
+
+Write `h` for the maximum BFS depth reached in an excursion (depth = shortest path through visited cells to a
+boundary cell), `T` for its duration, `P(h' >= h) ~ h^(-theta_h)` and `T | h ~ h^nu`. The identity
+`E[T] ~ L` forces `nu - theta_h = 1` for **every** explanation below. That relation is a consistency check on
+the estimator, not evidence for anything; the exponents separate the explanations only through `nu` itself.
+
+* **H-D (diffusive depth).** Depth is a recurrent, roughly unbiased walk. Given that depth `h` is reached the
+  excursion takes `~h^2`: `nu = 2` (so `theta_h = 1`). The disorder is carried by depth-class colour statistics,
+  not by specific ordered structure.
+* **H-B (directed transit).** Long excursions run along ordered tracks at a constant speed: `nu = 1`
+  (`theta_h = 0`, the tail is a plateau up to `~L`). Ordered channels carry the time, so destroying them shortens
+  the journey.
+* **H-R (rim-running).** Long journeys run *parallel* to the rim at shallow depth. The shuffle reach `~L` of
+  RD-04 is a Chebyshev distance from the departure cell, not a depth, and cannot exclude this. Then `h` is not
+  the relevant length and `nu` read against `h` is not interpretable.
+
+## Registered observables
+
+All on the **development cohort**: the existing `2026-10-21-boundary-return-map` confirmation runs (36 rules,
+12 families, seeds 202610208001-2, 72 runs, 8252 sampled departures, bands A0 = 2^15, 2^17), read from that
+experiment's gitignored `scratch/confirm/` (regenerable with its `scripts/run_confirm.sh`). **No new simulation.**
+
+The sampler stratifies departures by baseline `T` (`T<=3`, `4..31`, `32..511`, `>=512`). Every population
+statistic below uses Horvitz-Thompson weights `w = N_stratum / n_stratum` per (rule, band), with `N_stratum` from
+the all-departure `hist.csv`. Fitting `T` on `h` inside `T`-stratified samples without these weights is biased
+and is not done. If the `hist.csv` bucket edges do not align with the stratum edges, the analysis stops and the
+misalignment is reported.
+
+* **O1: `nu`.** Weighted mean of `log2 T` in log2-bins of `h`, over `h` in `[4, L/2]` (`L` at the band's lower
+  edge), bins with at least 30 sampled departures pooled over the cohort; `nu` is the least-squares slope on
+  `log2 h`. Capped (`base_cens = 1`) departures are excluded and their weighted share reported (direction of the
+  bias: `nu` too small). Interval: cluster bootstrap over the 12 families, 2000 resamples, seed 2026102401.
+  Both bands separately and pooled; the pooled value is the primary.
+* **O2: `theta_h`.** Weighted survival of `h` over the same range, slope of `log2 P(h' >= h)`; same bootstrap.
+  Used only for the identity check `|nu - theta_h - 1| <= 0.3` (flagged, not scored, if violated).
+* **O3: lateral ratio `rho = (|dx| + |dy|) / h`**, `(dx, dy)` the displacement between departure and arrival
+  cells, on departures with `T >= 512`. Weighted median, same bootstrap. Does not separate H-D from H-B (a
+  radial transit and a depth walk both give `rho` of order 1); it targets H-R only.
+* **O4: shuffle mean-preservation `Q(r)`.** `Q(r) = M_r / M_base`, with `M_base` the weighted population mean of
+  baseline `T` and `M_r` the weighted population mean over departures of the replica-mean `T` under the
+  within-depth-class colour shuffle outside Chebyshev radius `r`, from `rep.csv`. Primary `r = 0`. This is a
+  population mean over all four strata, not a time-weighted or within-stratum one (a within-stratum comparison
+  regresses to the mean for any mechanism). Capped replicas enter at the cap `2^22`, a lower bound. Direction
+  of the known bias: shuffle-induced trapping lengthens replicas, so `Q` is biased **upward**; this protects a
+  claim of `Q` below 1 and weakens a claim of `Q` near 1. Reported also at `r = 8, 32`, with no verdict.
+
+## Controls and calibration (run before the cohort statistics)
+
+Per `notes/calibration.md` practice, the estimators are first run on walkers with a known answer, from the
+boundary-return-map pilot scratch (`scratch/pilot/rw_301.*`, `rotor_301`, `rotor_302`):
+
+* **Random walk `rw:301`** ignores colours, so `Q(r) = 1` exactly at every `r` (identity, no tolerance) and the
+  depth walk gives `nu` in `[1.7, 2.3]`. If either fails, the instrument or estimator is biased and no cohort
+  verdict is reported. If the single rw run has too few departures for a bootstrap interval half-width below
+  0.3, more `rw:` seeds (301-308) are generated with the same sampler and recorded as a deviation.
+* **Rotor `rotor:301-302`**: reported, no prediction (arrows are hidden state rewritten on every visit).
+
+## Registered predictions and decision rules
+
+Intervals are 95% family-bootstrap intervals. "Within" means the whole interval lies inside the range.
+
+| Verdict | Condition (all required) |
+|---|---|
+| **H-D supported** | O1 pooled `nu` within [1.7, 2.3], **and** O4 `Q(0)` within [0.7, 1.4]. |
+| **H-B supported** | O1 pooled `nu` within [0.8, 1.3], **and** O4 `Q(0)` upper bound <= 0.6. |
+| **H-R supported** | O3 median `rho` lower bound >= 5. (Then O1 is not read against depth.) |
+| **H-R excluded** | O3 median `rho` upper bound <= 3. |
+| **Mixed / neither** | Any other outcome, reported as such. Two named cases decided now: `nu` in the H-D range with `Q(0) <= 0.6` reads "diffusive depth statistics that nevertheless need ordered structure", not H-D; `nu` in (1.3, 1.7) reads "intermediate (Levy-like or tortuous transit)", not a blend of H-D and H-B. |
+
+My expectation, recorded so it can be wrong: H-D is the favourite on prior grounds (the repo's own
+`(theta, z) = (1/2, 2)` candidate), but BO-02 says the ants sit at 0.81 x uniform, which an unmodified reversible
+depth walk does not give. I expect `nu` between 1.3 and 1.8 and `Q(0)` below 0.7. That is the case where this
+experiment is most informative, and it is why none of the three explanations is pre-declared a winner.
+
+**Kappa-level obligation (not tested here).** Whichever explanation survives still has to account for the 19%
+deficit against uniform occupation. An unmodified H-D predicts none. A surviving explanation that cannot say
+where the deficit sits (boundary dwell `E[D]`, entry flux, or `E[T]`) has not explained boundary access.
+
+## What this stage does and does not license
+
+This is a Stage-1 *discrimination* test on development data. A pass for H-D, H-B or H-R would be an
+observation of which kind of motion carries the long excursions at `A0 <= 2^17`, in the 36 blob rules of one
+cohort. It would **not** be a prediction of occupation or drift on separate trajectories, which is the phase
+completion criterion in `notes/ACTIVE.md` (Priority 1) and must beat geometry-conditional kappa persistence
+(median relative error 0.097, post hoc, first-passage README). Stage 2 will:
+
+1. derive from the surviving explanation a quantity measurable on an **early band** that predicts late-band
+   kappa or drift;
+2. freeze it, the baselines and the allowed inputs in a new registration;
+3. test it on fresh seeds and whole families not used in either earlier cohort (the count of such families
+   is to be verified from the census file before freezing; seeds 202610208001-8 and 202610209001-8 are taken).
+
+If Stage 1 gives "mixed / neither", the likely outcome is that no single cheap observable carries the budget and
+Stage 2 is not launched.
+
+## Pruning-index preflight
+
+- Index revision: `11994d0397612939d1c8afd7e93c920a0bd2e94d` (`git rev-parse HEAD`, 2026-10-24 09:55 +13:00).
+- Commands: `rg --files notes/pruning-index/entries`; `rg -n -i -e "return" -e "boundary" -e "excursion" -e "transit" -e "diffus" -e "ballistic" -e "kappa" -e "occupation" notes/pruning-index/entries`.
+- Candidates: `NR-20261022-additive-laws-order-blind` (matched only on the word "transitions" in its extractor
+  description). Its membership predicate concerns additive local conservation laws and its objective is a law
+  group, not excursion kinematics; no overlap with this objective or observable.
+- Decision: **run** (analysis of existing data; no sweep).
+- Compute: analysis only, a few minutes on one core.
+
+## Reproduction
+
+(Filled in as scripts are written. Analysis will run under `uv run --frozen` in WSL; input file hashes and the
+commit of the analysis script go in `results/` with the outputs.)
+
+## Results, uncertainty and limitations
+
+(Appended after the run. Registered text above is not edited.)
+
+Known limitations stated in advance:
+
+* Development cohort only; the same 36 rules produced the earlier `r*` and P5 analyses, and the pilot-informed P5
+  and the deep/shallow split were looked at. `nu`, `theta_h`, `rho` and `Q(r)` have **not** been computed.
+* `h` is the maximum depth of baseline-path cells inside the interior at the *departure-time* territory.
+* One census, blob stationary and drifting rules mixed; the 26% large-drift rules (possible regime changes, RG-01)
+  are not separated here, and are examined as a post hoc stratum only.
+* `h` spans roughly one to one-and-a-half decades (`L` about 45 at 2^15), so `nu` is a finite-range slope.
