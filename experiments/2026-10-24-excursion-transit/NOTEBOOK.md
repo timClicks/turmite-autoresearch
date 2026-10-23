@@ -52,3 +52,23 @@ never sampled although `hist` counts it (the same kind of gap as RD-05). I will 
 mass in buckets >= 23 (T >= 2^22) per run, and the share of runs with n_3 < 48. (9) Pooling is departure-weighted,
 so high-flux rules dominate; a per-run-normalised variant is run as a labelled post hoc sensitivity, never as the
 registered verdict.
+
+### 2026-10-24 10:40 (+1300) · b635bd2 · observation
+Built `results/{dev,ctl_rw,ctl_rotor}_{dep,strata}.csv` with `scripts/build.py` (dev: 8252 departures, 72 spec files)
+and ran `analyze.py controls`. rw:301 identity: `Q = 1.000` at r = 0, 8, 32, 0 violations of 89 departures.
+rw:301 territory: `L = A/P` about 2.6, max interior depth 7, no stratum-3 departures, so `nu` is NaN (no bin has 30
+departures in [4, L/2]). Also seen, no prediction registered: rotor point values (`Q0` 0.258, `Q8` 0.231, `Q32` 0.439;
+`theta_h` 1.38 from 3 points). I saw these before running anything on the cohort and they do not set a threshold.
+The cohort analysis (`analyze.py cohort`) has NOT been run.
+
+### 2026-10-24 10:40 (+1300) · b635bd2 · deviation
+The registered rw control for `nu` is not evaluable (above); the registered contingency (more rw seeds) cannot help
+because the cause is the walker's ragged territory. Replaced by a synthetic known-answer calibration (planted `nu`,
+and a simple random walk in a disc), registered in README "Amendment 1" before it is run. Gate for the cohort
+verdict amended there; no threshold of the original decision table changed.
+
+### 2026-10-24 10:40 (+1300) · b635bd2 · question
+Rotor `Q0` far below 1 hints that the within-depth-class shuffle shortens rotor excursions a lot (hidden arrows are
+rewritten, so this is not a surprise for the rotor). Whether the ant behaves like that is exactly O4. I am noting my
+guess here (ants closer to 0.3-0.7 than to 1.0) without it being a prediction; the registered expectation stays
+as in the README.

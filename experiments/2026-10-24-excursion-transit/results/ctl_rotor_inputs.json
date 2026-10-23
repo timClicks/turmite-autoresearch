@@ -1,0 +1,14 @@
+{
+ "git_head": "b635bd2d1a873633f4ee6f03f56d745a35e2ca62",
+ "inputs_sha256": {
+  "rotor_301.dep.csv": "1ab0ad1b46c1e8321052e3612ab694e078c9d4086ae97918194bbd69c1da2938",
+  "rotor_301.hist.csv": "76f01efc9257985c501a28b4c86d7afe47d25cfe3e14ce83bfd71721eeb6ebb5",
+  "rotor_301.rep.csv": "e95f13674ee90e1754cacdccd8d586f50282fed3d71aad6774804e52d147e42b",
+  "rotor_302.dep.csv": "7b867cf4617c5e8f5ba9ef88a446b832bc80f558d97825604096749c7e8fbbd9",
+  "rotor_302.hist.csv": "272dd4e7e51d011d2c5aaaee9a082c4d3536f3f50906c99e0d913be1b12d5fc8",
+  "rotor_302.rep.csv": "e0d827d528f573fa0d308f2375db4b7599aace05c970fd5be469c7f4ddcee8fa"
+ },
+ "n_departures": 245,
+ "n_runs": 4,
+ "raw_dir_name": "pilot"
+}

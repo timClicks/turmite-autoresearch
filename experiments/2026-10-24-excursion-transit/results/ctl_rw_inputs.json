@@ -1,0 +1,11 @@
+{
+ "git_head": "b635bd2d1a873633f4ee6f03f56d745a35e2ca62",
+ "inputs_sha256": {
+  "rw_301.dep.csv": "5d2768b9f01d5402723a1624af786cf725d8be6a368471ad6a696d3aac5aebb0",
+  "rw_301.hist.csv": "773ed0f2c5bf7f00ef7299f6bc4f6702f8b0bbdba29750aa1c5f2a4d5dc1ac31",
+  "rw_301.rep.csv": "4ce96c6491de4f544807b8b7b9d6537e3d2f03e62f1305ce71768f836bc8f7f5"
+ },
+ "n_departures": 89,
+ "n_runs": 2,
+ "raw_dir_name": "pilot"
+}

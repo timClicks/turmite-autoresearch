@@ -136,3 +136,33 @@ Known limitations stated in advance:
 * One census, blob stationary and drifting rules mixed; the 26% large-drift rules (possible regime changes, RG-01)
   are not separated here, and are examined as a post hoc stratum only.
 * `h` spans roughly one to one-and-a-half decades (`L` about 45 at 2^15), so `nu` is a finite-range slope.
+
+## Amendment 1 (2026-10-24 10:40 +13:00, after the controls ran, before the cohort statistics or the calibration below were run)
+
+**Deviation.** The registered `rw:301` control for `nu` cannot be evaluated in this instrument. Facts from
+`results/ctl_analysis.json` and `ctl_rw_dep.csv`: the identity part passed exactly (`Q(r) = 1.000` at r = 0, 8, 32,
+0 violations in 89 departures), but the colour-blind walker grows a ragged cluster with `L = A/P` about 2.6 and
+maximum interior depth 7, so there are no departures in `h` in [4, L/2] and no strata-3 departures at all.
+Generating more `rw:` seeds (the registered contingency) cannot fix this; it is a property of the walker's territory.
+So the control is *not evaluable*, which is neither a pass nor a failure of the estimator. The rotor controls were
+run too (no prediction was registered; point values are in the JSON and are not used for any decision).
+
+**Replacement known-answer calibration of the estimator, registered now.** Script `scripts/calibrate.py`,
+seed 2026102402. Two synthetic worlds, both stratified by `T` with the sampler's rule (first 48 per stratum,
+weights `N_s/n_s`) and pooled over 72 simulated runs per replicate, 200 replicates:
+
+* **C-A planted exponents.** `h = ceil(U^(-1/theta))`, `theta = 1`; `T = max(1, round(2 h^nu * LogNormal(0, 0.7)))`;
+  `L = 100`; `nu` in {1.0, 1.5, 2.0}. Prediction: the weighted estimator's mean `nu_hat` is within 0.15 of the planted
+  value for each. A *naive* estimator (same bins, weights set to 1 inside the stratified sample) is also computed;
+  the stratification trap is real only if the naive estimator is off by more than 0.2 for at least one planted `nu`
+  (if it is not, the trap is moot here and that is reported).
+* **C-B simple random walk in a disc.** Territory: all lattice cells within radius 102 of the origin (area about
+  2^15); boundary cells = disc cells with a 4-neighbour outside the disc; depth = BFS distance to the boundary;
+  episodes start at depth-1 cells (uniform) and run until a boundary cell is entered, cap 2^20 steps. Truth =
+  the same `nu` estimator applied to **all** episodes unweighted, in the same range. Predictions: (i) the truth
+  `nu` is in [1.6, 2.4] (a physical sanity check on the H-D bracket [1.7, 2.3]; if it is outside, the H-D bracket was
+  mis-specified for this finite range and will be re-registered as a dated amendment before any cohort verdict, with
+  this null as the new reference); (ii) the stratified-weighted estimator has mean bias |nu_hat - truth| <= 0.2.
+
+**Amended gate for the cohort verdict.** The cohort verdict table is produced only if the rw identity passed (done),
+C-A passes, and C-B (ii) passes. A failure of C-B (i) triggers the re-registration above, not a silent change.

@@ -1,0 +1,94 @@
+{
+ "rw_identity_violations_by_r": {
+  "r0": 0,
+  "r8": 0,
+  "r32": 0
+ },
+ "rw_diagnostics": {
+  "runs": 2,
+  "departures": 89,
+  "strata_with_population_but_no_sample": 0,
+  "missing_population": 0,
+  "stratum3_hist_mass": 0,
+  "stratum3_hist_mass_ge_2pow22": 0,
+  "stratum3_share_ge_2pow22": 0.0,
+  "runs_with_stratum3_n_lt_48": 0,
+  "runs_with_stratum3_total": 0,
+  "stratum3_weighted_censored_share": NaN
+ },
+ "rw_point": {
+  "nu": NaN,
+  "theta_h": NaN,
+  "nu_minus_theta": NaN,
+  "rho": NaN,
+  "n_bins": 0,
+  "bin_counts": [],
+  "n_surv_pts": 0,
+  "n_stratum3_in_range": 0,
+  "Q0": 1.0,
+  "Q8": 1.0,
+  "Q32": 1.0
+ },
+ "rw_ci": {
+  "nu": [
+   NaN,
+   NaN,
+   0
+  ],
+  "theta_h": [
+   NaN,
+   NaN,
+   0
+  ],
+  "rho": [
+   NaN,
+   NaN,
+   0
+  ],
+  "Q0": [
+   1.0,
+   1.0,
+   2000
+  ],
+  "Q8": [
+   1.0,
+   1.0,
+   2000
+  ],
+  "Q32": [
+   1.0,
+   1.0,
+   2000
+  ]
+ },
+ "rw_nu_halfwidth": NaN,
+ "rw_pass": false,
+ "rw_status": "INSUFFICIENT (half-width >= 0.3 or nan)",
+ "rotor_diagnostics": {
+  "runs": 4,
+  "departures": 245,
+  "strata_with_population_but_no_sample": 0,
+  "missing_population": 0,
+  "stratum3_hist_mass": 110,
+  "stratum3_hist_mass_ge_2pow22": 0,
+  "stratum3_share_ge_2pow22": 0.0,
+  "runs_with_stratum3_n_lt_48": 4,
+  "runs_with_stratum3_total": 4,
+  "stratum3_weighted_censored_share": 0.0
+ },
+ "rotor_point_no_prediction": {
+  "nu": NaN,
+  "theta_h": 1.3809985194281384,
+  "nu_minus_theta": NaN,
+  "rho": NaN,
+  "n_bins": 1,
+  "bin_counts": [
+   45
+  ],
+  "n_surv_pts": 3,
+  "n_stratum3_in_range": 2,
+  "Q0": 0.2584273473375063,
+  "Q8": 0.230591111681321,
+  "Q32": 0.43865080271978424
+ }
+}
