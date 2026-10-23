@@ -35,3 +35,20 @@ saturate at 64+), so `maxdepth` does not saturate.
 Registered H-D / H-B / H-R, O1-O4, controls (rw:301 identity `Q = 1`, `nu` in [1.7, 2.3]) and decision table in
 the README, to be committed before any statistic is computed. Own expectation recorded as `nu` in 1.3-1.8 and
 `Q(0) < 0.7`, i.e. that the pre-declared hypotheses will probably not be supported cleanly.
+
+### 2026-10-24 10:12 (+1300) · 7383a35 · decision
+Implementation choices fixed BEFORE any statistic is computed (the registration left them open; none changes a
+threshold). (1) `hist.csv` bucket k = bit length of T, so strata map to buckets {1,2}, {3,4,5}, {6..9}, {>=10}:
+edges align, no stop. (2) Weight `w = N_s / n_s` per (spec, band, stratum), N_s from hist, n_s = sampled rows incl.
+censored ones; a stratum with N_s > 0 and n_s = 0 is reported as missing mass, not dropped silently. (3) O1 fit:
+unweighted least squares across the qualifying log2-h bins of (weighted mean log2 h, weighted mean log2 T); bins
+[4,8),[8,16),[16,32),[32,64),[64,128), needing >= 30 sampled departures; a departure enters its run's range only if
+h <= (area/perim)/2. (4) O2: weighted survival at h = 4, 8, 16, 32, 64 with >= 30 sampled departures at or above h,
+denominator the total weight of the run set; unweighted LS of log2 S on log2 h. (5) O3: weighted median of
+(|dx|+|dy|)/h over stratum 3, uncensored, 4 <= h <= L/2. (6) O4: pooled ratio of weighted population means (all four
+strata, censored baselines and replicas at the recorded cap value). (7) Family = first six letters of the rule,
+12 families. (8) Sampler eligibility gap, found while reading it: an excursion whose undo log reaches the cap is
+never sampled although `hist` counts it (the same kind of gap as RD-05). I will report the share of stratum-3 hist
+mass in buckets >= 23 (T >= 2^22) per run, and the share of runs with n_3 < 48. (9) Pooling is departure-weighted,
+so high-flux rules dominate; a per-run-normalised variant is run as a labelled post hoc sensitivity, never as the
+registered verdict.
