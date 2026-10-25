@@ -62,3 +62,15 @@ Ran pilot_new2: `/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratc
 ### 2026-10-25T19:29:54+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
 
 Pilot cmp passed for all legacy columns at registered radii and all new CSVs at one/two threads. Excluded pilot only; no development run.
+
+### 2026-10-25T19:30:10+13:00 · d805510757ac573e3170a12be0d9ceef8d22ac92 · decision
+
+Calibration and validation gates passed; all prior raw hashes and actual markers verified. Launch registered72 development specs, no exclusions, no new seeds. Two threads,2h cap.
+
+### 2026-10-25T19:31:23+13:00 · d805510 · decision
+
+Advisor code audit before any cohort analysis found two support-gate bugs: repeated bootstrap families
+could multiply original-ID support counts, and a missing point fit could receive a verdict from its
+bootstrap. Fixed to deduplicate support (not bootstrap mass) and require a finite point fit. This
+implements the registered original-departure support rule; no threshold change and no outcome viewed.
+Launcher now gives resumed runs a fresh log filename while retaining done-marker skips.

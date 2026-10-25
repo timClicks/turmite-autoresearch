@@ -1,7 +1,7 @@
 """Family-paired inference from small sufficient statistics only."""
 import json
 import numpy as np
-from common import RES,total,contrast,theta,interval,decision,save
+from common import RES,total,resampled,contrast,theta,interval,decision,save
 from run import note
 from build_results import CONDITIONS
 
@@ -22,19 +22,20 @@ def block(families,bands,disc,seed=2026102502):
     rng=np.random.default_rng(seed)
     for _ in range(2000):
         chosen=rng.integers(len(parts),size=len(parts))
-        ss={c:total([parts[i][c] for i in chosen]) for c in CONDITIONS}
+        ss={c:resampled([p[c] for p in parts],chosen) for c in CONDITIONS}
         for c in CONDITIONS[1:]:
             v=contrast(ss["base"],ss[c])
             for k in draws[c]:draws[c][k].append(v[k])
         for c in CONDITIONS:th[c].append(theta(ss[c]))
-        ds=total([disc[i] for i in rng.integers(len(disc),size=len(disc))])
+        ds=resampled(disc,rng.integers(len(disc),size=len(disc)))
         gaps.append(theta(ss["base"])-theta(ds));samegaps.append(theta(ss["base"])-theta(ss["srw"]))
         ratios.append(float(ss["base"]["time"]/ss["base"]["weight"]/(ss["srw"]["time"]/ss["srw"]["weight"])))
     for c in CONDITIONS[1:]:
         v=contrast(point["base"],point[c]);ci={k:interval(x) for k,x in draws[c].items()}
         mask=np.array(v["bins"],dtype=int)
         supporting=sum(bool(p["base"]["bins"][mask,0].sum()>0 and p[c]["bins"][mask,0].sum()>0) for p in parts)
-        verdict=decision(ci["delta_nu"],ci["c_ratio"]) if supporting>=8 else "unresolved: family support"
+        support_ok=supporting>=8 and np.isfinite(v["delta_nu"]) and np.isfinite(v["c_ratio"])
+        verdict=decision(ci["delta_nu"],ci["c_ratio"]) if support_ok else "unresolved: point/family support"
         out["contrasts"][c]={"point":v,"ci":ci,"supporting_families":supporting,"conditional_verdict":verdict,
                              "covers_observed_time_budget":bool(min(v["base_time_coverage"],v["other_time_coverage"])>=.9)}
     out["theta_ci"]={c:interval(v) for c,v in th.items()}

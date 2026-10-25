@@ -21,6 +21,10 @@ def note(tag,text):
 
 def command(args,label,stdin=None,env=None,timeout=None):
     path=RES/f"{label}.log"
+    serial=1
+    while path.exists():
+        serial+=1
+        path=RES/f"{label}_{serial}.log"
     with path.open("x") as f:
         f.write(json.dumps({"timestamp":stamp(),"revision":head(),"argv":list(map(str,args)),"stdin":stdin})+"\n");f.flush()
         started=time.monotonic()
@@ -29,7 +33,7 @@ def command(args,label,stdin=None,env=None,timeout=None):
             code=r.returncode
         except subprocess.TimeoutExpired:code=124
         f.write(f"\nexit_code={code} elapsed_seconds={time.monotonic()-started:.3f}\n")
-    note("observation",f"Ran {label}: `{subprocess.list2cmdline(list(map(str,args)))}`; exit {code}. Log results/{label}.log. No conclusion beyond this run.")
+    note("observation",f"Ran {label}: `{subprocess.list2cmdline(list(map(str,args)))}`; exit {code}. Log results/{path.name}. No conclusion beyond this run.")
     print(label,code,flush=True)
     if code:raise SystemExit(code)
 

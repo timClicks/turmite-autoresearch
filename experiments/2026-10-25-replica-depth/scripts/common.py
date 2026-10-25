@@ -41,6 +41,14 @@ def summary(a, fac=2, minimum=4):
 def total(parts):
     return {k:sum(p[k] for p in parts) for k in parts[0]}
 
+def resampled(parts, chosen):
+    """Bootstrap mass has multiplicity; support counts ORIGINAL departure IDs once."""
+    s=total([parts[i] for i in chosen])
+    unique=total([parts[i] for i in sorted(set(chosen))])
+    s["bins"][:,3]=unique["bins"][:,3]
+    s["surv"][:,2]=unique["surv"][:,2]
+    return s
+
 def fit(s, mask=None, min_n=30):
     b=s["bins"]
     good=b[:,3]>=min_n
