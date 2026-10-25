@@ -1,0 +1,24 @@
+# Lab notebook: replica depth and same-territory SRW
+
+Append-only; timestamps read with date in WSL.
+
+### 2026-10-25T19:18:47+13:00 · 5a96cad · intent
+
+Session start. Read AGENTS, ACTIVE Priority1, excursion-transit README including amendments/corrections,
+and NOTEBOOK. Work on main, preserve concurrent edits. Consulted statistical-physics advisor before
+design. Only this Stage1 runs before reporting back; no measurements yet.
+
+### 2026-10-25T19:18:47+13:00 · 5a96cad · observation
+
+Read-only provenance audit found actual .done markers/run_confirm.sh cap2^20,K16,gap64,reps8, unlike
+preceding diagnostics cap2^22/K48. Radius-index-dependent shuffle RNG must be preserved. WSL accessible
+with escalation; six CPUs, ample memory, no competing research jobs in process listing.
+
+### 2026-10-25T19:18:47+13:00 · 5a96cad · decision
+
+Preflight at5a96cad9592811d810777a1e944b5a950b820e30, exact queries in README. Sole candidate
+NR-20261022-additive-laws-order-blind does not address transport; amplitude/exponent/excursion/shuffle/depth
+query no matches. RUN development list only. Advisor safeguards adopted: model-dependent weights,
+unbounded missing time, capped mean comparison, positive equivalence test, common depth support.
+Commit registration before execution. Tools have no dedicated Write method; use apply_patch for files,
+not shell heredocs. Copied experiment template; its placeholder notebook will be replaced on completion.
