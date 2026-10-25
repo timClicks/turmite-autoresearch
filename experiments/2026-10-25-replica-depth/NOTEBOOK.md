@@ -103,3 +103,11 @@ Verified every cohort dep/hist byte and selected legacy rep byte against old run
 ### 2026-10-25T19:34:18+13:00 · 878b7ac6c5916510a2e68865efd6709280d3cada · observation
 
 Ran build_results: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/build_results.py`; exit 0. Log results/build_results.log. No conclusion beyond this run.
+
+### 2026-10-25T19:35:06+13:00 · 1045c3e3dfecb6d453daa8ee8b93d25c44d54e58 · observation
+
+Ran registered family bootstrap and per-rule support analysis; results/analysis.json records outcomes, interval valid counts, sensitivity and Stage2 gate. No fresh-seed data used.
+
+### 2026-10-25T19:35:06+13:00 · 1045c3e3dfecb6d453daa8ee8b93d25c44d54e58 · observation
+
+Ran analyze: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/analyze.py`; exit 0. Log results/analyze.log. No conclusion beyond this run.

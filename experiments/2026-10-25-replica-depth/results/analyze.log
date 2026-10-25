@@ -1,0 +1,86 @@
+{"timestamp": "2026-10-25T19:34:50+13:00", "revision": "1045c3e3dfecb6d453daa8ee8b93d25c44d54e58", "argv": ["/home/tim/.venvs/turmite/bin/python3", "/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/analyze.py"], "stdin": null}
+{
+  "primary": {
+    "point": {
+      "base_nu": 1.8599408055255986,
+      "other_nu": 1.9630049803522032,
+      "delta_nu": 0.10306417482660457,
+      "log2_c_ratio": 0.13003897496688843,
+      "c_ratio": 1.0943232644294434,
+      "base_c16": 295.49777673632383,
+      "other_c16": 323.3700916697367,
+      "bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "base_time_coverage": 0.7328188112526329,
+      "other_time_coverage": 0.5470527909819131
+    },
+    "ci": {
+      "delta_nu": [
+        -0.10822283629254607,
+        0.20209203275460963,
+        2000
+      ],
+      "c_ratio": [
+        0.9539340381032743,
+        1.1685084716002951,
+        2000
+      ],
+      "base_nu": [
+        1.7762847666965447,
+        2.0958128374981024,
+        2000
+      ],
+      "other_nu": [
+        1.9506606955000723,
+        2.02046628530142,
+        2000
+      ]
+    },
+    "supporting_families": 12,
+    "conditional_verdict": "unresolved",
+    "covers_observed_time_budget": false
+  },
+  "stage2": {
+    "measurable_early_rules": [
+      "RLRLLLLLLRLR",
+      "RLRLLLLLRR",
+      "RLRLLLRRRLL",
+      "RLRLRLLLRL",
+      "RLRLRLLRRLRR",
+      "RLRLRLRRLRL",
+      "RLRLRRLLLLLR",
+      "RLRLRRLR",
+      "RLRLRRLRRRRR",
+      "RLRRLLRLRLR",
+      "RLRRLLRRRR",
+      "RLRRLLRRRRRR",
+      "RLRRRLRLLLLL",
+      "RLRRRLRRLRLL",
+      "RRLLRRLLRRLL",
+      "RRLLRRLRL",
+      "RRLLRRRRLRR",
+      "RRLRRRLLRLR",
+      "RRLRRRLRRLRR",
+      "RRRLLRLRRLR",
+      "RRRLLRLRRRLR",
+      "RRRLLRRLLLLR",
+      "RRRRRRLRRRLL",
+      "RRRRRRRLLRRL",
+      "RRRRRRRLR"
+    ],
+    "n": 25,
+    "seed_pairs_supported": 20,
+    "seed_pair_log2_abs_difference_median": 0.26003744854300553,
+    "band_pairs_supported": 25,
+    "band_pair_log2_abs_difference_median": 0.08012356479258272,
+    "eligible": false
+  }
+}
+
+exit_code=0 elapsed_seconds=15.882
