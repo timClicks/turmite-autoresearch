@@ -1,0 +1,28 @@
+{"timestamp": "2026-10-25T19:29:29+13:00", "revision": "68d053529c21a671d3d9ca59923dde48bb0e23f8", "argv": ["cargo", "test", "--release", "--locked", "--example", "replica_depth_sampler"], "stdin": null}
+   Compiling libc v0.2.190
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling getrandom v0.4.3
+   Compiling crossbeam-deque v0.8.8
+   Compiling getrandom v0.3.4
+   Compiling rayon-core v1.13.0
+   Compiling rand_core v0.9.5
+   Compiling tempfile v3.27.0
+   Compiling wait-timeout v0.2.1
+   Compiling rusty-fork v0.3.1
+   Compiling rayon v1.12.0
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+   Compiling rand_xorshift v0.4.0
+   Compiling proptest v1.11.0
+   Compiling turmite v0.1.0 (/mnt/f/Code/turmite)
+    Finished `release` profile [optimized] target(s) in 18.53s
+     Running unittests examples/replica_depth_sampler.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/examples/replica_depth_sampler-1bbe885aedc4c333)
+
+running 1 test
+test tests::frozen_episode_matches_sparse_oracles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+exit_code=0 elapsed_seconds=18.598

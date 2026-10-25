@@ -38,3 +38,27 @@ Appended provenance/weight/censor corrections to the preceding experiment withou
 ### 2026-10-25T19:29:29+13:00 · 68d053529c21a671d3d9ca59923dde48bb0e23f8 · observation
 
 Ran release_tests: `cargo test --release --locked`; exit 0. Log results/release_tests.log. No conclusion beyond this run.
+
+### 2026-10-25T19:29:48+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
+
+Ran example_tests: `cargo test --release --locked --example replica_depth_sampler`; exit 0. Log results/example_tests.log. No conclusion beyond this run.
+
+### 2026-10-25T19:29:54+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
+
+Ran build: `cargo build --release --locked --example replica_depth_sampler --example boundary_return_map_sampler`; exit 0. Log results/build.log. No conclusion beyond this run.
+
+### 2026-10-25T19:29:54+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
+
+Ran pilot_old: `/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/build_v1/release/examples/boundary_return_map_sampler /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/pilot_old 1024 256 4 64 8 0,1,2,4,8,16,32,64,128,256 128,256 0a32dcef3c1e8dac67b104aa6b81cfba154664bc 1`; exit 0. Log results/pilot_old.log. No conclusion beyond this run.
+
+### 2026-10-25T19:29:54+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
+
+Ran pilot_new1: `/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/build_v1/release/examples/replica_depth_sampler /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/pilot_new1 1024 256 4 64 8 0,1,2,4,8,16,32,64,128,256 128,256 0a32dcef3c1e8dac67b104aa6b81cfba154664bc 1`; exit 0. Log results/pilot_new1.log. No conclusion beyond this run.
+
+### 2026-10-25T19:29:54+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
+
+Ran pilot_new2: `/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/build_v1/release/examples/replica_depth_sampler /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/pilot_new2 1024 256 4 64 8 0,1,2,4,8,16,32,64,128,256 128,256 0a32dcef3c1e8dac67b104aa6b81cfba154664bc 2`; exit 0. Log results/pilot_new2.log. No conclusion beyond this run.
+
+### 2026-10-25T19:29:54+13:00 · 0a32dcef3c1e8dac67b104aa6b81cfba154664bc · observation
+
+Pilot cmp passed for all legacy columns at registered radii and all new CSVs at one/two threads. Excluded pilot only; no development run.

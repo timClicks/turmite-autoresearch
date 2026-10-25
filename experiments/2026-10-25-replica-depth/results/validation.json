@@ -1,0 +1,27 @@
+{
+  "legacy_cmp": {
+    "RL_301.dep.csv": "65fdef5e5733ddfc5395e06f28a8da65ee75553a012138e29264bf8f18a12769",
+    "RL_301.hist.csv": "9844816fbeea351aa6952ffdf0b87ce5cc5a114102b111f37ef98d1d22e820c8",
+    "RL_301.rep.csv": "da1cf58c7a4f0c5dc3ffd51763468fdc82f5959f4db1e984053a0af0c4aa8cbb",
+    "rw_301.dep.csv": "2bb0a7e5cb985f0c585e5cf27da8324b6a1da043357e0f7cfb607c0d715a3648",
+    "rw_301.hist.csv": "cc33774da60e0bff2af0dab808a06904d11e41b2f6f5b3290ff9d61ec0a3a709",
+    "rw_301.rep.csv": "d42516334987cbdb7dbf214787c9cd9d73bb2f47914c0687fca5c6c16a0a91fb"
+  },
+  "thread_cmp": true,
+  "binary_sha256": "2e9f1c0c57ed91dffcd99a0085fd46839c85603724263de87b295be35624ce4d",
+  "old_binary_sha256": "2719b3a2cc77710ba39246c1c13feb20013ce4655444a2b93b74b4cf3c59e9b7",
+  "full_release_suite": true,
+  "provenance": {
+    "revision": "0a32dcef3c1e8dac67b104aa6b81cfba154664bc",
+    "command": "experiments/2026-10-25-replica-depth/scripts/run.py validate",
+    "timestamp": "2026-10-25T19:29:54+13:00",
+    "scripts_sha256": {
+      "analyze.py": "2e3d6ec9501a2d5dc3d1de0c9bad3674a5c62176b7a0b7527e28ca6cd47f836d",
+      "build_notebook.py": "7474994bcdcbf0e4537ac254b1a5e4f84441f9bde1f04d9e6c2bd23047cfaadb",
+      "build_results.py": "a47eb2937c2bbad431603e1fc15e77332b58d4844b2d676172ff756746ca82a6",
+      "calibrate.py": "d247545da48cb5ebbe912f77af600658c18f566d6b114e7b5da06e24c362b9fa",
+      "common.py": "525ae41176bd9a2c838e1eb78a0b4a29a6679cef71cddb1fddb954615394b790",
+      "run.py": "5026fd9c3af9a709404f11d42757ddee956a26ac53bd36042444b76ccf1df02c"
+    }
+  }
+}

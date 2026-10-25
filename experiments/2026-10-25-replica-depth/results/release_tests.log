@@ -1,0 +1,649 @@
+{"timestamp": "2026-10-25T19:25:16+13:00", "revision": "2b1feee3e639198310e33e440e537757f10ae478", "argv": ["cargo", "test", "--release", "--locked"], "stdin": null}
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling either v1.19.0
+   Compiling libc v0.2.190
+   Compiling rayon v1.12.0
+   Compiling lz4_flex v0.14.0
+   Compiling cfg-if v1.0.5
+   Compiling turmite v0.1.0 (/mnt/f/Code/turmite)
+   Compiling getrandom v0.3.4
+   Compiling rustix v1.1.5
+   Compiling zerocopy v0.8.62
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling bitflags v2.13.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling num-traits v0.2.19
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling wait-timeout v0.2.1
+   Compiling bit-vec v0.8.0
+   Compiling fnv v1.0.7
+   Compiling quick-error v1.2.3
+   Compiling rusty-fork v0.3.1
+   Compiling bit-set v0.8.0
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+   Compiling rand_xorshift v0.4.0
+   Compiling regex-syntax v0.8.11
+   Compiling unarray v0.1.4
+   Compiling proptest v1.11.0
+warning: value assigned to `current_exc_steps_in_window` is never read
+   --> tests/../examples/excursions.rs:151:43
+    |
+151 |     let mut current_exc_steps_in_window = 0u64;
+    |                                           ^^^^ this value is reassigned later and never used
+...
+163 |         current_exc_steps_in_window = 0;
+    |         ------------------------------- `current_exc_steps_in_window` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: multiple fields are never read
+  --> tests/../examples/excursions.rs:26:9
+   |
+24 | pub struct ExcursionWindow {
+   |            --------------- fields in this struct
+25 |     pub k: u32,
+26 |     pub t_end: u64,
+   |         ^^^^^
+27 |     pub area: u64,
+   |         ^^^^
+28 |     pub perimeter: u64,
+   |         ^^^^^^^^^
+29 |     pub new_cells: u64,
+   |         ^^^^^^^^^
+...
+33 |     pub l_mean: f64,
+   |         ^^^^^^
+34 |     pub l_med: f64,
+   |         ^^^^^
+35 |     pub l_p90: f64,
+   |         ^^^^^
+36 |     pub l_p99: f64,
+   |         ^^^^^
+37 |     pub l_max: u64,
+38 |     pub top1_share: f64,
+   |         ^^^^^^^^^^
+39 |     pub top5_share: f64,
+   |         ^^^^^^^^^^
+40 |     pub unresolved_steps: u64,
+   |         ^^^^^^^^^^^^^^^^
+41 |     pub unresolved_share: f64,
+   |         ^^^^^^^^^^^^^^^^
+42 |     pub disp_med: f64,
+   |         ^^^^^^^^
+43 |     pub disp_mean: f64,
+   |         ^^^^^^^^^
+44 |     pub depth_med: f64,
+   |         ^^^^^^^^^
+45 |     pub depth_mean: f64,
+   |         ^^^^^^^^^^
+46 |     pub edge_episodes: u64,
+   |         ^^^^^^^^^^^^^
+47 |     pub edge_dwell_mean: f64,
+   |         ^^^^^^^^^^^^^^^
+48 |     pub kappa: f64,
+   |         ^^^^^
+49 |     pub c: f64,
+   |         ^
+   |
+   = note: `ExcursionWindow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `main` is never used
+   --> tests/../examples/excursions.rs:358:4
+    |
+358 | fn main() {
+    |    ^^^^
+
+warning: `turmite` (test "excursions") generated 3 warnings
+warning: variable does not need to be mutable
+  --> examples/dump.rs:24:9
+   |
+24 |     let mut push = |x: usize, y: usize, traj: &mut Vec<u8>| {
+   |         ----^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `turmite` (example "dump") generated 1 warning (run `cargo fix --example "dump" -p turmite` to apply 1 suggestion)
+warning: value assigned to `current_exc_steps_in_window` is never read
+   --> examples/excursions.rs:151:43
+    |
+151 |     let mut current_exc_steps_in_window = 0u64;
+    |                                           ^^^^ this value is reassigned later and never used
+...
+163 |         current_exc_steps_in_window = 0;
+    |         ------------------------------- `current_exc_steps_in_window` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `turmite` (example "excursions") generated 1 warning
+warning: variable does not need to be mutable
+  --> examples/lastvisits.rs:26:9
+   |
+26 |     let mut step = |idx: &mut usize, seen: &mut Vec<bool>, area: &mut u64, cnt: Option<&mut Vec<u16>>, w: &mut W...
+   |         ----^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `turmite` (example "lastvisits") generated 1 warning (run `cargo fix --example "lastvisits" -p turmite` to apply 1 suggestion)
+warning: variable `W` should have a snake case name
+   --> examples/tetherlab.rs:428:17
+    |
+428 |             let W: u64 = 1 << w_log;
+    |                 ^ help: convert the identifier to snake case (notice the capitalization): `w`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: `turmite` (example "tetherlab") generated 1 warning
+warning: unused variable: `g`
+  --> examples/equiv.rs:53:9
+   |
+53 |     for g in &coll {
+   |         ^ help: if this is intentional, prefix it with an underscore: `_g`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `turmite` (example "equiv") generated 1 warning (run `cargo fix --example "equiv" -p turmite` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2m 49s
+     Running unittests src/lib.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/turmite-d8754d0405ed6ffb)
+
+running 7 tests
+test tiled::tests::key_round_trip_negative ... ok
+test detect::tests::exit_direction ... ok
+test synth::tests::a_wrong_window_is_caught ... ok
+test tiled::tests::widths ... ok
+test synth::tests::annealing_reaches_target_on_a_small_field ... ok
+test synth::tests::radial_shuffle_keeps_ring_contents ... ok
+test synth::tests::incremental_cost_matches_recount ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running unittests src/bin/colourstats.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/colourstats-c50c338aa3c3fe12)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/confirm.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/confirm-b9c10a1cc5bdc69d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/ext.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/ext-210cf254d1d87986)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/falsify.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/falsify-8b401f26f7e5d8f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/falsify_search.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/falsify_search-dcdda4e6b45c1ccc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/growth.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/growth-483fc8bc73d2d3dc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/invariants.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/invariants-40502ce7f3178b3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/probe.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/probe-4828973302c2312a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/sweep.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/sweep-b6017f5f9b3ea61a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/sweep_lean.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/sweep_lean-daacdef8865e9e8e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ant.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/ant-e65951b6fb138bb3)
+
+running 13 tests
+test canonical_and_trivial ... ok
+test fast_grid_reset_is_clean ... ok
+test first_steps_of_langtons_ant ... ok
+test langton_highway_confirmed_by_escape ... ok
+test mirror_rules_are_mirror_images ... ok
+test no_highway_during_langtons_chaos ... ok
+test langtons_ant_builds_its_highway ... ok
+test llrr_is_bilaterally_symmetric_when_home ... ok
+test reversible ... ok
+test fast_matches_reference ... ok
+test square_builder_hitting_the_wall_is_not_a_highway ... ok
+test square_builder_leaving_mid_pass_is_not_a_highway ... ok
+test square_builder_edge_is_not_a_highway ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/biased_rotor.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/biased_rotor-3bc04d2f01bc134a)
+
+running 1 test
+test area_matches_brute_force ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.03s
+
+     Running tests/colourflux.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/colourflux-9c0be725a6d903a4)
+
+running 6 tests
+test rl_first_steps_by_colour ... ok
+test plain_ant_matches_oracle_and_probe ... ok
+test persistent_walk_matches_oracle_and_probe ... ok
+test colour_counts_match_reference_ant ... ok
+test patched_ant_matches_oracle_and_probe ... ok
+test rotor_matches_oracle_and_probe ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/colours.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/colours-c3b250596c6caa6f)
+
+running 1 test
+test matches_reference ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/edge_renewal.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/edge_renewal-56742475ef0c181f)
+
+running 4 tests
+test empty_and_censored_streams_are_explicit ... ok
+test blank_ant_features_and_accounting ... ok
+test band_features_and_accounting ... ok
+test calibration_walkers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/edge_trace.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/edge_trace-2ddf47b5523dd578)
+
+running 5 tests
+test torus_band_matches_brute ... ok
+test ant_matches_probe_and_brute ... ok
+test sparse_bg_matches ... ok
+test rotor_matches ... ok
+test random_walk_matches ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/equiv.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/equiv-59504f76e13037c8)
+
+running 2 tests
+test root_examples ... ok
+test repeat_equals_root ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/excursions.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/excursions-1ffc1790f4fa76b2)
+
+running 4 tests
+test langton_excursions_match_brute_force ... ok
+test random_walk_excursions_match_brute_force ... ok
+test rotor_excursions_match_brute_force ... ok
+test various_rules_match_brute_force ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running tests/ext.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/ext-feb304e7dabca154)
+
+running 9 tests
+test sq_matches_reference_ant ... ok
+test hex_matches_reference ... ok
+test many_ants ... ok
+test turn3_group_laws ... ok
+test turmite_tables ... ok
+test cube_matches_reference ... ok
+test tri_matches_geometric_reference ... ok
+test noise_and_background ... ok
+test rotor3_matches_reference ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+     Running tests/falsify.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/falsify-0ad7fcf26ccfe9ee)
+
+running 19 tests
+test clopper_pearson_matches_known_values ... ok
+test attacks_are_deterministic_and_seed_sensitive ... ok
+test claim_lines_round_trip_and_reject_typos ... ok
+test adaptive_attacks_do_not_produce_binomial_confidence ... ok
+test baseline_matches_the_census ... ok
+test counterexample_shrinks_and_still_falsifies ... ok
+test evolve_chain_is_deterministic_and_spends_exactly_its_budget ... ok
+test instrument_controls_pass_on_a_highway_rule ... ok
+test highway_claim_on_a_chaotic_rule_is_not_supported ... ok
+test false_chaos_claim_is_falsified ... ok
+test malformed_claims_are_rejected_without_lossy_numeric_casts ... ok
+test late_highway_is_flagged_as_horizon_sensitive ... ok
+test cli_rejects_missing_arguments_and_unregistered_claims ... ok
+test heading_is_a_rotation ... ok
+test true_chaos_claim_survives_only_at_the_horizon ... ok
+test uniform_background_is_a_rotated_rule ... ok
+test perturbation_matches_reference ... ok
+test simulate_matches_reference ... ok
+test evolve_beats_one_cell_climb_on_a_planted_tail ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+
+     Running tests/field_age.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/field_age-c804f8b2aa0bfff7)
+
+running 4 tests
+test follows_open_tail_beyond_band_and_reports_unresolved_mass ... ok
+test controls_match_reference_and_existing_accounting ... ok
+test tail_fragments_match_offline ... ok
+test histories_and_census_match_sparse_reference ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests/first_passage.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/first_passage-78ea9748b380296f)
+
+running 11 tests
+test ctx4_recording_is_passive_and_consistent ... ok
+test geometry_jumps_occur_and_physics_is_lipschitz ... ok
+test clamp_and_deep_depths ... ok
+test disk_checkpoint_roundtrip_is_exact ... ok
+test one_cell_and_straight_line ... ok
+test square_fixture ... ok
+test checkpoint_by_clone_is_exact ... ok
+test matches_offline_recomputation ... ok
+test matches_fixed_area ... ok
+test depth_matches_bfs_every_step_ants ... ok
+test depth_matches_bfs_every_step_walkers ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+     Running tests/fixed_area.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/fixed_area-5eeffa14950b1b08)
+
+running 13 tests
+test a_fresh_area_hit_can_fill_an_interior_hole ... ok
+test budget_stop_leaves_partial_band_and_unreached_band_is_null ... ok
+test hand_worked_band ... ok
+test nearest_rank_quantile ... ok
+test accountant_matches_offline ... ok
+test oracle_positions_match_reference_walkers ... ok
+test single_episode_spanning_both_edges_and_no_cycles ... ok
+test transition_exactly_at_band_hit_times ... ok
+test random_walk_pipeline_matches_oracle ... ok
+test ant_pipeline_matches_oracle ... ok
+test escape_ends_the_run_at_the_first_edge_state ... ok
+test patched_ant_pipeline_matches_oracle ... ok
+test rotor_pipeline_matches_oracle ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests/gpu.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/gpu-b60de8fae700b7d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/gpu_probe.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/gpu_probe-cd56eb43647a2d39)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/invariants.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/invariants-c9775a3c34e89ab0)
+
+running 2 tests
+test controls_and_completeness ... ok
+test all_small_rules_against_oracle ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/kappa_first_passage.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/kappa_first_passage-c02641ed07d76a73)
+
+running 4 tests
+test test_empty_or_one_cell_territory ... ok
+test test_square_loop_creates_depth_1_interior ... ok
+test test_straight_line_no_interior ... ok
+test property_ant_budget_conservation_and_valid_milestones ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/kappa_rs_bulk.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/kappa_rs_bulk-91cbe80b63c93eb6)
+
+running 5 tests
+test first_hit_of_a0_agrees_with_probe ... ok
+test rotor_and_pw_trajectories_are_self_consistent ... ok
+test fingerprint_matches_brute ... ok
+test fingerprint_matches_brute_long_lags ... ok
+test run_bulk_matches_reference_ant ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+
+     Running tests/kappa_square_loop.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/kappa_square_loop-5228c6d30eebd9e0)
+
+running 7 tests
+test blank_board_lead_k_trap_is_exactly_k_laps ... ok
+test walkers_match_probe_and_path_reference ... ok
+test random_rules_match_probe_and_path_reference ... ok
+test lead_rules_match_probe_and_path_reference ... ok
+test one_and_six_threads_give_identical_bytes ... ok
+test rotor_has_exactly_zero_loop_steps ... ok
+test persistent_walk_loop_fraction_matches_exact_value ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.98s
+
+     Running tests/lattice_probe.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/lattice_probe-29df22b27468437e)
+
+running 8 tests
+test ant_area_matches_ext_sims ... ok
+test g1_square_matches_probe ... ok
+test g3_loop_lengths ... ok
+test g2_random_movers ... ok
+test g2_square_ant ... ok
+test g2_tri_ant ... ok
+test g2_hex_ant ... ok
+test g2_moore_ant ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/lattice_trace.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/lattice_trace-37d591fe706d4804)
+
+running 5 tests
+test g1_square_matches_edge_trace ... ok
+test g2_tri ... ok
+test g2_square ... ok
+test g2_hex ... ok
+test g2_moore ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/lean.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/lean-b60d64d9af1ea9f5)
+
+running 3 tests
+test langton_highway_matches ... ok
+test flat_onset_matches_hashmap_onset ... ok
+test lean_equals_fast ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/lean_ckpt.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/lean_ckpt-325e129cf6fe43d2)
+
+running 2 tests
+test foreign_or_damaged_checkpoint_is_ignored ... ok
+test extend_and_resume_match_straight_run ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.27s
+
+     Running tests/local_memory.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/local_memory-e68771d40157fc10)
+
+running 7 tests
+test evicted_phase_aliases_with_same_word_have_identical_futures ... ok
+test known_loop_and_no_eviction_controls ... ok
+test boundary_clock_equals_offline_prefix_selection ... ok
+test unique_complete_words_recover_full_ant_even_without_cache ... ok
+test turning_path_return_bound ... ok
+test full_mode_equals_ant ... ok
+test ring_equals_independent_retention ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/memory_walkers.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/memory_walkers-f8b5868f5d5428a1)
+
+running 3 tests
+test zero_cookie_bias_is_identical_to_random_walk ... ok
+test cookies_match_reference ... ok
+test reinforced_edges_match_reference ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/onset.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/onset-9b99f63ec6388d4e)
+
+running 1 test
+test reused_scratch_matches_flat_onset ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+
+     Running tests/prefix_exposure.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/prefix_exposure-db34f0fd8611c0f8)
+
+running 11 tests
+test accountant_hand_worked ... ok
+test depth_known_answer_on_a_filled_block ... ok
+test control_walkers_obey_the_invariants ... ok
+test band_invariants_and_clone_identity ... ok
+test unresolved_windows_are_censored_not_counted ... ok
+test accountant_matches_offline ... ok
+test boundary_stream_matches_fixed_area ... ok
+test joint_relabelling_reproduces_trajectories ... ok
+test mutant_diverges_exactly_at_first_read ... ok
+test producer_matches_oracle ... ok
+test update_radius_is_sufficient_and_the_test_has_power ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.67s
+
+     Running tests/probe.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/probe-637260771bd49c5b)
+
+running 9 tests
+test langton_first_windows ... ok
+test rotor_follows_kapri_dhar_rule ... ok
+test patched_ant_with_blank_patch_is_the_plain_ant ... ok
+test patched_ant_seeds_differ ... ok
+test accounting_identity ... ok
+test probe_matches_brute_force ... ok
+test random_walk_probe_matches_brute_force ... ok
+test rotor_probe_matches_brute_force ... ok
+test rotor_visits_every_site_of_a_small_disc ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/replica_depth.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/replica_depth-190e1403e8fbf3ab)
+
+running 1 test
+test sampler::tests::frozen_episode_matches_sparse_oracles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/return_gates.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/return_gates-7d7a03374b994040)
+
+running 5 tests
+test return_spread_needs_two_headings ... ok
+test state_struct_is_still_constructible ... ok
+test hole_split_matches_set_flood_fill ... ok
+test incremental_depth_and_crossings_match_from_scratch_oracle ... ok
+test concentration_rejects_uniform_flow_and_detects_planted_gates ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+
+     Running tests/sectors.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/sectors-81f60bca2cae44e3)
+
+running 5 tests
+test angle_known_values ... ok
+test langton_matches_brute ... ok
+test random_walk_matches_brute ... ok
+test rotor_matches_brute ... ok
+test rules_match_brute ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests/seed.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/seed-9372a08023120f19)
+
+running 5 tests
+test ant_frame_puts_heading_north ... ok
+test least_rotation_is_canonical ... ok
+test tracked_matches_reference ... ok
+test counts_match_brute_force ... ok
+test seed_is_sufficient ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+
+     Running tests/sparse_bg.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/sparse_bg-e401fec8847d7c2c)
+
+running 1 test
+test area_matches_brute_force ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s
+
+     Running tests/tiled.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/tiled-4f40c23deb7f0bcb)
+
+running 22 tests
+test config_is_validated ... ok
+test budget_ending_on_the_escaping_step_is_lean_compatible ... ok
+test checkpoint_rejects_bad_files_clearly ... ok
+test equals_reference_state ... ok
+test langton_highway_across_many_tiles ... ok
+test equals_lean ... ok
+test one_colour_rule ... ok
+test onset_matches_flat_and_published ... ok
+test pack_rejects_damage ... ok
+test pack_round_trip ... ok
+test packing_width_transitions_and_raw_fallback ... ok
+test colours_equal_fast ... ok
+test resume_after_interruption_on_a_roomy_board ... ok
+test reuse_across_rules ... ok
+test tiled_checkpoint_does_not_collide_with_dense ... ok
+test tiny_board_cases_that_caught_a_dropped_touched_bit ... ok
+test visited_zero_colour_cells_are_not_forgotten ... ok
+test reused_grid_releases_buffers_beyond_the_retain_budget ... ok
+test lz4_compresses_structured_tiles_and_falls_back_when_it_cannot ... ok
+test escape_through_every_edge_has_lean_timing ... ok
+test checkpoint_resume_exact ... ok
+test configuration_independent ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.58s
+
+     Running tests/turmite_walker.rs (experiments/2026-10-25-replica-depth/scratch/build_v1/release/deps/turmite_walker-d20c27c77326b11f)
+
+running 1 test
+test turmite_walker_matches_sqsim ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Doc-tests turmite
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+exit_code=0 elapsed_seconds=253.695

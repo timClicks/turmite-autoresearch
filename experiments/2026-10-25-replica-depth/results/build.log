@@ -1,0 +1,5 @@
+{"timestamp": "2026-10-25T19:29:48+13:00", "revision": "0a32dcef3c1e8dac67b104aa6b81cfba154664bc", "argv": ["cargo", "build", "--release", "--locked", "--example", "replica_depth_sampler", "--example", "boundary_return_map_sampler"], "stdin": null}
+   Compiling turmite v0.1.0 (/mnt/f/Code/turmite)
+    Finished `release` profile [optimized] target(s) in 5.37s
+
+exit_code=0 elapsed_seconds=5.419
