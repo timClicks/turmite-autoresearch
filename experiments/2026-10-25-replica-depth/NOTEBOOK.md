@@ -111,3 +111,48 @@ Ran registered family bootstrap and per-rule support analysis; results/analysis.
 ### 2026-10-25T19:35:06+13:00 · 1045c3e3dfecb6d453daa8ee8b93d25c44d54e58 · observation
 
 Ran analyze: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/analyze.py`; exit 0. Log results/analyze.log. No conclusion beyond this run.
+
+### 2026-10-26T07:40:41+13:00 · 1045c3e · intent
+
+Resumed reporting after automatic approval review could not complete because of a usage limit.
+The rejected commit was not executed; analysis files remained intact. Read current status, README,
+NOTEBOOK and ACTIVE before editing; no concurrent changes found. Finish Stage1 only.
+
+### 2026-10-26T07:40:41+13:00 · 1045c3e · surprise
+
+The r0 conditional geometric amplitude does not shrink: ratio1.094[0.954,1.169]. Delta nu
+0.103[-0.108,0.202] leaves the registered test unresolved. More seriously, the widened range
+covers only73.3% of baseline and54.7% of r0 time; the full-time gate fails. The apparent similar
+conditional law can coexist with much shorter aggregate time. No post hoc wider fit was attempted.
+
+### 2026-10-26T07:40:41+13:00 · 1045c3e · interpretation
+
+Weighted sampled ants have longer restricted mean excursions than matched SRW:2.231[1.509,2.966].
+Ant theta is lower than disc by0.363[0.028,0.486] and matched SRW by0.444[0.184,0.545]. Depth-reach
+probabilities are a promising explanation to test, not an established mechanism. Selection and missing
+overflow time remain unbounded confounds. No claim about true population means or diffusion follows.
+
+### 2026-10-26T07:40:41+13:00 · 1045c3e · decision
+
+Advisor final review found no blocking error after the support fixes. Stop before Stage2:25 measurable
+early rules do not override the unresolved primary contrast. No general pruning signature because
+full-budget coverage and sampling assumptions remain inadequate for a mechanism exclusion. Recommend
+a separately registered full-range arithmetic-time/depth-reach decomposition before any predictor.
+README results appended; notebook execution and final commit remain. No blog or evidence-ledger change.
+
+### 2026-10-26T07:42:26+13:00 · 2161c09 · decision
+
+End of session: shareable notebook executed successfully using only committed result inputs, with
+hashes and source revision in its provenance cell. README results and ACTIVE pointer agree with
+analysis.json. Full release/oracle tests, full legacy byte comparisons, thread determinism, calibration
+and analysis regression checks passed; no further numerical changes were made. Advisor final review
+complete. Stage1 closes as informative but unresolved, Stage2 gate false, Stage3 unstarted. No signature,
+blog post or ledger claim. Final reporting commit includes only this experiment and the ACTIVE pointer.
+
+### 2026-10-26T07:42:16+13:00 · 2161c096f5896526e0fa30a06ceedfd40fe57485 · observation
+
+Built and executed notebook.ipynb from committed small results only; all cells completed in a clean kernel. Input hashes and source revision printed in its provenance cell.
+
+### 2026-10-26T07:42:16+13:00 · 2161c096f5896526e0fa30a06ceedfd40fe57485 · observation
+
+Ran build_notebook: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/build_notebook.py`; exit 0. Log results/build_notebook.log. No conclusion beyond this run.

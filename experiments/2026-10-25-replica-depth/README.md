@@ -116,3 +116,131 @@ commit and report, then STOP. No blog or evidence-ledger claim without user perm
 ## Results (append only)
 
 Not run.
+
+## Results appended — 2026-10-26T07:40:41+13:00
+
+Measurements ran on October 25; reporting resumed October 26 after automatic approval review was
+unavailable because of a usage limit. Registration above is unchanged. Evidence: measurements
+`1045c3e3dfecb6d453daa8ee8b93d25c44d54e58`, analysis
+`2161c09` (`results/analysis.json`, `sufficient_stats.json`, `per_rule.json`).
+
+### Confounds first
+
+The registered range does **not** cover the full observed time budget: fitted common bins contain
+73.3% of baseline restricted time and 54.7% of r0 time, below the 90% gate. Even h<=2L omits
+26.1% of baseline and 43.1% of r0 time. No range was enlarged after seeing this result.
+Deterministic first-K/gap selection still requires exchangeability. Ten histogram departures have
+T>=2^20 (the threshold includes exact-cap episodes, so this is not an exact overflow count);
+unsampled overflow time is unbounded. Family intervals do not cover these selection errors.
+Calibration establishes estimator bias in synthetic worlds, not confidence-interval coverage or
+validity of the actual temporal selection. Conditional geometric-time fits do not identify a causal
+fixed-depth effect, arithmetic conditional means, a growth mechanism, or a transferable predictor.
+
+### Validation and cohort
+
+All 72 specs completed: 36 rules, 12 families, two existing seeds, two bands, 8252 sampled departures.
+Each departure has one baseline and eight records for each of r0, r8, r32 and SRW. All live replays
+passed; no population stratum lacked a sample. Every old dep/hist byte and every selected legacy
+replica byte matches. Pilot new CSVs match at one and two threads. The uncapped BFS and original
+radius-index RNG streams are preserved. Sidecars in scratch/cohort record maxdepth and distinct
+interior sites for every episode; their SHA256s are in sufficient_stats.json. They are regenerable
+bulk outputs, not committed raw data. Distinct-site mechanism interpretation is deferred to Stage 3.
+
+`cargo test --release --locked`, the example oracle tests, and analysis support-regression tests
+passed. No GPU code changed or GPU test was required. Calibration passed: planted slope biases
++0.0025, +0.0013, -0.0021 for nu=1,1.5,2 (between-world sd 0.0195,0.0164,0.0242); absolute paired
+slope bias <=0.0054 and log2 amplitude-ratio bias <=0.0016 across 200 worlds per case. Disc nu=2.031,
+weighted bias +0.00074, between-world sd 0.00973, theta=1.160, no capped disc episodes. The deliberate
+time-drift diagnostic shifts log2 amplitude from 9.997 to 9.074: weighting does not repair that bias.
+
+### Registered primary outcomes
+
+95% intervals use 2000 paired family resamples, seed 2026102502; all 2000 fits were valid.
+Ant-disc theta intervals also resample the 12 independent disc batches.
+
+| Quantity | Estimate [95% interval] |
+|---|---|
+| Baseline nu, common r0 support | 1.860 [1.776, 2.096] |
+| r0 replica nu | 1.963 [1.951, 2.020] |
+| r0 minus baseline nu | +0.103 [-0.108, +0.202] |
+| r0 / baseline c16 | 1.094 [0.954, 1.169] |
+| Ant / matched-SRW restricted mean T | 2.231 [1.509, 2.966] |
+| Ant theta_h | 0.796 [0.679, 1.129] |
+| Ant minus disc theta_h | -0.363 [-0.486, -0.028] |
+| Ant minus matched-SRW theta_h | -0.444 [-0.545, -0.184] |
+
+**Decision: unresolved amplitude-versus-exponent test.** Neither registered criterion holds.
+This is not merely a slope interval barely missing equivalence: the amplitude-shortening requirement
+fails independently. Its ratio interval is wholly above the operational shortening threshold 0.8.
+The fitted conditional amplitude did not exhibit the proposed decrease in this range. The full-budget
+coverage gate also fails, so this is not an explanation of all excursion time.
+
+**The weighted sampled ant excursions are longer than matched SRW excursions**, satisfying the
+registered restricted-mean slowdown criterion. Restricted mean times are baseline 358.77, r0 113.61,
+r8 189.27, r32 305.35 and SRW 160.80 steps. No sampled baseline, r0 or SRW episode was capped, but
+baseline eligibility/selection still prevents an unrestricted population assertion. The lower-band
+ant/SRW ratio is 1.642 [0.987,2.630], unresolved; the upper-band ratio is 2.314 [1.592,3.028].
+Thus the pooled result must not be presented as independently resolved in both bands.
+
+**The theta gap is resolved against both references** under this estimator and sampling assumption.
+The matched-territory comparison is stronger than the disc comparison because territory and departure
+cell are held fixed. A changed depth-reach distribution is a plausible next target, not an established
+explanation of the shuffle's arithmetic mean-time reduction.
+
+### Time shares and secondary outcomes
+
+Percent of observed weighted restricted time, including capped records at their cap:
+
+| Condition | h<4 | 4<=h<=L/2 | L/2<h<=L | L<h<=2L | h>2L | Capped time share |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 0.63 | 4.92 | 6.90 | 61.46 | 26.08 | 0 |
+| r0 | 2.15 | 14.91 | 12.70 | 27.10 | 43.15 | 0 |
+| r8 | 1.20 | 11.79 | 12.74 | 38.69 | 35.59 | 1.03 |
+| r32 | 0.74 | 6.78 | 11.74 | 54.06 | 26.68 | 6.28 |
+| SRW | 1.62 | 13.92 | 11.52 | 43.59 | 29.35 | 0 |
+
+No observed h>=512. Capped weighted departure shares are 0.000185% at r8 and 0.001830% at r32;
+these are not bounds on missing time. Secondary r8/r32 amplitude ratios are 1.091 [0.990,1.155]
+and 1.062 [0.998,1.097]; both conditional verdicts remain unresolved. Both area bands and the
+registered h<=L and h>=8 sensitivities also return unresolved. No post hoc range fitting was run.
+
+### Stage boundary and recommendation
+
+Early-band features are measurable for 25/36 rules, but the primary contrast is unresolved, so the
+registered **Stage 2 eligibility gate is false**. Among supported pairs, the median absolute log2
+amplitude-ratio difference is 0.260 between seeds (20 rules) and 0.080 between bands (25 rules).
+These are descriptive reproducibility checks, not prediction accuracy. No fresh confirmation seeds,
+held-out families, predictor, or rotor cohort were run. Priority 1 is not complete.
+
+Advisor final review found no remaining blocking implementation error and recommends stopping here.
+The next proposed investigation is a separately registered full-range decomposition of depth-reach
+probabilities versus conditional **arithmetic** times, with explicit treatment of selection and overflow.
+That could test whether reaching deep territory, rather than slower motion at a given depth, accounts
+for the mean-time difference. It has not been run or registered here. Do not force a predictor from c16.
+
+No pruning-index signature is added: the operational fitted-range amplitude prediction failed, but
+incomplete time coverage and deterministic selection do not justify a general mechanism exclusion.
+No evidence-ledger claim or blog post was added.
+
+### Exact reproduction and artifacts
+
+From the repository root in WSL, with the project uv environment configured:
+
+```text
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py validate
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py calibrate
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py analysis_test
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py cohort
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py build_results
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py analyze
+# Commit the small result inputs before executing the notebook.
+uv run --frozen experiments/2026-10-25-replica-depth/scripts/run.py build_notebook
+```
+
+Original executions are pinned by each results/*.log header and JSON provenance. The binary SHA256
+is in validation.json; input hashes in sufficient_stats.json and analysis.json. Cohort runtime was
+205.964 seconds on two threads; this is provenance, not a comparative benchmark. The runner resumes
+completed specs using their done markers and allocates fresh log names. Validation requires a fresh
+build directory; analysis refuses to overwrite result JSON. Use a separate clean reproduction copy
+and regenerate the upstream return-map raw inputs with its pinned recipe if those gitignored inputs
+are absent. Do not delete or overwrite the original results to rerun this experiment.

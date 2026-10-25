@@ -39,12 +39,15 @@ priorities, not a preregistered protocol or new scientific results.
    failed calibration; detailed contexts rarely repeated; richer states did not
    independently predict mean returns. Stop or revise an inadequate design
    rather than adding features or trajectories without a discrimination argument.
-   **Stage 1 done (2026-10-24, development cohort only):** `experiments/2026-10-24-excursion-transit/`. Registered H-D/H-B/H-R test on
-   the existing return-map departures: nu (T given max depth) 1.91 [1.76, 2.17], rho 0.82, shuffle `Q(0)` 0.32 [0.21, 0.52]; H-D and H-B
-   not supported, H-R excluded for h >= 4. Post hoc: the registered range holds only 4.9% of the interior time (87.5% sits at h > L);
-   nu stays ~1.85 out to 2L, near a simple random walk in a disc (2.0), but theta_h is lower (0.80 vs 1.1-1.2). "Diffusive" is not separated
-   from rotor-like compact exploration, and "structure sets the amplitude" is untested (no replica depth recorded). The explanation is not
-   yet predictive: no Stage 2 is registered. Options are in that README's Amendment 2 and NOTEBOOK; choose one before any new run.
+   **Replica-depth follow-up complete (2026-10-26, development cohort only):**
+   `experiments/2026-10-25-replica-depth/`, analysis `2161c096f5896526e0fa30a06ceedfd40fe57485`.
+   Conditional amplitude/exponent test unresolved; r0 amplitude ratio 1.094 [0.954,1.169]. Fit covers
+   only 73% of ant and 55% of r0 time. Weighted sampled ant/SRW restricted-mean ratio 2.23 [1.51,2.97];
+   theta is lower than matched SRW by 0.444 [0.184,0.545]. Selection/overflow prevent population claims.
+   **Stage 2 gate closed; no predictor or rotor stage started.** Next recommendation, not registered:
+   separate depth-reach probabilities from conditional arithmetic times over the full range, addressing
+   sampling and overflow first. Prior `2026-10-24-excursion-transit/` now has append-only corrections
+   for actual cap/K, deterministic weighting and unbounded censoring bias. No predictive explanation yet.
 4. **Run one confirmation study only if the gates pass.** Register the protocol,
    seeds, windows, compute budget and stopping criteria in its experiment README;
    maintain its lab and shareable notebooks. Report transitions, escapes, caps and

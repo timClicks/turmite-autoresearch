@@ -1,0 +1,4 @@
+{"timestamp": "2026-10-26T07:42:12+13:00", "revision": "2161c096f5896526e0fa30a06ceedfd40fe57485", "argv": ["/home/tim/.venvs/turmite/bin/python3", "/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/build_notebook.py"], "stdin": null}
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+
+exit_code=0 elapsed_seconds=3.318
