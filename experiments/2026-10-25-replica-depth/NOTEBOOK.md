@@ -95,3 +95,11 @@ Ran cohort: `/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/bu
 ### 2026-10-25T19:33:36+13:00 · a1b0a3bfc5c431190986658d8ff7980bbe88b48c · observation
 
 Cohort command completed; full legacy comparison and analysis still pending.
+
+### 2026-10-25T19:34:18+13:00 · 878b7ac6c5916510a2e68865efd6709280d3cada · observation
+
+Verified every cohort dep/hist byte and selected legacy rep byte against old run; reduced metrics to sufficient_stats.json and per_rule.json. Diagnostics and hashes committed before notebook use; inferential analysis pending.
+
+### 2026-10-25T19:34:18+13:00 · 878b7ac6c5916510a2e68865efd6709280d3cada · observation
+
+Ran build_results: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/build_results.py`; exit 0. Log results/build_results.log. No conclusion beyond this run.
