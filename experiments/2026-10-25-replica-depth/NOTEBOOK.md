@@ -74,3 +74,24 @@ could multiply original-ID support counts, and a missing point fit could receive
 bootstrap. Fixed to deduplicate support (not bootstrap mass) and require a finite point fit. This
 implements the registered original-departure support rule; no threshold change and no outcome viewed.
 Launcher now gives resumed runs a fresh log filename while retaining done-marker skips.
+
+### 2026-10-25T19:32:38+13:00 · a1b0a3bfc5c431190986658d8ff7980bbe88b48c · observation
+
+Ran analysis_test: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/test_analysis.py`; exit 0. Log results/analysis_test.log. No conclusion beyond this run.
+
+### 2026-10-25T19:33:27+13:00 · a1b0a3b · decision
+
+Completed pre-analysis advisor audit: enforce one baseline/eight unique replicas per condition,
+successful live replay and no missing population strata; include analysis input hashes and descriptive
+band reproducibility. Sensitivity ant-disc contrasts are omitted because only the primary disc range
+was calibrated; the registered r0 sensitivities remain. Calibration checks estimator bias under IID
+first-K worlds, not confidence-interval coverage or the actual temporal gap64 selection. No cohort
+outcome has been read. Support-regression checks passed.
+
+### 2026-10-25T19:33:36+13:00 · a1b0a3bfc5c431190986658d8ff7980bbe88b48c · observation
+
+Ran cohort: `/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/build_v1/release/examples/replica_depth_sampler /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/cohort 1048576 4096 16 64 8 0,1,2,4,8,16,32,64,128,256 32768,131072 0a32dcef3c1e8dac67b104aa6b81cfba154664bc 2`; exit 0. Log results/cohort.log. No conclusion beyond this run.
+
+### 2026-10-25T19:33:36+13:00 · a1b0a3bfc5c431190986658d8ff7980bbe88b48c · observation
+
+Cohort command completed; full legacy comparison and analysis still pending.

@@ -1,0 +1,4 @@
+{"timestamp": "2026-10-25T19:32:37+13:00", "revision": "a1b0a3bfc5c431190986658d8ff7980bbe88b48c", "argv": ["/home/tim/.venvs/turmite/bin/python3", "/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/test_analysis.py"], "stdin": null}
+PASS: duplicate clusters retain mass without inventing original-ID support; missing and identity contrasts checked
+
+exit_code=0 elapsed_seconds=0.223

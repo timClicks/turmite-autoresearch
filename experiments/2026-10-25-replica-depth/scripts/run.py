@@ -85,4 +85,6 @@ if __name__=="__main__":
         command([sys.executable,EXP/"scripts/calibrate.py"],"calibration")
     elif mode=="analysis_test":
         command([sys.executable,EXP/"scripts/test_analysis.py"],"analysis_test")
+    elif mode in ["build_results","analyze","build_notebook"]:
+        command([sys.executable,EXP/f"scripts/{mode}.py"],mode)
     else:{"validate":validate,"cohort":cohort}[mode]()
