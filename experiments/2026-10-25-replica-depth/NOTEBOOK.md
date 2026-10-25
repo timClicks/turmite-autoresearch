@@ -22,3 +22,7 @@ query no matches. RUN development list only. Advisor safeguards adopted: model-d
 unbounded missing time, capped mean comparison, positive equivalence test, common depth support.
 Commit registration before execution. Tools have no dedicated Write method; use apply_patch for files,
 not shell heredocs. Copied experiment template; its placeholder notebook will be replaced on completion.
+
+### 2026-10-25T19:26:25+13:00 · 2b1feee3e639198310e33e440e537757f10ae478 · observation
+
+Ran calibration: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/calibrate.py`; exit 0. Log results/calibration.log. No conclusion beyond this run.
