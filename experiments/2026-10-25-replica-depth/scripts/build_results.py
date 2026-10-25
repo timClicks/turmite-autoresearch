@@ -34,6 +34,14 @@ def main():
     d=d.join(strata,on=["spec","band","stratum"]).with_columns((pl.col("N")/pl.col("ns")).alias("w"),(pl.col("area")/pl.col("perim")).alias("L"),pl.col("spec").str.split("@").list.first().alias("rule"))
     d=d.with_columns(pl.col("rule").str.slice(0,6).alias("family"))
     m=pl.concat(metrics).join(d.select("spec","band","dep","id","w","L","rule","family"),on=["spec","band","dep"],how="left")
+    assert d["live_ok"].min()==1,"Live replay mismatch"
+    assert m["id"].null_count()==0,"Unknown departure in sidecar"
+    assert set(m["condition"].unique())==set(CONDITIONS)
+    sizes=m.group_by("id","condition").agg(pl.len().alias("n"),pl.col("rep").n_unique().alias("unique"),pl.col("rep").min().alias("lo"),pl.col("rep").max().alias("hi"))
+    assert sizes.height==d.height*5
+    for row in sizes.iter_rows(named=True):
+        expected=1 if row["condition"]=="base" else 8
+        assert (row["n"],row["unique"],row["lo"],row["hi"])==(expected,expected,0,expected-1),row
     m=m.with_columns(pl.when(pl.col("condition")=="base").then(pl.col("w")).otherwise(pl.col("w")/8).alias("w"))
     assert m.filter(pl.col("condition")=="base").height==d.height
     base=m.filter(pl.col("condition")=="base").join(d.select("id","base_t","maxdepth"),on="id",suffix="_old")
@@ -60,6 +68,7 @@ def main():
                 row["fits"][f"band{band}_{seed}"]=contrast(sums["base"],sums["r0"],min_n=5)
         rules.append(row)
     miss=strata.filter((pl.col("N")>0)&(pl.col("ns")==0))
+    assert not miss.height,f"Missing population strata; stop inference: {miss}"
     diagnostics={"departures":d.height,"rules":d["rule"].n_unique(),"families":d["family"].n_unique(),"specs":d["spec"].n_unique(),
                  "all_live_ok":bool(d["live_ok"].min()==1),"missing_strata":miss.to_dicts(),
                  "hist_departures":int(hist["n"].sum()),"hist_departures_T_ge_cap":int(hist.filter(pl.col("bucket")>=21)["n"].sum()),

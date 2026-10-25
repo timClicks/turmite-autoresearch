@@ -1,7 +1,7 @@
 """Family-paired inference from small sufficient statistics only."""
 import json
 import numpy as np
-from common import RES,total,resampled,contrast,theta,interval,decision,save
+from common import RES,sha,total,resampled,contrast,theta,interval,decision,save
 from run import note
 from build_results import CONDITIONS
 
@@ -48,18 +48,27 @@ def main():
     source=json.loads((RES/"sufficient_stats.json").read_text())
     disc=[decode(s) for s in json.loads((RES/"disc_batches.json").read_text())["batches"]]
     out={"seed":2026102502,"nboot":2000,"blocks":{},"confounds":["deterministic first-K selection","unsampled overflow time unbounded","complete-case depth fits","finite depth range","12 development families only","conditional geometric time is not causal fixed-depth time"]}
+    out["inputs_sha256"]={name:sha(RES/name) for name in ["sufficient_stats.json","disc_batches.json","per_rule.json","calibration.json"]}
     for label,fams in source["blocks"].items():
         for band,bands in [("pooled",["0","1"]),("band0",["0"]),("band1",["1"])]:
             if label!="primary" and band!="pooled":continue
             out["blocks"][f"{label}_{band}"]=block(fams,bands,disc)
+            if label!="primary":
+                for key in ["ant_disc_theta_gap","ant_disc_theta_gap_ci","disc_theta"]:
+                    del out["blocks"][f"{label}_{band}"][key]
     rules=json.loads((RES/"per_rule.json").read_text())["rules"]
     measurable=[r["rule"] for r in rules if np.isfinite(r["fits"]["band0_pooled"]["c_ratio"])]
     pairs=[]
+    bandpairs=[]
     for r in rules:
         a=r["fits"]["band0_202610208001"]["c_ratio"];b=r["fits"]["band0_202610208002"]["c_ratio"]
         if np.isfinite(a) and np.isfinite(b):pairs.append([a,b])
+        early=r["fits"]["band0_pooled"]["c_ratio"];late=r["fits"]["band1_pooled"]["c_ratio"]
+        if np.isfinite(early) and np.isfinite(late):bandpairs.append([early,late])
     out["stage2"]={"measurable_early_rules":measurable,"n":len(measurable),"seed_pairs_supported":len(pairs),
                    "seed_pair_log2_abs_difference_median":float(np.median(np.abs(np.log2(np.array(pairs)[:,0]/np.array(pairs)[:,1])))) if pairs else None,
+                   "band_pairs_supported":len(bandpairs),
+                   "band_pair_log2_abs_difference_median":float(np.median(np.abs(np.log2(np.array(bandpairs)[:,0]/np.array(bandpairs)[:,1])))) if bandpairs else None,
                    "eligible":bool(len(measurable)>=24 and out["blocks"]["primary_pooled"]["contrasts"]["r0"]["conditional_verdict"] in ["amplitude shortening","exponent change"])}
     out["sensitivity_verdict_changed"]=len({out["blocks"][f"{x}_pooled"]["contrasts"]["r0"]["conditional_verdict"] for x in ["primary","h_le_L","h_ge_8"]})>1
     save("analysis.json",out)
