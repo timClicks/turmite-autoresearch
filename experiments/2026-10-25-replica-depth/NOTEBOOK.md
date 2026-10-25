@@ -26,3 +26,15 @@ not shell heredocs. Copied experiment template; its placeholder notebook will be
 ### 2026-10-25T19:26:25+13:00 · 2b1feee3e639198310e33e440e537757f10ae478 · observation
 
 Ran calibration: `/home/tim/.venvs/turmite/bin/python3 /mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/calibrate.py`; exit 0. Log results/calibration.log. No conclusion beyond this run.
+
+### 2026-10-25T19:28:47+13:00 · 68d0535 · interpretation
+
+Calibration passed: absolute planted slope biases <=0.003, paired contrast biases <=0.006,
+disc nu2.031 with weighted bias0.000742. Deliberate time drift changes fitted log2 amplitude
+from9.997 to9.074: weighting does not rescue nonexchangeable first-K samples. This is a serious
+population-inference caveat, not a reason to treat the stationary calibration as a failure.
+Appended provenance/weight/censor corrections to the preceding experiment without altering its results.
+
+### 2026-10-25T19:29:29+13:00 · 68d053529c21a671d3d9ca59923dde48bb0e23f8 · observation
+
+Ran release_tests: `cargo test --release --locked`; exit 0. Log results/release_tests.log. No conclusion beyond this run.

@@ -259,3 +259,19 @@ and the deepest bins hold few departures (148 in the top fac-2 bin).
 3. **"Not at all at r = 32"** should read: within error of no change (95% interval 0.68-1.19; a lower bound by up to ~6% because of capping).
 4. The ant-versus-simple-random-walk comparison covers `nu`, `theta_h` and `rho` only; mean excursion time was not compared with a random
    walk on the same territories.
+
+## Additional provenance and inference corrections — 2026-10-25T19:28:47+13:00
+
+Append-only audit during `../2026-10-25-replica-depth/` (registration `67837a8`). Actual original
+scratch/confirm `.done` markers and `scripts/run_confirm.sh` specify cap=2^20, K=16, gap=64,
+eight replicas. The cap=2^22 and K=48 diagnostic descriptions above and in the analysis code do
+not describe those files. In particular, bucket>=23 is not the actual cap diagnostic; the actual
+threshold T>=2^20 starts at bucket21. Existing generated files are retained unchanged.
+
+The first-K/gap sampler is deterministic, not a probability sample. N_s/n_s weighting therefore
+requires within-stratum exchangeability; it is not design-unbiased Horvitz–Thompson estimation.
+Overflow baselines have no chance of selection. Their small departure count cannot bound their
+missing time. Similarly, a 6% capped replica fraction does NOT mean a mean-time lower bound is
+within 6% of the uncapped mean; that bias is unbounded without further assumptions. Thus the
+"lower bound by up to ~6%" statements above are withdrawn. Capped times identify restricted
+means only. These corrections change the scope of interpretation, not the stored observations.

@@ -141,3 +141,12 @@ pointer in `notes/ACTIVE.md` step 2. Deliberately NOT done: an evidence-ledger c
 (depends on which of the open options is chosen), and any fresh-seed / fresh-family confirmation. No claim here has been attacked
 with the falsification harness (the statements are about interior-excursion statistics, not a classification). Tests were not rerun
 (no change to src/). Clock for this session was read with date.
+
+### 2026-10-25T19:28:47+13:00 · 68d0535 · deviation
+
+Append-only correction from the replica-depth continuation: actual original run markers give
+cap2^20,K16,gap64,reps8, not the cap2^22/K48 used in diagnostic prose/code. Bucket21, not23,
+starts at the actual cap. First-K/gap weights require exchangeability, not exact HT sampling.
+Small overflow/censor fractions do not bound missing mean time; "up to6%" mean-bias language is
+withdrawn. README correction appended; no generated data rewritten. New calibration deliberately
+demonstrates selection bias under time drift. New experiment remains gated on release/oracle tests.
