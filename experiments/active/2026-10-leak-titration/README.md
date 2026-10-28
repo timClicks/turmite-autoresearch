@@ -282,6 +282,32 @@ So the two regimes **separate more sharply with time while their boundary creeps
 +0.011, +0.057). This horizon cannot say whether EF* converges to a finite EF_c (around 0.5 or above) or keeps rising
 towards 1.
 
+### Post hoc (not registered): the late curves do cross, near EF 0.6
+
+Added after review of the results (2026-10-28, `scripts/posthoc_crossings.py`, `results/posthoc_crossings.txt`). The
+registered test tracked the 50% point. But a sigmoid that sharpens around a crossing at Phi_c != 1/2 moves its 50%
+point even if the crossing stays fixed: EF*(1/2) ~ EF_c - w logit(Phi_c). Here the late curves cross high up, at
+Phi ~ 0.9, so the rising EF* is partly that effect. W4 lies *below* every earlier window at EF <= 0.55 and *above*
+them at EF >= 0.6 (Phi table above; mean beta likewise). Crossing EF of W4 with each earlier window, base R
+(rule bootstrap 95%):
+
+| pair | Phi, raw (3-point smoothed difference) | mean beta, raw |
+|---|---|---|
+| W1/W4 | 0.591 [0.537, 0.623] | 0.582 |
+| W2/W4 | 0.611 [0.521, 0.632] | 0.614 |
+| W3/W4 | 0.618 [0.604, 0.640] | 0.618 |
+| W2/W3 | 0.383 [0.286, 0.417] | 0.422 |
+
+The logistic-implied crossings are unstable (W3/W4 0.90, interval [0.55, 0.97]) because the logistic fits the ceiling
+poorly; I do not use them. Reading, post hoc and labelled as such: **the late-window curves cross near EF ~ 0.6**,
+which is what a threshold near 0.6 approached from below with finite-size corrections would look like. But
+the earlier pair W2/W3 crosses lower (~0.4, where those two curves barely separate), so the crossing itself has not
+been shown to be stationary, and continued drift is not excluded. Base L crosses only at the grid edge (~0.9)
+or not at all, so I make no crossing claim there.
+
+So the honest summary of "where is the tipping point?" is: **the 50% point is 0.34-0.44 and rising, and the latest
+curves cross near 0.6**. Whether 0.6 is a threshold or a waypoint is the next test (below).
+
 ### Forced-L dial
 
 On the four rules whose forced-L ant is not a highway, base L tolerates **more** leak than base R: EF*_L = 0.515,
@@ -335,9 +361,10 @@ lines (`NR-20261026`, `NR-20261028`) are answered here at this horizon, but the 
 claims are unchanged, so I add no amendment.
 
 Next questions (not registered):
-1. **Does EF* converge?** The decisive test is a longer horizon at EF 0.4-0.7 on a bigger board. That needs the tiled
-   grid in the probe, which `TURMITE_GRID=tiled` does not cover yet. A threshold predicts the W4 -> W5 step shrinks;
-   H-up predicts it does not.
+1. **Is EF ~ 0.6 a fixed crossing?** Register it now and test it at a longer horizon: a W5 (2^30-2^33) curve
+   on EF 0.45-0.75 in steps of 0.025 should cross W4 within 0.6 +/- 0.05 if there is a threshold, and above it if the
+   boundary keeps drifting. This needs a bigger board (porous runs leave 32768 by 2^27-2^29), and so the tiled grid
+   in the probe, which `TURMITE_GRID=tiled` does not cover yet.
 2. **Hysteresis / coexistence.** Start a run at EF 0.6 (porous), switch to EF 0.4. Does it heal? A sharp, first-order-like
    transition would show history dependence near EF*; a crossover would not.
 3. **Why does forced L tolerate more leak than forced R?** The isolated fresh-run statistics are symmetric, so the

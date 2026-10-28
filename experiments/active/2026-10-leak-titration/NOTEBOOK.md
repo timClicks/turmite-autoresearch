@@ -92,3 +92,14 @@ compatible with a genuine transition at some EF_c in roughly [0.5, 1] that we ap
 finite-size corrections, and with "no transition below 1". The percolation framing is not earned yet: no exponents,
 no hull or hole statistics. Confidence moderate on the direction of drift (it survives every sensitivity variant and
 all six rules); low on anything asymptotic.
+
+### 2026-10-28 22:45 (+1300) · 956b29b · deviation
+corrects: the four 2026-10-28 22:45 entries. Their time was written ahead of the clock; commit 956b29b is 22:42:12.
+
+### 2026-10-28 22:45 (+1300) · 956b29b · interpretation
+corrects: 2026-10-28 22:45 interpretation ("crossover ... location still moving up"). A review pointed out that a
+sigmoid sharpening around a crossing at Phi ~ 0.9 moves its 50% point even if the crossing stays fixed. Post hoc
+(scripts/posthoc_crossings.py): W4 crosses W1, W2 and W3 at EF 0.59, 0.61 and 0.62 (raw Phi; mean beta 0.58-0.62), but
+W2/W3 cross near 0.4. So the registered reading (H-up, from the 50% point) stands as scored, while the late curves are
+equally consistent with a threshold near 0.6 approached from below. The decisive test is whether a W5 curve crosses W4
+at 0.6 +/- 0.05. Base L crosses only at the grid edge.
