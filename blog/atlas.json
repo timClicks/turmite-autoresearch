@@ -26,7 +26,8 @@
         {"ref": "2026-10-item4-exponent-rotor-calibrated"},
         {"ref": "2026-10-a3-background-cone-control"},
         {"ref": "2026-10-b3-long-rules", "why": "Registered extension: sampled rules much longer than the census keep the width exponent near a third."},
-        {"ref": "2026-10-wall-vs-memory", "why": "Registered interventions: removing the forced turn on fresh ground makes every tested ant porous; forced L, reversal and random bounded turns keep growth compact unless the ant crystallises, while unbounded random turns go porous (registered readings unresolved)."}
+        {"ref": "2026-10-wall-vs-memory", "why": "Registered interventions: removing the forced turn on fresh ground makes every tested ant porous; forced L, reversal and random bounded turns keep growth compact unless the ant crystallises, while unbounded random turns go porous (registered readings unresolved)."},
+        {"ref": "2026-10-leak-titration", "why": "Registered dose curve: when the fresh-ground turn leaks at random, small leaks heal, large leaks stay porous, and the boundary sharpens while moving towards more tolerance; a threshold is not established."}
       ],
       "counter": [
         {"ref": "2026-10-memory-walkers", "why": "Mechanism test: adding memory to a simple walker does not recover the ant."},
@@ -63,6 +64,7 @@
         {"ref": "2026-10-memory-walkers", "change": "Memory alone is shown not to be enough."},
         {"ref": "2026-10-kappa-first-passage", "change": "The renewal identity is confirmed as an identity and its prediction fails."},
         {"ref": "2026-10-wall-vs-memory", "change": "Follow-ups locate the fresh-ground effect in the bound on fresh runs, not in handedness or randomness."},
+        {"ref": "2026-10-leak-titration", "change": "A leaking wall heals: the tipping point moves towards more tolerance as territories grow."},
         {
           "ref": "2026-10-boundary-excursion-durations",
           "change": "Revision 2: Eden-style growth and internal DLA pass compactness, yet the collapse score misses diffusion; confirmation stays reserved."
