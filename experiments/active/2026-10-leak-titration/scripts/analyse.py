@@ -50,8 +50,9 @@ def compare(new_label: str, old: pl.DataFrame, old_label: str) -> str | None:
         return f"{new_label}: {n.height} rows vs {o.height}"
     if n.select(COLS).rows() != o.select(COLS).rows():
         return f"{new_label} differs from {old_label}"
-    if o["escaped"][0] == "false" and n["escaped"][0] != "false":
-        return f"{new_label} escaped where {old_label} did not"
+    # The committed runs stop at 2^27 (board 16384); these run to 2^29 on a larger board, so a run-level
+    # escape flag is not comparable. What must hold: every committed row is reproduced (checked above).
+    # (Fixed after the run: the first version compared the flags and failed on 3 runs that escape after 2^27.)
     return None
 
 rules = sorted({s.split(":")[1] for s in expected})

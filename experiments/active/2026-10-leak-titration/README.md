@@ -238,8 +238,110 @@ re-simulate for comparison, pass a fresh output directory (`sh .../run.sh scratc
 
 ## Results, uncertainty and limitations
 
-(Not yet run.)
+Run 2026-10-28 08:34-09:29 UTC (21:34-22:29 NZDT), code commit `a7cf5d7`, `probe` sha256
+`debc4eeb47d26ab0...` (full hash, rustc and per-chunk CSV sha256 in `results/provenance.txt`), specs sha256
+`02689c8a...`, `RAYON_NUM_THREADS=5`. All 1884 runs, 41 chunks. Scored output `results/analysis.txt`; per-run
+windows `results/runs.csv`; condition means `results/conditions.csv`; crossing curves `results/curves.csv`; fits
+`results/fits.csv`; figure `results/fig_titration.png`; fresh-run scale `results/fresh_run_scale.csv`.
+
+**Deviation (scorer fix after the run).** The first scoring pass reported T1 FAIL, but no row mismatched. Three EF = 1
+runs that did not escape the 16384 board by 2^27 in Stage 1 left the 32768 board *after* 2^27 here, and my
+clarification-3 check compared run-level `escaped` flags across different horizons. That check was wrong for runs that
+continue past the committed horizon. I removed it; the row-for-row comparison is unchanged, and it is what the
+registered T1 asked for. The first-pass output is not kept; rerunning the scorer at `a7cf5d7` reproduces it.
+
+**Gates.** T0 passed (before the run). **T1 passed**: 102 `lk:RULE:R` runs (EF 0, 0.1, 1) reproduce every committed
+Stage 1 row for k <= 27 field for field. **T2 passed**: the six forced-L runs reproduce Stage 3.
+
+### Primary: the crossing point moves up, and the transition narrows
+
+Base R, six rules x 8 seeds per EF (`analysis.txt`):
+
+| window | t | EF* (rule bootstrap 95%) | width w |
+|---|---|---|---|
+| W1 | 2^14-2^17 | 0.340 [0.280, 0.393] | 0.149 |
+| W2 | 2^18-2^21 | 0.367 [0.307, 0.417] | 0.105 |
+| W3 | 2^22-2^25 | 0.378 [0.318, 0.438] | 0.093 |
+| W4 | 2^26-2^29 | 0.435 [0.357, 0.505] | 0.083 |
+
+Delta = EF*(W4) - EF*(W2) = **+0.068, paired bootstrap 95% [+0.045, +0.090]**; Phi(EF = 0.05, W4) = 0/48.
+**Registered reading: H-up.** H-down (every leak eventually wins) fails clearly at this horizon. H-threshold fails on
+its stability criterion (|Delta| <= 0.05), although its *sharpening* criterion holds (w 0.105 -> 0.083). The upward
+drift holds under every sensitivity variant (non-compact at beta > 0.65: 0.300 -> 0.390; at > 0.75: 0.443 -> 0.482;
+escapes excluded: 0.367 -> 0.438) and in the four-rule subset (0.417 -> 0.497).
+
+What moves it (observation, `conditions.csv`, `runs.csv`):
+- **Small leaks heal.** At EF <= 0.15 the mean beta falls window by window towards the deterministic ant's
+  (EF 0.10: 0.586, 0.548, 0.535, 0.524; ants 0.510 at W4), and the mean area exponent at W4 is 0.68 (ants 0.66).
+- **The middle band compactifies late.** For EF 0.25-0.55 the mean beta drops from W3 to W4 in **all six rules**
+  (per rule, averaged over that band: e.g. `RRLLRLLRLR` 0.685 -> 0.597, `RLRLLRRLRLR` 0.834 -> 0.802). Runs that look
+  porous at 2^22-2^25 fill in later.
+- **Large leaks stay porous.** For EF >= 0.6 the mean beta stays at 0.85-0.90 or rises through W4, with no sign of healing.
+
+So the two regimes **separate more sharply with time while their boundary creeps upward** (W1 -> W4 steps +0.027,
++0.011, +0.057). This horizon cannot say whether EF* converges to a finite EF_c (around 0.5 or above) or keeps rising
+towards 1.
+
+### Forced-L dial
+
+On the four rules whose forced-L ant is not a highway, base L tolerates **more** leak than base R: EF*_L = 0.515,
+0.593, 0.642, 0.718 (W1-W4) against EF*_R 0.388, 0.417, 0.432, 0.497 on the same rules. Differences +0.175 [+0.033,
++0.305], +0.210 [+0.060, +0.315], +0.220 [+0.045, +0.363] (W2-W4). **The registered symmetry prediction
+(|diff| <= 0.10) failed.** Isolated fresh runs are mirror-symmetric between the bases, so the asymmetry must come from
+how leaked fresh turns interact with the rule's own interior (every rule here turns R on colour 0). Not explained.
+The base-L drift is upward too. The two forced-L highway rules are non-compact at nearly every EF (Phi 0.56-1.0),
+mostly through beta > 0.7 rather than escapes: leaking does not turn them into compact blobs.
+
+### Other registered predictions
+
+- **Location, EF*(W2) in [0.2, 0.6]: held** (0.367).
+- **Endpoint EF = 1, W4: held.** Mean a 0.891, beta 0.846 (41 of 48 runs complete; 7 escaped after 2^26). This fits
+  2D random-walk-range geometry (a local exponent about 0.95 with log corrections; Stage 1's `pw:0.5` gave 0.93)
+  better than critical-percolation numbers, but only as a magnitude check.
+- **Priors:** H-down was my favourite (40%) and failed; H-up (15%) got the reading.
+
+### c·kappa, A/P and the shape ratio
+
+As stated at registration, c·kappa does not separate the phases. Its drift g_c + g_k at W4 is -0.018 for the ants,
++0.002 at EF 0.2, +0.012 at EF 0.4, +0.026 at EF 0.6 and +0.018 at EF 1 (base R). These are small in both regimes,
+so the identity's bookkeeping holds everywhere and diagnoses nothing. A/P at t = 2^29 is 199 (ants) and 12.8 (EF 1),
+as expected for compact (grows like sqrt A) against porous (saturates). The shape ratio Pi = P / 2(w + h) is 1.0
+(ants), 2.4 (EF 0.2), 17 (EF 0.4) and 59 (EF 1).
+
+### Fresh-run scale (descriptive)
+
+An isolated fresh run (`results/fresh_run_scale.csv`) has mean length 3.0 (EF 0) to 6.9 cells (EF 1), with tail scale
+0.8-4.3 cells. Nothing diverges on the grid, so no single-run length scale picks out a threshold, and the planned
+collapse in t / ell(EF)^z is moot: ell changes by only about 2x and is far below every territory size here.
+Porosity at large EF must be collective (holes and tendrils keep exposing the walker to fresh cells), which is
+also what a late-healing middle band suggests.
+
+### Limitations
+
+Six rules from one class, the same six as in `wall-vs-memory`; for base L, four. About 1.5 decades of time per
+window set and about one decade of territory width overall. EF* is a logistic summary of a 0/1 classification with a
+fixed beta threshold. The rule bootstrap has only 6 (or 4) clusters, so its intervals are optimistic. The escape
+"highway-like" classifier (bounding-box aspect >= 4) misses diagonal highways: the two forced-L highways at EF = 0
+escape at k = 18 with square bounding boxes and were labelled "0 highway-like". Common random numbers across EF make
+neighbouring points correlated. Nothing here measures holes or hulls directly, so **no universality class can be
+assigned**: the behaviour is a crossover whose location drifts, not (yet) a threshold with exponents.
 
 ## Pruning-index outcome and next question
 
-(Not yet run.)
+No dead-end signature. The result is a moving crossover, not a dead end, and a finite horizon cannot exclude H-down
+asymptotically (a crossover time beyond 2^29 at small EF is still possible, although the data move the other way). The
+EF = 1 runs replicate `NR-20261026` on a larger board (consistent: porous). Both of its "discriminating next test"
+lines (`NR-20261026`, `NR-20261028`) are answered here at this horizon, but the index is append-only and those entries'
+claims are unchanged, so I add no amendment.
+
+Next questions (not registered):
+1. **Does EF* converge?** The decisive test is a longer horizon at EF 0.4-0.7 on a bigger board. That needs the tiled
+   grid in the probe, which `TURMITE_GRID=tiled` does not cover yet. A threshold predicts the W4 -> W5 step shrinks;
+   H-up predicts it does not.
+2. **Hysteresis / coexistence.** Start a run at EF 0.6 (porous), switch to EF 0.4. Does it heal? A sharp, first-order-like
+   transition would show history dependence near EF*; a crossover would not.
+3. **Why does forced L tolerate more leak than forced R?** The isolated fresh-run statistics are symmetric, so the
+   answer lies in the interior colour field. A first test: the same dial on rules turning L on colour 0 (mirror images),
+   where the prediction is that the bases swap roles.
+4. **Is the porous phase percolation-like?** Snapshot hole-size distributions and hull dimension at EF 0.6-1 against a
+   random-walk-range control (frontier dimension 4/3) and site percolation at p_c (hull 7/4).

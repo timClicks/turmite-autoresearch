@@ -60,3 +60,35 @@ That makes a self-sustaining porous state plausible, which favours H-threshold m
 registered. I do not revise the registered priors; I note this here before seeing any sweep output. The z = 3
 collapse heuristic (a tendril matters when the width reaches ell) also looks weak, since ell <= ~7 is reached by
 every territory long before W1.
+
+### 2026-10-28 22:45 (+1300) · 9fc3fd1 · observation
+Sweep complete: 1884 runs, 41 chunks, 21:34-22:29 NZDT, code a7cf5d7, probe sha256 debc4eeb... (results/provenance.txt).
+Provenance shows "dirty 3 tracked files" at launch. The WSL-side `git status` was clean minutes later, and nothing
+under src/ or the specs changed after a7cf5d7, so I read it as my in-progress NOTEBOOK edit plus stale index stat
+entries over /mnt/f. The T1/T2 gates check the binary's behaviour anyway.
+
+### 2026-10-28 22:45 (+1300) · 9fc3fd1 · deviation
+The first scoring pass said T1 FAIL. No row mismatched: three EF = 1 runs escape the 32768 board after 2^27, and my
+clarification-3 check compared run-level escape flags across horizons (2^27 vs 2^29). I removed that check; the
+row-for-row comparison (102 runs, all k <= 27 rows identical) passes, as does T2. The fix was made after seeing
+outcomes, but it changes only the gate, not any reading.
+
+### 2026-10-28 22:45 (+1300) · 9fc3fd1 · observation
+Base R EF* (logistic crossing of the non-compact fraction) by window: 0.340, 0.367, 0.378, 0.435; width 0.149 -> 0.083.
+Delta(W4 - W2) = +0.068 [+0.045, +0.090]. Registered reading: H-up. Small leaks (EF <= 0.15) relax back towards the
+ant's beta; the EF 0.25-0.55 band drops in beta from W3 to W4 in all six rules; EF >= 0.6 stays porous. Base L on the
+four non-highway rules sits about 0.2 higher (EF* 0.59 -> 0.72), so the symmetry prediction failed. Endpoint (EF 1,
+W4) a 0.891, beta 0.846: held. Location prediction held. c·kappa drift is small in both phases, as expected.
+
+### 2026-10-28 22:45 (+1300) · 9fc3fd1 · surprise
+Two things. First, the direction: I expected leaks to win eventually (H-down, 40%), but the compact phase *reclaims*
+territory at moderate leak. Second, the forced-L wall is the more leak-tolerant one, though nothing in isolated
+fresh-run geometry distinguishes L from R.
+
+### 2026-10-28 22:45 (+1300) · 9fc3fd1 · interpretation
+Best current picture: two regimes, compact (bounded-ish fresh deposition, healed by the interior) and porous (collective,
+self-exposing), separated by a crossover that sharpens with time. Its location is still moving up at 2^29. That is
+compatible with a genuine transition at some EF_c in roughly [0.5, 1] that we approach from below with slow
+finite-size corrections, and with "no transition below 1". The percolation framing is not earned yet: no exponents,
+no hull or hole statistics. Confidence moderate on the direction of drift (it survives every sensitivity variant and
+all six rules); low on anything asymptotic.
