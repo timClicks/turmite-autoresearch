@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ff5bd0e17a48fb885abcbec3090a5667979fd7b221dd930129158a41ef0b6c02 # shrinks to rule = Rule([L, L]), ef = 0.0, seed = 0

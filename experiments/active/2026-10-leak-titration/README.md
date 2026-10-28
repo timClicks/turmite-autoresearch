@@ -199,9 +199,42 @@ that is the intended sense of "porous" here, but it is not a hull measurement.
   8 hours wall time, after which the completed (base, EF) chunks are analysed and the shortfall reported. No
   extension of grid, horizon or rules without a new registration.
 
+## Clarifications before any run (2026-10-28, append only)
+
+Written after implementing the walker and scorer, before any cohort run (the only simulations so far are
+`cargo test` and a pipeline smoke test on *other* rules, relabelled, in `scratch/smoke/`, gitignored; it is not data).
+
+1. **Registration time.** The heading says 21:15 NZDT; the registration commit `936a05e` is 21:13:52 NZDT. Git is
+   authoritative.
+2. **T0 identity scope.** `lk:RULE:R:EF:S` = `hy:RULE:0:EF:S` holds for rules whose colour-0 turn is R (`hy:` keeps
+   `rule[0]` on unleaked fresh cells), not "all rules" as written. All six titration rules, and every canonical
+   rule, qualify. The proptest found the counterexample `LL` (kept in `tests/leak_walker.proptest-regressions`);
+   the identity test now assumes `rule[0] = R`.
+3. **T1/T2 compare** every field except the label and the run-level `escaped` flag, which depends on the board
+   (16384 there, 32768 here). An unescaped committed run must also be unescaped here.
+4. **Logistic fit** is an exhaustive grid-search MLE (EF* in [-1, 2] step 0.0025; w log-spaced in [0.005, 5], 60
+   values), vectorised over the bootstrap. A first version with `scipy.optimize` multi-starts was too slow for
+   10,000 resamples. EF* at a grid bound reads as "< 0" or "> 1", as registered. The two bootstrap differences
+   (W4 - W2, and L - R) are paired: both terms use the same resampled rule indices.
+5. **Chunks:** 41 (base R: 21 EF values; base L: 20), one `probe` invocation each, with a `.done` marker.
+6. **g_c, g_k** are left empty for a run window in which some octave has no new cells (log of 0).
+
 ## Reproduction
 
-(To be filled when the scripts exist; they are committed before the run.)
+From the repository root, Linux shell with Rust and `uv` (here WSL; `UV_PROJECT_ENVIRONMENT` set as in AGENTS.md):
+
+```sh
+cargo test --release --locked --test leak_walker                       # gate T0
+uv run --frozen python experiments/active/2026-10-leak-titration/scripts/make_specs.py      # results/specs*, 1884 specs
+RAYON_NUM_THREADS=5 sh experiments/active/2026-10-leak-titration/scripts/run.sh             # results/probe/*.csv, provenance.txt
+uv run --frozen python experiments/active/2026-10-leak-titration/scripts/fresh_run_scale.py # results/fresh_run_scale.csv
+uv run --frozen python experiments/active/2026-10-leak-titration/scripts/analyse.py         # runs/conditions/curves/fits.csv, analysis.txt
+```
+
+`run.sh` builds `probe` into a fresh target directory and logs commit, dirty count, rustc, binary and spec sha256,
+and per-chunk start, end and CSV sha256 in `results/provenance.txt`. Rerunning skips chunks with a `.done` marker. To
+re-simulate for comparison, pass a fresh output directory (`sh .../run.sh scratch/rerun`) and then run
+`analyse.py scratch/rerun`.
 
 ## Results, uncertainty and limitations
 

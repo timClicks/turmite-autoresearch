@@ -29,3 +29,20 @@ mean a and beta are not what I think in one of them).
 Pruning preflight in the README (index revision 60c59c2; NR-20261026 and NR-20261028 are the only rule-level
 hits). Base-R EF = 1 runs are a deliberate replication of the NR-20261026 member trajectories on a larger board and
 horizon. Decision: run, 1884 runs of up to 2^29 steps, hard stop 8 h.
+
+### 2026-10-28 21:34 (+1300) · 936a05e · deviation
+corrects: 2026-10-28 21:15. The registration heading time ran ahead of the clock; commit 936a05e is 21:13:52.
+Also, the registered T0 identity "lk:R = hy:RULE:0:EF for all rules" is false for rules with rule[0] = L. Proptest
+found `LL`, which I kept as a regression case. It holds for all six cohort rules (and all canonical rules), and the
+test now assumes rule[0] = R. Clarifications 1-6 in the README, appended before any cohort run.
+
+### 2026-10-28 21:34 (+1300) · 936a05e · observation
+T0 passes: `cargo test --release --locked --test leak_walker` 6/6, plus hybrid_walker, fresh_turn, fresh_set.
+Timing on an out-of-cohort rule: two `probe 29 32768` runs in 6.2 s wall (2 threads), RSS 2.1 GB. Pipeline smoke test
+on out-of-cohort rules relabelled as cohort rules (scratch/smoke, probe 22 4096): the scorer runs end to end in
+80 s, and gates T1/T2 FAIL on the substituted data, as they must. The scipy multi-start fitter took more than 10 min
+and was replaced by a vectorised grid MLE (README clarification 4).
+
+### 2026-10-28 21:34 (+1300) · 936a05e · decision
+Commit walker, test, specs and scripts, then launch the full sweep (RAYON_NUM_THREADS=5, 41 chunks) in the
+background, and the fresh-run-scale Monte Carlo on the remaining core.
