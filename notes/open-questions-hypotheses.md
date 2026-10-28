@@ -589,3 +589,22 @@ concern the instrument for Q36.
   The statistic should also pass a synthetic-mixture gate (mostly short returns plus a tail) before any ant data. The square-ring fillers are
   expected to be a no-deep-excursion control rather than a slope-1 control (unchecked). Proposals are in the experiment README's
   "Next steps proposal".
+
+## Added 2026-10-28: leak titration (`experiments/active/2026-10-leak-titration/`; Q30 answered in part)
+
+Evidence revision `258d5efe009592f541e2055ef4971f359349d90d`. Dial EF (the probability that a fresh-cell turn becomes a fair R/L) from 0 to 1 in steps of
+0.05, six core-class rules x 8 seeds, `probe 29 32768`, base R (`hy:RULE:0:EF`) and base L (forced L that leaks).
+- **Q30, in part.** Registered measure: the 50% point of the non-compact fraction (beta_W > 0.70) is 0.34, 0.37, 0.38,
+  0.44 in octave windows ending at 2^17, 2^21, 2^25 and 2^29, while the width narrows from 0.15 to 0.08. The registered
+  reading is "H-up": the boundary moves towards *more* leak tolerance, not less. Small leaks (EF <= 0.15) heal back towards
+  the ant's beta. The EF 0.25-0.55 band looks porous at 2^22-2^25 and fills in by 2^29 in all six rules. EF >= 0.6 stays
+  porous. Post hoc: the 2^26-2^29 curve crosses each earlier curve near EF 0.6 (0.59-0.62), but the 2^22-2^25 and
+  2^18-2^21 curves cross near 0.4. So the loss *sharpens*, but whether EF ~ 0.6 is a threshold is open. No universality class.
+- Q40. Does a 2^30-2^33 window cross the 2^26-2^29 curve at EF 0.6 +/- 0.05 (threshold) or above it (continued drift)?
+  This needs a board beyond 32768 (the probe on the tiled grid). Hysteresis is a cheaper discriminator: does a porous
+  territory grown at EF 0.6 heal when the leak drops to 0.4?
+- Q41. Why does a leaking forced-*L* wall tolerate about 0.2 more EF than a leaking forced-R wall (four rules, every
+  window; a registered symmetry prediction failed)? Isolated fresh runs are mirror-symmetric, so the interior colour
+  field must decide it. Test on mirror-image rules (colour 0 turns L), where the bases should swap roles.
+- Q42. What makes the porous phase self-sustaining when isolated fresh runs average under 7 cells even at EF = 1? Hole-size
+  and hull statistics against random-walk-range (frontier dimension 4/3) and percolation (hull 7/4) controls.

@@ -120,3 +120,15 @@ scored confirmation. Restated step 1, as an interpretation: *the fresh-ground tu
 walker to departed territory within O(1) steps*. Nothing here yet explains why the bounded regime
 sits at a ~ 0.69-0.74 in these windows, or derives 2/3; see Q33, Q38 and Q39 in
 `notes/open-questions-hypotheses.md`. The original predictions above stand unchanged.
+
+## Update 2026-10-28 (late): how much leak the wall tolerates
+
+Evidence revision `258d5efe009592f541e2055ef4971f359349d90d` ([leak titration](../experiments/active/2026-10-leak-titration/README.md)). Making the
+fresh-ground turn leak (a fair R/L with probability EF) does not break the compact regime gradually. Up to EF ~ 0.15,
+the territory heals back to the ant's perimeter scaling by 2^29. Up to roughly 0.5, it looks porous at intermediate
+times and fills in later. Above ~0.6 it stays porous. The boundary between these sharpens with time, and its midpoint
+moves *up* (0.37 -> 0.44 between 2^21 and 2^29). So step 1 ("blank cells repel") is robust: an unbounded fresh-run tail
+of a few cells per leak is absorbed by the growing compact territory, unless leaks are frequent enough to sustain a
+porous structure collectively. Whether that is a sharp transition (late curves cross near EF 0.6, post hoc) or a
+crossover still drifting at 2^29 is open (Q40). The c·kappa identity cannot tell the phases apart: its drift
+2a - 1 - a beta is about 0 in both. The original predictions above stand unchanged.
