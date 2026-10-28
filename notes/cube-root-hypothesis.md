@@ -81,10 +81,42 @@ mechanistic reading of prediction beyond early area; it does not remove the
 prefix prediction, prove no direct effect, or explain the shortening mutation.
 
 Records, commands, seeds and caveats:
-[c law](../experiments/2026-10-19-kappa-chiral-edge/README.md),
-[mechanism and conditioning](../experiments/2026-10-19-c-law-mechanism/README.md),
-[uniform control](../experiments/2026-10-16-kappa-uniform-baseline/README.md),
-[walker controls](../experiments/2026-10-19-kappa-walker-reference/README.md).
+[c law](../experiments/archive/2026-10-kappa-chiral-edge/README.md),
+[mechanism and conditioning](../experiments/archive/2026-10-c-law-mechanism/README.md),
+[uniform control](../experiments/archive/2026-10-kappa-uniform-baseline/README.md),
+[walker controls](../experiments/archive/2026-10-kappa-walker-reference/README.md).
 The square-loop null, unrun surgery and growth-clock support failure retain
 their distinct verdicts. The headline census and growth exponent are unchanged;
 neither stationarity nor cube-root growth is derived from the microscopic rule.
+
+## Update 2026-10-26: the "blank cells repel" ingredient tested directly
+
+Evidence revision `3040a0b86f69489a999e3881b8d4ff89886a0ac8`
+([wall-vs-memory](../experiments/active/2026-10-wall-vs-memory/README.md)). The two
+ingredients of the mechanism above (step 1, repulsion by blank cells; step 2,
+mixing inside) were separated by turn noise applied only on fresh or only on
+revisited cells. Removing step 1 while keeping the ant's memory made all six
+tested rules porous (a ~ 0.86-0.91): randomising the turn on first departure
+disrupts compact growth there (it also breaks first-visit chirality, so this
+does not isolate reflection; forced L is untested). Keeping step 1 with a
+memoryless interior gave a = 0.73 at k = 24..30 (0.717 at k = 27..31; rotor
+0.68), a finite-window separation whose asymptote is unresolved, so step 2 in
+its memoryless form is not shown sufficient. The original predictions above
+are unchanged; this is new evidence on which ingredient carries the exponent,
+not a derivation.
+
+## Update 2026-10-28: what about the fresh-ground turn matters
+
+Evidence revision `df2e5bb1908e052a0e7ac3cd93d3fa2e2a9b233b`
+([wall-vs-memory, Stages 3-3c](../experiments/active/2026-10-wall-vs-memory/README.md)). Step 1 of the
+mechanism ("blank cells repel") was dissected with fresh-ground policies that differ in handedness,
+in matching the rule's colour-0 turn, in randomness, and in whether they bound how far the walker
+can run into fresh ground. Bounded policies (forced R, forced L, reversal, and random choices between
+a quarter turn and a reversal) produced one porous run in 514; unbounded random policies produced
+porous or intermediate growth in 146 of 148. Handedness and the colour-0 match are not needed:
+reversal, which has neither, grew compactly in every run that did not form a highway. The registered
+readings were unresolved (thresholds narrowly missed), so this is a well-supported pattern, not a
+scored confirmation. Restated step 1, as an interpretation: *the fresh-ground turn must return the
+walker to departed territory within O(1) steps*. Nothing here yet explains why the bounded regime
+sits at a ~ 0.69-0.74 in these windows, or derives 2/3; see Q33, Q38 and Q39 in
+`notes/open-questions-hypotheses.md`. The original predictions above stand unchanged.

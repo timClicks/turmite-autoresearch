@@ -68,7 +68,7 @@ New, unexplained:
 - Q13. Why does the corruption of the most-visited cells hurt most, with rare colours doubling the damage at equal visit quartile (A6)? How much of "visit rate" is just distance from home?
 - Q14. Does contiguity reduce the damage per critical cell (patch ~0.65x the loss per rare cell of a swap, E4), or is that a location effect?
 - Q15. The census "builders" (304) are mostly non-highway frame builders with steps per bounding-box cell ~2-6; are they one class, and does it match the sqrt(t) turmite cluster (D1)?
-- Q16. The late-highway onset rate fell from 4.7% to 1.25% per decade at 1e10-1e11 (B5): is the set of late highways finite, and what is the distribution of onset times within a prefix family? **[Corrected 2026-10-21: 22 of the 38 (1e9,1e10] and 4+ of the 16 (1e10,1e11] "highways" are board artefacts; genuine yields 1.98% and 0.68-1.64% (1.64% if the 7 pending rechecks confirm); see `experiments/2026-10-21-late-highway-board-check/README.md`.]**
+- Q16. The late-highway onset rate fell from 4.7% to 1.25% per decade at 1e10-1e11 (B5): is the set of late highways finite, and what is the distribution of onset times within a prefix family? **[Corrected 2026-10-21: 22 of the 38 (1e9,1e10] and 4+ of the 16 (1e10,1e11] "highways" are board artefacts; genuine yields 1.98% and 0.68-1.64% (1.64% if the 7 pending rechecks confirm); see `experiments/archive/2026-10-late-highway-board-check/README.md`.]**
 
 See `notes/research-frontier-2026-10-13-pm.md` for the Phase 3 hypotheses, tests, and pre-registered predictions addressing Q8–Q16 and the open mechanisms of kappa.
 
@@ -78,9 +78,9 @@ The cutoff–kappa lead survives assigning area matching, kappa and cutoff to
 three disjoint seed groups: concordance 0.730 [0.605,0.842] at k=22 and
 0.757 [0.617,0.881] at k=25, 44 rules, rule-bootstrap intervals (2000 draws,
 seed 20261016). Registered thresholds held; synthetic controls passed. Recipe:
-`uv run experiments/2026-10-15-independent-area/scripts/analyse.py`;
-[registration, caveats and next test](../experiments/2026-10-15-independent-area/README.md),
-[output with provenance](../experiments/2026-10-15-independent-area/results/analysis.json).
+`uv run experiments/archive/2026-10-independent-area/scripts/analyse.py`;
+[registration, caveats and next test](../experiments/archive/2026-10-independent-area/README.md),
+[output with provenance](../experiments/archive/2026-10-independent-area/results/analysis.json).
 This rules out shared-trajectory area matching as a sufficient explanation;
 it does not remove noisy-area confounding or establish causality. The earlier
 noise-floor gate remains failed. Open: does cutoff predict kappa at truly
@@ -93,8 +93,8 @@ These are research proposals; detailed predictions and analysis choices must
 be registered in experiment READMEs before new measurements.
 
 ## Q8 follow-up, 2026-10-15: registered archival comparison
-[G1 README](../experiments/2026-10-13-g1-ribbon-breakout/README.md) and
-[append-only notebook](../experiments/2026-10-13-g1-ribbon-breakout/NOTEBOOK.md)
+[G1 README](../experiments/archive/2026-10-g1-ribbon-breakout/README.md) and
+[append-only notebook](../experiments/archive/2026-10-g1-ribbon-breakout/NOTEBOOK.md)
 record the test and failed transfer prediction. RLRLLL has efficient, elongated
 new-cell window boxes in 281/298 complete breakout windows, versus 0/676 before
 onset; median efficiency 4.022, transverse box 54 cells. The original <=12-cell
@@ -105,23 +105,23 @@ boxes are insufficient to test local ribbon dynamics (recognised highways also
 usually have nearly square global boxes). Later census coverage is 324/732,
 not complete; RLRLLL's later chunk is unfinished. Local-window comparison of
 RLLLLRRL, RLLLLRLRRL and RLLLRLRLLL remains the discriminating next test.
-Reproduce: `uv run experiments/2026-10-13-g1-ribbon-breakout/scripts/compare_survivors.py`;
+Reproduce: `uv run experiments/archive/2026-10-g1-ribbon-breakout/scripts/compare_survivors.py`;
 JSON and per-rule CSV in that experiment's results include input hashes.
 
 ## Appended 2026-10-15: open items left by the experiments closed that day (nothing here has been measured)
 
-- **kappa at matched area (`experiments/2026-10-14-kappa-matched-area`).** A residual rule effect on the excursion cutoff at fixed area is not established: 2 of 3 registered noise-floor
+- **kappa at matched area (`experiments/archive/2026-10-kappa-matched-area`).** A residual rule effect on the excursion cutoff at fixed area is not established: 2 of 3 registered noise-floor
   criteria failed. Open and unregistered: rule-level regression of ln_ratio on the kappa residual given ln A with rule random effects, split seeds, all 44 rules, no matching.
-- **Prefix effect on kappa (`experiments/2026-10-kappa-rule-space`, W3c).** The size-controlled gain of the prefix-8 lookup replicated on stationary rules (+0.240, CI 0.148-0.347) but is ~0 in the all-rules
+- **Prefix effect on kappa (`experiments/archive/2026-10-kappa-rule-space`, W3c).** The size-controlled gain of the prefix-8 lookup replicated on stationary rules (+0.240, CI 0.148-0.347) but is ~0 in the all-rules
   cohort when trained on all census rules (+0.031 / +0.042 on stationary test rules); stationary-trained it is +0.240. Open: does the non-stationary census tail simply degrade the lookup (w3c_cross.txt, exploratory), or is the prefix effect specific to stationary dynamics? Not run: W5 (area-matched bulk fingerprint), an area-matched W6 mutation scan, the 200-base W6 (about 8 CPU-hours, needs a registered addendum).
-- **Ants' wide edge (`experiments/2026-10-14-hull-width`).** The extra width carries 2-6x the long-wavelength power of the rotor, but the high-wavenumber deficit and a rotor-stability control failed. Open: real-space S(dtheta), band power versus k
+- **Ants' wide edge (`experiments/archive/2026-10-hull-width`).** The extra width carries 2-6x the long-wavelength power of the rotor, but the high-wavenumber deficit and a rotor-stability control failed. Open: real-space S(dtheta), band power versus k
   (needs a rerun that dumps r(theta) at k = 24..30), larger census-sampled rule set.
-- **Crystal rules (`experiments/2026-10-crystal-rules`).** Ray motifs are not one rigid colour motif (P2 falsified); most ray length is an alternating-turn staircase (~2 steps/cell) over a background whose alternate cells carry opposite-turn colours (exploratory, sublattice picture not verified; unrelated to the 50-86 steps/cell colour-2 ground highway). Open and not run: ray transplant onto reset/shuffled
+- **Crystal rules (`experiments/archive/2026-10-crystal-rules`).** Ray motifs are not one rigid colour motif (P2 falsified); most ray length is an alternating-turn staircase (~2 steps/cell) over a background whose alternate cells carry opposite-turn colours (exploratory, sublattice picture not verified; unrelated to the 50-86 steps/cell colour-2 ground highway). Open and not run: ray transplant onto reset/shuffled
   background, ray-end knockouts, spinner isolation, exact periodicity of the ground highway, what ends a ray, why the sweep builds ground 2, why the opposite-turn two-sublattice background forms.
 
 ## Added 2026-10-15: crystal ground-phase intervention
 
-The registered local colour-2 reset failed its strong staircase-disruption/termination predictions in all three crystal rules (16 paired states each). Reset to blank advanced geometric termination in 3/16, 6/16, 8/16 states, while mean full-window alternating-turn fractions increased; phase advance to 3 never advanced termination. Colours 2 and 3 specify the same turn, limiting that control to revisit effects. See [protocol, commands and caveats](../experiments/2026-10-crystal-rules/README.md#s2-phase-reset-results--2026-10-15-2123-1300) and [generated summary](../experiments/2026-10-crystal-rules/results/phase_summary.txt). Open: are ray ends caused by specific encountered defects rather than the abundant ground phase? A targeted endpoint intervention with explicit exposure measurement remains unrun.
+The registered local colour-2 reset failed its strong staircase-disruption/termination predictions in all three crystal rules (16 paired states each). Reset to blank advanced geometric termination in 3/16, 6/16, 8/16 states, while mean full-window alternating-turn fractions increased; phase advance to 3 never advanced termination. Colours 2 and 3 specify the same turn, limiting that control to revisit effects. See [protocol, commands and caveats](../experiments/archive/2026-10-crystal-rules/README.md#s2-phase-reset-results--2026-10-15-2123-1300) and [generated summary](../experiments/archive/2026-10-crystal-rules/results/phase_summary.txt). Open: are ray ends caused by specific encountered defects rather than the abundant ground phase? A targeted endpoint intervention with explicit exposure measurement remains unrun.
 
 ## Research priorities for the paper, 2026-10-15
 
@@ -133,7 +133,7 @@ preregistrations or new measurements. The first priority combines fixed-area
 sampling with episode accounting to distinguish prediction from mechanism.
 
 ### Kappa prefix robustness follow-up (2026-10-15 22:40 +13:00)
-The [prefix audit](../experiments/2026-10-kappa-rule-space/README.md#prefix-audit-addendum) retains the W3c stationary lead: five-fold lookup encoding plus a five-knot nonlinear ln A(22) control gives +0.201 held-out R2 gain [0.103,0.311] on 162 rules, seed 20261015 and 2000 rule bootstraps. Removing five largest positive contributors leaves +0.150. All-rules gain +0.041 [-0.018,0.103] remains weak. This is an audit of inspected data, not fresh confirmation or a mechanism; one area snapshot may leave growth-history confounding. Reproduce with uv run experiments/2026-10-kappa-rule-space/scripts/prefix_audit.py; input/source hashes in results/prefix_audit.json. Next discrimination: matched-area mutation intervention with early-colour exposure measurements.
+The [prefix audit](../experiments/archive/2026-10-kappa-rule-space/README.md#prefix-audit-addendum) retains the W3c stationary lead: five-fold lookup encoding plus a five-knot nonlinear ln A(22) control gives +0.201 held-out R2 gain [0.103,0.311] on 162 rules, seed 20261015 and 2000 rule bootstraps. Removing five largest positive contributors leaves +0.150. All-rules gain +0.041 [-0.018,0.103] remains weak. This is an audit of inspected data, not fresh confirmation or a mechanism; one area snapshot may leave growth-history confounding. Reproduce with uv run experiments/archive/2026-10-kappa-rule-space/scripts/prefix_audit.py; input/source hashes in results/prefix_audit.json. Next discrimination: matched-area mutation intervention with early-colour exposure measurements.
 
 ## Kappa mechanism plans — 2026-10-15, prospective
 
@@ -148,8 +148,8 @@ all earlier failed predictions retain their verdicts.
 ### Tail budget / field age instrument pilots — 2026-10-15 23:38 +13:00
 
 See the [mechanism continuation](kappa-mechanisms-2026-10-15.md#instrumentpilot-continuation--2026-10-15-2338-1300)
-and the [tail](../experiments/2026-10-15-kappa-tail-budget/results/REPORT.md) /
-[age](../experiments/2026-10-15-kappa-field-age/results/REPORT.md) reports.
+and the [tail](../experiments/archive/2026-10-kappa-tail-budget/results/REPORT.md) /
+[age](../experiments/archive/2026-10-kappa-field-age/results/REPORT.md) reports.
 Both observation-only instruments now pass reference and synthetic accounting
 checks. All primary bands were reached; two drifting rules miss the largest
 age band. Reserve and original age cohort support gates fail. Median log age
@@ -158,27 +158,27 @@ has been tested; neither mechanism is established or retired. Next: calibrate
 and freeze actual estimators and role/fold manifests, add state checkpoints,
 and resolve cohort/precision/cap choices without dropping inconvenient rules.
 
-- **kappa uniform reference (2026-10-16, `experiments/2026-10-16-kappa-uniform-baseline`).** The probe's kappa for a uniform-by-construction walker is ~1.11, not 1 (window-mean B/S over end-of-window P/A). Paper line "kappa < 1 below uniform" should be restated relative to 1.11. Still open: why the ants sit near 0.81× this reference (rotor and memoryless ratios need their own a, β); no mechanism established.
-- **kappa walker references (2026-10-19, `experiments/2026-10-19-kappa-walker-reference`).** Each walker against its own `kappa_unif(a, beta)`: memoryless (rw, pw:q) a ~0.92, beta ~0.91, reference 1.02-1.03 (not 1.16; beta is ~0.9, not 1/2), ratio 1.24-1.32; rotor ratio 1.69 (k=12..22) / 1.80 (20..26); mean-field 1.01; noisy rotor (EPS 0..1, 8 seeds, k=12..22) 1.69, **2.59 at EPS 0.01**, then 2.41/2.11/1.84/1.62/1.42/1.31/1.26. No walker is below 1.26 versus ant median 0.81 (single run, IQR 0.66-0.96). Registered (i) monotone and (iii) a <= 0.75 up to EPS 0.1 FAILED (a is 0.87 at EPS 0.01; EPS<=0.05 runs drift). Window caveat: census kappa is the last window k=26; noisy walkers escape 8192 boards before 2^26. Open: why ants are low (no walker reproduces it); memoryless at census-matched windows not run. Reproduce: `scripts/run.sh`, `scripts/run_nrotor.sh`, `scripts/analyse*.py`.
+- **kappa uniform reference (2026-10-16, `experiments/archive/2026-10-kappa-uniform-baseline`).** The probe's kappa for a uniform-by-construction walker is ~1.11, not 1 (window-mean B/S over end-of-window P/A). Paper line "kappa < 1 below uniform" should be restated relative to 1.11. Still open: why the ants sit near 0.81× this reference (rotor and memoryless ratios need their own a, β); no mechanism established.
+- **kappa walker references (2026-10-19, `experiments/archive/2026-10-kappa-walker-reference`).** Each walker against its own `kappa_unif(a, beta)`: memoryless (rw, pw:q) a ~0.92, beta ~0.91, reference 1.02-1.03 (not 1.16; beta is ~0.9, not 1/2), ratio 1.24-1.32; rotor ratio 1.69 (k=12..22) / 1.80 (20..26); mean-field 1.01; noisy rotor (EPS 0..1, 8 seeds, k=12..22) 1.69, **2.59 at EPS 0.01**, then 2.41/2.11/1.84/1.62/1.42/1.31/1.26. No walker is below 1.26 versus ant median 0.81 (single run, IQR 0.66-0.96). Registered (i) monotone and (iii) a <= 0.75 up to EPS 0.1 FAILED (a is 0.87 at EPS 0.01; EPS<=0.05 runs drift). Window caveat: census kappa is the last window k=26; noisy walkers escape 8192 boards before 2^26. Open: why ants are low (no walker reproduces it); memoryless at census-matched windows not run. Reproduce: `scripts/run.sh`, `scripts/run_nrotor.sh`, `scripts/analyse*.py`.
 
-- **kappa residual vs cutoff ratio, rule-level mixed model (2026-10-16, `experiments/2026-10-15-kappa-cutoff-mixed-effects`).** Registered random-intercept REML (own implementation, calibrated on synthetic data and a label-shuffle control), all 44 rules, kappa/ln A from even seeds and ln_ratio from odd seeds, seed 20261016. The registered hypothesis FAILED: standardised effect -0.275 (k=22) and -0.194 (k=25) vs the registered <= -0.30; permutation p 0.020 / 0.096; held-out dR2 +0.118 / +0.073 but bootstrap fraction positive 0.875 / 0.866; pooled-k slope ~0. The sign is negative everywhere, but the matched-pair 76-82% overstated it. ln_ratio is heavy-tailed (a minority of rules has seed sd 2-4 in ln_ratio) and the Gaussian model is misspecified. Post hoc (unregistered) the 27-29 rules with stable cutoffs meet every threshold (Std -0.43 / -0.39); that needs a registered replication (k=23, 24) before it counts. No T2 on this basis. Reproduce: `uv run experiments/2026-10-15-kappa-cutoff-mixed-effects/scripts/{calibrate,fit,posthoc}.py`.
+- **kappa residual vs cutoff ratio, rule-level mixed model (2026-10-16, `experiments/archive/2026-10-kappa-cutoff-mixed-effects`).** Registered random-intercept REML (own implementation, calibrated on synthetic data and a label-shuffle control), all 44 rules, kappa/ln A from even seeds and ln_ratio from odd seeds, seed 20261016. The registered hypothesis FAILED: standardised effect -0.275 (k=22) and -0.194 (k=25) vs the registered <= -0.30; permutation p 0.020 / 0.096; held-out dR2 +0.118 / +0.073 but bootstrap fraction positive 0.875 / 0.866; pooled-k slope ~0. The sign is negative everywhere, but the matched-pair 76-82% overstated it. ln_ratio is heavy-tailed (a minority of rules has seed sd 2-4 in ln_ratio) and the Gaussian model is misspecified. Post hoc (unregistered) the 27-29 rules with stable cutoffs meet every threshold (Std -0.43 / -0.39); that needs a registered replication (k=23, 24) before it counts. No T2 on this basis. Reproduce: `uv run experiments/archive/2026-10-kappa-cutoff-mixed-effects/scripts/{calibrate,fit,posthoc}.py`.
 
-### Kappa prefix-exposure confirmation — 2026-10-16 (`experiments/2026-10-15-kappa-prefix-exposure`)
+### Kappa prefix-exposure confirmation — 2026-10-16 (`experiments/archive/2026-10-kappa-prefix-exposure`)
 Registered and run (10752 specs, 24 bases x 7 arms x 64 seeds; 10 informative validation bases). The early-letter effect on B/S at fixed area replicates on fresh mutants (P3: ratio of median |d ln B/S| early/late 9.0, CI 1.27-27.6) and is sign-mixed in kappa (P5: 47% positive, mean -0.11 vs median |shift| 0.33), as W6m found. The fresh-cell long-excursion launch rate does NOT carry it out of sample: P1 FAILED (held-out R2 0.105 vs 0.20, CI -0.21..0.32). P2 (exposure features over position) FAILED on its interval bar: delta R2 +0.215, CI [-0.002, 0.281]. Open: is the exposure gain real (needs more bases), and why do early mutants fail to reach the band more often (valid 0.82 vs 0.73-0.93)? Details and caveats in the experiment README.
 
-- **kappa prefix decoded to a leading run (2026-10-16, `experiments/2026-10-16-kappa-prefix-decode`, exploratory, post hoc).** On the ln A(22)-spline residual, stationary rules, the prefix-8 lookup (+0.20 held-out) is beaten by one number, the length of the opening same-letter run (+0.33 [0.24,0.44]); residual rises ~+0.1 ln kappa per leading step in census and pool alike; letters 9+ and rule length/R-fraction carry nothing. Registered D1 (additive fails) and D5 (tree splits late) FAILED; own-prefix-rule hypothesis recovers only 22-69%. Caveats: lead run vs ln A(22) corr -0.56 (growth-history confound possible), A-series chosen on scored data. Next: registered fresh-rule test and fixed-area leading-run mutation dose-response.
+- **kappa prefix decoded to a leading run (2026-10-16, `experiments/archive/2026-10-kappa-prefix-decode`, exploratory, post hoc).** On the ln A(22)-spline residual, stationary rules, the prefix-8 lookup (+0.20 held-out) is beaten by one number, the length of the opening same-letter run (+0.33 [0.24,0.44]); residual rises ~+0.1 ln kappa per leading step in census and pool alike; letters 9+ and rule length/R-fraction carry nothing. Registered D1 (additive fails) and D5 (tree splits late) FAILED; own-prefix-rule hypothesis recovers only 22-69%. Caveats: lead run vs ln A(22) corr -0.56 (growth-history confound possible), A-series chosen on scored data. Next: registered fresh-rule test and fixed-area leading-run mutation dose-response.
 
-### Kappa return gates, Stage 1 — 2026-10-16 (`experiments/2026-10-15-kappa-return-gates`)
+### Kappa return gates, Stage 1 — 2026-10-16 (`experiments/archive/2026-10-kappa-return-gates`)
 Registered and run: incremental rim/interior depth instrument (oracle-tested), 24 rules x (64 predictor + 32 target) seeds, bands A = 32768 and 131072. Adding two gate features (crossing-location concentration g1, exit-heading return spread g2) to a 4-feature depth-profile baseline did NOT improve held-out-seed boundary occupation: DeltaR2 -0.039 [-0.118, +0.006] and -0.0004 [-0.033, +0.031] (criterion +0.10, plus bootstrap and permutation). Verdict UNINFORMATIVE, not a clean rejection: the baseline (which excludes boundary occupancy itself) already has held-out R2 0.88 / 0.95, so band 1 has no headroom, and g2 fails split-seed reliability at band 0 (0.56). Open: which independent, pre-window quantity can explain what the depth-profile ratios (essentially the time budget) reproduce? Gates are neither supported nor retired; G2 (matched gate/non-gate edits) is unrun and should not be launched on this evidence. Edge case reported: 3 predictor runs with 2-6 events gave a NaN null (sensitivity: same conclusion).
 
-### Kappa leading-run effect: fresh test and mutants — 2026-10-16 (`experiments/2026-10-16-kappa-leadrun-fresh`) — **read with the 2026-10-19 reconciliation at the end of this file: the fixed-area lead slope is reproduced by a collider model with no direct effect**
+### Kappa leading-run effect: fresh test and mutants — 2026-10-16 (`experiments/archive/2026-10-kappa-leadrun-fresh`) — **read with the 2026-10-19 reconciliation at the end of this file: the fixed-area lead slope is reproduced by a collider model with no direct effect**
 - Replicated out of sample on 176 fresh, lead-stratified stationary rules (13-14 letters): held-out R^2 gain +0.65 [0.50, 0.83] over a ln A22 spline; slope +0.152/step [0.130, 0.174] (census fit +0.195); same slope within ln A tertiles and by rule length; a refit-on-shuffle null gives ~0 (max +0.06). The slope is concave in lead (leads 1-3 +0.235, 1-4 +0.197), and retention falls at lead 6 (0.40 kept), so lead >= 5 is selection-exposed.
 - Mutants (257 pairs): shortening the lead lowers ln kappa by 0.20 at unchanged area; control flips at index >= 8 do nothing; extending the lead lowers ln kappa only -0.06 (not significant) because it also lowers ln A22 by 0.29 and ln kappa follows ln A22 with coefficient ~1. Registered M1 and M2 failed as stated; the regression slope on lead (+0.158) matches the cross-section.
 - Open: ln A22 is a post-treatment mediator, so "at fixed area" estimates are not clean causal effects; is kappa nearly redundant with early area (coefficient ~1)? Does the letter at index k, rather than run length, carry the effect? Needs flips that leave early area unchanged or a kappa defined on late windows only.
 
 ### Growth-clock audit: fresh constant-composition families — 2026-10-16
 
-[Registration and results](../experiments/2026-10-16-kappa-growth-clock/README.md):
+[Registration and results](../experiments/archive/2026-10-kappa-growth-clock/README.md):
 64 fresh 14-letter rules, 16 suffix families x leads 1..4, four fresh patch seeds
 202610160701..202610160704, probe 24 4096. The early-versus-current-area test is
 **UNINFORMATIVE**: only 7/16 complete families at k=21,22,23 versus the registered
@@ -190,40 +190,40 @@ four byte-identical CPU/GPU spot checks and synthetic regression calibration pas
 Reproduce with the experiment's scripts/{sample.py,run.sh,analyse.py}; per-seed
 status and source/input hashes are published in its results/.
 
-### Kappa square-loop test (H-loop) — 2026-10-16 (`experiments/2026-10-16-kappa-square-loop`): FAILED, dead at this scale (premise questioned by the 2026-10-19 reconciliation at the end of this file)
+### Kappa square-loop test (H-loop) — 2026-10-16 (`experiments/archive/2026-10-kappa-square-loop`): FAILED, dead at this scale (premise questioned by the 2026-10-19 reconciliation at the end of this file)
 Registered mechanism: a longer opening same-letter run raises kappa because the ant circles in 2x2 loops on young frontier cells. Instrument (loop counters on the probe stepping loop; identity to `probe_walker`, path-reference, exact PersistentWalk fractions, 1-vs-6 threads) then one run of the parent's 300 rules x seeds 601..608 (176 stationary) plus the 3336 parent mutants. **P2 failed**: the total loop-step fraction (16-26% of all steps, nearly seed-independent, ICC 1.0) is not monotone in lead and the within-ln A22-tertile Spearman is +0.50/+0.40/+0.17 (< 0.5 needed). **P3 failed** on the frozen interior-only mediator (b1/b0 = 0.96 [0.91, 1.00], leads 1-4: 0.98; needed <= 0.5); C1 failed with the wrong sign for lead-colour laps (1.13); P4 failed (loops are not concentrated on the boundary: median ratio 0.78, needed >= 2); C3 failed (Spearman 0.22 on 154 pairs, unpowered). Lead-colour laps rise monotonically with lead but are at most 1.6% of steps at lead 6. Only a boundary-based mediator removes part of the lead coefficient (0.73), and that one is nearly B/S by construction (accounting). Caveats: this is the cohort where the lead effect was found (mediation is legitimate, not a replication); loops of other shapes (period 6/8) and loops earlier in the run were not tested. The lead effect remains unexplained; the surgery experiment was not started.
 
-- **kappa/kappa_unif target is a distribution (2026-10-18, `experiments/2026-10-16-kappa-uniform-baseline/results/census_spread.txt`).** Over 2185 stationary blob rules (single run each) kappa/kappa_unif has median 0.81, geomean 0.79, 5-95% range 0.44-1.33; 20% of rules are >= 1. The reference is rule-independent (1.105, sd ln 0.004). So "why 0.81x" is two questions: the location of this distribution and its spread (sd ln 0.35, partly single-run noise). Do not treat 0.81 as a constant to derive.
-  *Update 2026-10-20 (post hoc synthesis, `experiments/2026-10-20-kappa-spread-budget/`):* of the single-run variance of ln kappa, about 0.15 is start-to-start noise (ICC 0.851), 0.47-0.54 is predicted by the first eight letters (held-out prefix-8 R^2 0.55-0.63 times the ICC), and 0.31-0.38 is rule-determined but unexplained. Rough to about +-0.1; three cohorts; no uncertainty propagated. The location (about 0.8 x kappa_unif) is not addressed.
-  *Registered follow-up 2026-10-20 (`experiments/2026-10-20-kappa-spread-features/`, F1-F4 all held):* held-out R^2 of ln kappa on 162 fresh stationary rules is +0.62 for the first-8-letter lookup, -0.11 for the last 8 letters and +0.08 for composition; composition adds +0.008 to the prefix. The predictable part is specific to the start of the string. Which prefix feature matters, and the unexplained third, remain open.
-  *Registered follow-up 2026-10-20 (`experiments/2026-10-20-kappa-prefix-runs/`, H1-H3 failed, H4 held):* run-structure keys of the opening give held-out R^2 -0.004 (lead alone), +0.25 (first two runs), +0.34 (three), +0.48 (four), against +0.62 for the 8-letter prefix. The lead has no unconditional predictive power on the fresh rules, consistent with the 2026-10-19 reconciliation (the lead association is at fixed area and reproduced by the area collider); the prefix signal is distributed over the opening. Caveat: run keys and letter-prefix keys differ in granularity and no group-count control was run.
-  *Registered follow-up 2026-10-20 (`experiments/2026-10-20-kappa-prefix-ablation/`, A3 failed):* ablating letter j of the 8-letter lookup costs held-out R^2 of 0.00 (j=1), 0.23, 0.26, 0.35, 0.40, 0.29, 0.22, 0.07 (j=8) from 0.624; a permutation control with fixed group count agrees. The information is spread over roughly letters 2-7 and not front-loaded. The lookup is a conjunctive key, so this does not separate main effects from interactions.
-  *Registered follow-up 2026-10-20 (`experiments/2026-10-20-kappa-prefix-additive/`, B2 failed):* held-out R^2 is +0.11 for an additive letter-by-position ridge model, +0.35 with all pairwise products, +0.62 for the 8-letter lookup. The signal needs higher-order interactions among letters 2-8, or equivalently family membership; the design cannot separate those (prefix families overlap between train and test; ridge penalty untuned).
-  *Registered follow-up 2026-10-20 (`experiments/2026-10-20-kappa-prefix-family-holdout/`, D2 and D3 failed):* holding out whole 6-letter prefix families (43 families, 8-fold CV on 2185 census rules), pooled out-of-fold R^2 against the training mean is -0.16 for the 8-letter lookup (0.59 under random CV), -0.69 for the pairwise ridge (0.30) and -0.16 for the additive ridge (0.11). The prefix signal is family membership (rules sharing an opening behave alike), not a letter-level rule that transfers to unseen families; consistent with the paper's caveat. Caveats: few, uneven families; held-out family means differ from the training mean.
+- **kappa/kappa_unif target is a distribution (2026-10-18, `experiments/archive/2026-10-kappa-uniform-baseline/results/census_spread.txt`).** Over 2185 stationary blob rules (single run each) kappa/kappa_unif has median 0.81, geomean 0.79, 5-95% range 0.44-1.33; 20% of rules are >= 1. The reference is rule-independent (1.105, sd ln 0.004). So "why 0.81x" is two questions: the location of this distribution and its spread (sd ln 0.35, partly single-run noise). Do not treat 0.81 as a constant to derive.
+  *Update 2026-10-20 (post hoc synthesis, `experiments/archive/2026-10-kappa-spread-budget/`):* of the single-run variance of ln kappa, about 0.15 is start-to-start noise (ICC 0.851), 0.47-0.54 is predicted by the first eight letters (held-out prefix-8 R^2 0.55-0.63 times the ICC), and 0.31-0.38 is rule-determined but unexplained. Rough to about +-0.1; three cohorts; no uncertainty propagated. The location (about 0.8 x kappa_unif) is not addressed.
+  *Registered follow-up 2026-10-20 (`experiments/archive/2026-10-kappa-spread-features/`, F1-F4 all held):* held-out R^2 of ln kappa on 162 fresh stationary rules is +0.62 for the first-8-letter lookup, -0.11 for the last 8 letters and +0.08 for composition; composition adds +0.008 to the prefix. The predictable part is specific to the start of the string. Which prefix feature matters, and the unexplained third, remain open.
+  *Registered follow-up 2026-10-20 (`experiments/archive/2026-10-kappa-prefix-runs/`, H1-H3 failed, H4 held):* run-structure keys of the opening give held-out R^2 -0.004 (lead alone), +0.25 (first two runs), +0.34 (three), +0.48 (four), against +0.62 for the 8-letter prefix. The lead has no unconditional predictive power on the fresh rules, consistent with the 2026-10-19 reconciliation (the lead association is at fixed area and reproduced by the area collider); the prefix signal is distributed over the opening. Caveat: run keys and letter-prefix keys differ in granularity and no group-count control was run.
+  *Registered follow-up 2026-10-20 (`experiments/archive/2026-10-kappa-prefix-ablation/`, A3 failed):* ablating letter j of the 8-letter lookup costs held-out R^2 of 0.00 (j=1), 0.23, 0.26, 0.35, 0.40, 0.29, 0.22, 0.07 (j=8) from 0.624; a permutation control with fixed group count agrees. The information is spread over roughly letters 2-7 and not front-loaded. The lookup is a conjunctive key, so this does not separate main effects from interactions.
+  *Registered follow-up 2026-10-20 (`experiments/archive/2026-10-kappa-prefix-additive/`, B2 failed):* held-out R^2 is +0.11 for an additive letter-by-position ridge model, +0.35 with all pairwise products, +0.62 for the 8-letter lookup. The signal needs higher-order interactions among letters 2-8, or equivalently family membership; the design cannot separate those (prefix families overlap between train and test; ridge penalty untuned).
+  *Registered follow-up 2026-10-20 (`experiments/archive/2026-10-kappa-prefix-family-holdout/`, D2 and D3 failed):* holding out whole 6-letter prefix families (43 families, 8-fold CV on 2185 census rules), pooled out-of-fold R^2 against the training mean is -0.16 for the 8-letter lookup (0.59 under random CV), -0.69 for the pairwise ridge (0.30) and -0.16 for the additive ridge (0.11). The prefix signal is family membership (rules sharing an opening behave alike), not a letter-level rule that transfers to unseen families; consistent with the paper's caveat. Caveats: few, uneven families; held-out family means differ from the training mean.
 
-### Leading-run kappa effect: fresh rules and single-flip mutants — 2026-10-16/18 (`experiments/2026-10-16-kappa-leadrun-fresh`) — **see the 2026-10-19 reconciliation at the end of this file**
+### Leading-run kappa effect: fresh rules and single-flip mutants — 2026-10-16/18 (`experiments/archive/2026-10-kappa-leadrun-fresh`) — **see the 2026-10-19 reconciliation at the end of this file**
 Part A (300 fresh lead-stratified rules, 176 stationary): the opening same-letter run predicts ln kappa out of sample and at fixed ln A(22) (L1 gain +0.651 [0.498, 0.828]; shuffled-label null ~0; slope ~0.15 per lead step, concave in lead). Survivor selection is a caveat (stationary share 0.68 at lead 1 vs 0.38 at lead 6).
-Part B (417 single-flip mutants of 157 bases, 257 kept-and-stationary pairs, run 2026-10-18 after the 2026-10-16 launch died at 600/3336): M3 HELD (shortening the lead: d ln kappa -0.198 [-0.290, -0.110], area unchanged). M1 and M2 FAILED as registered (extend arm -0.062 [-0.152, +0.025]; extend minus late-flip control -0.056 [-0.159, +0.040]) because lengthening the lead also cuts ln A22 by ~0.29, which cancels the kappa change. Per the README's criterion, causality is NOT established; an earlier "causal at matched area" write-up was withdrawn (bd8c489). Caveats: ln kappa contains ln A, retention differs by arm (extend 0.53), pooled CIs ignore shared bases, no arm flips an early letter without changing the lead. Open: why lengthening the lead shrinks the pattern but shortening it does not; next test (proposed, not registered) is an early flip that leaves the lead unchanged, area-adjusted. Reproduce: `uv run experiments/2026-10-16-kappa-leadrun-fresh/scripts/analyse_mutants.py`.
+Part B (417 single-flip mutants of 157 bases, 257 kept-and-stationary pairs, run 2026-10-18 after the 2026-10-16 launch died at 600/3336): M3 HELD (shortening the lead: d ln kappa -0.198 [-0.290, -0.110], area unchanged). M1 and M2 FAILED as registered (extend arm -0.062 [-0.152, +0.025]; extend minus late-flip control -0.056 [-0.159, +0.040]) because lengthening the lead also cuts ln A22 by ~0.29, which cancels the kappa change. Per the README's criterion, causality is NOT established; an earlier "causal at matched area" write-up was withdrawn (bd8c489). Caveats: ln kappa contains ln A, retention differs by arm (extend 0.53), pooled CIs ignore shared bases, no arm flips an early letter without changing the lead. Open: why lengthening the lead shrinks the pattern but shortening it does not; next test (proposed, not registered) is an early flip that leaves the lead unchanged, area-adjusted. Reproduce: `uv run experiments/archive/2026-10-kappa-leadrun-fresh/scripts/analyse_mutants.py`.
 
-### Kappa chiral-edge hypothesis refuted; lead sets c — 2026-10-19 (`experiments/2026-10-19-kappa-chiral-edge`)
-Registered hypothesis: the opening same-letter run acts on fresh ground (young edge cells) as a chiral edge layer and raises kappa. Stage 1, within-necklace (cyclic rotations, composition fixed; census, 536 necklaces / 2358 blob rules): slope of ln kappa on lead -0.007 [-0.037, 0.017] (stationary +0.044 [0.027, 0.060]); N1 and N4 FAILED. The cyclic-maximum-run alternative also failed (wrong sign); census-wide ln kappa on lead has R^2 0.001, so the cross-sectional "lead effect" exists only conditional on ln A(22). What does hold: within a necklace the opening run sets c, the births per boundary step, almost deterministically (ln c slope -0.243, R^2 0.83). Stage 3 (registered): 1/c = 1.363 + 0.696 lead fitted on 2185 census rules predicts 176 fresh rules at R^2 0.877, median relative error 4.1% (C1, C2, C3 held; naive 2x2-loop picture a = 0, b = 1 rejected; C4 failed: prefix lookups keep gaining out to 8 letters). Mechanism of a ~ 1.36, b ~ 0.70 unexplained. Open: reconcile with the leading-run M3 (conditional-on-area effect); sbg dose-response of the c law (unregistered, not run). Reproduce: `uv run experiments/2026-10-19-kappa-chiral-edge/scripts/{necklace_lead,cyclic_run,c_by_lead,c_law,c_explore}.py`.
+### Kappa chiral-edge hypothesis refuted; lead sets c — 2026-10-19 (`experiments/archive/2026-10-kappa-chiral-edge`)
+Registered hypothesis: the opening same-letter run acts on fresh ground (young edge cells) as a chiral edge layer and raises kappa. Stage 1, within-necklace (cyclic rotations, composition fixed; census, 536 necklaces / 2358 blob rules): slope of ln kappa on lead -0.007 [-0.037, 0.017] (stationary +0.044 [0.027, 0.060]); N1 and N4 FAILED. The cyclic-maximum-run alternative also failed (wrong sign); census-wide ln kappa on lead has R^2 0.001, so the cross-sectional "lead effect" exists only conditional on ln A(22). What does hold: within a necklace the opening run sets c, the births per boundary step, almost deterministically (ln c slope -0.243, R^2 0.83). Stage 3 (registered): 1/c = 1.363 + 0.696 lead fitted on 2185 census rules predicts 176 fresh rules at R^2 0.877, median relative error 4.1% (C1, C2, C3 held; naive 2x2-loop picture a = 0, b = 1 rejected; C4 failed: prefix lookups keep gaining out to 8 letters). Mechanism of a ~ 1.36, b ~ 0.70 unexplained. Open: reconcile with the leading-run M3 (conditional-on-area effect); sbg dose-response of the c law (unregistered, not run). Reproduce: `uv run experiments/archive/2026-10-kappa-chiral-edge/scripts/{necklace_lead,cyclic_run,c_by_lead,c_law,c_explore}.py`.
 
-### Mechanism of the c law; kappa's fixed-area "lead effect" is a collider artefact — 2026-10-19 (`experiments/2026-10-19-c-law-mechanism`)
+### Mechanism of the c law; kappa's fixed-area "lead effect" is a collider artefact — 2026-10-19 (`experiments/archive/2026-10-c-law-mechanism`)
 Held (registered): c is a property of the rule on fresh ground. A flat torus band with an i.i.d. interior reproduces census c rule by rule (60 rules, corr^2 0.999, median ratio 0.998, 1/c = 1.399 + 0.678 lead); an all-zero, young-only or old-only interior changes it by ~0.3%. The tracer (`src/edge_trace.rs`, exact vs `probe_walker` and a brute force) gives rotor c 0.4977 (notes 0.498) and random walk 0.448. Little's law: 1/c = mean boundary reads per born cell (holds to 1.6%); 78% of circulating reads return after exactly 4 steps (2x2 loops); runs of consecutive births never exceed 3. Sparse background (`SparseBgAnt`, 60 rules): the lead slope falls 0.68 -> 0.45 by density 0.2 (0.29 among survivors at 0.4), a parameter-free single-cell rotation mixture predicts it (R^2 0.87); above density ~0.7 the ant leaves the board, so the d = 1 test was impossible. Kappa: with ln A22 determined by c and kappa (ln A22 = 11.45 + 0.687 ln c + 0.807 ln kappa, resid sd 0.09), conditioning on ln A22 reproduces the "+0.15 per lead step at fixed area" with no direct effect (null +0.145 vs observed +0.148) and it vanishes given ln c (+0.014 [-0.045, 0.062]); the E/S area asymmetry of the leading-run mutants follows from the c law (g = 0.81). Lead-preserving early flips: mean d -0.007 [-0.078, 0.060] (177 pairs).
 Failed (registered): flat-plateau picture of circulating reads (D1-D4), geometric birth chains (C1), the 5-parameter transition kernel K4 (validation R^2 0.80 vs 0.90), band c > blob c (S5), B5; B1 untestable. A 3-parameter survival kernel K3 beats the lead law out of sample (0.785 vs 0.711 on 378 new rules; fresh 0.913 vs 0.877) but not the 8-letter lookup.
-Still open: a = 1.4 and b = 0.68 are not derived (lead candidate: loop-formation probability x 4 steps per revolution / births per chain, decomposition 55% lag-4 returns, 13% other short, 32% long/first); why letters 5-8 matter; whether kappa has any lead-specific effect (single early flips move it by about +/-0.2 with sign set by letter direction, post hoc; S and E arms are direction-confounded). Reproduce: `experiments/2026-10-19-c-law-mechanism/README.md`.
+Still open: a = 1.4 and b = 0.68 are not derived (lead candidate: loop-formation probability x 4 steps per revolution / births per chain, decomposition 55% lag-4 returns, 13% other short, 32% long/first); why letters 5-8 matter; whether kappa has any lead-specific effect (single early flips move it by about +/-0.2 with sign set by letter direction, post hoc; S and E arms are direction-confounded). Reproduce: `experiments/archive/2026-10-c-law-mechanism/README.md`.
 
 ### Reconciliation: what the c-law result does to the lead-effect notes above — 2026-10-19 (appended at merge; nothing above was rewritten)
-The sections "kappa prefix decoded to a leading run", "Kappa leading-run effect" (both versions), "Kappa square-loop test" and the loop-surgery scaffold all treat the association between the opening same-letter run (lead) and ln kappa **at fixed ln A22** (+0.15 per step) as a candidate effect to explain. `experiments/2026-10-19-c-law-mechanism` (Stage 4, registered 19:03 before computation) tests the alternative that it is conditioning on a collider: ln A22 = 11.45 + 0.687 ln c + 0.807 ln kappa (residual sd 0.092 on the 176 fresh rules), lead moves ln c (-0.20/step) and not ln kappa (-0.022/step marginal), so conditioning on ln A22 forces ln kappa upward with lead.
+The sections "kappa prefix decoded to a leading run", "Kappa leading-run effect" (both versions), "Kappa square-loop test" and the loop-surgery scaffold all treat the association between the opening same-letter run (lead) and ln kappa **at fixed ln A22** (+0.15 per step) as a candidate effect to explain. `experiments/archive/2026-10-c-law-mechanism` (Stage 4, registered 19:03 before computation) tests the alternative that it is conditioning on a collider: ln A22 = 11.45 + 0.687 ln c + 0.807 ln kappa (residual sd 0.092 on the 176 fresh rules), lead moves ln c (-0.20/step) and not ln kappa (-0.022/step marginal), so conditioning on ln A22 forces ln kappa upward with lead.
 - **Held, registered:** Q1 (observed +0.148 vs null with no direct effect +0.145 [0.137, 0.153]), Q2, Q3 (adding ln c: lead coefficient +0.014 [-0.045, +0.062]), Q4 (Part B dA = g(dc + d), g = 0.805, arm means within 0.04), P-1 (lead-preserving early flips: mean d -0.007 [-0.078, +0.060], 177 pairs). P-2 failed. I re-ran 4a/4b from the committed inputs at merge time and reproduced these numbers exactly (4c was not re-run: its probe dumps are not in the tree).
 - **Consequence for the notes above:** the fixed-area lead slope is not evidence of a direct lead effect on kappa; it is reproduced by a model with none. What remains of "lead matters" is lead -> c (the c law, 1/c = 1.36 + 0.70 lead, mechanism still partly open). The M3 drop (S arm, -0.198) is **unexplained**: it is a total effect, not conditioned on area, and the post-hoc flip-direction split (L>R +0.15, R>L -0.21) cannot be separated from lead in the S/E arms.
 - **H-loop and loop-surgery:** both were designed to explain the fixed-area lead effect. The square-loop failure (P2) stands as measured; its premise is now itself in doubt, which strengthens the decision not to run surgery. A mediator test for a collider-induced association was never going to find a mechanism.
 - **Not established by the c-law work:** that lead has *no* direct effect (bound |b| below about 0.06 per step given ln c, one cohort, survivor selection, kappa measured at one window); the flip-direction dependence; the origin of a = 1.4 and b = 0.68.
-- **Before citing the lead effect anywhere (paper, blog, new experiments):** cite it as a *predictive* association conditional on area, not a causal or mechanistic one. The paper's prefix-lookup claim (main.typ, "conditional transport predictor") is worded as prediction and is not contradicted; any sentence that says lead *raises* kappa is not supported. Read `experiments/2026-10-19-c-law-mechanism/README.md` Stage 4 first.
+- **Before citing the lead effect anywhere (paper, blog, new experiments):** cite it as a *predictive* association conditional on area, not a causal or mechanistic one. The paper's prefix-lookup claim (main.typ, "conditional transport predictor") is worded as prediction and is not contradicted; any sentence that says lead *raises* kappa is not supported. Read `experiments/archive/2026-10-c-law-mechanism/README.md` Stage 4 first.
 
 ### Prospective local renewal scaffold — 2026-10-20
 
-[Local renewal experiment](../experiments/2026-10-20-c-law-renewal/README.md):
+[Local renewal experiment](../experiments/active/2026-10-c-law-renewal/README.md):
 selected follow-up for the unexplained c-law coefficients and letters 5–8.
 Proposes a local boundary-event reward model, challenged by composition- and
 lead-preserving swaps, held-out families, return-budget predictions and a
@@ -234,7 +234,7 @@ Draft predictions only; no new scientific evidence or claim about kappa.
 
 #### Local renewal instrument and pilot — 2026-10-20 00:52 (+13:00)
 
-The [recorder and pilot](../experiments/2026-10-20-c-law-renewal/README.md)
+The [recorder and pilot](../experiments/active/2026-10-c-law-renewal/README.md)
 now exist (evidence revision `e81f2385199b7e005df883bf0e3627b113740cd4`).
 Ordered states match a sparse path oracle and aggregate tracer. Rotor/rw
 controls pass (8 seeds each, c means 0.497504/0.446602, between-seed sd
@@ -270,7 +270,7 @@ requiring its own calibration, sampling revision and frozen predictions.
 
 Registration/code `c826721c2591201c45efeca9900abac5f8f4f841`; outcomes and
 recipes `a878d5e9acc3411fa0a3b745d66a8e3a552e6ee8`,
-[experiment](../experiments/2026-10-20-c-law-renewal/README.md). Four excluded
+[experiment](../experiments/active/2026-10-c-law-renewal/README.md). Four excluded
 base rules, two seeds, full plus five uniform cache radii and r=4 zero reset.
 New prospective clock: 2048 warmup + 8192 measured boundary reads, cap 2^28.
 Window/path/cache oracles and full release tests pass; rotor/rw clock controls
@@ -297,12 +297,12 @@ Next proposal: retain only the old turn bit at forgotten cells, then compare
 two-turn information, to separate directional field memory from distant phase
 timing. This proposal is unimplemented and needs fresh registered tests.
 
-### Lattice c law: slope falls with loop length; the kappa deficit is not square-specific — 2026-10-20 (`experiments/2026-10-20-lattice-c-law`)
-Registered (README, before any lattice c): A b ~ loop length, B b lattice-independent, C b ~ 4/z, as vectors over (triangular, hex R-lead, hex r-lead). 960 ants (48 per lead 1..5 per stratum, primitive rules of length 10-14) and 120 controls, 2^27 steps, board 8192, generic octave probe `src/lattice_probe.rs` (oracle tests: square equals `probe.rs`, hex/triangular equal a HashMap version; mean-field gate G4 passes at 0.994/1.005/1.004). **A, B and C are all disproven as stated.** Registered fits: b = 0.696 square (census 0.70), **0.355 triangular** [0.340, 0.371], 0.876 hex R-lead [0.78, 0.98]; the hex r-lead OLS is wrecked by one rule with 1/c = 390 (the frozen decision rule returns "undecided"; L1, L2, K4 failed). Post hoc (unregistered), per-lead medians give hex r-lead b ~ 0.27, so b is 0.86, 0.70, 0.34, 0.28 for loop lengths 3 (hex R), 4 (square), 6 (triangular), 6 (hex r): it **falls** with loop length. Intercept 1.3 on square and triangular, ~2.4-2.8 on hex. Kappa: ant median kappa/kappa_unif is 0.77 square, 0.74 triangular, 0.86 hex (random walks 1.28-1.44), so the deficit is not a square-lattice artefact. K3 held (no lead slope of ln kappa beyond 0.08). Open: why b falls with loop length (the Little's-law derivation b = l_b / N_b leaves N_b's scaling free; the data say N_b grows faster than l_b), the hex letter-type effect, more loop lengths, whether the intercept tracks coordination. Reproduce: `experiments/2026-10-20-lattice-c-law/README.md`.
+### Lattice c law: slope falls with loop length; the kappa deficit is not square-specific — 2026-10-20 (`experiments/archive/2026-10-lattice-c-law`)
+Registered (README, before any lattice c): A b ~ loop length, B b lattice-independent, C b ~ 4/z, as vectors over (triangular, hex R-lead, hex r-lead). 960 ants (48 per lead 1..5 per stratum, primitive rules of length 10-14) and 120 controls, 2^27 steps, board 8192, generic octave probe `src/lattice_probe.rs` (oracle tests: square equals `probe.rs`, hex/triangular equal a HashMap version; mean-field gate G4 passes at 0.994/1.005/1.004). **A, B and C are all disproven as stated.** Registered fits: b = 0.696 square (census 0.70), **0.355 triangular** [0.340, 0.371], 0.876 hex R-lead [0.78, 0.98]; the hex r-lead OLS is wrecked by one rule with 1/c = 390 (the frozen decision rule returns "undecided"; L1, L2, K4 failed). Post hoc (unregistered), per-lead medians give hex r-lead b ~ 0.27, so b is 0.86, 0.70, 0.34, 0.28 for loop lengths 3 (hex R), 4 (square), 6 (triangular), 6 (hex r): it **falls** with loop length. Intercept 1.3 on square and triangular, ~2.4-2.8 on hex. Kappa: ant median kappa/kappa_unif is 0.77 square, 0.74 triangular, 0.86 hex (random walks 1.28-1.44), so the deficit is not a square-lattice artefact. K3 held (no lead slope of ln kappa beyond 0.08). Open: why b falls with loop length (the Little's-law derivation b = l_b / N_b leaves N_b's scaling free; the data say N_b grows faster than l_b), the hex letter-type effect, more loop lengths, whether the intercept tracks coordination. Reproduce: `experiments/archive/2026-10-lattice-c-law/README.md`.
 
 #### Native boundary clock rejects the excursion-duration rescue — 2026-10-20 07:35 (+13:00)
 
-[Renewal audit](../experiments/2026-10-20-c-law-renewal/README.md), registered
+[Renewal audit](../experiments/active/2026-10-c-law-renewal/README.md), registered
 3521b6c037168657e26b21bb0b6bdc254eed8faf, implementation
 b1bcbbc4844a221abb02a36778664ae23a53ccaf: all 40 pilot summaries replay
 exactly; sparse native-lag oracle, synthetic time-stretch/order checks and full
@@ -319,9 +319,49 @@ Next proposal is one coupled phase edit preserving two turns, to separate delaye
 future-clock release from accumulated geometry changes under repeated resets.
 It needs its own registration/oracle; no such causal branch test has run.
 
+### Boundary occupation by exposure class — 2026-10-20 (`experiments/archive/2026-10-kappa-exposure-classes`)
+Registered (README, commit `1593b61`, before measuring) and run; results at `1c9ac05`. New instrument
+`examples/kappa_exposure_classes.rs` (every window checked against `probe::probe_walker` and a board scan)
+splits boundary steps by the cell's number of unvisited neighbours u, and divides by the *time-integrated*
+class share, rho_u = sum b_u / sum_t P_u(t)/A(t), which is exactly 1 for an instantaneously uniform walker
+without the probe's end-of-window 1.11 reference. 64 stationary census rules x 4 patched starts + blank board,
+mf/rotor/rw x 8 seeds, 2^26 steps, board 8192, windows k = 17..26.
+- **Held:** P0 (blank runs reproduce 1152 committed census windows exactly), P1 (mean-field rho_u = 1 within
+  0.006), P2 (convention-free deficit: ant median rho 0.874, rotor 1.798, rw 1.315), P2b (kappa/1.105 equals rho
+  rule by rule to a median 3.6%; so kappa/kappa_unif is a sound rule-level proxy).
+- **Failed:** P3, the H-exposed picture (median Q = rho_1^ret/rho_2+^ret 1.349 [1.09, 1.59] but Q > 1 in only
+  64% of rules, needed 75%); P4 (Spearman(rho, exposed share) +0.20, registered <= -0.4, wrong sign).
+- Post hoc: returns to exposed cells are below uniform for every non-uniform walker (rotor 0.71, rw 0.76, ant
+  0.41), so Q > 1 is not ant-specific. The ant-specific shortfall is **returns to flat edge** (rho_1^ret 0.59
+  vs rotor 1.14, rw 0.78; every ant rule <= 1.01), and across rules rho tracks rho_1^ret (Spearman 0.92) not Q
+  (0.00). Flat cells are ~72% of the time-averaged boundary, so part is composition; age/colour/depth not recorded.
+- Surprise: 3 of 256 patched runs (RLLLRLLL@2; RLRRRRLRR@1 and @3, identical births/step 0.250116) became
+  board fillers without escaping, although both rules are stationary blobs from a blank board. Sensitivity
+  excluding them changes no verdict. Open: how often does a 5x5 patch switch a stationary rule to a filler?
+- Next (proposed, not registered): age-resolved flat-edge returns on a fresh rule sample (short-horizon vs
+  long-excursion deficit).
+Reproduce: `scripts/run.sh`, then `uv run` `scripts/analyse.py`, `scripts/explore.py`, `scripts/build_notebook.py`.
+- Cross-reference (appended 2026-10-25 at the merge of upstream `origin/main`; nothing above changed): the
+  hidden-phase pilot (`experiments/archive/2026-10-hidden-phase-return`, support gate failed, P1 not testable) found that
+  preserving every interior cell's next turn does not fix long return paths on its edited fields: future colour
+  phases matter. Any age-resolved flat-edge test should therefore record the colour phase (full future turn word)
+  of edge cells alongside age and depth, since age and phase are confounded. The two RLRRRRLRR fillers fill at
+  ~4.0 steps per new cell, matching the `R^k L R R...` filler law `2(k+1)` with k = 1 (Q20); post hoc, two runs.
+- Review correction (appended 2026-10-25; nothing above changed; README "Review addendum"; post hoc, unregistered):
+  P1 covers u = 1-3 only and is uniform by construction. P3's registered outcomes were not exhaustive, and the
+  result fits none of them (fraction Q > 1 is 41/64, Wilson 95% 0.52-0.75). P4 is **unscored**, not failed: its
+  condition (H-exposed) did not hold, and its Spearman is +0.20 [-0.09, 0.48]. P2b is a proxy to about +-7-9%
+  (5-95% ratio 0.93-1.09), not "sound" rule by rule. The flat-edge reading above is weaker than stated. The 0.92 is
+  part-whole; with class weights fixed at 1/2, exposed returns carry more between-rule variance than flat
+  returns (0.43 vs 0.29); and relative to the rotor the ant is short by a similar factor in both classes (0.51 flat,
+  0.55 exposed). About half (51%) of the rotor-ant rho gap is birth steps. Any follow-up must state its criterion at
+  fixed class weights. Dead end committed: `NR-20261025-kappa-exposure-classes-exposed-edge` (empirical; exact repeat
+  of the H-exposed test only). The mf controls replicate BO-02's uniform kappa_unif at 2^26 steps (1.110, SD 0.007):
+  ledger BO-04.
+
 ## Added 2026-10-21: highway preconditions (causal seeds)
 
-`experiments/2026-10-21-highway-preconditions/`: in all 406 independent census highway onsets (<= 1e9) the future's
+`experiments/archive/2026-10-highway-preconditions/`: in all 406 independent census highway onsets (<= 1e9) the future's
 dependence on the grid collapses, within about one period of onset, to a fragment of the highway itself plus a few cells
 (median 3) at the territory edge. Seeds are not shared across unrelated rules. Open, unregistered so far:
 - Q17. Why does onset time grow with highway size (self-overlap, period, slowness), at only ~0.018 decades per cell?
@@ -330,7 +370,7 @@ dependence on the grid collapses, within about one period of onset, to a fragmen
 
 ## Added 2026-10-21: late-highway rate after removing board artefacts
 
-`experiments/2026-10-21-late-highway-board-check/`: 26 of 54 reported late highways were artefacts of the 32768 board.
+`experiments/archive/2026-10-late-highway-board-check/`: 26 of 54 reported late highways were artefacts of the 32768 board.
 Corrected, the per-decade highway yield among survivors is ~1.4%, 1.98%, 0.68-1.64% for (1e8,1e9], (1e9,1e10], (1e10,1e11]:
 consistent with flat. Q16 is reopened in a sharper form:
 - Q19. Is the late-highway yield per decade really constant (~2%)? If so, the unresolved set never stops leaking and
@@ -338,11 +378,12 @@ consistent with flat. Q16 is reopened in a sharper form:
   702 survivors (checkpointed runner exists), with the board-independence check, would distinguish flat from slowly falling.
 - Q20. The board fillers `R^k L R R...` fill at exactly `2(k+1)` steps per cell (to within a perimeter term). What is the
   filling mechanism, and is it the same class as the sqrt(t) frame builders (Q15)?
+  Q20 plan (2026-10-25, PLAN only, nothing run): `notes/q20-filler-proof-plan-2026-10-25.md`.
 - Q19 update (2026-10-22): all 28 non-artefact late highways confirmed on a 65536 board; final yields 1.41%, 1.98%, 1.64% for the three decades.
 
 ## Added 2026-10-22: invariant mining (additive local laws)
 
-`experiments/2026-10-22-invariant-mining-snf/`: every additive local law (position, heading, time, site and sublattice colour potentials)
+`experiments/archive/2026-10-invariant-mining-snf/`: every additive local law (position, heading, time, site and sublattice colour potentials)
 has a rule-dependence that reduces to `(n, ±D mod 4, trivial?)`, `D = #R - #L`. Signature `NR-20261022-additive-laws-order-blind`.
 - Q21. Does any non-additive local law (pair potentials on adjacent cells, an ant potential that reads the colour of the cell it
   enters, edge flux) exist whose existence depends on the *order* of the colours? Prior 60% no. Needs a quotient by functionals that
@@ -354,7 +395,7 @@ has a rule-dependence that reduces to `(n, ±D mod 4, trivial?)`, `D = #R - #L`.
 
 ## Added 2026-10-23: the three no-highway escapes, and the highway decider
 
-`experiments/2026-10-23-sweeper-generalisation/` (Stage 1, instrument oracle-tested) and `experiments/2026-10-23-highway-decider/`.
+`experiments/archive/2026-10-sweeper-generalisation/` (Stage 1, instrument oracle-tested) and `experiments/archive/2026-10-highway-decider/`.
 - The census "escape" of RLLLLRRL, RLLLLRLRRL, RLLLRLRLLL only meant the 32768 board's edge was reached. On a 65536 board: RLLLRLRLLL and RLLLLRRL
   become **spiral builders** (a filled, octagon-like territory whose outer band, about 80 cells deep, is rewritten once per revolution; new-cell box = the whole territory, 2.0 steps per new cell, revolution time `8 swing + b`; unattacked by the falsification harness) after late onsets (2.635e10 and about
   1.47e10 steps); RLLLLRLRRL is still a blob-like grower at 6e10. The spirals have exact clocks (RLLLRLRLLL: phase period 2, 29,854 revolutions to the exit;
@@ -365,3 +406,186 @@ has a rule-dependence that reduces to `(n, ±D mod 4, trivial?)`, `D = #R - #L`.
   steady profile; the ant reads up to 76 cells into the territory, so the macro-family needs a band of depth >= 77 and eight straight/diagonal segments. Not proved to persist.
 - Q24. The rectangle translated-cycler certificate (`decide.py`) certified 571/571 census highways at the first snapshot tried in 568 cases. It is conservative (it needs the
   untouched window cells to be shift-periodic). What is the smallest class of non-highway attractors it can be extended to (periodic ahead background: the side of a spiral)?
+- Q19 update (2026-10-25, `experiments/proposed/2026-10-late-highway-fourth-decade/`, exploratory): over the whole length <= 10 census the hazard per at-risk rule is flat, f = 0.97 [0.91, 1.03] per decade (onset decades 1e2..1e11, windows chosen post hoc), with 15-23 highways per decade (11-12 in 1e8-1e9 by two binnings); "halving per decade" is already excluded. Registered, un-run prediction for (1e11, 1e12]: about 12 of the 702 survivors (5 or fewer would reject flat). A full 702 rerun (~1,000-2,000 core-hours) would shrink the interval only from [0.92, 1.08] to about [0.93, 1.07], so it is not recommended. Open: does log-uniform onset persist, and does a finite pool (28% depleted) hide heterogeneity?
+
+## Added 2026-10-25: prefix causal horizon (`experiments/archive/2026-10-prefix-causal-horizon/`)
+
+Exact result (z3 step proofs with controls, oracle-tested on all pairs up to length 6): for rules `w`, `w'` with `n <= n'`, positions agree until the first read of colour `q`, the least index where `w'` differs from the periodic extension of `w`; `n | n'` and no mismatch means identical forever. Colour `c` is first read on a cell's (c+1)-th visit. For the 702 survivors that is by step 389 (all colours) and 1009 (first wrapped read).
+- **Correction (appended, 2026-10-25):** the statements "rules sharing a prefix have identical onsets when the extra letters are unused at that time" (`notes/frontier-2026-10-13-results.md`, B5 extension) and "related rules sharing one trajectory until a late colour is reached" (`notes/frontier-results.md`) are refuted: all 51 equal-onset late-highway pairs (exactly the 25 board fillers) separate within 205 steps. Equal onsets are a common board-fill rate, 2(k+1) G^2. No two genuine late highways share an onset.
+- A causal-horizon account of the kappa prefix effects fails: every letter of every length <= 10 survivor has acted by step ~1000.
+- Q25. Why do cyclic rotations of a rule (19 of 42 equal-box pairs among the 702 survivors; boxes 30-118 cells at 1e11) share a bounding box though their trajectories separate within 45 steps? A rotation is the same rule on a uniform non-zero background. Exploratory, unregistered; would need a background-swap test with rules matched on box size.
+- Q26. Is the first-read time of the last colour bounded for every rule (here max 389 over 702 survivors)? Provable? (A bound on the maximum cell-visit record time.)
+- Correction to the bullet above (2026-10-25): the equal-onset pairs are not exactly equal (25 distinct onsets clustered within ~1e-4), the `frontier-results.md` shared-trajectory reading was a hedged open question that the lockstep runs now test negatively, and the "causal-horizon account of kappa" is my construction, not a prior claim. The solid statement is: all 51 near-equal-onset filler pairs have different trajectories from step <= 205.
+- Q25 update (2026-10-25, `experiments/archive/2026-10-rotation-boxes/`): rotation-related survivor pairs share a bounding box 52-129x more often than composition-matched controls (real, in about 10% of rotation classes), but it is not a persistent shared object: footprints of 4 pairs coincide at 1e8, separate at 1e9, and one pair (`RRRRRRLLR`, `RRRRRRRLL`) coincides again at 1e10 (28x28, 684 cells). Mechanism unknown; the uniform-background reading is neither supported nor excluded (direct test not run).
+- Q25 update 2 (2026-10-25, uniform-background test, `experiments/archive/2026-10-rotation-boxes/`): a rotation is exactly the same rule on a uniform background (oracle-tested). Strong background-independence is false (0 of 16 classes have identical footprints on all backgrounds); typical survivor classes escape the board from many backgrounds (36 of 71 at 1e9) while the box-sharing classes stay bounded on nearly all (3 of 71). Footprint coincidences between backgrounds are few, non-persistent (4 of 4 gone from 1e8 to 1e9) and mostly forced by mirror-rotation symmetry in controls. No evidence for "same object on a different background"; the 1e10 re-coincidence of `RRRRRRLLR` and `RRRRRRRLL` stays unexplained. Registered U1/U2 failed as written.
+
+
+## Added 2026-10-25: square-ring fillers (Q15, Q20 answered in part; Q23 linked)
+
+`experiments/archive/2026-10-square-ring-fillers/` (registered P1-P6 before the runs; README has the proof and all numbers).
+- **Q20 answered for the straight edge.** The board fillers' boundary is a three-row profile (with `a = k, b = k+1, c = 2k+1, d = 2k+2`
+  visits: a-pairs, (c, b)-pairs, d) walked by a crawler that is a chain of 2x2 square loops. Lemma, proved by hand for every k >= 1 and
+  checked for k <= 64: from that profile the ant moves 4 cells per `8(k+1)` steps, reads each count 0..2k+1 exactly four times, and
+  needs exactly `T = R^k L R^(k+1)` on those counts. Every cell ends with `2(k+1)` visits: that is the `2(k+1)` law. Corners read
+  the interior count 2k+2 once per revolution and need `T(2k+2) = R` (flipping it breaks the ring at the first corner); the corner is
+  observed, not proved. All 25 census board fillers have an exact clock `8(k+1) swing + b_(r mod 2)`, and `E(G) = 2(k+1)G^2 + beta G
+  + gamma` fitted on three boards predicts every later exit to the step (B1 of the board check failed on the `beta G` term).
+- **Q15 answered in counts, not "one class".** 220 of the 304 census builders have the ring(k) footprint, 218 of them with this family's
+  turn table (k = 1..7) and 2 with other tables; 20 are two-visit builders (all `RLL...`; post hoc, their edge is the mirrored k = 0
+  crawler), and the rest include a second integer-cost family with the reversed table `R^(k+1) L R^k` (post hoc) and non-integer cases. The registered "footprint implies family" prediction failed (2
+  exceptions). Answer to Q15's second half from the existing record: the D1 sqrt(t) turmite cluster builds one-dimensional lines
+  (`notes/frontier-2026-10-13-results.md`, W2 entry), while the rings fill 2D (area ~ t); same extent exponent 1/2, different class.
+- **Onset is a separate question.** `RLRR`, `RLRRR`, `RRLRRR` read the right turns but never fill from a blank board; given a ring
+  they run it with a bit-identical visit field for 1e8 steps. 218 of 361 rules of length <= 12 with the right turns reach the ring
+  by 2^27 steps. As for highways, a few letters certify the structure and the seed decides whether it is found.
+- Q27. Why do 60% of the `Pi(k)` rules find the ring from a blank board and 40% not, given that the ring never reads the letters
+  that decide it? Is the seed's chance of emitting a ring structured like highway onset (`experiments/archive/2026-10-highway-preconditions/`)?
+- Q29. What is the reversed family `R^(k+1) L R^k` (edge rows `3311 / 4466 / 6666` for k = 2): a different crawler or a symmetry image
+  of the first? And can the corner be proved for every k, closing the ring as a macro-transition (the same shape of argument as the
+  edge lemma, a finite trace per corner phase)?
+- Q23 link: the two-visit builders' straight edges match the mirrored k = 0 crawler (one row of 1s over 2s), which exists for every rule
+  starting `RL`; whether the octagonal spirals with an 80-cell band are the same thing is not checked.
+
+**Numbering note (appended 2026-10-25 when merging PR #15 after PR #11; no content changed).** Q25 and Q26 were assigned
+independently in two branches: in the square-ring section above (PR #11) Q25 = ring onset from a blank board and Q26 = reversed
+family / corner proof; in the prefix-causal-horizon section (PR #15) Q25 = rotation-related bounding boxes and Q26 = bound on the
+first-read time of the last colour. Until a maintainer renumbers, cite them with their section (e.g. "Q25 (rotation boxes)").
+
+## Added 2026-10-25: the crawler as a ceiling for the chaotic c law (c-law coefficients; Q27 linked)
+
+`experiments/archive/2026-10-crawler-cost-chaotic-edge/` (Stage 1 registered at `a387d27`, Stage 2 at `be07015`, both before their runs).
+- **Exact reference for the edge-cost instruments.** The square-ring crawler's edge accounting is derived and checked: `1/c = k + 5/4`,
+  boundary reads per birth `r_j = 1` for `j <= k`, `1/4` at `k+1`, 0 beyond; birth chains of 1 and 3, half each. This holds in exact
+  rationals on a strip (k = 1..8), and the edge tracer reproduces it to 0.002 on all 25 census fillers. It is the first walker with a
+  *proved* c, next to the rotor and random-walk controls.
+- **Crawler line versus lead law.** Crawler `1/c = 1.25 + 1.00 m`; chaotic `1.36 + 0.70 m`. The intercepts nearly agree, and the
+  chaotic edge spends about 0.3 fewer boundary reads per lead step.
+- **Rules with the crawler's table are pulled toward it, and stop below it.** Census stationary blobs with `Pi(m)`, m >= 2, sit at
+  phi = 0.65 (0 = lead law, 1 = crawler line), against 0.15 for composition-matched controls (difference 0.49, CI [0.33, 0.63]). Fresh
+  Pi rules at lengths 13-18 give phi 0.49-0.68 per lead. Only 6 of 129 exceed the crawler line by more than 0.1. Their edges have half
+  as many two-cell birth chains as the controls.
+- **Not positional.** Single-letter flips show no shared-cell window `[m+1, 2m+1]` that moves with m, and no consistent sign inside it
+  (`NR-20261025-crawler-window-single-letter`). Support is collective: one added `s_0` letter in the window more often lowers `1/c`.
+- **Not beyond K3 at m <= 4.** The fitted K3 kernel predicts the Pi rules' census c (median residual +0.03). A support-specific
+  steepening of the lead slope failed on fresh rules (S1: Pi 0.83 vs controls 0.78 on 42 pairs, CI includes 0).
+- Q28. Why is support collective? Is circulation an all-or-nothing chain (phi set by the *product* of window letters), and does
+  that explain why b sits at 0.70, i.e. 70% of the crawler's 1? Proposed test: a gap-dose design on the flat band.
+- Q27 link: 65% of fresh `Pi(m)` rules of lengths 13-18 already grow faster than t^(2/3) by 2^24 steps (filler-like), against 4% of
+  composition-matched controls. The table that makes the crawler possible also makes finding it likely.
+
+**Numbering resolved (appended 2026-10-25, PR #17, at the maintainer's request; question numbers stay plain integers).**
+The rotation-boxes and prefix-causal-horizon questions keep Q25 (rotation-related bounding boxes) and Q26 (bound on the
+first-read time of the last colour), because experiment titles, scripts and append-only notebooks already cite them that
+way. The square-ring questions are renumbered: ring onset from a blank board is now **Q27**, and the reversed family and
+corner proof is now **Q29**. The crawler-support question is Q28. Older append-only records keep the numbers they were
+written with; read "Q25/Q26" in `experiments/archive/2026-10-square-ring-fillers/NOTEBOOK.md` as Q27/Q29.
+
+## Added 2026-10-26: routes to explaining the cube root (proposals, not results)
+
+Survey note `notes/cube-root-routes-2026-10-26.md` (written 2026-10-26 23:05 NZDT; nothing run, nothing registered). It
+reframes the target and records four candidate questions with predictions and kill criteria. Priorities in
+`notes/ACTIVE.md` are unchanged.
+- **Reframing (prior art credited).** Constant kappa is equivalent to E[T] tracking L, i.e. the ant returns to its edge
+  on Kac's schedule for a uniform occupant, up to a rule constant. Meng and Cohen (1994) used the same boundary-return
+  argument. A diffusive excursion law (tail `s^(-1/2)`, cutoff `L^2`) and a sweep law (scale L) both give
+  `z(1 - theta) = 1`, so the mean cannot separate them.
+- Q34. Does an adapted Florescu-Levine-Peres excursion lemma hold for blob rules: bounded visits per cell per origin
+  excursion (M), and each long excursion covering a fixed fraction of the boundary (B)? Together they would give a
+  lower bound `A >~ t^(2/3)`. Prediction: tethered log-growers fail (B). Kill: per-excursion multiplicity or coverage
+  drifts with L in blob rules. Credits frontier-results items 29/28, item 6 and kappa-mechanisms (no Eulerian identity).
+- Q35. Do chaotic blob rules share one standardised edge-fluctuation distribution, distinct from the rotor's (the KPZ
+  and Tracy-Widom lesson)? Kill: between-rule spread as large as the ant-rotor gap, against rotor seed spread.
+- Q36. Is the ant's excursion-duration law diffusive (collapse in `s/L^2`) or a sweep (collapse in `s/L`)? It must be
+  gated on random-walk and rotor calibrators being distinguishable; otherwise it is uninformative, as C6 was.
+- Q37. Universality conjecture: stationary boundary access holds for any compact walker with no tether and no edge
+  lock, whatever its class. Known failures each break one condition (tethered rules, crawler fillers, sqrt(t) cluster,
+  highways; rotor examples from Bou-Rabee and Peres 2026). Kill: a compact, untethered, unlocked walker (frozen
+  operational definitions) whose kappa drifts. P5 agreement is not evidence.
+
+## Added 2026-10-26: wall or memory (`experiments/active/2026-10-wall-vs-memory/`)
+
+A 2x2 factorial splits the ant's turn noise by cell type (fresh vs revisited; `hy:RULE:EV:EF:SEED`, oracle-tested).
+Registered at `086c1ac`; results at `3040a0b`. Six core-class rules, 8 seeds per condition, `probe 27 16384`.
+
+- **First-departure randomisation disrupts compact growth (scored).** Keeping the colour memory but randomising turns on
+  fresh cells (F1) gave porous condition means in all six rules (early a 0.86-0.91, beta 0.84-0.89; deterministic 0.59-0.71;
+  39 of 48 individual runs meet both thresholds). The registered H-memory prior (memory alone keeps the ant compact) failed
+  in 6/6. This is an intervention result: it also breaks first-visit chirality and short-loop geometry, so it does not show
+  reflection is the mechanism, nor that deterministic R is the only compact-preserving first-departure policy. Early window
+  ends at 2^22. Dead end, exact scope only: `NR-20261026-wall-vs-memory-no-wall-porous` (amended 2026-10-27).
+- **Wall not shown sufficient.** The hybrid walker (forced R on fresh cells, memoryless +/-90 deg turns elsewhere) reaches
+  a 0.732 (sd 0.021), beta 0.585 at k = 24..30 (16 seeds, 2^31 steps), against the rotor's 0.677 / 0.521 and the
+  memoryless walker's 0.93 / 0.92. Frozen reading "separate exponent", but only 0.002 over its threshold and the trend
+  interval [-0.012, +0.003] per octave includes slow convergence: unresolved. Post hoc, refitting at k = 27..31 gives
+  0.717 (0.732 at k = 24..30): window-dependent, so "finite-window separation", not an asymptotic verdict.
+- **Low fresh-cell noise shifts a little, not the class.** 10% noise on fresh cells left all six compact (mean early-a shift
+  +0.028; revisit-only +0.047); 100% made all six porous. Registered dose predictions failed.
+- Q32. Registered follow-ups from the PR 19 review (designs and predictions in the experiment README, item 9 of the review
+  addendum, not run): forced-L on first departure (F-a), fresh-excursion mediator statistics (F-b), V1/rotor to 2^33-2^35 with
+  frozen windows (F-c), noise on every colour-zero read vs fresh-only (F-d).
+- Q30. Where between EF = 0.1 and 1 does the reflecting edge fail, and is the loss sharp (a percolation-like transition of the
+  edge) or a smooth crossover? Needs a derived prediction before a registered EF dose curve.
+- Q31. What does interior memory add on top of the wall? Candidate observable: neighbour discrepancy of visit counts (local
+  times), which the rotor router keeps bounded. Prediction: ant and rotor low, hybrid diffusive-scale. Not registered.
+- Reading for Q1/Q6 (interpretation, not a test): the original "blank cells repel" ingredient is now the one with direct
+  causal support; the "well-mixed interior" ingredient, in its memoryless form, is not enough by itself at these horizons.
+- **Update 2026-10-28: it is the bound on fresh runs, not chirality, colour-0 match or randomness** (wall-vs-memory Stages
+  3-3c, evidence revision `df2e5bb1908e052a0e7ac3cd93d3fa2e2a9b233b`; registered readings *unresolved* in 3, 3b and 3c, so
+  everything below past the per-arm facts is interpretation). Deterministic fresh policies (R, L, reversal U) bound a
+  fresh run at 4 cells (U: 2) by construction; random {R,U} / {L,U} stay bounded (<= 4, 5 from the origin); random {R,L}
+  (F1) and {R,L,U} do not. Over 318 deterministic bounded runs (6 + 100 core rules) none was porous: every run either
+  locked into an ordered structure (highways: L 9%, U 37% of the 100-rule cohort; square-spiral fillers with A/t = 1/10,
+  1/8, 1/6, 1/4: L 13%) or grew compactly (U: 63/63 non-escape runs). Bounded random policies: 175/196 compact, 1 porous,
+  early a +0.056 (sd 0.040) above the deterministic ant. Unbounded random RLU: 2/148 compact, 73/148 porous. H-chiral and
+  H-match (U predicted not compact) and H-random (bounded random predicted not compact) failed their registered predictions;
+  H-bound missed its own thresholds (f_L 0.857 in 3b; LU 0.875 and RU 0.860 in 3c). F-a's forced-L prediction failed (3/6).
+  F-b deferred: its excursion length is bounded by 4 for every deterministic arm. Dead end, exact scope only:
+  `NR-20261028-wall-vs-memory-bounded-random-fresh-compact`.
+- Q33. Does compactness fail at a scale set by the bound? A fresh policy whose runs are bounded by m cells (e.g. straight
+  for up to m - 1 fresh steps, then a quarter turn) should behave like a porous walker while the territory is smaller than
+  ~m and compact beyond it, if the bound is the mechanism. A crossover time t*(m) with a derived scaling would turn the
+  dichotomy into a quantitative prediction. Also reframes Q30: at fresh-noise rate EF < 1 the fresh-run length has a
+  geometric tail with a scale set by EF, so the EF dose curve should collapse on run-length scale / territory size.
+  Not registered.
+- Q38. Why does forcing L on fresh ground crystallise 13% of compact core-class rules into square-spiral fillers with
+  rational clocks (A/t = 1/10, 1/8, 1/6, 1/4), and reversal send 37% into highways, when the same rules under R do
+  neither (selection) and the census base rate of early highways is ~7%? The two forced-L runs of `RLRLLRRLRLR` and
+  `RLRLLRRRRRRR` are one byte-identical trajectory, so these structures form before long colours are read.
+- Q39. Why is the bounded regime's early a about 0.69-0.74 rather than 2/3 at these windows, and does bounded randomness
+  (+0.05) share V1's finite-window offset (Stage 2)? Unresolved; needs the longer horizons of F-c.
+
+## Added 2026-10-27: excursion-duration collapse (stage 1) — P-C in PR #18
+
+Stage-1 experiment `experiments/active/2026-10-boundary-excursion-durations/` (registration commit `9bfa496`)
+implements the excursion-duration discrimination idea P-C in `notes/cube-root-routes-2026-10-26.md`
+on branch `survey/cube-root-routes` (PR #18, unmerged at registration; merged 2026-10-28). P-C is **Q36** in the
+2026-10-26 section above, which also holds the related Q34, Q35 and Q37. The open items below are unnumbered; they
+concern the instrument for Q36.
+
+- **Result of stage 1:** instrument **revise**. The nonparametric collapse Score separates planted
+  pure-scale L vs L² laws, and mean-field prefers L as registered. The random-walk calibrator never
+  grows L=A/P into the analysis band, so C1 fails and the excluded ant pilot is not evidence.
+- **Revision 1** (registration `9c2aeea`, before revised measurement): stay-on-reject reflecting
+  cup grew L but failed the frozen compactness pre-check (porous A/P²) and Score preferred S
+  (frontier trapping). C1' **inadequate**; C2 (mean-field) still passed; confirmation **not run**.
+  Cup-as-D design retired (`NR-20261027-reflecting-cup-d-calibrator`).
+- **Open (unnumbered):** which *filled* compact-domain walker (visited-neighbour reflection,
+  Eden growth, or internal DLA) can pass compactness and prefer D under the frozen Score? Until that
+  is newly registered and green, do not run the reserved confirmation specs. Do not P-shop the retired cup.
+- **Revision 2** (registration `900f25f`, results `1da42bd`, 2026-10-28): Eden-style growth and internal
+  DLA both pass compactness, yet the frozen Score prefers S (Eden) or neither (IDLA), not D. Gate fail;
+  confirmation **not run**; both retired for this Score (`NR-20261028-excursion-score-compact-d-calibrators`).
+  Reading: short boundary returns have an L-independent head in compact walkers and dominate the
+  number-weighted Score, so it cannot certify diffusion even where diffusion is built in. This is an
+  instrument limitation; it does not bear on whether ant excursions diffuse or sweep.
+- **Open (unnumbered, supersedes the item above):** can a newly registered tail-restricted or step-weighted
+  collapse statistic prefer D on IDLA (and Eden) while mean-field still prefers L? Calibrate before any ant
+  data; do not retune the retired Score.
+- **Added 2026-10-28 (post hoc, exploratory; proposal, not registered):** in the Rev2 calibration data, short excursions
+  (τ ≤ 3) are a third to three quarters of the completed-excursion count for Eden, IDLA and the rotor. They are a few
+  percent or less of off-boundary time for every walker (`experiments/active/2026-10-boundary-excursion-durations/results/rev2_short_share.txt`).
+  **Open (unnumbered):** does a time-weighted collapse statistic, or the slope of log τ on log (maximum depth)
+  (≈2 diffusive, ≈1 sweep), separate the calibration panel? The panel is Eden, IDLA and a slope-1 ballistic control.
+  The statistic should also pass a synthetic-mixture gate (mostly short returns plus a tail) before any ant data. The square-ring fillers are
+  expected to be a no-deep-excursion control rather than a slope-1 control (unchecked). Proposals are in the experiment README's
+  "Next steps proposal".

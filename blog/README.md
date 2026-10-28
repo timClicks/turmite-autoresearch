@@ -32,11 +32,13 @@ image URL:
 Use fenced code blocks with a language, Markdown tables, and normal headings.
 For inline equations use Unicode or HTML (`t<sup>1/3</sup>`); this bootstrap
 does not load a remote maths renderer. For cross-post links use Jekyll's
-`post_url` tag passed through `relative_url`:
+`post_url` tag on its own. In Jekyll 4 it already includes `baseurl`, so do
+not pass it through `relative_url` (that doubles the base path and fails
+`scripts/check.rb`):
 
 ```liquid
 {% capture entry_url %}{% post_url 2026-10-19-opening-the-research-log %}{% endcapture %}
-[Opening entry]({{ entry_url | relative_url }})
+[Opening entry]({{ entry_url }})
 ```
 
 Add corrections under a new dated heading; preserve the original prediction.
@@ -127,7 +129,7 @@ under the repository's normal experiment conventions.
 
 ## Homepage
 
-The **Preliminary results** section gives each of the manuscript's nine key-result
+The preliminary results section (**What we have found so far**) gives each of the manuscript's nine key-result
 bullets a card in a responsive masonry layout. Existing figures link to full-size
 copies; native details preserve caveats without JavaScript. Two sliders illustrate
 the stated cube-root scaling and the fitted opening-run law, and a toggle compares
@@ -140,7 +142,7 @@ estimate new scientific quantities. The ant bar is a median
 over rules; walker bars are eight-seed means, with the window mismatch disclosed.
 
 Numbers, paper bullet titles, five manuscript figure copies and one homepage-only
-figure (card 09's RLRLLL portrait, from `experiments/2026-10-21-rlrlll-portrait/results/`;
+figure (card 09's RLRLLL portrait, from `experiments/archive/2026-10-rlrlll-portrait/results/`;
 listed in `EXTRA_IMAGES`) are exported from committed sources, with hashes and a
 pinned revision:
 
@@ -197,11 +199,45 @@ builds. This does not run simulations, publish all experiment files, or require 
 secret. The workflow needs Pages enabled and the normal `GITHUB_TOKEN`
 permissions for Pages deployment.
 
+## Research atlas
+
+`/atlas/` indexes the research by scientific question: current state, best
+evidence, counterevidence, open questions and a chronology per topic. It is a
+**materialised view, not a place to record work**. `blog/atlas.json` only
+curates which experiment bears on which question, in what role, and what
+changed; findings and caveats are copied from `experiment-guides.tsv` and claims
+from the evidence ledger (`experiments/archive/2026-10-evidence-ledger/results/claims.json`).
+Curated prose may not carry measurements (a lint rejects decimals, percentages
+and exponent notation; it is a guardrail, not proof). Every tracked experiment must be
+filed under a topic or listed under `unfiled` with a reason, so a new experiment
+fails the build until it is placed. Each topic shows experiments newer than its
+`reviewed` date. States come from a fixed vocabulary defined in the file.
+
+```bash
+python3 blog/scripts/atlas.py --check    # validate only
+python3 blog/scripts/atlas.py            # write ignored blog/atlas/ and blog/_data/atlas.json
+python3 blog/scripts/test_atlas.py
+```
+
+Run it after `experiments.py` and before Jekyll (CI does). To change what a
+page says, change the underlying record (guide, ledger or experiment), then
+rebuild. When a result changes a topic's state, edit `state`, `state_summary`
+and `reviewed` in `atlas.json` in the same commit.
+
 ## Experiment pages and notebook renders
 
-The preparation script discovers tracked `experiments/*/README.md` files,
-excluding internal `_` folders. Every experiment gets an entry in
-`/experiments/` and a page at `/experiments/<folder-name>/`. The searchable
+The preparation script discovers tracked `experiments/<bucket>/<slug>/README.md`
+files (buckets `active`, `archive`, `proposed`), excluding internal `_` folders.
+Every experiment gets an entry in `/experiments/` and a page at
+`/experiments/<slug>/`. The URL omits the bucket, so moving an experiment from
+`active/` to `archive/` does not break links to its page; slugs must therefore
+be unique across buckets (the script checks). Renamed slugs keep working: the
+script reads every `experiments/_migration/*.tsv` map and gives each page a
+`redirect_from` list of its former slugs, and `jekyll-redirect-from` writes a
+redirect page at each old URL (`_layouts/redirect.html`: keeps the `#fragment`,
+replaces the history entry, meta refresh without JavaScript). GitHub Pages cannot
+send HTTP 301s, so this is the closest equivalent. `scripts/check.rb` verifies
+every redirect target exists. The searchable
 index remains usable without JavaScript; JavaScript adds filtering.
 
 Each page opens with an editorial reader guide: an approachable title, the
@@ -291,3 +327,10 @@ Check with `node blog/scripts/test_ants.js` from the repository root (after
 web simulator, exercises replacement and controls, and checks the classic RL
 highway against LLRR builder passes. Desktop uses three columns; narrow
 screens stack the cards for readable trails.
+
+## Home-page widgets
+
+`assets/ant-explainer.js` ("How an ant works") and `assets/walker-compare.js`
+("How fast does each walker spread?") are dependency-free and hidden until they load.
+`node blog/scripts/test_widgets.js` checks them against `web/sim.js` and sparse
+oracles, then drives their controls in jsdom; CI runs it with `test_ants.js`.

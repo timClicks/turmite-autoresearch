@@ -1,4 +1,4 @@
-//! Falsification harness (experiment `2026-10-22-falsification-harness`).
+//! Falsification harness (experiment `2026-10-falsification-harness`).
 //!
 //! A registered claim about a rule ("this rule forms a stable highway", "this rule is chaotic")
 //! is attacked rather than merely re-run for longer: perturbed initial boards, asymmetric
@@ -353,7 +353,7 @@ pub fn make_trial(rule: &Rule, class: Class, index: u32, claim_seed: u64, size: 
             init.cells = window_cells(n, &mut st, 20, |_, x, _| (x < 0).then_some(c));
         }
         Class::Stripe => {
-            let vertical = splitmix_next(&mut st) % 2 == 0;
+            let vertical = splitmix_next(&mut st).is_multiple_of(2);
             init.cells = window_cells(n, &mut st, 24, |st, x, y| {
                 ((if vertical { x } else { y }) == 0).then(|| (splitmix_next(st) % n as u64) as u8)
             });
@@ -535,7 +535,7 @@ fn mutate(rule: &Rule, parent: &Trial, st: &mut u64, idx: u32, claim_seed: u64, 
 /// search (mu = 8 elites) mutates uniformly chosen elites. With `immigrate`, a quarter of the children are
 /// fresh random draws instead, which keeps rare structures (a start that gives a different highway) from
 /// being starved by delay-ranking. Equal-budget results against random sampling and the one-cell hill-climb:
-/// `experiments/2026-10-22-falsify-adaptive-search`. `salt` separates the random streams of different arms.
+/// `experiments/archive/2026-10-falsify-adaptive-search`. `salt` separates the random streams of different arms.
 pub fn evolve_chain(rule: &Rule, kind: Kind, rep: u32, budget: u32, immigrate: bool, claim_seed: u64, salt: u64, size: usize, horizon: u64, base: &Baseline) -> Vec<TrialResult> {
     let drawn_seed = claim_seed ^ salt;
     let mut st = mix64(claim_seed ^ salt ^ rep as u64);
@@ -544,7 +544,7 @@ pub fn evolve_chain(rule: &Rule, kind: Kind, rep: u32, budget: u32, immigrate: b
     let mut out = Vec::with_capacity(budget as usize);
     for k in 0..budget {
         let idx = rep * budget + k;
-        let fresh = immigrate && k >= seeding && splitmix_next(&mut st) % 4 == 0;
+        let fresh = immigrate && k >= seeding && splitmix_next(&mut st).is_multiple_of(4);
         let t = if k < seeding || fresh {
             random_draw(rule, idx, drawn_seed, size, horizon, base)
         } else {
