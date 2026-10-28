@@ -110,3 +110,10 @@ Notebook built and executed from committed results; notes (Q30 in part, Q40-Q42,
 card, atlas and reader guide committed. The local Jekyll build was not run (the WSL Ruby gems are not installed), so the
 link check is left to CI. No pruning signature (a moving crossover is not a dead end). Next: register Q40 (does a
 W5 curve cross W4 at 0.6 +/- 0.05?) and the cheaper hysteresis test before running either.
+
+### 2026-10-29 07:11 (+1300) · 7c97648 · deviation
+Slug collision. Remote `origin/main` (PR #28) independently created `experiments/active/2026-10-leak-titration` (EF dose
+curve, 1068 runs, 17 files; 9 paths overlap with this folder). The two are different experiments of the same question, so
+this folder was renamed `2026-10-leak-titration-hy-grid` with `experiments/_migration/relocate.py` (one-row map, bucket
+unchanged) before merging. References in the blog, atlas, notes, `src/walkers.rs` and this folder were rewritten; links
+pinned to a commit keep the old path, which is where this experiment lived at that commit. No data was changed.

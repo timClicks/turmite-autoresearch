@@ -1,6 +1,6 @@
 """Score the leak titration exactly as registered in the README.
 
-usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration/scripts/analyse.py [RESULTS_DIR]
+usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/analyse.py [RESULTS_DIR]
 Reads RESULTS_DIR/probe/<chunk>.csv for every chunk with a .done marker (default: the committed results/) and the
 committed wall-vs-memory CSVs for gates T1/T2. Writes runs.csv (one row per run and window), conditions.csv
 (means per base, EF, window), curves.csv (Phi per base, EF, window and threshold variant), fits.csv (logistic

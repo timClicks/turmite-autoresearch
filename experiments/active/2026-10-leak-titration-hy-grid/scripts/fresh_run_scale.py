@@ -1,6 +1,6 @@
 """Scale ell(EF) of an isolated fresh run (README "Secondary, descriptive: a scaling collapse").
 
-usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration/scripts/fresh_run_scale.py
+usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/fresh_run_scale.py
 Model: an empty plane with one departed cell D = (0, -1). The walker has just stepped north from D onto the
 fresh cell (0, 0). On each fresh cell it turns R with probability 1 - EF/2, else L (base R; base L is the mirror
 image and has the same length distribution), marks the cell departed and steps on. The run ends when it steps

@@ -1,6 +1,6 @@
 """Figure: crossing curves Phi(EF, W) per window (finite-size-scaling view) and mean beta_W, both bases.
 
-usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration/scripts/figure.py
+usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/figure.py
 Reads results/curves.csv, results/fits.csv and results/conditions.csv (written by analyse.py); writes
 results/fig_titration.png. No randomness.
 """

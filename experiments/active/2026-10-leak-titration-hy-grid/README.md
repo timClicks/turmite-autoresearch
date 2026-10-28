@@ -225,10 +225,10 @@ From the repository root, Linux shell with Rust and `uv` (here WSL; `UV_PROJECT_
 
 ```sh
 cargo test --release --locked --test leak_walker                       # gate T0
-uv run --frozen python experiments/active/2026-10-leak-titration/scripts/make_specs.py      # results/specs*, 1884 specs
-RAYON_NUM_THREADS=5 sh experiments/active/2026-10-leak-titration/scripts/run.sh             # results/probe/*.csv, provenance.txt
-uv run --frozen python experiments/active/2026-10-leak-titration/scripts/fresh_run_scale.py # results/fresh_run_scale.csv
-uv run --frozen python experiments/active/2026-10-leak-titration/scripts/analyse.py         # runs/conditions/curves/fits.csv, analysis.txt
+uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/make_specs.py      # results/specs*, 1884 specs
+RAYON_NUM_THREADS=5 sh experiments/active/2026-10-leak-titration-hy-grid/scripts/run.sh             # results/probe/*.csv, provenance.txt
+uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/fresh_run_scale.py # results/fresh_run_scale.csv
+uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/analyse.py         # runs/conditions/curves/fits.csv, analysis.txt
 ```
 
 `run.sh` builds `probe` into a fresh target directory and logs commit, dirty count, rustc, binary and spec sha256,

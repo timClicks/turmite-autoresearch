@@ -1,6 +1,6 @@
 """Write the registered spec chunks for the leak titration (README "Design (frozen)").
 
-usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration/scripts/make_specs.py
+usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/make_specs.py
 Writes results/specs/<base>_<ef>.txt, one file per (base, EF) chunk, and results/specs.txt (all chunks, in
 chunk order). Deterministic: no randomness, fixed ordering.
 """

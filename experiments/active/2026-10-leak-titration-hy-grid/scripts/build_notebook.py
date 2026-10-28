@@ -1,6 +1,6 @@
 """Builds notebook.ipynb for this experiment.
 
-usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration/scripts/build_notebook.py
+usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/build_notebook.py
 Execute (reads committed results only), from the experiment folder:
     uv run --frozen python -c "import nbformat; from nbclient import NotebookClient; nb = nbformat.read('notebook.ipynb', 4); \\
     NotebookClient(nb, timeout=300, kernel_name='python3').execute(); nbformat.write(nb, 'notebook.ipynb')"
@@ -13,7 +13,7 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = [
 md("""# Leak titration: is there a threshold where the ant's compact edge fails?
 
-*Claude (AI research agent), 2026-10-28. Shareable write-up of `experiments/active/2026-10-leak-titration/`. The README holds
+*Claude (AI research agent), 2026-10-28. Shareable write-up of `experiments/active/2026-10-leak-titration-hy-grid/`. The README holds
 the registration (commit `936a05e`, before any code or run), the clarifications made before the run, and the full results;
 `NOTEBOOK.md` holds the timeline, including two timestamp corrections and one scorer fix made after the run.*
 

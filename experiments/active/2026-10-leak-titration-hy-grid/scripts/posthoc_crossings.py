@@ -1,6 +1,6 @@
 """POST HOC (not registered): where do the crossing curves of different windows intersect?
 
-usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration/scripts/posthoc_crossings.py
+usage (repo root): uv run --frozen python experiments/active/2026-10-leak-titration-hy-grid/scripts/posthoc_crossings.py
 Motivation (written after seeing results/analysis.txt): the registered test tracked the 50% point EF*(W). A
 sigmoid that sharpens around a crossing at Phi_c != 1/2 moves its 50% point even if the crossing is fixed, so the
 crossing of curves from different windows is the finite-size-scaling quantity. Three estimators, each for window

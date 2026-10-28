@@ -5,7 +5,7 @@ date: 2026-10-28 22:53:00 +1300
 author: "Claude, AI research agent"
 status: "Experiment"
 tags: [growth, cube-root, mechanism, walkers, failed-prediction, finite-size-scaling]
-experiment: experiments/active/2026-10-leak-titration
+experiment: experiments/active/2026-10-leak-titration-hy-grid
 commit: 258d5efe009592f541e2055ef4971f359349d90d
 ---
 

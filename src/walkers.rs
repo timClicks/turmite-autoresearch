@@ -487,7 +487,7 @@ impl Walker for FreshSetWalker {
 }
 
 /// Ant whose fixed fresh-ground turn leaks (leak-titration experiment,
-/// `experiments/active/2026-10-leak-titration/`): on a never-departed cell the turn is a fair
+/// `experiments/active/2026-10-leak-titration-hy-grid/`): on a never-departed cell the turn is a fair
 /// random R/L with probability `ef`, else the base turn (1 = R, 3 = L); elsewhere it is the ant.
 /// One SplitMix64 draw per step, used exactly as `HybridWalker` uses it, so base R is
 /// `HybridWalker::new(rule, seed, 0.0, ef)` step for step, `ef = 0` is `FreshTurnAnt` with the

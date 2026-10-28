@@ -123,7 +123,7 @@ sits at a ~ 0.69-0.74 in these windows, or derives 2/3; see Q33, Q38 and Q39 in
 
 ## Update 2026-10-28 (late): how much leak the wall tolerates
 
-Evidence revision `258d5efe009592f541e2055ef4971f359349d90d` ([leak titration](../experiments/active/2026-10-leak-titration/README.md)). Making the
+Evidence revision `258d5efe009592f541e2055ef4971f359349d90d` ([leak titration](../experiments/active/2026-10-leak-titration-hy-grid/README.md)). Making the
 fresh-ground turn leak (a fair R/L with probability EF) does not break the compact regime gradually. Up to EF ~ 0.15,
 the territory heals back to the ant's perimeter scaling by 2^29. Up to roughly 0.5, it looks porous at intermediate
 times and fills in later. Above ~0.6 it stays porous. The boundary between these sharpens with time, and its midpoint

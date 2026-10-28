@@ -590,7 +590,7 @@ concern the instrument for Q36.
   expected to be a no-deep-excursion control rather than a slope-1 control (unchecked). Proposals are in the experiment README's
   "Next steps proposal".
 
-## Added 2026-10-28: leak titration (`experiments/active/2026-10-leak-titration/`; Q30 answered in part)
+## Added 2026-10-28: leak titration (`experiments/active/2026-10-leak-titration-hy-grid/`; Q30 answered in part)
 
 Evidence revision `258d5efe009592f541e2055ef4971f359349d90d`. Dial EF (the probability that a fresh-cell turn becomes a fair R/L) from 0 to 1 in steps of
 0.05, six core-class rules x 8 seeds, `probe 29 32768`, base R (`hy:RULE:0:EF`) and base L (forced L that leaks).

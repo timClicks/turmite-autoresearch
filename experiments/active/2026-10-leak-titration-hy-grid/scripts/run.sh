@@ -1,11 +1,11 @@
 #!/bin/sh
-# usage (repo root): RAYON_NUM_THREADS=5 sh experiments/active/2026-10-leak-titration/scripts/run.sh [OUTDIR]
+# usage (repo root): RAYON_NUM_THREADS=5 sh experiments/active/2026-10-leak-titration-hy-grid/scripts/run.sh [OUTDIR]
 # Runs every chunk results/specs/<base>_<ef>.txt through `probe 29 32768` into OUTDIR/probe/<chunk>.csv,
 # writing OUTDIR/probe/<chunk>.done after each, so a rerun skips finished chunks and yields the same bytes.
 # OUTDIR defaults to the committed results/. Builds probe into a fresh target dir (stale-build trap, AGENTS.md)
 # and records provenance (commit, dirty count, rustc, binary sha256) once per invocation.
 set -eu
-S=experiments/active/2026-10-leak-titration/results
+S=experiments/active/2026-10-leak-titration-hy-grid/results
 D=${1:-$S}
 mkdir -p "$D/probe"
 T=$(mktemp -d "$HOME/leak-target.XXXXXX")
