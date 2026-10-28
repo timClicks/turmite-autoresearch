@@ -103,3 +103,10 @@ sigmoid sharpening around a crossing at Phi ~ 0.9 moves its 50% point even if th
 W2/W3 cross near 0.4. So the registered reading (H-up, from the 50% point) stands as scored, while the late curves are
 equally consistent with a threshold near 0.6 approached from below. The decisive test is whether a W5 curve crosses W4
 at 0.6 +/- 0.05. Base L crosses only at the grid edge.
+
+### 2026-10-28 22:55 (+1300) · 8e16853 · decision
+End of session. Full `cargo test --release --locked` passed (53 test binaries, 0 failures) after the LeakWalker change.
+Notebook built and executed from committed results; notes (Q30 in part, Q40-Q42, cube-root update), blog post, homepage
+card, atlas and reader guide committed. The local Jekyll build was not run (the WSL Ruby gems are not installed), so the
+link check is left to CI. No pruning signature (a moving crossover is not a dead end). Next: register Q40 (does a
+W5 curve cross W4 at 0.6 +/- 0.05?) and the cheaper hysteresis test before running either.
