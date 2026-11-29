@@ -491,3 +491,10 @@ Not in scope: new runs, the R16a check itself, new observables, Rev6, confirmati
 Third-round review fixes (no runs, no data changes): homepage card Eden wording corrected (R17); L ≤ 16 band caveat added with window counts computed read-only from the committed windows CSVs (R18; idlar 23/36, eden 16/36,
 ants 4–8/36 with L < 16); longest τ / window marked post hoc with a note that a registration needs a window-length scaling prediction (R19); reviewer's bootstrap-vs-sign-test question added to R16a. No registered text,
 results file, script or notebook cell changed.
+
+### 2026-11-30 08:51 NZDT · 74f163a · intent
+Session start (daily run; written before any edit of tracked files; only the fourth automated review of PR #42 (head `74f163a`), AGENTS.md and committed files had been read, plus a read-only polars count over the committed
+windows/dhist CSVs drafted as an uncommitted script). Scope: the two Minor findings. (1) R18 says the "monotone fall" comparisons are fair from [1/16, 1/8) onwards; that band is also empty by the same midpoint rule whenever
+L < 8, so recompute the per-walker count of such windows in k = 16..24 and append a correcting entry R20 (R18 is left as written; append-only). (2) Record, as a post hoc note for a possible Rev6 (not registered, not run),
+the reviewer's sharper window-scaling test of longest τ / window (cut-dominated ≲ window^(-1/3) vs flat for an untruncated x^(-1/2) tail; Darling 1952), in the README and under the unnumbered excursion open question.
+Not in scope: new runs, data/results changes, registered text, notebook cells, Rev6, confirmation; reserved specs and seeds untouched.
