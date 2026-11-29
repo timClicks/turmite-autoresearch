@@ -641,3 +641,6 @@ concern the instrument for Q36.
   the alternative is n_eff staying O(10). (c) Speculation: if the number-weighted mean (≈ L, Kac/kappa) and the time-weighted law (≈ A) are carried
   by different populations, does the cube-root mechanism live in the rare sojourns rather than in the typical return? (d) Are the longest excursions interior sojourns, highway transients or trapped
   loops? (Needs a new instrument mode that records where and when the longest excursion occurs; not checked.)
+  (e) **Added 2026-11-30 (post hoc, from the fourth review of PR #42; not registered, not run; experiment README R21):** is longest τ / window cut-dominated or scale-free? For an untruncated
+  P(τ > x) ~ x^(−1/2) (infinite mean), max / sum tends to a non-degenerate limit (Darling 1952), so longest τ / window should be flat across windows. If the tail is cut near A ~ t^(2/3), longest τ / window ≲ A / window
+  ~ window^(−1/3) (≈ 0.79 per doubling). A possible Rev6 could set the two against each other with a frozen slope of ln(longest τ / window) on ln(window) (−1/3 against 0), gated on planted truncated and untruncated laws.

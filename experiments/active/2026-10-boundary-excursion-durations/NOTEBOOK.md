@@ -498,3 +498,11 @@ windows/dhist CSVs drafted as an uncommitted script). Scope: the two Minor findi
 L < 8, so recompute the per-walker count of such windows in k = 16..24 and append a correcting entry R20 (R18 is left as written; append-only). (2) Record, as a post hoc note for a possible Rev6 (not registered, not run),
 the reviewer's sharper window-scaling test of longest τ / window (cut-dominated ≲ window^(-1/3) vs flat for an untruncated x^(-1/2) tail; Darling 1952), in the README and under the unnumbered excursion open question.
 Not in scope: new runs, data/results changes, registered text, notebook cells, Rev6, confirmation; reserved specs and seeds untouched.
+
+### 2026-11-30 08:52 NZDT · 0f656f4 · observation
+Fourth-round review fixes (no runs, no data or results changes). New read-only script `scripts/count_r20_windows.py` (polars; reads the committed Rev4 calib and Rev5 pilot windows/dhist CSVs, writes nothing), run as
+`uv run --frozen python experiments/active/2026-10-boundary-excursion-durations/scripts/count_r20_windows.py`: in k = 16..24, [1/16, 1/8) is empty under the midpoint rule in bal 4/36, eden 4/36, idla 5/36, idlar 5/36,
+and 0/36 for rotor, mf, RLLR, RLLRL, RLLLRR and RLLLLRLL. Every empty window has L < 8, and the L < 8 counts are identical. This matches the reviewer, and the L < 16 counts reproduce R18. README R20 corrects R18's last sentence
+(least affected from [1/8, 1/4) onwards); R21 and open question item (e) record the reviewer's cut-dominated (window^(-1/3)) vs scale-free (flat; Darling 1952) test of longest τ / window as a post hoc Rev6 idea, not registered.
+Homepage does not repeat the R18 wording, so it is unchanged. Registered text, results, notebook cells untouched. Local checks: blog test_experiments, export_results --check, experiments.py render, test_stats/test_ants/test_results pass;
+Jekyll not installed on this box (CI builds it); no Rust changes, cargo test left to CI.

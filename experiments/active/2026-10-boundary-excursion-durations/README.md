@@ -1540,3 +1540,22 @@ largest share falls as the window grows), so that it is tested rather than re-ob
 
 **R16a, addendum.** The reviewer asks whether a bootstrap over (seed, window) pairs is enough, given that windows within a seed share one growing cluster and are not independent. A per-seed sign test of
 "[L, 2L) count share > [½L, L) count share" (4 seeds per rule) is the more honest small-n check, though with 4 seeds it can only be weakly informative. Still not done.
+
+### Review fixes, fourth round (2026-11-30; clarifications only; nothing here changes a registered reading, a result or the outcome)
+
+**R20. Correction to R18's last sentence (review minor 1).** R18 says the "monotone fall" comparisons in R2 and R10 "are fair from [1/16, 1/8) onwards". That is too strong. The same midpoint rule (`diag_rev5.py`, `band`
+and `band_profile`) also empties [1/16, 1/8) whenever L < 8: the smallest midpoint is 1 (d = 1 bin), and 1 ≥ L/8, so d = 1 lands in [1/8, 1/4). In k = 16..24, [1/16, 1/8) is empty in **4/36** windows for bal and eden and
+**5/36** for idla and idlar, every one of them with L < 8. It is never empty for rotor, mf or the four ants (smallest L in the band: rotor 8.43, mf 10.5, ants 11.2–14.3). No window with L ≥ 8 has the band empty.
+Recomputed read-only from `rev4_calib_windows.csv`, `rev4_calib_dhist.csv`, `rev5_pilot_windows.csv` and `rev5_pilot_dhist.csv` with
+`uv run --frozen python experiments/active/2026-10-boundary-excursion-durations/scripts/count_r20_windows.py`. That run also reproduces R18's L < 16 counts. These are the reviewer's figures.
+R18's last sentence should read: the shallow-band comparisons are **least affected from [1/8, 1/4) onwards**; [1/16, 1/8) is empty in 4/36 windows for bal and eden and 5/36 for idla and idlar, where L < 8.
+R18 itself is left as written (append-only). R10's reading is unchanged. `band_profile` counts an empty band as a share of 0 in the median, so those walkers' [1/16, 1/8) medians are, if anything, biased low.
+That works against the monotone fall they show from [1/16, 1/8) to [1/8, 1/4), not in its favour.
+
+**R21. A sharper scaling test for longest τ / window (review minor 2; post hoc note for a possible Rev6; NOT registered, NOT run).** R19 asks that a registration predict how longest τ / window scales with window length.
+The reviewer offers a test that separates the two readings. (i) **Scale-free:** for an untruncated tail P(τ > x) ~ x^(−1/2), which has an infinite mean, the ratio of the largest term to the sum of n i.i.d. terms tends to a
+non-degenerate limit law (Darling 1952). So longest τ / Σ τ, and with it longest τ / window, should stay **flat** across windows (in distribution). (ii) **Cut-dominated:** if the tail is cut off near A ~ t^(2/3), then
+longest τ ≲ A and longest τ / window ≲ A / window ~ **window^(−1/3)**, i.e. a factor 2^(−1/3) ≈ 0.79 per doubling, or about 2^(−8/3) ≈ 0.16 across k = 16..24. A fall in longest τ / window can only come from the cut.
+A future registration could set these two against each other: a frozen OLS slope of ln(longest τ / window) on ln(window) per rule and seed, with the cut reading at −1/3 and the scale-free reading at 0, and a decision band
+fixed in advance and calibrated on a planted truncated and an untruncated x^(−1/2) law (cut at a fixed multiple of A), including windows where the longest excursion is censored at the window edge. Nothing here is
+registered or run, and the current data are not read for it. Also recorded under the unnumbered excursion open question in `notes/open-questions-hypotheses.md` (item (e)).
