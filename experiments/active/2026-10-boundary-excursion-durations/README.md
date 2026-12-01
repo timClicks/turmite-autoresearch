@@ -1559,3 +1559,18 @@ longest τ ≲ A and longest τ / window ≲ A / window ~ **window^(−1/3)**, i
 A future registration could set these two against each other: a frozen OLS slope of ln(longest τ / window) on ln(window) per rule and seed, with the cut reading at −1/3 and the scale-free reading at 0, and a decision band
 fixed in advance and calibrated on a planted truncated and an untruncated x^(−1/2) law (cut at a fixed multiple of A), including windows where the longest excursion is censored at the window edge. Nothing here is
 registered or run, and the current data are not read for it. Also recorded under the unnumbered excursion open question in `notes/open-questions-hypotheses.md` (item (e)).
+
+### Review fixes, fifth round (2026-12-02; clarifications only; nothing here changes a registered reading, a result or the outcome)
+
+**R22. Correction to R21's framing (review minor 1; post hoc note for a possible Rev6; NOT registered, NOT run).** R21 says that, by Darling (1952), longest τ / Σ τ "and with it longest τ / window" should stay flat
+under an untruncated P(τ > x) ~ x^(−1/2) tail. The second half adds an assumption. Darling's limit is for the largest term over the sum of the completed terms, longest τ / Σ τ. The two ratios differ by a factor,
+longest τ / window = (longest τ / Σ τ) × (Σ τ / window), where Σ τ / window is the share of the window spent on completed off-boundary excursions. That share need not be constant across window lengths: it moves with
+the number of completed excursions (n_eff) and with the excursion left open at the window edge, which for an infinite-mean tail does not become a negligible part of the window. So a flat longest τ / window is not the
+scale-free prediction, and a falling one is not evidence of the cut by itself. A future registration should state the test on **longest τ / Σ τ**: flat in distribution for the scale-free reading, and **longest τ / Σ τ ≲ A / Σ τ**
+for the cut-dominated reading (cut near A ~ t^(2/3)). It should report **Σ τ / window** per window as a control, and treat R21's window^(−1/3) figure for longest τ / window as holding only if Σ τ / window is flat. Any frozen
+slope (R21's ln–ln regression) would be fitted to ln(longest τ / Σ τ), with the planted truncated and untruncated laws, including edge-censored windows, used to calibrate it on the same quantity. R21 itself is left as
+written (append-only). Nothing here is registered or run, and the current data are not read for it. The matching correction is appended to item (e) of the excursion open question in `notes/open-questions-hypotheses.md`.
+
+**R23. Script header (review minor 2).** `scripts/count_r20_windows.py` declared `requires-python = ">=3.11"` in its PEP 723 header; the repo needs 3.12+ (`pyproject.toml`, AGENTS.md). It now says ">=3.12". The script
+is pinned nowhere and its output is unchanged. The other scripts in `scripts/` carry the same ">=3.11" header but are left as is: their sha256 are recorded in `results/provenance.txt` and the run logs, and editing them
+would orphan those pins. The header is cosmetic; uv runs them on the repo's 3.12+ interpreter.

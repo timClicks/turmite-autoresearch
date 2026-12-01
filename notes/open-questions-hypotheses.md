@@ -644,3 +644,6 @@ concern the instrument for Q36.
   (e) **Added 2026-11-30 (post hoc, from the fourth review of PR #42; not registered, not run; experiment README R21):** is longest τ / window cut-dominated or scale-free? For an untruncated
   P(τ > x) ~ x^(−1/2) (infinite mean), max / sum tends to a non-degenerate limit (Darling 1952), so longest τ / window should be flat across windows. If the tail is cut near A ~ t^(2/3), longest τ / window ≲ A / window
   ~ window^(−1/3) (≈ 0.79 per doubling). A possible Rev6 could set the two against each other with a frozen slope of ln(longest τ / window) on ln(window) (−1/3 against 0), gated on planted truncated and untruncated laws.
+  **Correction 2026-12-02 (post hoc, from the fifth review of PR #42; not registered, not run; experiment README R22):** Darling's limit is for longest τ / Σ τ (completed off-boundary time), not longest τ / window;
+  the two differ by Σ τ / window, which can drift with window length (n_eff, edge censoring). A Rev6 test should be stated on longest τ / Σ τ (flat if scale-free; ≲ A / Σ τ if cut-dominated), with Σ τ / window
+  reported as a control; the window^(−1/3) figure for longest τ / window holds only if Σ τ / window is flat.

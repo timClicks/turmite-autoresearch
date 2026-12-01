@@ -514,3 +514,10 @@ drift with window length (n_eff, edge censoring). Append R22 (R21 left as writte
 restated as longest τ / Σ τ ≲ A / Σ τ; append a matching correction line to open question item (e). (2) `requires-python = ">=3.11"` in the PEP 723 headers of `scripts/*.py` vs ">=3.12" in pyproject/AGENTS.md: fix
 only in `count_r20_windows.py`, whose hash is pinned nowhere; the other scripts' sha256 are recorded in `results/provenance.txt` and run logs, so editing them would orphan those pins (left as is and noted).
 Not in scope: new runs, reading data for the R22 test, data/results changes, registered text, notebook cells, Rev6, confirmation; reserved specs and seeds untouched.
+
+### 2026-12-02 08:50 NZDT · f055545 · observation
+Fifth-round review fixes (no runs, no data or results changes, no data read). README R22 corrects R21's framing: Darling's limit is for longest τ / Σ τ; longest τ / window = (longest τ / Σ τ) × (Σ τ / window), and the second factor
+can drift with window length (n_eff, edge censoring), so a possible Rev6 test is stated on longest τ / Σ τ (flat if scale-free; ≲ A / Σ τ if cut-dominated) with Σ τ / window reported as a control. R21 left as written.
+Matching correction line appended under open question item (e). R23: `count_r20_windows.py` header now `requires-python = ">=3.12"`; its output is byte-identical before and after (`cmp` of stdout). The other
+`scripts/*.py` keep ">=3.11" because their sha256 are pinned in `results/provenance.txt` and the run logs. Registered text, results, notebook cells untouched. Local checks: blog test_experiments and export_results --check pass;
+the rest left to CI.

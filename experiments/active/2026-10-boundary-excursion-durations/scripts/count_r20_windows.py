@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.11"
+# requires-python = ">=3.12"
 # dependencies = ["polars>=1.0"]
 # ///
 """Rev5 review round 4 (R20), POST HOC check, reads committed results only, writes nothing.
