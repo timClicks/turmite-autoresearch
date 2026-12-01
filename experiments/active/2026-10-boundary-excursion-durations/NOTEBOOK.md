@@ -506,3 +506,11 @@ and 0/36 for rotor, mf, RLLR, RLLRL, RLLLRR and RLLLLRLL. Every empty window has
 (least affected from [1/8, 1/4) onwards); R21 and open question item (e) record the reviewer's cut-dominated (window^(-1/3)) vs scale-free (flat; Darling 1952) test of longest τ / window as a post hoc Rev6 idea, not registered.
 Homepage does not repeat the R18 wording, so it is unchanged. Registered text, results, notebook cells untouched. Local checks: blog test_experiments, export_results --check, experiments.py render, test_stats/test_ants/test_results pass;
 Jekyll not installed on this box (CI builds it); no Rust changes, cargo test left to CI.
+
+### 2026-12-02 08:49 NZDT · e380b1e · intent
+Session start (daily run; written before any edit of tracked files; only the fifth automated review of PR #42 (head `e380b1e`), AGENTS.md and committed files had been read). Scope: the two Minor findings.
+(1) R21 says Darling's (1952) limit makes longest τ / Σ τ "and with it longest τ / window" flat; the second ratio differs from the first by Σ τ / window (the share of the window spent on completed excursions), which can
+drift with window length (n_eff, edge censoring). Append R22 (R21 left as written; append-only) reframing the possible Rev6 test on longest τ / Σ τ, with Σ τ / window as a reported control and the cut-dominated bound
+restated as longest τ / Σ τ ≲ A / Σ τ; append a matching correction line to open question item (e). (2) `requires-python = ">=3.11"` in the PEP 723 headers of `scripts/*.py` vs ">=3.12" in pyproject/AGENTS.md: fix
+only in `count_r20_windows.py`, whose hash is pinned nowhere; the other scripts' sha256 are recorded in `results/provenance.txt` and run logs, so editing them would orphan those pins (left as is and noted).
+Not in scope: new runs, reading data for the R22 test, data/results changes, registered text, notebook cells, Rev6, confirmation; reserved specs and seeds untouched.
