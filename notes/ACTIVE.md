@@ -51,6 +51,10 @@ certify an unchanged tail past an edit that the existing rectangle-strip test
 cannot certify. Record a first-hit witness for a deliberately obstructed tail.
 Stop at the reference port, controls and one archived rule; no new census or broad scattering
 search. This is planning, not registration or a new result.
+Pilot registered and run 2026-12-04 (PR #46; registration `55f37e5`): anchor and controls C0-C3 pass (C3 shows a gain
+over the strip checker); the one archival case `RRLLRRLLLRLR` failed its registered prediction (the blocking cell is read,
+turn-neutrally: motion certified from K = 3, colour word not). Stopped as registered; any census-wide use needs a new
+registration. `experiments/active/2026-12-highway-exact-footprint/`.
 
 **Ant Escape is a separate, deferred track.** Revisit after the contest and
 public release of attributable grids. No solver, search or entry work now.
