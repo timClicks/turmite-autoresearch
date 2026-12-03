@@ -11,8 +11,7 @@ done or dropped; record the outcome in the experiment's NOTEBOOK and the relevan
 Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md),
 [27 November](summary-2026-11-27.md). These are dated snapshots.
 
-- **Review queue:** #37 and #38 are on main. #39 remains open for review of the
-  scope of its pruning predicate and the reliability analysis. Q33 is still
+- **Review queue:** #37 and #38 are on main. [#39](https://github.com/timClicks/turmite-autoresearch/pull/39) records the held-out failure of the minority-turn predictor, with its pruning scope and seed reliability checked. Q33 is still
   unrun: #33 and #41 are on the proposal branch, and #31 still has design
   items 3 and 6 open.
 - **Excursion pilot (Priority 1), run 2026-11-25 and archived in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5 registered (`78f7f9e`) and ran
@@ -39,9 +38,7 @@ Revision 5 (2026-11-25, registration `78f7f9e`, amendment A1 `b1a0713`, results 
 `experiments/active/2026-10-leak-titration/` ran (registration `5d70ec59`, results `8b2a72b2`): shape unresolved, gates pass. Open items,
 none registered for running; each needs its own dated registration first (questions in `notes/open-questions-hypotheses.md`):
 - Q41 Stage C: fresh-run length distribution vs EF (probe addition + oracle test), collapse on run length / territory radius.
-- Q42: arm L on non-highway rules **ran 2026-11-12** (`experiments/active/2026-11-leak-handedness-cohort/`, PR pending review): P1 unresolved
-  (per-rule lags large, sign rule-dependent; post hoc it tracks R/L composition), P2 failed (3/9 escaping rules collapse). Open: a registered
-  per-rule sign test ("minority forced turn tolerates more leak") on new rules; window drift still needs more rules and a longer horizon.
+- Q42: the leak-handedness cohort (#38) found a wide per-rule spread and an unresolved cohort median. The held-out minority-turn test (#39) failed P1–P3 under its frozen rules. The per-rule spread persists; the reversed direction and other predictors are not excluded. Window drift still needs a separate design.
 - Q40: Stage B fine grid only if a later result gives M >= 0.34 or a sharp reading.
 
 ## Next phase: boundary access, regime validation, closure
