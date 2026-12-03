@@ -74,3 +74,10 @@ reference::Ant replays identical for the 10-period horizon and first differ at e
 C3: 4 candidates in W+20v off the footprint with C0 = 0; frozen choice (46,-51); decider refuses (d, "strip cell
 (46, -51) = 1"); A and B accept; replays identical for 30 periods. Improvement over the rectangle-strip checker shown
 (C3). Transfer case unlocked under the registered stop rule. Budget used so far: about 7 min wall, seconds of compute.
+
+### 2026-12-04 09:02 (+1300) · 4d0f7cc · deviation
+Speed-only change to `hwy.method_b` before the transfer case (the 12-colour board at 3.9e7 updates may hold many cells):
+non-zero cells are indexed by the ray invariant v_y*x - v_x*y instead of scanned per phase. Same candidate set by
+construction; checked by rerunning anchor.py and controls.py into scratch/: both JSON outputs byte-identical to the
+committed results. No decision rule changed. Transfer instruments `scripts/transfer.py`, `scripts/run_transfer.sh`
+drafted 09:02-09:02 NZDT (T0-T2 and T-oracle as registered), committed before first execution.

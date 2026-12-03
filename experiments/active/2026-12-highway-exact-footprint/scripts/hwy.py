@@ -104,13 +104,18 @@ def method_b(rule, D, plan):
     if not plan["closes"] or v == (0, 0):
         return dict(ok_colour=False, ok_position=False, reason="plan does not close with non-zero drift")
     th = _thresholds(plan)
-    nz = [z for z, c in D.items() if c]
+    # Index non-zero cells by the line invariant v_y*x - v_x*y (constant along every ray q + k v); a speed-up only:
+    # the candidate cells for phase i are exactly those with the same invariant as q_i.
+    by_line = {}
+    for z, c in D.items():
+        if c:
+            by_line.setdefault(v[1] * z[0] - v[0] * z[1], []).append(z)
     evals = 0
     first_c = first_p = None
     for i, ri in enumerate(plan["r"]):
         qi = (a[0] + ri[0], a[1] + ri[1])
         hits = []
-        for z in nz:
+        for z in by_line.get(v[1] * qi[0] - v[0] * qi[1], []):
             k = solve_k((z[0] - qi[0], z[1] - qi[1]), v)
             if k is not None and k >= 0:
                 hits.append(k)
