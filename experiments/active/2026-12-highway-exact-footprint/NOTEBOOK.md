@@ -45,3 +45,18 @@ First launch of run_anchor.sh (20:00:12 UTC) stopped before anchor.py executed: 
 PEP 723 script without a script lockfile (results/anchor.log of that attempt is overwritten by the next run; nothing was
 computed). Launcher changed to the repo convention `uv run --frozen python` and the empty PEP 723 header removed
 (stdlib only). No check, threshold or selection rule changed.
+
+### 2026-12-04 09:00 (+1300) · 2c8fb8b · observation
+`run_anchor.sh` at 2c8fb8b (start 2026-12-03T20:00:28Z, exit 0, <1 s): **anchor pass**. Ke witness.json sha256 matches and
+equals the embedded targets. A1: Python ant and reference::Ant traces identical for 182 updates; pose (5,-1) E; 36 black
+cells equal phi(Ke's set) as full sets; min prefix x = 0. A2: word from 182 = Ke's word = blank-board word from 9977;
+drift (2,-2), phase x in [4,9]; reference::Ant follows the plan for 20 periods. A3: initial board exactly 4 cells. A4: the
+archived decider (sha256 c3fd0769...) refuses K=0 (t=182) at clause (b), cell (6,-8) (W = x 4..9, y -9..-1), accepts
+K=1,2,3,5,10,30,100; oracle True everywhere; t* = 286 (K=1). A5: Method B accepts at 182 (colour and position), 170
+breakpoint evaluations (equal to Ke's 170), required-black set = phi(Ke K_182), 13 cells, subset of the board, consistent.
+Results: results/anchor.json, results/anchor.log.
+
+### 2026-12-04 09:00 (+1300) · 2c8fb8b · interpretation
+Calibration only. The K=0 refusal is the old checker's conservatism on the launch board (a wake cell inside W fails the
+period-shift clause), while the exact test certifies 182 directly, as Ke's Lemma 5 does; this is not a registered control
+and is not counted as the C3 gain. The 170 match suggests my breakpoint set coincides with Ke's (both deduplicate per phase).

@@ -1,0 +1,254 @@
+{
+ "rule": "RL",
+ "convention": "phi(x,y)=(x,-y); headings N,E,S,W=0..3 in both frames",
+ "ke_witness": {
+  "sha256": "440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556",
+  "sha_ok": true,
+  "embedded_equal": true
+ },
+ "A3_initial": {
+  "cells": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -3
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    2,
+    -2
+   ]
+  ],
+  "count": 4,
+  "ok": true,
+  "field182_compared_as_full_set": true
+ },
+ "A1_launch": {
+  "traces_equal": true,
+  "pose182": [
+   5,
+   -1,
+   1
+  ],
+  "pose_ok": true,
+  "black182": 36,
+  "field_equal_full_set": true,
+  "min_prefix_x": 0,
+  "rust_initial": "initial nonzero 4 hash 721f163e98625049",
+  "ok": true
+ },
+ "A2_tail": {
+  "word": "LRLLRRRRLLRLLRRRRLLRRRRLLRLRRRRLRLLLLRRRRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRLLR",
+  "word_equals_ke": true,
+  "closes": true,
+  "drift": [
+   2,
+   -2
+  ],
+  "drift_ok": true,
+  "phase_x": [
+   4,
+   9
+  ],
+  "phase_x_ok": true,
+  "blank_word_equals": true,
+  "replay_20_periods_first_mismatch": null,
+  "ok": true
+ },
+ "A4_decider": {
+  "decide_sha256": "c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7",
+  "rows": [
+   {
+    "K": 0,
+    "t": 182,
+    "ok": false,
+    "clause": "b",
+    "detail": "cell (6, -8): after 1 vs shifted 0",
+    "W": [
+     4,
+     9,
+     -9,
+     -1
+    ],
+    "oracle": true
+   },
+   {
+    "K": 1,
+    "t": 286,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     6,
+     11,
+     -11,
+     -3
+    ],
+    "oracle": true
+   },
+   {
+    "K": 2,
+    "t": 390,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     8,
+     13,
+     -13,
+     -5
+    ],
+    "oracle": true
+   },
+   {
+    "K": 3,
+    "t": 494,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     10,
+     15,
+     -15,
+     -7
+    ],
+    "oracle": true
+   },
+   {
+    "K": 5,
+    "t": 702,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     14,
+     19,
+     -19,
+     -11
+    ],
+    "oracle": true
+   },
+   {
+    "K": 10,
+    "t": 1222,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     24,
+     29,
+     -29,
+     -21
+    ],
+    "oracle": true
+   },
+   {
+    "K": 30,
+    "t": 3302,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     64,
+     69,
+     -69,
+     -61
+    ],
+    "oracle": true
+   },
+   {
+    "K": 100,
+    "t": 10582,
+    "ok": true,
+    "clause": "",
+    "detail": "",
+    "W": [
+     204,
+     209,
+     -209,
+     -201
+    ],
+    "oracle": true
+   }
+  ],
+  "t_star": 286,
+  "K_star": 1,
+  "oracle_all": true,
+  "ok": true
+ },
+ "A5_exact182": {
+  "ok_colour": true,
+  "ok_position": true,
+  "first_colour": null,
+  "evals": 170,
+  "ke_evals": 170,
+  "evals_equal": true,
+  "required": [
+   [
+    4,
+    -4
+   ],
+   [
+    4,
+    -3
+   ],
+   [
+    5,
+    -7
+   ],
+   [
+    5,
+    -6
+   ],
+   [
+    5,
+    -5
+   ],
+   [
+    5,
+    -1
+   ],
+   [
+    6,
+    -6
+   ],
+   [
+    6,
+    -3
+   ],
+   [
+    6,
+    -2
+   ],
+   [
+    6,
+    -1
+   ],
+   [
+    7,
+    -5
+   ],
+   [
+    7,
+    -4
+   ],
+   [
+    7,
+    -1
+   ]
+  ],
+  "required_count": 13,
+  "required_equals_ke_K182": true,
+  "required_subset_of_board": true,
+  "consistent": true,
+  "finite": true,
+  "ok": true
+ },
+ "anchor_pass": true
+}
