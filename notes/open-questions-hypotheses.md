@@ -578,6 +578,8 @@ Registered at `086c1ac`; results at `3040a0b`. Six core-class rules, 8 seeds per
   minority turn. New question, not registered: test that sign rule per rule, fixed from the table, on rules outside cohort B.
   Since the fresh-run law is the same in both arms, rule-level lags of either sign mean the bound is not the whole story.
 
+- Q42 held-out update (2026-11-13; experiments/active/2026-11-leak-minority-turn/; registration `fc60f7b`): gates passed; 81 of 110 drawn rules were scoreable. **P1–P3 failed** under their frozen rules: Spearman −0.114 (95% [−0.329, +0.108]), sign agreement 29/62, and RRRR 4/6 (RLLL 8/9 alone does not pass the joint test). The proposed minority-turn association did not replicate; the analysis does not exclude a negative association or other predictors. The rule-level spread persisted; a post hoc split-half check conditioned on shared endpoints gives r = 0.937–0.959. See `NR-20261113-leak-handedness-composition-sign`.
+
 ## Added 2026-10-27: excursion-duration collapse (stage 1) — P-C in PR #18
 
 Stage-1 experiment `experiments/active/2026-10-boundary-excursion-durations/` (registration commit `9bfa496`)
