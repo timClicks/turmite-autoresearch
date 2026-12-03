@@ -12,8 +12,7 @@ Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11
 [27 November](summary-2026-11-27.md). These are dated snapshots.
 
 - **Review queue:** #37 and #38 are on main. [#39](https://github.com/timClicks/turmite-autoresearch/pull/39) records the held-out failure of the minority-turn predictor, with its pruning scope and seed reliability checked. Q33 is still
-  unrun: #33 and #41 are on the proposal branch, and #31 still has design
-  items 3 and 6 open.
+  unrun: [#31](https://github.com/timClicks/turmite-autoresearch/pull/31) is a proposal and short-run Python diagnostic toolkit, not a production instrument. P3 discrimination and the depth D metric still need design choices; no G0, pilot or confirmation is authorized by landing the proposal.
 - **Excursion pilot (previous phase), run 2026-11-25 and archived in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5 registered (`78f7f9e`) and ran
   the excluded ant pilot under Score_tw + β. It is **uninformative** under the frozen statement: 1 AREA-FILLING (RLLRL), 3 UNREAD,
   because the n_eff and depth-bin filters bind on 3 of 4 rules. P0c failed as registered; A1 overrode the stop rule after a smoke-board error and before pilot data. The excluded-pilot gate did not pass; no confirmation was run and reserve rules and seeds are untouched.
