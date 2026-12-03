@@ -1,0 +1,39 @@
+# Reproduce the board-size note
+
+[Read the working draft](paper.md). This note uses existing results only. It does not depend on the cube-root manuscript, its build system, or its figures.
+
+## Independent small check
+
+```sh
+node research-outputs/working-papers/board-size-highways/verify-filler.mjs
+```
+
+This stdlib-only replay checks the exact exit step and visited bounding box at widths 1,024, 2,048 and 4,096. It shares no implementation with the Rust simulator and does not call or validate its periodic-tail detector. Expected exit steps: 4,145,548; 16,678,284; 66,909,580.
+
+## Compare with the original detector
+
+Use an isolated checkout at evidence revision `77575064faeeeee589db5daf20b17273212a7704`. From that checkout’s root, build the pinned release binary and run one rule at three widths.
+
+```sh
+cargo build --release --locked --bin sweep_lean
+bin="${CARGO_TARGET_DIR:-target}/release/sweep_lean"
+for width in 1024 2048 4096; do
+  printf '%s\n' RLRRRRL |
+    TURMITE_GRID=dense RAYON_NUM_THREADS=1 "$bin" - - 100000000 "$width"
+done
+```
+
+Compare `period,dx,dy,onset` and the footprint with the `RLRRRRL` rows in [the committed 1024](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/board_1024.csv), [2048](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/board_2048.csv) and [4096](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/board_4096.csv) CSVs. This small check is capped at 100 million steps per board; all three recorded exits are before that cap. Deterministic blank starts, no seeds.
+
+## Recount from the archived files without simulating
+
+```sh
+uv run --frozen experiments/archive/2026-10-late-highway-board-check/scripts/classify.py
+```
+
+The expected split is **54 candidates: 25 fillers, 1 ray, 28 matched**, across the two survivor-census cohorts. This regenerates the classification ledger from the archived census and recheck CSVs. The script treats two separately confirmed rules and the truncated ray as named cases; it does not infer their status from the rerun files. See [the experiment record](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/README.md), the [two larger-board control rows](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/control_65536.csv), and the [smaller-board ray row](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/rlllrlrrr_32768.csv) for those decisions.
+
+## Before submitting
+
+- Reproduce the small fixture from a clean checkout and record the revision, toolchain, command and observed rows; have a second reader check the labels against the traces and receipts.
+- Check the closest literature on finite-grid detection before making any priority or novelty claim. Add an author-reviewed account of agent-assisted code, analysis and drafting. Do not report a human replay until it has happened.
