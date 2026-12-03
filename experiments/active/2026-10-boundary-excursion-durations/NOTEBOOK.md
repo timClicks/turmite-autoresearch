@@ -521,3 +521,6 @@ can drift with window length (n_eff, edge censoring), so a possible Rev6 test is
 Matching correction line appended under open question item (e). R23: `count_r20_windows.py` header now `requires-python = ">=3.12"`; its output is byte-identical before and after (`cmp` of stdout). The other
 `scripts/*.py` keep ">=3.11" because their sha256 are pinned in `results/provenance.txt` and the run logs. Registered text, results, notebook cells untouched. Local checks: blog test_experiments and export_results --check pass;
 the rest left to CI.
+
+### 2026-12-03 UTC · 60091ce · interpretation
+R24 clarifies the window boundary of the archived Rev5 post hoc diagnostic. Completed durations are assigned in full to the completion window, not clipped to it; interior steps / window width is actual in-window off-boundary occupancy. The public descriptions now distinguish them. No data, scripts, registered readings, or experiment status changed. No simulation or confirmation run.
