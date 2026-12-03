@@ -1,6 +1,6 @@
 # Active work and open items
 
-Living index, last updated 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+Living index, last updated 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
 `ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The sequence below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
@@ -8,27 +8,23 @@ done or dropped; record the outcome in the experiment's NOTEBOOK and the relevan
 
 ## Current focus
 
-Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md).
-These are dated snapshots. Phase priorities below are unchanged.
+Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md),
+[27 November](summary-2026-11-27.md). These are dated snapshots.
 
 - **Review queue:** #37 and #38 are on main. #39 remains open for review of the
   scope of its pruning predicate and the reliability analysis. Q33 is still
   unrun: #33 and #41 are on the proposal branch, and #31 still has design
   items 3 and 6 open.
-- **Excursion pilot (Priority 1), done 2026-11-25, PR #42 (awaiting review):** Rev5 registered (`78f7f9e`) and ran
+- **Excursion pilot (Priority 1), run 2026-11-25 and archived in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5 registered (`78f7f9e`) and ran
   the excluded ant pilot under Score_tw + β. It is **uninformative** under the frozen statement: 1 AREA-FILLING (RLLRL), 3 UNREAD,
-  because the n_eff and depth-bin filters bind on 3 of 4 rules. P0c needed amendment A1 (smoke board), made before any pilot data. No confirmation has run.
+  because the n_eff and depth-bin filters bind on 3 of 4 rules. P0c failed as registered; A1 overrode the stop rule after a smoke-board error and before pilot data. The excluded-pilot gate did not pass; no confirmation was run and reserve rules and seeds are untouched.
   Review fixes applied 2026-11-26 (post hoc walker control, instrument `--check` escape fix, notebook, wording corrected: the "giant excursions / empty mid-depths" story is not ant-specific, IDLA shows it too).
-  Second-round fixes 2026-11-27 (post hoc `idlar` control: IDLA's upturn and deep population were restart artefacts; no restart-free walker shows the ants' weak deep upturn;
-  longest τ / window separates ants from every walker, n_eff less cleanly). Open: a per-seed/bootstrap check of the upturn on existing data, and whether n_eff or longest τ / window
-  should be registered next (your call with the next revision).
-  **Next (only noted, not registered; awaiting your decision):** options are a heavy-tailed (possibly bimodal) synthetic gate with an n_eff-vs-window-length check, or the reviewer's alternative of a
-  variance-robust statistic (median-of-windows collapse without an n_eff floor) gated on a planted heavy-tailed law. No Rev6 has been started.
+  The post hoc diagnostics are descriptive only; completion-based duration ratios are not window occupancy. See the experiment README for the remaining questions and archived checks. No Rev6 has been registered.
 - **Process fix (new registrations):** distinguish drafting, commit and first
   execution times. For example, say “drafted before, committed after; not run
   on data before registration” when that is what happened. Record
   `sha256sum "$0"` and `git status --porcelain` (including untracked files
-  under the experiment folder) in `provenance.txt`.
+  under the experiment folder) in `provenance.txt`. Have check scripts record UTC start time, `git rev-parse HEAD`, and exit status in committed logs; write the session-start entry before the first command.
 
 ## Pointer (2026-10-29; Rev5 added 2026-11-25): excursion-duration collapse stage 1 + Revisions 1–5
 `experiments/active/2026-10-boundary-excursion-durations/` (stage-1 registration `9bfa496`; Revision 1 registration `9c2aeea`; Revision 2 registration `900f25f`; Revision 3 registration `3d87d8b`, instrument `a8a93b1`; Revision 4 registration `e066256`; Revision 5 (excluded ant pilot) registration `78f7f9e`, each before its measurement).
