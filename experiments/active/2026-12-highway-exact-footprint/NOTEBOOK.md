@@ -113,3 +113,9 @@ the reading "turn-neutral debris" is post hoc and covers this one board only.
 ### 2026-12-04 09:04 (+1300) · 3fef639 · decision
 Stop here as registered (anchor, controls, one archival case). No census-wide run, no second archival case. README
 results, pass/fail table and next questions written; no pruning signature (failed prediction, not a disproved mechanism).
+
+### 2026-12-04 09:06 (+1300) · e13d555 · decision
+Write-up: notebook.ipynb built by `scripts/build_notebook.py` and executed from a clean kernel (reads committed results only);
+guide row in blog/experiment-guides.tsv; atlas: filed under persistent-structures (evidence, turn, open question;
+reviewed 2026-12-04; `atlas.py --check` and `test_atlas.py` pass); homepage note under "What we're testing next"; one
+pointer paragraph in notes/ACTIVE.md and a dated outcome section appended to the priority note. No blog post this session.

@@ -104,3 +104,13 @@ Review and preserve the existing record independently of this change. No
 confirmation runs, reserved starts, new Q33 measurements, or revived excursions
 are authorised here. Keep the previous boundary-access programme as the
 fallback queue, with its original registrations, exclusions and gates intact.
+
+## Outcome of the first chunk (appended 2026-12-04 NZDT)
+
+Registered and run in [`experiments/active/2026-12-highway-exact-footprint/`](../experiments/active/2026-12-highway-exact-footprint/README.md)
+(registration `55f37e5`, PR #46). Steps 1-3 passed as registered: the port is reproduced (including Ke's 13-cell required
+set and 170 breakpoint evaluations), the old checker first certifies it at update 286, and the in-strip, off-footprint edit
+(C3) is refused by the strip checker and certified by the exact test. Step 4: the K = 3 prediction (blocking cell off the
+footprint) failed. The cell is read on a fresh ray whose six debris reads are turn-neutral, so the position-only test
+certifies the motion from K = 3 while the colour-exact test against the K = 100 word does not. Stopped there; the census
+is untouched.

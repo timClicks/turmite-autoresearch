@@ -170,7 +170,7 @@ a blocker.
 
 (None yet.)
 
-## Commands and results (appended 2026-12-04 from 09:05 NZDT; the registration above is not edited)
+## Commands and results (appended 2026-12-04 about 09:03 NZDT; the registration above is not edited)
 
 **Timeline.** Registration `55f37e5` committed 08:57:27 NZDT and pushed alone (CI runs on that push: Simulator checks
 47190723314, Rust correctness 47190723326, Small reproducibility checks 47190723378, CUDA compilation 47190723592, Portable
