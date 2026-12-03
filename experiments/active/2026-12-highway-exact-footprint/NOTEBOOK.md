@@ -64,3 +64,13 @@ and is not counted as the C3 gain. The 170 match suggests my breakpoint set coin
 ### 2026-12-04 09:01 (+1300) · f0c8830 · intent
 Controls instruments drafted 09:01-09:01 NZDT after the anchor passed: `scripts/controls.py` (C0-C3 exactly as the
 registered table; t* = 286 read from committed anchor.json) and `scripts/run_controls.sh`. Committed before first execution.
+
+### 2026-12-04 09:01 (+1300) · 856e62b · observation
+`run_controls.sh` at 856e62b (start 2026-12-03T20:01:26Z, exit 0): **controls pass as registered**. t* = 286, pose (7,-3) E,
+W = x 6..11, y -11..-3; C0 certified by the decider and Method B. C0: all accept. C1 flip (-93,97): decider accept, A/B
+accept, 30-period replays identical. C2 flip (107,-103) = a+50v: decider refuses (d); A and B both give the first
+differing read at offset 5128 = epoch 49, phase 32 (the plan visits the cell at (49,32),(49,36),(49,40),(50,0),(50,20));
+reference::Ant replays identical for the 10-period horizon and first differ at exactly update 5128 (read colour 0 vs 1).
+C3: 4 candidates in W+20v off the footprint with C0 = 0; frozen choice (46,-51); decider refuses (d, "strip cell
+(46, -51) = 1"); A and B accept; replays identical for 30 periods. Improvement over the rectangle-strip checker shown
+(C3). Transfer case unlocked under the registered stop rule. Budget used so far: about 7 min wall, seconds of compute.

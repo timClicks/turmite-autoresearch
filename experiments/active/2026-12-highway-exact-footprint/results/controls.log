@@ -1,0 +1,10 @@
+start_utc 2026-12-03T20:01:26Z
+head 856e62be78e3c05fc0ff9357f97a8f94e5a0975f
+build_exit 0
+C0 ok=True edit=None decider=True  A=True B=True witness=None oracle_first_diff=None
+C1 ok=True edit=[-93, 97] decider=True  A=True B=True witness=None oracle_first_diff=None
+C2 ok=True edit=[107, -103] decider=False d A=False B=False witness=(5128, 49, 32, (107, -103)) oracle_first_diff=(5128, [107, -103, 3, 0], [107, -103, 3, 1])
+C3 ok=True edit=[46, -51] decider=False d A=True B=True witness=None oracle_first_diff=None
+controls_pass True improvement_shown_C3 True
+exit_status 0
+end_utc 2026-12-03T20:01:26Z
