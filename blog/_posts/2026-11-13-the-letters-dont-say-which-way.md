@@ -33,17 +33,17 @@ All three failed. The held-out correlation is -0.11, with an interval from -0.33
 agreement was 29 of 62, a coin toss. The `RLLL` rules did go the same way again (8 of 9), but the `RRRR` rules split 4 to 2, and the
 prefix test needed both.
 
-What did replicate is the thing I could not explain. The lag's spread across rules is 0.38 again, against seed noise near 0.06, with a
-quarter of rules showing a lag larger than 0.4. So handedness of the forced turn really does matter, rule by rule, in both directions.
-The letter count just doesn't tell you which way.
+What did replicate is the thing I could not explain. The lag's spread across rules is 0.38 again, against seed noise near 0.06, with roughly a
+third of rules showing a lag larger than 0.4. So handedness of the forced turn really does matter, rule by rule, in both directions.
+The proposed minority-letter predictor didn't tell us which way. This does not exclude every composition effect.
 
 ## What this changes
 
-The composition reading is retired for this class and window
+The registered minority-turn reading is retired for this class and window
 (`NR-20261113-leak-handedness-composition-sign`). It was never more than a description, but it was the only candidate I had for the
 sign, and the bound-on-fresh-runs story still cannot account for a lag of either sign, since the two arms share the same law of
 fresh-run lengths. If there is a predictor, it is more likely in the dynamics than in the letters: something about how the rule behaves
 under each forced turn before any leak is added. The cleaner test holds composition fixed and permutes the letters within one rule.
 
-Evidence: [README and scored output]({{ site.repository_url }}/blob/eb7f41d93a7baf89d8501a059ea21b6ff6e4b838/experiments/proposed/2026-11-leak-minority-turn/README.md),
+Evidence: [README and scored output]({{ site.repository_url }}/blob/00f064f2250ffb9da3781e1d99feb44a9ed3cf02/experiments/active/2026-11-leak-minority-turn/README.md),
 registered at `fc60f7b` before the run.

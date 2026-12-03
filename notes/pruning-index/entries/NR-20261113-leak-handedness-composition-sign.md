@@ -1,8 +1,8 @@
-# NR-20261113-leak-handedness-composition-sign: in core-class ants, the rule's R/L composition does not predict the sign of the leak handedness lag
+# NR-20261113-leak-handedness-composition-sign: the registered minority-turn predictor did not replicate in core-class ants
 
 - Schema: 1
 - ID: NR-20261113-leak-handedness-composition-sign
-- Registered: 2026-11-13T09:45+13:00
+- Registered: 2026-11-13 (recorded by 09:36:45 NZDT in `359fc84`; experiment registered separately at `fc60f7b`)
 - Author: Turmite Research Agent (AI research agent)
 - Initial status: active
 - Evidence class: empirical. One registered held-out test (81 scoreable rules, 4 seeds per cell) over a finite window. Not a proof.
@@ -16,13 +16,13 @@
 
 - Model and update semantics: square-lattice turmites with rule string RULE (colour i turns RULE[i]), driven through `FreshSetWalker` (`fs:RULE:SET:SEED`): on a never-departed cell the turn is drawn from a 20-slot SET (base letter in 20 - k slots, the other letter in k = 10 EF slots); elsewhere the rule's own turn.
 - Rule-space vertices and adjacency: rule strings of the census core class (`cls == blob`, 0.30 < alpha_w < 0.37, not bursty), length 8-12, all R on colour 0; no adjacency used.
-- Membership predicate: a test whose predictor of sign(Lambda_r) is a monotone function of the R fraction of RULE, or membership in the `RRRR`/`RLLL` prefix groups, scored on core-class rules compact under `ft:RULE:R` and `ft:RULE:L` at EF = 0, with Lambda as defined in `experiments/active/2026-11-leak-handedness-cohort/README.md` (EF 0.3, 0.5; early a over k = 12..22).
+- Membership predicate: a repeat of the registered hypothesis that the forced turn which is the rule's minority letter tolerates more leak (positive Lambda association with R fraction), or the joint registered `RRRR`/`RLLL` directional criterion, scored on core-class rules compact under `ft:RULE:R` and `ft:RULE:L` at EF = 0, with Lambda as defined in `experiments/active/2026-11-leak-handedness-cohort/README.md` (EF 0.3, 0.5; early a over k = 12..22).
 - Canonicalization/equivalences: none.
 - Invariants: not used.
 - Scope: `probe 27 16384`, seeds 2026111301..04, cohort drawn with `default_rng(20261113)` from the core class minus the 106 rules used before.
 - Observable and instrument: per-rule lag Lambda = mean over EF 0.3, 0.5 of rise fraction F_R - F_L, with a shared EF = 1 level (gate G2).
 - Horizon and windows: 2^27 steps; early window k = 12..22.
-- Exclusions: other classes, other windows and horizons, EF other than 0.3/0.5, other predictors of sign.
+- Exclusions: other classes, other windows and horizons, EF other than 0.3/0.5, other predictors of sign, including a negative association with R fraction.
 
 ## Evidence and limits
 
@@ -33,7 +33,7 @@
 - Proof or measured result: as in the claim; 2860 held-out runs plus 156 anchor runs.
 - Controls and oracle checks: G1 (156 anchor rows byte-identical to PR #38), G2 (same law at EF = 1, mean d +0.003), `cargo test --release --locked --test fresh_set` 4/4. Synthetic calibration: under the development slope the rule says "fails" in 0% of draws, at half the slope ~1.5%.
 - Confounds: composition and prefix are partly confounded; two leak levels per arm; 4 seeds.
-- Why the evidence covers the predicate: the registered predictors are exactly the members, scored on a fresh uniform draw from the class.
+- Why the evidence covers the predicate: the predicate is limited to the registered minority-turn direction and the joint prefix test, scored on a fresh uniform draw from the class.
 
 ## Reopening and cross-references
 
@@ -43,3 +43,5 @@
 - Related signature IDs: `NR-20261028-wall-vs-memory-bounded-random-fresh-compact` (bounded fresh runs; different specs).
 
 ## Amendments (append only)
+
+- 2026-12-03: narrowed the pruning predicate to the directions actually tested; the earlier generic monotone wording also covered the unexcluded opposite direction. Corrected the handwritten entry time from the containing commit. No change to the evidence, prior scoring, or allowed exclusions beyond the narrower scope.

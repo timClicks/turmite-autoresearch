@@ -570,19 +570,15 @@ Registered at `086c1ac`; results at `3040a0b`. Six core-class rules, 8 seeds per
 - Q42 update (2026-11-12, `experiments/active/2026-11-leak-handedness-cohort/`, registered at `19e4aa0` before running): arm R vs arm L
   leak on 77 Stage 3b rules compact under both forced turns, both arms through `fs:` (EF 0.1, 0.3, 0.5, 1; 4 seeds). Gates pass
   (Stage 3b rows byte-identical; same law at EF = 1). **P1 unresolved**: median lag Lambda +0.023, 95% [-0.158, +0.186]. The interval
-  is wide because the per-rule lag has sd 0.38 against ~0.05 seed noise: the base turn's handedness changes leak tolerance strongly,
+  is wide because the per-rule lag has sd 0.38 against ~0.07 seed noise (split-half, PR #38 review): the base turn's handedness changes leak tolerance strongly,
   with a rule-dependent sign that cancels in the median (the registered calibration assumed one shared lag). **P2 failed**: at EF 0.1
   only 3 of 9 forced-L escaping rules collapse to porous (9/36 runs; needed >= 50%), all-or-nothing by rule; 0/308 for the compact
   cohort. Post hoc only: Lambda tracks composition (Spearman +0.40 with the R fraction; all 7 `RRRR...` rules tolerate leak better
   under base L, 12/14 `RLLL...` rules under base R), i.e. the forced fresh turn may tolerate leak better when it is the rule's
   minority turn. New question, not registered: test that sign rule per rule, fixed from the table, on rules outside cohort B.
   Since the fresh-run law is the same in both arms, rule-level lags of either sign mean the bound is not the whole story.
-- Q42 update (2026-11-13, `experiments/active/2026-11-leak-minority-turn/`, registered at `fc60f7b` before running): the
-  composition reading tested on 81 new core-class rules (held-out draw, same instrument; gates pass). **P1 failed**: Spearman(Lambda,
-  R fraction) -0.11, 95% [-0.33, +0.11] (development +0.40). **P2 failed** (sign agreement 29/62), **P3 failed** (`RRRR` 4/6; `RLLL`
-  8/9). Dead end `NR-20261113-leak-handedness-composition-sign`. Post hoc: the per-rule spread replicates (sd 0.38, seed noise ~0.06),
-  so the handedness effect is real and rule-specific but its sign is not set by composition. Open: a dynamics-based sign predictor, or
-  a letter-permutation test at fixed composition.
+
+- Q42 held-out update (2026-11-13; experiments/active/2026-11-leak-minority-turn/; registration `fc60f7b`): gates passed; 81 of 110 drawn rules were scoreable. **P1–P3 failed** under their frozen rules: Spearman −0.114 (95% [−0.329, +0.108]), sign agreement 29/62, and RRRR 4/6 (RLLL 8/9 alone does not pass the joint test). The proposed minority-turn association did not replicate; the analysis does not exclude a negative association or other predictors. The rule-level spread persisted; a post hoc split-half check conditioned on shared endpoints gives r = 0.937–0.959. See `NR-20261113-leak-handedness-composition-sign`.
 
 ## Added 2026-10-27: excursion-duration collapse (stage 1) — P-C in PR #18
 
@@ -619,3 +615,37 @@ concern the instrument for Q36.
   The statistic should also pass a synthetic-mixture gate (mostly short returns plus a tail) before any ant data. The square-ring fillers are
   expected to be a no-deep-excursion control rather than a slope-1 control (unchecked). Proposals are in the experiment README's
   "Next steps proposal".
+- **Added 2026-10-29 (Revisions 3–4, calibration only, no ant data):** the time-weighted Score_tw (Rev3) and the
+  depth–duration exponent β (Rev4, registration `e066256`) both pass their walker gates. β reads Eden 1.99, IDLA 2.00,
+  rotor 1.90 (area) and the straight-line `bal` walker 0.41 (line). Depth separates area-filling from line-like excursions,
+  **not** diffusion from systematic sweeps (corrected before data). Two observations change the "≈1 sweep" wording above:
+  teleporting mean-field also reads line (β 0.49), so line means line-like only for spatially continuous movers; and the
+  rotor has the highest revisit slope (γ 0.185 vs Eden 0.133), so few revisits do not mark sweeps.
+  **Open (unnumbered):** what readout separates diffusion from area-filling sweeps and fails the rotor differently from
+  Eden? Candidates: a per-window τ/A collapse, or the spread of τ at fixed d. Each needs a synthetic gate (SA vs SD)
+  before any ant data.
+- **Added 2026-11-25 (Revision 5, excluded ant pilot; registration `78f7f9e`, results `2a5966a`):** Score_tw + β on RLLR, RLLRL,
+  RLLLRR and RLLLLRLL (new seeds @2026112501..04) give 1 AREA-FILLING (RLLRL: D, β 1.93) and 3 UNREAD. By the frozen statement,
+  the pilot is **uninformative for ants at this horizon**. No confirmation was run. What binds (post hoc, `results/rev5_diag.txt`; corrected 2026-11-26 after
+  a control on the Rev4 walker calibrators, `results/rev5_diag_calibrators.txt`): in the three unread rules the per-window n_eff is ≈ 10–35 against a floor of 30,
+  and the longest excursion is 7–17% of the whole window (rotor 3%, Eden 1.2%, IDLA 0.6%). A few sojourns hold a large share of elapsed time. Excursions of order A and nearly empty
+  mid-depth bins are **not** ant-specific: IDLA shows them too (longest τ ≈ 1.3 A, 2.5 populated bins), though IDLA's n_eff is high (545). The earlier "bimodal" wording is not supported:
+  "heavy-tailed, possibly bimodal" is as far as the data go (the per-log-band density shows at most a weak upturn at d ≥ L in the ants and a much stronger one in IDLA).
+  **Corrected 2026-11-27 (second review round, post hoc; experiment README R10, `results/rev5_diag_calibrators_idlar.txt`):** IDLA's deep population, 97% τ > L² time share and strong
+  upturn at d ≥ L are artefacts of its restarts from the origin. With restart-launched excursions dropped (`idlar`) the d/L count share falls monotonically, the τ > L² share is 0.70,
+  the longest τ ≈ 0.80 A and n_eff is 50 (4/36 windows below 30). So the ants' weak upturn is matched by no restart-free walker (open in both directions); "τ ~ A" is still not
+  ant-specific (Eden 1.02 A); idlar still has 2.5 populated mid-depth bins; n_eff separates less cleanly (walkers 50–7750); longest τ / window is the clean separator (ants 7–17%, walkers ≤ 3%).
+  The n_eff ≥ 30 floor also keeps only the windows *without* the largest sojourns, so the retained RLLR (23/36) and RLLRL readings are selected toward calibrator-like windows.
+  **Open (unnumbered):** (a) Is the ant's excursion population heavy-tailed with a separate deep mode (possibly bimodal), and does the sojourn time scale with A, with L², or with elapsed time?
+  A τ/A or τ/t collapse would need a synthetic gate with a planted law of that shape. A reviewer's alternative: a variance-robust statistic (e.g. a median-of-windows collapse
+  without an n_eff floor), gated on a planted heavy-tailed law. Neither is registered. (b) Does per-window n_eff grow with window length, so that a longer horizon could make Score_tw
+  readable, or does it stay O(10)? **Registrable prediction (not registered):** if τ has a truncated power-law tail P(τ > x) ~ x^(−1/2) cut off at ≈ A ∝ L², n_eff grows roughly like L (about t^(1/3));
+  the alternative is n_eff staying O(10). (c) Speculation: if the number-weighted mean (≈ L, Kac/kappa) and the time-weighted law (≈ A) are carried
+  by different populations, does the cube-root mechanism live in the rare sojourns rather than in the typical return? (d) Are the longest excursions interior sojourns, highway transients or trapped
+  loops? (Needs a new instrument mode that records where and when the longest excursion occurs; not checked.)
+  (e) **Added 2026-11-30 (post hoc, from the fourth review of PR #42; not registered, not run; experiment README R21):** is longest τ / window cut-dominated or scale-free? For an untruncated
+  P(τ > x) ~ x^(−1/2) (infinite mean), max / sum tends to a non-degenerate limit (Darling 1952), so longest τ / window should be flat across windows. If the tail is cut near A ~ t^(2/3), longest τ / window ≲ A / window
+  ~ window^(−1/3) (≈ 0.79 per doubling). A possible Rev6 could set the two against each other with a frozen slope of ln(longest τ / window) on ln(window) (−1/3 against 0), gated on planted truncated and untruncated laws.
+  **Correction 2026-12-02 (post hoc, from the fifth review of PR #42; not registered, not run; experiment README R22):** Darling's limit is for longest τ / Σ τ (completed off-boundary time), not longest τ / window;
+  the two differ by Σ τ / window, which can drift with window length (n_eff, edge censoring). A Rev6 test should be stated on longest τ / Σ τ (flat if scale-free; ≲ A / Σ τ if cut-dominated), with Σ τ / window
+  reported as a control; the window^(−1/3) figure for longest τ / window holds only if Σ τ / window is flat.

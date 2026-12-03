@@ -41,3 +41,6 @@ real and rule-specific; only my explanation of its sign failed.
 Criterion: P1-P3 as registered at `fc60f7b`; evidence `eb7f41d`. Signature `NR-20261113-leak-handedness-composition-sign`. Limits:
 core class, k = 12..22, board 16384, 4 seeds, EF 0.3/0.5. Reopen if a scoring error is found or the test is run in another class
 or window.
+
+### 2026-12-03 UTC · 00f064f · deviation
+Corrects 2026-11-13 09:10, 09:38, 09:40 and 09:45 (+1300). The registration commit `fc60f7b` precedes the scripts commit `5ee269f`, and the recorded run began at 09:11:01 NZDT. Commit order does not establish prior script drafting time. The 09:38, 09:40 and 09:45 entry times were estimates: `359fc84` already contained them at 09:36:45 NZDT, which is an upper bound on when those entries appeared in the record. The 09:50 post front-matter time is also later than its containing commit `00f064f` (09:37:57 NZDT); it is a publication label, not a writing or execution timestamp. Historical entries, results and registration remain unchanged. A post hoc split-half check using the committed fits is recorded in the README; no simulation was rerun.
