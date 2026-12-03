@@ -1,0 +1,106 @@
+# Highway persistence after a finite launch: priority decision
+
+**2026-12-04 NZDT.** Scheduling and feasibility only. This is not a registration,
+and no experiment, contest search, or confirmation is authorised by this note.
+
+## First: a bounded follow-up to Hao Ke
+
+[Ke's v0.2.1 preprint](https://doi.org/10.5281/zenodo.23675974) proves that, with
+the classic two-colour ant facing inward at a white half-plane boundary, four
+black cells suffice to launch the period-104 highway permanently; three cannot
+keep it inside indefinitely. The four-cell minimum is specific to that launch
+problem. It neither contradicts the project's 12-cell finite-window transplant
+for a particular onset nor proves that transplant minimal. Ke also certifies
+compositions of scattering events, so a plain collision example is not itself
+an extension. His Lemmas 4 and 5 already use first differing reads and an exact
+finite breakpoint test for an infinite translated word. Reproducing that test
+on the classic port is calibration, not novelty. Ke also credits Jillhewar’s
+chronological-visit criterion, so do not claim the exact-footprint idea as new. The
+[updated artifact](https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/four_cell_port/README.md)
+also lists rectangle shielding and entrance-time results; those have their own
+pose and background assumptions and are not targets of this pilot.
+
+Our [highway preconditions study](../experiments/archive/2026-10-highway-preconditions/README.md)
+measured the nonblank cells read over a finite horizon, while the
+[translated-cycler decider](../experiments/archive/2026-10-highway-decider/README.md)
+already has a proof of persistence under a sufficient blank-rectangle-strip
+condition and an ahead-of-strip mutation control. The next question is whether
+the **exact** read footprint of a certified highway can recover cases rejected
+by that conservative strip condition. The intended extension is to the project's
+multicolour rules and archived census, not a new proof of the two-colour case.
+
+1. **Reproduce the anchor.** Pin Ke's version, map coordinates, heading and update
+   convention to this repository, and independently reproduce the four-cell
+   launch, including the first 182 updates and a period-104 reference tail.
+   Validate the full initial colouring, not just a local crop. Obtain an
+   accepted baseline persistence certificate at a documented checkpoint; use
+   a later checkpoint if the rectangle check cannot certify step 182, without
+   changing the launch-time claim.
+2. **Separate a finite match from exact persistence.** If the certified reference
+   reads offsets in sequence `r[i]` in its first period, all later read
+   positions have the form `r[i] + k*v`. Compare two finite-support boards at
+   the same ant pose and heading. Agreement of initial colours at every
+   reference read position gives identical reads and writes by induction.
+   For each changed initial cell, solve for integer `k >= 0` in both
+   coordinates rather than replaying arbitrarily many periods. A hit yields
+   the first different colour read at `k*P+i` (zero-based within the tail).
+   This is a witness against the exact reference trace for classic RL, not
+   evidence that no later highway can form. For an independent check without
+   an already-certified reference board, generalise Ke's toggle parity to
+   colour-clock arithmetic modulo the rule length: at each phase, add the
+   number of prior visits to the initial colour and compare against the
+   declared read colour. Check the finite epoch breakpoints (each prior-visit
+   threshold, initial nonzero hit and its successor), including the final
+   constant interval. A changed colour need not change the turn in rules
+   whose colours share a turn, so separate exact colour-word failure from
+   failure of a position-only claim.
+3. **Use controls with different jobs.** The unchanged baseline and an
+   off-footprint edit should retain the certificate; an on-footprint edit
+   beyond the finite replay horizon should give a specific first-hit witness
+   and fail exact persistence from the common checkpoint. To demonstrate a
+   gain over the old checker, require a separately chosen edit **inside the
+   swept rectangle but outside the exact read footprint**. The old checker
+   should refuse that board, the new check should certify it. The far-off edit
+   alone does not show that the new check is sharper.
+
+4. **One archival transfer case only.** If the controls pass, check the
+   documented `RRLLRRLLLRLR` case (P = 118), whose rectangle strip fails at
+   K = 3, 10 and 30 and passes at K = 100. Freeze K = 3 as the candidate and
+   use K = 100 as the positive comparison. The [pinned receipt](https://github.com/timClicks/turmite-autoresearch/blob/a9dfa4db41fd804621538207b652c955bd8db982/experiments/archive/2026-10-highway-decider/results/decide_all.csv)
+   records an onset at 38,953,220 updates, drift (1, -1), and the strip cell
+   (-49, -215) in the dump's y-down frame. Plan at most two snapshot checks;
+   if untracked dumps cannot be recovered or regenerated within the registered
+   budget, record that blocker. Compare the exact colour word, record the
+   first incompatible read if any, and distinguish a true obstruction
+   from an unrelated cell inside the bounding strip. Do not select a different
+   case merely to obtain a positive result.
+
+Stop after a written argument and a reproducible pass/fail table on the port,
+controls and this one archival case, or a documented blocker. Before running,
+repeat the pruning-index preflight at the chosen revision and register the
+exact cases, expected outputs, oracle comparison and compute limit. The port and deliberately planted edits are calibration cases,
+not held-out confirmation. If the controls do not establish an improvement over the existing checker, do not
+start the transfer case. No new census, scattering search, minimum claim,
+proof of entry from blank, or generality claim is in scope.
+
+## Second: Ant Escape after the contest
+
+[Ant Escape](https://infinitesearchspace.com/contests/antescape) is a different
+system: a four-colour straight/right/reverse/left rule in a finite square,
+scored by time to first exit from a chosen entry row. An infinite-plane RL
+highway certificate is not a result about this objective.
+
+Defer contest-specific design, search, solver development, scoring experiments,
+and submissions. After the advertised 31 January 2027 close, first verify
+that the organisers have released attributable grids and the rules for reuse.
+Then consider a small, reproducible comparison of published trajectories, not
+a leaderboard campaign. Freeze the scoring convention, inputs, question and
+stop condition before analysis. If data or reuse terms are unavailable, keep
+the track parked.
+
+## Existing work
+
+Review and preserve the existing record independently of this change. No
+confirmation runs, reserved starts, new Q33 measurements, or revived excursions
+are authorised here. Keep the previous boundary-access programme as the
+fallback queue, with its original registrations, exclusions and gates intact.

@@ -1,7 +1,7 @@
 # Active work and open items
 
-Living index, last updated 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
-`ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The sequence below governs new work;
+Living index, last updated 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+`ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The current phase decision below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
 `notes/open-questions-hypotheses.md`; this file only tracks what is unfinished.
@@ -15,7 +15,7 @@ Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11
   scope of its pruning predicate and the reliability analysis. Q33 is still
   unrun: #33 and #41 are on the proposal branch, and #31 still has design
   items 3 and 6 open.
-- **Excursion pilot (Priority 1), run 2026-11-25 and archived in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5 registered (`78f7f9e`) and ran
+- **Excursion pilot (previous phase), run 2026-11-25 and archived in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5 registered (`78f7f9e`) and ran
   the excluded ant pilot under Score_tw + β. It is **uninformative** under the frozen statement: 1 AREA-FILLING (RLLRL), 3 UNREAD,
   because the n_eff and depth-bin filters bind on 3 of 4 rules. P0c failed as registered; A1 overrode the stop rule after a smoke-board error and before pilot data. The excluded-pilot gate did not pass; no confirmation was run and reserve rules and seeds are untouched.
   Review fixes applied 2026-11-26 (post hoc walker control, instrument `--check` escape fix, notebook, wording corrected: the "giant excursions / empty mid-depths" story is not ant-specific, IDLA shows it too).
@@ -44,11 +44,28 @@ none registered for running; each needs its own dated registration first (questi
   per-rule sign test ("minority forced turn tolerates more leak") on new rules; window drift still needs more rules and a longer horizon.
 - Q40: Stage B fine grid only if a later result gives M >= 0.34 or a sharp reading.
 
-## Next phase: boundary access, regime validation, closure
+## Next phase: exact highway persistence
+
+**Priority decision, 2026-12-04 NZDT.** Start with [one bounded follow-up to
+Hao Ke's four-cell port](highway-persistence-priority-2026-12-04.md). First
+reproduce the classic two-colour launch and establish a certified reference
+tail. Then ask whether checking the cells the highway will actually read can
+certify an unchanged tail past an edit that the existing rectangle-strip test
+cannot certify. Record a first-hit witness for a deliberately obstructed tail.
+Stop at the reference port, controls and one archived rule; no new census or broad scattering
+search. This is planning, not registration or a new result.
+
+**Ant Escape is a separate, deferred track.** Revisit after the contest and
+public release of attributable grids. No solver, search or entry work now.
+The current PR review queue and the frozen statuses of prior studies remain
+independent of this priority change. Do not open reserved starts or run a
+confirmation to finish a review.
+
+## Fallback sequence: boundary access, regime validation, closure
 
 **Central question:** what makes boundary access settle into the scaling needed
 for cube-root growth, and when does it fail? Start with square-grid ants.
-One substantial new experiment at a time. Planning allocation: 70% boundary-access
+If this programme resumes, keep it to one substantial new experiment at a time. Prior planning allocation: 70% boundary-access
 research, 20% regime validation, 10% consolidation and bounded closure. These are
 priorities, not a preregistered protocol or new scientific results.
 
