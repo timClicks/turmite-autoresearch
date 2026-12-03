@@ -1,6 +1,6 @@
 # Reproduce the board-size note
 
-[Read the working draft](paper.md). This note uses existing results only. It does not depend on the cube-root manuscript, its build system, or its figures.
+[Read the working draft](paper.md). The census result comes from the archived audit; a small independent replay tests one labelled tail. It does not depend on the cube-root manuscript, its build system, or its figures.
 
 ## Independent small check
 
@@ -8,7 +8,7 @@
 node research-outputs/working-papers/board-size-highways/verify-filler.mjs
 ```
 
-This stdlib-only replay checks the exact exit step and visited bounding box at widths 1,024, 2,048 and 4,096. It shares no implementation with the Rust simulator and does not call or validate its periodic-tail detector. Expected exit steps: 4,145,548; 16,678,284; 66,909,580.
+This stdlib-only replay checks the exact exit step and visited bounding box at widths 1,024, 2,048 and 4,096. On the 2,048 board it also checks every period-16 displacement from step 4,141,550 through the first mismatch at step 4,145,552. The 1,024 boundary is crossed at step 4,145,548. The replay uses the archived onset, period and drift as inputs; it does not discover them or rerun the Rust detector. Expected exit steps: 4,145,548; 16,678,284; 66,909,580.
 
 ## Compare with the original detector
 
