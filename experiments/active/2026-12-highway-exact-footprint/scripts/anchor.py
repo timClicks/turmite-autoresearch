@@ -1,10 +1,6 @@
-# /// script
-# requires-python = ">=3.12"
-# dependencies = []
-# ///
 """Stage 1 (anchor): reproduce Hao Ke's four-cell port in the repository frame and certify it.
 
-usage: uv run --frozen --no-project scripts/anchor.py TRACE_BIN OUT_JSON
+usage: uv run --frozen python scripts/anchor.py TRACE_BIN OUT_JSON
 Registered checks A1-A5 in ../README.md (registration 55f37e5). Ke's data (v0.2.1 / artifact b3429c2,
 four_cell_port/evidence/witness.json) are embedded below as comparison targets only and cross-checked against the
 pinned witness.json fetched into ../scratch/.

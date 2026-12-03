@@ -18,7 +18,7 @@ BIN=$CARGO_TARGET_DIR/release/examples/highway_exact_footprint_trace
   echo "git status --porcelain (incl. untracked under $E):"
   git status --porcelain --untracked-files=all
 } >> "$E/results/provenance.txt"
-uv run --frozen --no-project "$E/scripts/anchor.py" "$BIN" "$E/results/anchor.json" >> "$LOG" 2>&1
+uv run --frozen python "$E/scripts/anchor.py" "$BIN" "$E/results/anchor.json" >> "$LOG" 2>&1
 st=$?
 echo "exit_status $st" >> "$LOG"
 echo "end_utc $(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$LOG"

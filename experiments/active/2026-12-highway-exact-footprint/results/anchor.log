@@ -1,0 +1,6 @@
+start_utc 2026-12-03T20:00:12Z
+head 1186c7c87319c5cdb7df642feb1f5e8d0eba5756
+build_exit 0
+error: Unable to find lockfile for Python script, but `--frozen` was provided. To create a lockfile, run `uv lock --script`.
+exit_status 2
+end_utc 2026-12-03T20:00:12Z

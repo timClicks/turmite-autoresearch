@@ -39,3 +39,9 @@ extraction, Methods A and B, required-initial set), `scripts/anchor.py` (A1-A5),
 HEAD, build exit, exit status; appends sha256 + git status to provenance.txt), `examples/highway_exact_footprint_trace.rs`
 (reference::Ant replay and decider-format dumps). The Rust example was compiled once (build check, no run). None of these
 has been executed on any board. Committing them before the first execution.
+
+### 2026-12-04 09:00 (+1300) · 1186c7c · deviation
+First launch of run_anchor.sh (20:00:12 UTC) stopped before anchor.py executed: `uv run --frozen --no-project` refused a
+PEP 723 script without a script lockfile (results/anchor.log of that attempt is overwritten by the next run; nothing was
+computed). Launcher changed to the repo convention `uv run --frozen python` and the empty PEP 723 header removed
+(stdlib only). No check, threshold or selection rule changed.
