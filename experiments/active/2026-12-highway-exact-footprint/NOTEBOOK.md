@@ -60,3 +60,7 @@ Results: results/anchor.json, results/anchor.log.
 Calibration only. The K=0 refusal is the old checker's conservatism on the launch board (a wake cell inside W fails the
 period-shift clause), while the exact test certifies 182 directly, as Ke's Lemma 5 does; this is not a registered control
 and is not counted as the C3 gain. The 170 match suggests my breakpoint set coincides with Ke's (both deduplicate per phase).
+
+### 2026-12-04 09:01 (+1300) · f0c8830 · intent
+Controls instruments drafted 09:01-09:01 NZDT after the anchor passed: `scripts/controls.py` (C0-C3 exactly as the
+registered table; t* = 286 read from committed anchor.json) and `scripts/run_controls.sh`. Committed before first execution.
