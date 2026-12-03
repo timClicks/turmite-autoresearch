@@ -119,3 +119,12 @@ Write-up: notebook.ipynb built by `scripts/build_notebook.py` and executed from 
 guide row in blog/experiment-guides.tsv; atlas: filed under persistent-structures (evidence, turn, open question;
 reviewed 2026-12-04; `atlas.py --check` and `test_atlas.py` pass); homepage note under "What we're testing next"; one
 pointer paragraph in notes/ACTIVE.md and a dated outcome section appended to the priority note. No blog post this session.
+
+### 2026-12-04 09:06 (+1300) · 65f81d0 · deviation
+Corrects 2026-12-04 08:57 observation (CI run list). The registration push also started "Research blog" run 47190723385
+(not yet listed when I recorded the IDs). It **failed**, as did the blog job on every push until 65f81d0: test_atlas requires
+every tracked experiment to be filed in blog/atlas.json and have a guide row, and the registration commit deliberately
+contained only the experiment folder. The other registration-push checks passed (Simulator 47190723314, Rust correctness
+47190723326, Small reproducibility 47190723378, CUDA 47190723592); Portable GPU 47190723652 was cancelled by a later push.
+Lesson for future registrations: add an `unfiled` atlas entry and a guide row marked "registered, not run" in the
+registration commit. Locally: `cargo test --release --locked` passed (52 test binaries ok, 0 failed) at e13d555's tree.
