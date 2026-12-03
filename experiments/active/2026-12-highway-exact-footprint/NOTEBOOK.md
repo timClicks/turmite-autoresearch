@@ -81,3 +81,35 @@ non-zero cells are indexed by the ray invariant v_y*x - v_x*y instead of scanned
 construction; checked by rerunning anchor.py and controls.py into scratch/: both JSON outputs byte-identical to the
 committed results. No decision rule changed. Transfer instruments `scripts/transfer.py`, `scripts/run_transfer.sh`
 drafted 09:02-09:02 NZDT (T0-T2 and T-oracle as registered), committed before first execution.
+
+### 2026-12-04 09:03 (+1300) · 3fef639 · observation
+`run_transfer.sh` at 3fef639 (start 2026-12-03T20:02:37Z, exit 0; dumper < 1 s). T0: archived rows reproduced (K=3 refused
+at (d), strip cell (-49,-215) = 1; K=100 accepted; oracle True). T1: K=100 plan closes, drift (1,-1), Method B accepts
+(322 evaluations). T2: pose at K=3 = a100 - 97v, heading 2; the K=3 board's own first period equals the K=100 plan.
+**Colour-exact Method B refuses**: first incompatible read at offset 1982 = epoch 16, phase 94, cell (-66,-198), read colour 1
+where the plan declares 0. **Position-only Method B accepts** (rule letters 0 and 1 are both R). The strip cell (-49,-215)
+**is on the footprint** (epoch 33, phase 94, the same ray). T-oracle: the Python ant from the K=3 dump for 97 periods
+reproduces the K=100 dump exactly (pose and every cell).
+
+### 2026-12-04 09:03 (+1300) · 3fef639 · surprise
+The registered prediction for T2 (accepted, strip cell off the footprint, p ~ 0.6) **failed**, and neither registered
+alternative fits: the strip cell is read by the highway, the exact colour word is broken, yet the motion is certified
+forever. This is the third case the priority note anticipated ("a changed colour need not change the turn"), which I did
+not list as an outcome in T2. The census onset is not contradicted: position-only certification from K=3 proves the same
+positional highway from t = 38,953,574.
+
+### 2026-12-04 09:04 (+1300) · 3fef639 · observation
+POST HOC `scripts/posthoc_transfer.py` (written after the T2 result; results/posthoc_transfer.txt): the K=3 board differs
+from the K=100 colour word at exactly 6 reads, all phase 94 (epochs 16, 21, 23, 24, 32, 33), each an old cell of colour 1
+read where the plan declares 0; 0 turn mismatches (letters 0 and 1 are both R). 40 initially non-zero cells lie on the
+footprint of the 140,390 non-zero cells on the board.
+
+### 2026-12-04 09:04 (+1300) · 3fef639 · interpretation
+The old checker's K=3 refusal is resolved, but not in the way I predicted: the blocking cell is read, harmlessly for the
+motion. The position-only exact test certifies the positional highway from K=3; the colour-exact test against the K=100
+word refuses. Confidence high in the facts (two exact tests plus a 97-period simulation that reproduces the K=100 dump);
+the reading "turn-neutral debris" is post hoc and covers this one board only.
+
+### 2026-12-04 09:04 (+1300) · 3fef639 · decision
+Stop here as registered (anchor, controls, one archival case). No census-wide run, no second archival case. README
+results, pass/fail table and next questions written; no pruning signature (failed prediction, not a disproved mechanism).

@@ -169,3 +169,83 @@ a blocker.
 ## Results, uncertainty and limitations
 
 (None yet.)
+
+## Commands and results (appended 2026-12-04 from 09:05 NZDT; the registration above is not edited)
+
+**Timeline.** Registration `55f37e5` committed 08:57:27 NZDT and pushed alone (CI runs on that push: Simulator checks
+47190723314, Rust correctness 47190723326, Small reproducibility checks 47190723378, CUDA compilation 47190723592, Portable
+GPU compilation 47190723652). Instruments were drafted **after** it and each committed before its first execution:
+anchor `1186c7c` (launcher fix `2c8fb8b`, first execution 20:00:28 UTC), controls `856e62b` (first execution 20:01:26 UTC),
+transfer `3fef639` (first execution 20:02:37 UTC). The post hoc listing `scripts/posthoc_transfer.py` was written after
+the transfer result. All deviations are in `NOTEBOOK.md` (a launcher fix and a speed-only index in `method_b`, checked
+byte-identical on the anchor and control outputs). Total compute: seconds.
+
+```bash
+export CARGO_TARGET_DIR=...   # any fresh build directory; the scripts check the build exit status
+E=experiments/active/2026-12-highway-exact-footprint
+sh $E/scripts/run_anchor.sh     # results/anchor.json, anchor.log
+sh $E/scripts/run_controls.sh   # results/controls.json, controls.log (reads t* from anchor.json)
+sh $E/scripts/run_transfer.sh   # results/transfer.json, transfer.log (dumps in gitignored scratch/tdumps)
+uv run --frozen python $E/scripts/posthoc_transfer.py $E/scratch/tdumps $E/results/posthoc_transfer.txt   # POST HOC
+```
+
+Each runner logs UTC start/end, `git rev-parse HEAD`, build exit and exit status, and appends script/binary sha256 and
+`git status --porcelain --untracked-files=all` to `results/provenance.txt`.
+
+### Pass/fail table
+
+| Check | Registered expectation | Outcome | Verdict |
+|---|---|---|---|
+| Ke witness | pinned sha256 | `440ef4af...` matches; embedded targets equal | pass |
+| A1 launch | traces equal, pose (5,-1) E, 36 cells as full set, x >= 0 | all as stated (Python ant = `reference::Ant` for 182 updates) | pass |
+| A2 tail | Ke word, drift (2,-2), x in [4,9], blank word at 9977 | all as stated; `reference::Ant` follows the plan 20 periods | pass |
+| A3 initial colouring | exactly 4 cells; full-set comparison | as stated | pass |
+| A4 old checker | K=0 refused (p~0.6); some K <= 10 accepted | K=0 refused at (b), cell (6,-8); K=1..100 accepted; `oracle` True; **t\* = 286** | pass |
+| A5 exact at 182 | accepted; required set = Ke's 13 cells | accepted; 13 cells = phi(K_182); **170 evaluations = Ke's 170** | pass |
+| C0 baseline | old accept, exact accept | as stated | pass |
+| C1 off-footprint (-93,97) | old accept, exact accept, replay identical | as stated (30 periods) | pass |
+| C2 on-footprint (107,-103) | old refuse (d); witness epoch in [40,50]; A = B; replay agrees to H, then differs at the witness | old (d); A and B: offset 5128 = epoch 49, phase 32; replay identical for 10 periods, first differs at exactly update 5128 (read 0 vs 1) | pass |
+| C3 gain (46,-51) | old refuse (d), exact accept, replay identical | 4 candidates; old refuses (d, "strip cell (46, -51) = 1"); A and B accept; replay identical 30 periods | **pass: improvement shown** |
+| T0 archived rows | K=3 (d) at (-49,-215); K=100 accept | reproduced; `oracle` True | pass |
+| T1 K=100 plan | certified | decider and Method B (322 evaluations) accept | pass |
+| T2 K=3 candidate | accepted and strip cell off footprint (p~0.6) | pose = a100 - 97v; **colour-exact refused**: first incompatible read at offset 1982 (epoch 16, phase 94), cell (-66,-198), colour 1 vs declared 0; **position-only accepted**; strip cell (-49,-215) **on** the footprint (epoch 33, phase 94) | **prediction failed** |
+| T-oracle | K=3 run for 97 periods = K=100 dump | pose and every cell equal | pass |
+
+### What this shows
+
+- **Calibration.** The classic port is reproduced in this repository's frame by two implementations, Ke's word, endpoint,
+  13-cell required set and even his count of 170 breakpoint evaluations are recovered, and the old checker certifies the
+  port from update 286 (K=1). The launch-time claim (182) is Ke's and is reproduced by Method B directly; the old checker
+  cannot certify 182 because a wake cell inside `W` is not shift-periodic.
+- **Controls.** The exact footprint check behaves as registered on all four controls, and on C3 certifies a board the
+  rectangle-strip checker refuses. C2 shows why a finite replay is not enough: an edit 49 periods ahead is invisible to a
+  10-period replay and is reported at its exact update.
+- **Transfer (negative for the registered prediction).** At K=3 the cell that blocks the old checker is **read** by the
+  highway, so it is not an unrelated cell inside the strip. But it is not an obstruction to the motion either: post hoc
+  (`results/posthoc_transfer.txt`) the K=3 board differs from the K=100 colour word at exactly six reads, all on the
+  fresh phase-94 ray (epochs 16, 21, 23, 24, 32, 33), each reading an old debris cell of colour 1 where the clean highway
+  reads 0. Letters 0 and 1 of `RRLLRRLLLRLR` are both R, so the turn is unchanged; each cell is visited once, so the
+  offset never feeds back. The position-only exact test therefore **certifies the same positional highway forever from
+  t = 38,953,574** (K=3), 97 periods earlier than the old checker's K=100, while the colour-exact certificate of the
+  K=100 word fails there. This is the case the priority note warned about (colours that share a turn), and my T2 outcome
+  list omitted it.
+
+### What it does not show
+
+- Nothing about entry from blank, minimality, other rules or the census as a whole; one archival case only.
+- The port and the planted edits are calibration, not held-out confirmation. The T2 reading (turn-neutral debris) is
+  post hoc description of one board.
+- Method B's verdicts are exact given the plan and the board, but the instance checks run in Python; there is no Lean
+  replay. Methods A and B and the old checker share no code with each other except the board loader in `decide.py`.
+- The colour-exact refusal at K=3 is a statement about the K=100 colour word, not a claim that K=3 has no
+  colour-periodic future: after epoch 33 the reads coincide with the word again, but the six written cells differ from the
+  clean wake permanently.
+
+## Pruning-index outcome and next question
+
+No signature: the controls are positive, and the transfer failure is a failed outcome prediction, not a disproved
+mechanism or a trivial family. Related signatures re-checked: none (preflight above). Next questions, not registered:
+(1) how many of the census highways refused at small K by the old checker are certified at that K by the position-only
+exact test, and how many need a colour-exact distinction (a census-wide run is out of this pilot's scope and needs its
+own registration); (2) whether a colour-exact certificate with a phase-dependent finite exception list is the right
+object for turn-sharing colours.
