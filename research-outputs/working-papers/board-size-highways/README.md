@@ -10,9 +10,9 @@ node research-outputs/working-papers/board-size-highways/verify-filler.mjs
 
 This stdlib-only replay checks the exact exit step and visited bounding box at widths 1,024, 2,048 and 4,096. On the 2,048 board it also checks every period-16 displacement from step 4,141,550 through the first mismatch at step 4,145,552. The 1,024 boundary is crossed at step 4,145,548. The replay uses the archived onset, period and drift as inputs; it does not discover them or rerun the Rust detector. Expected exit steps: 4,145,548; 16,678,284; 66,909,580.
 
-## Compare with the original detector
+## Compare with the later Rust checkout
 
-Use an isolated checkout at evidence revision `77575064faeeeee589db5daf20b17273212a7704`. From that checkout’s root, build the pinned release binary and run one rule at three widths.
+Use an isolated checkout at evidence revision `77575064faeeeee589db5daf20b17273212a7704`. From that checkout’s root, build in release mode and run one rule at three widths. This compares a later build with archived output; it does not rebuild the original binary.
 
 ```sh
 cargo build --release --locked --bin sweep_lean
@@ -32,6 +32,10 @@ uv run --frozen experiments/archive/2026-10-late-highway-board-check/scripts/cla
 ```
 
 The expected split is **54 candidates: 25 fillers, 1 ray, 28 matched**, across the two survivor-census cohorts. This regenerates the classification ledger from the archived census and recheck CSVs. The script treats two separately confirmed rules and the truncated ray as named cases; it does not infer their status from the rerun files. See [the experiment record](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/README.md), the [two larger-board control rows](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/control_65536.csv), and the [smaller-board ray row](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/rlllrlrrr_32768.csv) for those decisions.
+
+## Historical recheck batch
+
+The [run log](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/recheck/recheck.log) for the 26 dedicated 65,536-board rechecks records source checkout `bbb904812d20ad9c2762306dd636142664cb5430` and binary SHA-256 `f7937a2a5a460a6b760cf36c417d79ce7d3d5ee39cacd86efb2e1fff33c109c6`. These identify that batch only, not the small-board runs or the two separately confirmed controls.
 
 ## Before submitting
 
