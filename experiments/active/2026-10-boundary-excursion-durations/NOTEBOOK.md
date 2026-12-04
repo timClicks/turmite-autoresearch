@@ -246,3 +246,6 @@ Synthetic controls recovered 1 and 2, and called 1.5 unresolved. The hand-trace 
 
 ### 2026-12-04 19:47 +13:00 · 0937f81d · decision
 The synthetic-observation heading above was rounded ahead of the host clock; Git order records registration, implementation and a successful synthetic gate before calibration. Four fresh seeds each gave quadratic calls on Eden and both IDLA launch classes, linear on mean-field. Robust boundary-IDLA scores for p=1,2 are 0.836 and 0.398 by point estimate; the censor bounds clear the gate. Open exactly the reserved list. At index revision 0937f81d, queried all six literal strings plus boundary excursion|time-weight and all index titles/membership. Only NR-20261028-excursion-score-compact-d-calibrators matched and it covers the old score on two calibrators. Run all 48; exclude the eight development starts and all other rules.
+
+### 2026-12-04 19:48 +13:00 · 8dca5334 · deviation
+Manifest assertion stopped the driver before any ant step. Re-read every row: two starts per rule, 12 total. Preserve those exact rows; retain the eight-start requirement and label any directional comparison descriptive. Commit this correction before unsealing. The original failed command is the confirmation command in the recipe with runner at 8dca5334.

@@ -78,7 +78,14 @@ def main():
     else:
         specs = [s for s in (RES/"reserved_confirmation_specs.txt").read_text().splitlines()
                  if s and not s.startswith("#")]
-        assert len(set(specs)) == len(specs) == 48
+        if len(specs) != 12 or len(set(specs)) != 12:
+            raise ValueError("Reserved file must match the twelve original starts")
+        by_rule = defaultdict(set)
+        for spec in specs:
+            rule, seed = spec.split("@")
+            by_rule[rule].add(seed)
+        if len(by_rule) != 6 or any(len(seeds) != 2 for seeds in by_rule.values()):
+            raise ValueError("Expected two reserved starts per rule")
     groups = defaultdict(dict)
     flat = []
     for spec in specs:
@@ -102,6 +109,11 @@ def main():
     output.with_suffix(".csv").write_bytes(buf.getvalue().encode())
     results = {kind: panel(seeds, kind == "eden" or kind.startswith("idla/"))
                for kind, seeds in sorted(groups.items())}
+    if args.stage == "confirmation":
+        for kind, result in results.items():
+            if len(groups[kind]) != 8:
+                result["two_start_diagnostic"] = result["verdict"]
+                result["verdict"] = "insufficient reserved seeds"
     verdicts = {k: v["verdict"] for k, v in results.items()}
     report = {"panels": results, "verdicts": verdicts}
     if args.stage == "calibration":
