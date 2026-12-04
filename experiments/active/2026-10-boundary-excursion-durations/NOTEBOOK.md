@@ -255,3 +255,6 @@ All 12 starts reached the horizon; 108 in-band windows were emitted. The two-sta
 
 ### 2026-12-04 19:54 +13:00 · 1ed136be · decision
 A fresh-checkpoint replay of all synthetic, calibration and reserved data reproduced the five CSV/JSON evidence files byte for byte. The locked release suite, explicit example hand trace and complete 20-cell notebook passed. Keep the calibrated observable. Close this reserved cohort with six insufficient formal calls. New confirmation requires a separately registered sample; these twelve starts are now observed. No negative-result signature: missing starts establish no scientific exclusion.
+
+### 2026-12-05 09:59:16 +13:00 · 94e58355 · intent
+Freeze the 48 fresh pairs and support-only extension before sampling. Prior missing support often came from edge fragments; preserve the 10% cap and seek a threefold within-start span. Query all six rules and excursion|step-weight|time-weight|width span, all seven pruning predicates, at 94e58355. Only NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators matched; both cover a different score. Run all manifest pairs, exclude the twelve older starts and eight pilot starts. F: storage is tight, so the existing C: checkout hosts the fresh build.
