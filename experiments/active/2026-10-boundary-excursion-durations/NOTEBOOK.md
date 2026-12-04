@@ -261,3 +261,6 @@ Freeze the 48 fresh pairs and support-only extension before sampling. Prior miss
 
 ### 2026-12-05 10:01:01 +13:00 · 5fd12b80 · observation
 The exact hand trace, smoke and mutant passed, as did the planted mixtures. On fresh seeds 2026120551–54 the k=12..26 controls all passed their threefold width gates. Boundary-launched IDLA and Eden called quadratic, mean-field linear; centre IDLA also called quadratic. Commit the gate before unsealing the 48 registered ant starts.
+
+### 2026-12-05 10:02:22 +13:00 · 72888f03 · observation
+All 48 fresh starts reached the threefold target at 2^26 on grid 8192. All six rules called quadratic, with all eight individual point scores per rule in that direction. RLLLLRRR passed narrowly (upper quadratic / lower linear 0.742, margin 0.750), with the weakest start spanning 3.372. RLLLRRLL spanned at least 7.122. No escape or horizon extension. Save the evidence before interpretation and replay it from empty checkpoints.
