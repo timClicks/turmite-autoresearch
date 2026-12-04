@@ -112,7 +112,7 @@ def synthetic():
     return out
 
 
-def summarize(windows, exact, spec):
+def summarize(windows, exact, spec, band=(16, 24)):
     with windows.open() as f:
         wins = {int(w["k"]): w for w in csv.DictReader(f)}
     h = defaultdict(Counter)
@@ -131,7 +131,7 @@ def summarize(windows, exact, spec):
     for name, cls in classes.items():
         rows = []
         for k, w in sorted(wins.items()):
-            if not 16 <= k <= 24:
+            if not band[0] <= k <= band[1]:
                 continue
             counts = h[k, cls]
             total = exposure[k, cls]
