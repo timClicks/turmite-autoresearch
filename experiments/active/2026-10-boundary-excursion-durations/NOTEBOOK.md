@@ -258,3 +258,6 @@ A fresh-checkpoint replay of all synthetic, calibration and reserved data reprod
 
 ### 2026-12-05 09:59:16 +13:00 · 94e58355 · intent
 Freeze the 48 fresh pairs and support-only extension before sampling. Prior missing support often came from edge fragments; preserve the 10% cap and seek a threefold within-start span. Query all six rules and excursion|step-weight|time-weight|width span, all seven pruning predicates, at 94e58355. Only NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators matched; both cover a different score. Run all manifest pairs, exclude the twelve older starts and eight pilot starts. F: storage is tight, so the existing C: checkout hosts the fresh build.
+
+### 2026-12-05 10:01:01 +13:00 · 5fd12b80 · observation
+The exact hand trace, smoke and mutant passed, as did the planted mixtures. On fresh seeds 2026120551–54 the k=12..26 controls all passed their threefold width gates. Boundary-launched IDLA and Eden called quadratic, mean-field linear; centre IDLA also called quadratic. Commit the gate before unsealing the 48 registered ant starts.
