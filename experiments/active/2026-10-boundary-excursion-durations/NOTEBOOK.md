@@ -249,3 +249,6 @@ The synthetic-observation heading above was rounded ahead of the host clock; Git
 
 ### 2026-12-04 19:48 +13:00 · 8dca5334 · deviation
 Manifest assertion stopped the driver before any ant step. Re-read every row: two starts per rule, 12 total. Preserve those exact rows; retain the eight-start requirement and label any directional comparison descriptive. Commit this correction before unsealing. The original failed command is the confirmation command in the recipe with runner at 8dca5334.
+
+### 2026-12-04 19:50 +13:00 · 8ba8098d · observation
+All 12 starts reached the horizon; 108 in-band windows were emitted. The two-start diagnostics favour quadratic scaling in RLLLLRLR, RLLLRLRL, RLLRLLL and RLLRLLLL. RLLLLRRR and RLLLRRLL lack sufficient window or width support on at least one start. All six formal calls are insufficient under the frozen eight-start criterion. The result measures the sampled time budget. Diffusive motion and a growth mechanism both remain unestablished.

@@ -1,0 +1,42 @@
+{
+  "args": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "experiments/active/2026-10-boundary-excursion-durations/scripts/run_rev3.py",
+    "confirmation",
+    "--binary",
+    "target/rev3-build/release/examples/boundary_excursions.exe"
+  ],
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "check": true,
+  "code_at_run": "8ba8098d5596df5199f41c61709e2915eafbef89",
+  "grid": 8192,
+  "max_log2": 24,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.11 (main, Oct  7 2025, 15:33:03) [MSC v.1944 64 bit (AMD64)]",
+  "registration": "d3e31262",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "sha256_binary_driver_analysis": [
+    "6843d9fb0c64268ec6dbc79aad86534c8efc5fa3185eeaeb92525b89ff940185",
+    "25d895670275621442eefff8d9281de5a509f0a1c67a7e9daed062a559d9f5a8",
+    "ab3b7e6a31f353d5e47feba45f8ca21cd2ede153715d66ec90a12b6878302cc2"
+  ],
+  "sha256_windows": "6a33d573490abc469cb192e51e6181c24a032c2ee73341c8a44657d6135ebe88",
+  "specs": [
+    "RLLLLRLR@20261027901",
+    "RLLLLRLR@20261027902",
+    "RLLLRLRL@20261027903",
+    "RLLLRLRL@20261027904",
+    "RLLLRRLL@20261027905",
+    "RLLLRRLL@20261027906",
+    "RLLLLRRR@20261027907",
+    "RLLLLRRR@20261027908",
+    "RLLRLLL@20261027901",
+    "RLLRLLL@20261027902",
+    "RLLRLLLL@20261027903",
+    "RLLRLLLL@20261027904"
+  ],
+  "threads": 1
+}
