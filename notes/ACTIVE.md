@@ -6,9 +6,9 @@ the retained backlog is context, not a list of simultaneous commitments. Remove 
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
 `notes/open-questions-hypotheses.md`; this file only tracks what is unfinished.
 
-## Pointer (2026-12-04): time-weighted excursion calibration
+## Pointer (2026-12-05): eight-start time-weighted excursion test complete
 
-Revision 3 passed synthetic mixtures, Eden, boundary-launched IDLA and mean-field. All twelve reserved ant starts are now measured. Four two-start diagnostics favour L², two rules lack support, and no formal eight-start call was possible. A new registration with adequate starts and a plan for unsupported widths is needed for a common-scaling claim. [Evidence and exact specs](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results).
+All six rules met the preregistered quadratic criterion, including the two previously lacking width support. Every fresh start reached the threefold target at the common horizon. The remaining question is spatial: how deeply do the excursions carrying most interior time penetrate? [Per-start evidence and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).
 
 ### Earlier decisions (2026-10-28), stage 1 and Revisions 1–2
 

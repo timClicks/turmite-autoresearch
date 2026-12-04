@@ -264,3 +264,6 @@ The exact hand trace, smoke and mutant passed, as did the planted mixtures. On f
 
 ### 2026-12-05 10:02:22 +13:00 · 72888f03 · observation
 All 48 fresh starts reached the threefold target at 2^26 on grid 8192. All six rules called quadratic, with all eight individual point scores per rule in that direction. RLLLLRRR passed narrowly (upper quadratic / lower linear 0.742, margin 0.750), with the weakest start spanning 3.372. RLLLRRLL spanned at least 7.122. No escape or horizon extension. Save the evidence before interpretation and replay it from empty checkpoints.
+
+### 2026-12-05 10:07:47 +13:00 · 1fb03ad3 · decision
+Retain the common quadratic preference for these six rules and finite windows. An empty-checkpoint replay reproduced all five evidence CSV/JSON files byte for byte. The notebook independently reconstructed the 96 per-seed point scores from the committed windows and ran all 24 cells. The release suite passed (PROPTEST_RNG_SEED=20261019) and the explicit boundary example test passed. Empirical signature NR-20261205-excursion-linear-scale defers only a duplicate linear-scale comparison under these conditions. The paths' actual penetration depths remain open.

@@ -56,7 +56,7 @@
         {"text": "Does the repelling fresh ground alone give a cube root in the long run, and what does the interior memory add on top of it?", "source": "notes/open-questions-hypotheses.md"},
         {"text": "Does a larger cap on fresh runs delay compact growth until the territory outgrows it, and why does the bounded regime grow slightly faster than the ant?", "source": "notes/open-questions-hypotheses.md"},
         {
-          "text": "Do independent starts with adequate width range reproduce the quadratic preference seen in four two-start ant comparisons?",
+          "text": "How deeply do the time-carrying excursions penetrate on the six rules with a quadratic duration preference?",
           "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"
         }],
       "turns": [
@@ -68,7 +68,7 @@
         {"ref": "2026-10-leak-titration-hy-grid", "change": "A leaking wall heals: the tipping point moves towards more tolerance as territories grow."},
         {
           "ref": "2026-10-boundary-excursion-durations",
-          "change": "Step-weighted quartiles recover the quadratic controls and linear mean-field. The twelve reserved starts leave the rule-level comparison unresolved."
+          "change": "Eight fresh starts per rule met the width target. All six rules passed the quadratic duration criterion; RLLLLRRR was closest to the cutoff."
         }]
     },
     {

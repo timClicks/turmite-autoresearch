@@ -625,3 +625,7 @@ Evidence revision `258d5efe009592f541e2055ef4971f359349d90d`. Dial EF (the proba
 ## 2026-12-04 · Q36, time-weighted boundary excursions
 
 The revised test separates the linear mean-field control from quadratic Eden and boundary-launched IDLA. Sampling an interior step gives time-carrying excursions more weight. Four of six reserved rules favour L² on their two-start diagnostics; the other two have too little window/width support. The manifest supplies two starts per rule and the registered rule call requires eight, so the common scaling remains open. Can a new adequately supported held-out cohort reproduce this preference, including the two difficult rules? [Frozen results and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results).
+
+## 2026-12-05 · Q36, fresh eight-start test
+
+All six registered rules favour L² for time-weighted interior excursion quartiles at 2^26 steps. All 48 fresh starts passed the threefold usable L span. RLLLLRRR passed most narrowly, at 0.742 against the frozen ratio cutoff of 0.750. Do the paths carrying that time penetrate the territory diffusively, or can repeated loops near the boundary account for the same durations? [Manifest, uncertainty and results](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).

@@ -847,3 +847,40 @@ Frozen before new walker or ant trajectories. Base 94e583551a54b785f75fa6d79f104
 **Decisions.** A formal rule call needs eight supported starts, at least six individually preferring its point score, and its mean upper-bound score <=0.75 times the alternative mean lower bound (strictly positive). Otherwise report unresolved or insufficient support. For the six-rule panel require >=4 same-direction calls and zero opposite; count unresolved/insufficient as neither. Report per-seed width, number of windows, between-seed SD, censoring bounds, and fixed-horizon sensitivity. These are comparisons between two finite-window scalings.
 
 **Pruning index.** At 94e58355 inspected all seven titles and membership predicates; searched all six literal rule strings plus excursion|step-weight|time-weight|width span. Candidates NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators cover the former count-weighted score on specific walkers. Neither covers the time-weighted score on these ants. Decision: run all 48, retain the calibration controls, skip the retired reflecting cup. No seed expansion or incidental census.
+
+## Follow-up results · 2026-12-05
+
+**All six rules preferred quadratic scaling of time-weighted excursion duration.** At a uniformly sampled interior step, the duration of the trip containing it has quartiles that aligned more closely across widths after division by L². L is visited area divided by the number of visited boundary cells. All 48 patched starts individually favoured L² by point score. All six rule averages passed the conservative censoring margin.
+
+| Rule (eight starts each) | Usable windows per start | Within-start L span | Linear score ± SD | Quadratic score ± SD | Upper quadratic / lower linear |
+|---|---:|---:|---:|---:|---:|
+| RLLLLRLR | 7–11 | 8.76–19.74 | 2.742 ± 0.536 | 1.370 ± 0.288 | 0.633 |
+| RLLLLRRR | 4–8 | 3.37–12.72 | 2.921 ± 0.936 | 1.776 ± 0.550 | 0.742 |
+| RLLLRLRL | 9–13 | 9.83–31.85 | 2.291 ± 0.574 | 1.017 ± 0.249 | 0.540 |
+| RLLLRRLL | 5–9 | 7.12–20.28 | 2.756 ± 0.609 | 1.309 ± 0.409 | 0.589 |
+| RLLRLLL | 11–14 | 12.84–19.08 | 1.722 ± 0.180 | 0.522 ± 0.132 | 0.401 |
+| RLLRLLLL | 11–14 | 8.61–18.76 | 1.453 ± 0.140 | 0.474 ± 0.118 | 0.447 |
+
+The score is the mean absolute difference in log2 scaled duration quartiles between usable octaves. SD measures variation across eight starts. The last column uses the least favourable ratio allowed by the missing-time bounds. The cutoff was 0.750. RLLLLRRR came closest and one start supplied exactly the minimum four windows. All 16 starts on the two previously unsupported rules cleared the threefold span. All 48 reached the target at the shared horizon of 67,108,864 steps on grid 8192, with zero board exits. Fixed-horizon and support-stopped results coincide. Both ends of the observation band and the starts changed from Revision 3, so their individual contributions to improved support remain unknown.
+
+The planted laws, four new seeds per calibration walker, exact accounting hand trace, boundary oracle and deliberate mutant all passed. Eden and boundary-launched IDLA favoured L², mean-field favoured L, and IDLA centre launches also favoured L². All three predictions passed. The six rules were selected. The measurements compare two specified scalings over octaves 12–26 under the retained-window criteria. A quadratic duration scale is compatible with diffusion, repeated loops and other slow paths. Separating them requires spatial measurements such as the depth reached before returning.
+
+![Ratios of quadratic to linear scores with censoring bounds](results/figures/rev4_score_ratios.png)
+
+### Follow-up reproduction
+
+Registration 4300c45c, driver 5fd12b80, passing controls 72888f03, trajectory evidence 1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7. Inputs in results/rev4_specs.txt comprise seeds 2026120501–08 per rule, radius-2 patch. From the repository root with a fresh release target (use .exe on Windows):
+
+```sh
+uv sync --frozen
+export CARGO_TARGET_DIR=target/rev4-build
+cargo build --release --locked --example boundary_excursions
+cargo test --release --locked --example boundary_excursions
+exp=experiments/active/2026-10-boundary-excursion-durations
+bin="$CARGO_TARGET_DIR/release/examples/boundary_excursions"
+uv run --frozen python "$exp/scripts/run_rev4.py" controls --binary "$bin"
+uv run --frozen python "$exp/scripts/run_rev4.py" ants --binary "$bin"
+uv run --frozen python "$exp/scripts/plot_rev4.py"
+```
+
+Both rev4_*_recipe.json files give revisions, binary and input hashes, commands, seeds and runtime. The CSVs include the full candidate band. The JSONs give attempts, support, scores and SDs. A clean-checkpoint replay with the same binary reproduced both CSVs, both panel JSONs and the synthetic JSON byte for byte. [Frozen results and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results). Empirical signature NR-20261205-excursion-linear-scale applies only to this comparison.
