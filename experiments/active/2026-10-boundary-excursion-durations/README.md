@@ -785,3 +785,47 @@ Synthetic mixtures returned linear, quadratic and unresolved as registered. Eden
 
 ### Manifest correction before ant measurement (2026-12-04 19:48 +13:00)
 The first confirmation command aborted at its input assertion before simulating any ant. The original named file contains 12 unique starts across six rules, two per rule. The eight seed values in the original prose are the union. Revision 3 mistakenly called their Cartesian product reserved. Preserve exact membership and the eight-supported-start threshold: run only the 12 listed starts, publish scores and two-start diagnostics, and mark all formal rule calls insufficient. The 36 other combinations are outside the reserved manifest. No common-preference claim can pass. This amendment changes the expected file cardinality only; the eight-start gate stays frozen.
+
+## Revision 3 results, 2026-12-04
+
+The registered time-weighted observable separated the walker controls. At a randomly selected interior step, the excursion containing that step had duration quartiles that aligned better across widths with L² on Eden and boundary-launched IDLA and with L on mean-field. Centre-launched IDLA also favoured L². The synthetic short-return mixtures recovered the two planted laws and left the intermediate power unresolved.
+
+Lower scores mean better agreement across windows (mean absolute log2 differences). Entries below give the four-seed mean and between-seed SD of the point score. The gate compared the conservative censoring bounds, available per seed in the JSON.
+
+| Calibration | L | L² | Gate |
+|---|---:|---:|---|
+| Eden | 1.260 ± 0.051 | 0.186 ± 0.035 | Quadratic |
+| IDLA, boundary launch | 0.836 ± 0.161 | 0.398 ± 0.045 | Quadratic |
+| IDLA, centre launch | 0.829 ± 0.016 | 0.143 ± 0.026 | Quadratic, diagnostic |
+| Mean-field | 0.063 ± 0.040 | 1.068 ± 0.071 | Linear |
+
+The twelve reserved starts all reached 2^24 without escaping. Each had nine candidate octave windows (k = 16..24). Their inspected two-start diagnostics follow. For RLLLRRLL one start retained four windows but spanned only 1.9864 in L; the required span was 2. The other retained three windows. For RLLLLRRR one start retained only three windows. SDs below describe just two starts.
+
+| Rule | Retained windows per start | L | L² | Two-start diagnostic |
+|---|---:|---:|---:|---|
+| RLLLLRLR | 5, 8 | 2.618 ± 0.032 | 1.328 ± 0.211 | Quadratic |
+| RLLLLRRR | 3, 7 | — | — | Insufficient support |
+| RLLLRLRL | 5, 9 | 1.854 ± 0.585 | 1.031 ± 0.520 | Quadratic |
+| RLLLRRLL | 4, 3 | — | — | Insufficient support |
+| RLLRLLL | 9, 9 | 1.197 ± 0.036 | 0.384 ± 0.070 | Quadratic |
+| RLLRLLLL | 9, 9 | 1.134 ± 0.198 | 0.338 ± 0.118 | Quadratic |
+
+**Formal family outcome: unresolved.** Every rule falls short of eight reserved starts. A preference between two candidate scales cannot determine a diffusion coefficient, identify the paths as random walks, establish an asymptotic exponent, or explain cube-root width growth. The four two-start comparisons motivate an independently registered test with adequate starts. The missing support on two rules is part of that design problem. No negative-result signature applies to a missing cohort.
+
+### Reproduction
+
+Freeze d3e31262; instrument 4d538a9d; synthetic and calibration driver 0937f81d; pre-ant manifest correction and confirmation driver 8ba8098d. The evidence commit is 1ed136bec05f8e47fbe83e858f10925a4e65d694. Run from the repository root with the locked environment and a fresh Cargo target. Use the release binary path for the chosen toolchain (append .exe on Windows). The driver sets one Rayon thread, uses the original walker/ant checks on every run, and checkpoints each spec in scratch/rev3. Set a fresh scratch location by using a fresh checkout for an independent replay.
+
+```sh
+uv sync --frozen
+export CARGO_TARGET_DIR=target/rev3-build
+cargo build --release --locked --example boundary_excursions
+cargo test --release --locked --example boundary_excursions
+exp=experiments/active/2026-10-boundary-excursion-durations
+bin="$CARGO_TARGET_DIR/release/examples/boundary_excursions"
+uv run --frozen python "$exp/scripts/run_rev3.py" synthetic
+uv run --frozen python "$exp/scripts/run_rev3.py" calibration --binary "$bin"
+uv run --frozen python "$exp/scripts/run_rev3.py" confirmation --binary "$bin"
+```
+
+The two results/rev3_*_recipe.json files give original commands, all input specs, code revision, binary and window-summary SHA-256, machine and toolchain. The CSV tables contain every in-band window, step exposure, missing mass, sample count and weighted quantile bounds. The JSON files give seed-level support and score intervals. Evidence is in [the frozen tables](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results). No classifier or falsification-harness claim was made about an ant's long-time regime.

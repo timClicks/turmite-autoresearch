@@ -621,3 +621,7 @@ Evidence revision `258d5efe009592f541e2055ef4971f359349d90d`. Dial EF (the proba
   field must decide it. Test on mirror-image rules (colour 0 turns L), where the bases should swap roles.
 - Q42. What makes the porous phase self-sustaining when isolated fresh runs average under 7 cells even at EF = 1? Hole-size
   and hull statistics against random-walk-range (frontier dimension 4/3) and percolation (hull 7/4) controls.
+
+## 2026-12-04 · Q36, time-weighted boundary excursions
+
+The revised test separates the linear mean-field control from quadratic Eden and boundary-launched IDLA. Sampling an interior step gives time-carrying excursions more weight. Four of six reserved rules favour L² on their two-start diagnostics; the other two have too little window/width support. The manifest supplies two starts per rule and the registered rule call requires eight, so the common scaling remains open. Can a new adequately supported held-out cohort reproduce this preference, including the two difficult rules? [Frozen results and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results).

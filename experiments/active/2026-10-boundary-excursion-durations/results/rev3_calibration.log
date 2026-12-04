@@ -1,0 +1,37 @@
+eden:2026120401
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 169)
+eden:2026120402
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 172)
+eden:2026120403
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 165)
+eden:2026120404
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 162)
+idla:2026120401
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 175)
+idla:2026120402
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 173)
+idla:2026120403
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 176)
+idla:2026120404
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 180)
+mf:2026120401
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 125)
+mf:2026120402
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 126)
+mf:2026120403
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 124)
+mf:2026120404
+1 specs, max_log2 24, grid 8192, check true
+(no --hist path; hist rows = 125)
+{'eden': '2', 'idla/boundary': '2', 'idla/centre': '2', 'mf': '1'} True

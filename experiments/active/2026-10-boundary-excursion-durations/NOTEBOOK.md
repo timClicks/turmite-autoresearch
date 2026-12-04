@@ -252,3 +252,6 @@ Manifest assertion stopped the driver before any ant step. Re-read every row: tw
 
 ### 2026-12-04 19:50 +13:00 · 8ba8098d · observation
 All 12 starts reached the horizon; 108 in-band windows were emitted. The two-start diagnostics favour quadratic scaling in RLLLLRLR, RLLLRLRL, RLLRLLL and RLLRLLLL. RLLLLRRR and RLLLRRLL lack sufficient window or width support on at least one start. All six formal calls are insufficient under the frozen eight-start criterion. The result measures the sampled time budget. Diffusive motion and a growth mechanism both remain unestablished.
+
+### 2026-12-04 19:54 +13:00 · 1ed136be · decision
+A fresh-checkpoint replay of all synthetic, calibration and reserved data reproduced the five CSV/JSON evidence files byte for byte. The locked release suite, explicit example hand trace and complete 20-cell notebook passed. Keep the calibrated observable. Close this reserved cohort with six insufficient formal calls. New confirmation requires a separately registered sample; these twelve starts are now observed. No negative-result signature: missing starts establish no scientific exclusion.

@@ -56,7 +56,7 @@
         {"text": "Does the repelling fresh ground alone give a cube root in the long run, and what does the interior memory add on top of it?", "source": "notes/open-questions-hypotheses.md"},
         {"text": "Does a larger cap on fresh runs delay compact growth until the territory outgrows it, and why does the bounded regime grow slightly faster than the ant?", "source": "notes/open-questions-hypotheses.md"},
         {
-          "text": "Eden-style growth and internal DLA are compact yet the number-weighted collapse score still misses their diffusion; can a separately registered tail-restricted or step-weighted statistic see it before any ant reading?",
+          "text": "Do independent starts with adequate width range reproduce the quadratic preference seen in four two-start ant comparisons?",
           "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"
         }],
       "turns": [
@@ -68,7 +68,7 @@
         {"ref": "2026-10-leak-titration-hy-grid", "change": "A leaking wall heals: the tipping point moves towards more tolerance as territories grow."},
         {
           "ref": "2026-10-boundary-excursion-durations",
-          "change": "Revision 2: Eden-style growth and internal DLA pass compactness, yet the collapse score misses diffusion; confirmation stays reserved."
+          "change": "Step-weighted quartiles recover the quadratic controls and linear mean-field. The twelve reserved starts leave the rule-level comparison unresolved."
         }]
     },
     {
@@ -121,7 +121,7 @@
         {"text": "Why does the interior return time track the territory's size, and why does the typical ant sit below every walker's own reference?", "source": "notes/ACTIVE.md"},
         {"text": "Exposure classes are counts of unvisited neighbours, not shapes; does a shape-resolved classifier change where the deficit lives?", "source": "experiments/archive/2026-10-exposure-classifier-check/README.md"},
         {"text": "Proposal, not registered: are long excursions from the edge diffusive or sweeps? Both give a mean that tracks size; only the shape of the duration law can tell.", "source": "notes/cube-root-routes-2026-10-26.md"},
-        {"text": "Does a time-weighted excursion statistic, or the scaling of excursion duration with excursion depth, separate compact diffusive walkers from a ballistic control, and pass planted short-return mixtures, before any ant data?", "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"}
+        {"text": "Can excursion depth distinguish diffusive paths from other processes that share a quadratic time scale?", "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"}
       ],
       "turns": [
         {"ref": "2026-10-kappa-uniform-baseline", "change": "The uniform reference is corrected away from one."},
@@ -132,7 +132,7 @@
         {"ref": "2026-10-exposure-classifier-check", "change": "The exposure classes are checked exact; their corner and flat-edge wording is shown to be a loose reading."},
         {
           "ref": "2026-10-boundary-excursion-durations",
-          "change": "Shape test gated out: compact diffusive walkers pass geometry, but the collapse score cannot see their diffusion."
+          "change": "Counting trips missed the diffusion controls. Sampling interior steps recovered the quadratic scale for Eden and for IDLA boundary launches."
         }]
     },
     {
