@@ -240,3 +240,6 @@ The order still holds: the plan and cutoff were committed before `short_share.py
 
 ### 2026-12-04 19:41 NZDT · 4288cfec · intent
 Register Revision 3 before synthetic or walker measurements. Compare exact duration-weighted quantiles on fresh seeds, splitting IDLA by launch site. Pruning index 4288cfec, search IDLA|Eden|time-weight|step-weight|excursion|ballistic and all membership predicates: NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators apply to the previous score. Skip those repeats, run the new calibration. Keep the reserved cohort sealed until all gates pass.
+
+### 2026-12-04 19:48 NZDT · 4d538a9d · observation
+Synthetic controls recovered 1 and 2, and called 1.5 unresolved. The hand-trace and five-walker smoke passed; rw:7 with the mutant panicked on the registered boundary-count comparison at k=9. The diagnostic says “window k=9” rather than naming the tuple member. Corrected only the driver check of that error text before running walker controls. The checkout drive filled during registration; the frozen commit d3e31262 and fresh release build are in a space-saving checkout on C:. The installed MSVC toolchain needed the Microsoft Windows SDK 10.0.26100.9457 x64 import libraries to link.

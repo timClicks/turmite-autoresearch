@@ -71,7 +71,7 @@ def main():
         return subprocess.run(cmd, input=specs.encode(), capture_output=True)
     smoke("rw:7\nrotor:7\neden:7\nidla:7\nmf:7\n").check_returncode()
     mutant = smoke("rw:7\n", True)
-    if mutant.returncode == 0 or b"boundary_steps" not in mutant.stderr:
+    if mutant.returncode == 0 or b"failed: window k=9" not in mutant.stderr:
         raise RuntimeError("boundary mutant did not fail at the expected oracle")
     if args.stage == "calibration":
         specs = [f"{kind}:{seed}" for kind in ("eden", "idla", "mf") for seed in SEEDS]
