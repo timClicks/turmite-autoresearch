@@ -237,3 +237,6 @@ The three entries above have headings ahead of the box clock. Their commits are 
 - the 16:58 observation is in `e726ae1` at 16:37:03 (+13:00).
 
 The order still holds: the plan and cutoff were committed before `short_share.py` was first run. The headings are left unchanged.
+
+### 2026-12-04 19:41 NZDT · 4288cfec · intent
+Register Revision 3 before synthetic or walker measurements. Compare exact duration-weighted quantiles on fresh seeds, splitting IDLA by launch site. Pruning index 4288cfec, search IDLA|Eden|time-weight|step-weight|excursion|ballistic and all membership predicates: NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators apply to the previous score. Skip those repeats, run the new calibration. Keep the reserved cohort sealed until all gates pass.
