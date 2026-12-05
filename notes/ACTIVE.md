@@ -22,9 +22,9 @@ Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11
   colour-exact distinction, or (2) a colour-exact certificate with a phase-dependent finite exception list. Nothing is
   registered yet; no census run, reserved inputs or confirmation without a new registration.
 - **Review queue:** #39 and #42 were merged on 2026-12-04 (both flagged "Do not merge without review";
-  the owner confirmed both followed his own review, including #42's A1 override). Open: #46 (above);
+  Tim confirmed both followed his own review, in his Grok Bot chat on 2026-12-05 06:52 NZDT; not recorded on GitHub. Treating the #42 merge as accepting its A1 override is an inference, not yet recorded in #42's NOTEBOOK). Open: #46 (above);
   [#45](https://github.com/timClicks/turmite-autoresearch/pull/45) draft working paper on board-size highway artefacts
-  (pre-submission items listed in the PR); #31 Q33 proposal, now conflict-free and unrun, with design items 3 and 6 still open.
+  (pre-submission items listed in the PR); #31 Q33 proposal, unrun (it conflicts with this note in `notes/ACTIVE.md` and will need a refresh merge after this note lands), with design items 3 and 6 still open.
 - **Excursion pilot (previous phase), merged in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5
   is **uninformative** (1 AREA-FILLING, 3 UNREAD); no confirmation run, reserved rules and seeds untouched. Review rounds R20-R24 changed no result.
   R24: completion-window attribution is not occupancy, so any Rev6 first needs window endpoints and competing models
