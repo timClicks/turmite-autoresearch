@@ -20,4 +20,26 @@ All coloured cells and all 220 reads lie in y ≤ 0. The ant returns to north fa
 
 **Placement.** Choose a square containing the initial support, all positions in the prefix (including its endpoint), and any finite exclusion region. The unmodified orbit is unbounded for nontrivial generalized ants ([Gajardo, Lutfalla and Rao, §2](https://arxiv.org/html/2409.10124#S2)), so it has a first exit. The arriving ant faces along the outward normal of the side it crossed. Rotate the witness to face that way and place its origin on the first exterior cell. The exterior half-plane begins one cell beyond the square; it was initially blank and is untouched before exit. Placing the patch there in the initial grid cannot change any earlier reads or moves. The arrival pose is unchanged, the read at arrival may change, and the repeating highway thereafter never reads inside the square.
 
-**Check.** Run `uv run --no-project experiments/archive/2026-12-05-llrlrl-highway/scripts/verify_port.py` from the repository root (no third-party dependencies). It checks the one-period certificate and the placement for a concrete three-cell start, preserving 11,561 reads and the arrival pose, then matching 100 cycles. That example tests the implementation; the first-exit argument gives the general result. The witness is an upper bound, not evidence that 28 cells cannot suffice. This note makes no priority claim and does not replace the blank-start note.
+**Check.** Run `uv run --no-project experiments/archive/2026-12-05-llrlrl-highway/scripts/verify_port.py` from the repository root (no third-party dependencies). It checks the one-period certificates and the placements for a concrete three-cell start, preserving 11,561 reads and the arrival pose, then matching 100 cycles for each port. That example tests the implementation; the first-exit argument gives the general result. The witness is an upper bound, not evidence that 28 cells cannot suffice. This note makes no priority claim and does not replace the blank-start note.
+
+## General extension lemma
+
+Fix a nontrivial square-grid generalized-ant rule. If a permanent translating highway is realized from a finite-support start under that rule, there is a finite patch that places any finite-support orbit of the same rule onto that highway, up to translation, quarter-turn rotation and cyclic phase, while preserving any specified finite prefix. The patch can be placed outside any specified finite set.
+
+Rotate the target highway so the drift has a negative y component. Pick a row visited in the permanent part. Each translated period has bounded footprint and moves north, so the row has a last visit. The next step must be north: an east or west step stays on the row, and a south step requires recrossing it to reach arbitrarily negative y. At the state just after this north step, retain the colouring in the closed half-plane ahead of the ant. All future reads are in that half-plane, so erasing the other cells cannot change the future. The retained support is finite; use it as the port in the first-square-exit construction above. Its size gives a bound for the chosen target, independent of the prefix being preserved. This is an existence result conditional on an established translating highway, not a claim that all rules admit one.
+
+## One prefix, two exact futures
+
+The [authors' prepared n=0 trace](README.md#prepared-comparison-provenance) gives a second port at phase 115. Use the same origin and north heading, with its upper-left cell now at (−6,−6):
+
+```text
+.1122....
+43352....
+..54332..
+...5..3..
+...533232
+...133513
+.....21..
+```
+
+This port has 30 nonzero cells. Both patches use the same first exit from the three-cell example at step 11,561. Both are certified to stay outside the square, repeat every 220 updates, and translate by the same vector. At the exit they agree for 76 further reads; the next read differs in both colour and turn. Across all cyclic alignments their words differ in at least 95 colours and 46 turns. This distinguishes their permanent futures even though the original prefix and the highway period and drift are the same. The [checker](scripts/verify_port.py) checks the two exact certificates and 100 periods after each placement. Neither size is claimed minimal.
