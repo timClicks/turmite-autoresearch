@@ -1,0 +1,31 @@
+# The blank-start LLRLRL highway
+
+This [working note](../../../research-outputs/working-papers/llrlrl-blank-start/paper.md) certifies permanent exact read-colour period 220 from update 1,076,356,750. The earlier archive's onset was for the positional detector on the mirrored rule RRLRLR. This is an exploratory certificate and independent replay, not a preregistered experiment or a recomputation of the 54-candidate audit.
+
+- [Quick replay](QUICK-REPLAY.md): 25 coloured cells exhibit the exact cycle immediately. Minimality is only across zero-transient phases of this word.
+- [Half-plane port](HALF-PLANE-PORT.md): a 29-cell upper bound for launching this highway beyond any finite prefix.
+
+## Reproduce
+
+From the repository root (C11 compiler and Python ≥3.12 through uv; no third-party Python dependencies):
+
+```sh
+exp=experiments/archive/2026-12-05-llrlrl-highway
+mkdir -p target/llrlrl
+cc -O3 -std=c11 -Wall -Wextra -Werror "$exp/scripts/verify_blank.c" -o target/llrlrl/verify_blank
+target/llrlrl/verify_blank > target/llrlrl/blank-start.txt
+diff -u "$exp/results/blank-start.txt" target/llrlrl/blank-start.txt
+uv run --no-project "$exp/scripts/compare.py"
+uv run --no-project "$exp/scripts/check_seed.py"
+uv run --no-project "$exp/scripts/verify_port.py"
+```
+
+The C check allocates three 8192-square byte arrays. It aborts on any out-of-board read and verifies the last mismatching lag-220 read, the displacement, the least colour period and the full forward footprint. The Python checks use the committed read word; the C replay independently ties it to the blank initial state.
+
+## Prepared comparison provenance
+
+The seven columns in `compare.py` and the starting pose are a numeric transcription of `llrlrl_widget_n0` and `llrlrl_highway_configuration(0)` from the authors' [simulator source](https://lutfalla.fr/ant/js/highway.js), retrieved December 5, 2026 UTC. Source SHA-256: `b0b026c8d149ef42beef616b80b8d4ec529e0b2a26ef9e53c72015fd1861cdc0`. The [import code](https://lutfalla.fr/ant/js/json_import-export.js) fixes the x-major indexing. The sparse verifier checks the prepared seed's persistence before comparing all 220 cyclic alignments, in forward time. This distinguishes only the online n=0 example, not every known variant. Only the 2024 preprint's negative blank-start observation has been verified, not the corresponding journal text.
+
+## Review
+
+Check the start conventions, rerun the commands, and challenge the induction on the forward footprint. The half-plane port uses a separate placement argument and is not a minimum. This record and its verification code were prepared with AI assistance and await independent human review.

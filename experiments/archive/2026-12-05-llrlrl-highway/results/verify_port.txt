@@ -1,0 +1,2 @@
+Port: 29 coloured cells; 64 footprint cells; 29 relevant nonzero comparisons; drift (2, -2).
+Example: 11561 unchanged reads and updates; same arrival pose (17, -2, 1); next 100 periods match.
