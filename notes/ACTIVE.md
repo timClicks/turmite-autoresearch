@@ -22,7 +22,7 @@ Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11
   colour-exact distinction, or (2) a colour-exact certificate with a phase-dependent finite exception list. Nothing is
   registered yet; no census run, reserved inputs or confirmation without a new registration.
 - **Review queue:** #39 and #42 were merged on 2026-12-04 (both flagged "Do not merge without review";
-  the owner should confirm that the merges followed his own review). Open: #46 (above);
+  the owner confirmed both followed his own review, including #42's A1 override). Open: #46 (above);
   [#45](https://github.com/timClicks/turmite-autoresearch/pull/45) draft working paper on board-size highway artefacts
   (pre-submission items listed in the PR); #31 Q33 proposal, now conflict-free and unrun, with design items 3 and 6 still open.
 - **Excursion pilot (previous phase), merged in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5
