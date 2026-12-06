@@ -114,3 +114,12 @@ set and 170 breakpoint evaluations), the old checker first certifies it at updat
 footprint) failed. The cell is read on a fresh ray whose six debris reads are turn-neutral, so the position-only test
 certifies the motion from K = 3 while the colour-exact test against the K = 100 word does not. Stopped there; the census
 is untouched.
+
+## 2026-12-06 follow-on, separate from the registered plan
+
+The [LLRLRL reproduction archive](../experiments/archive/2026-12-05-llrlrl-highway/README.md)
+certifies the blank-start period-220 word. Its separate half-plane experiment
+establishes a six-cell launch threshold for this boundary pose with a transient.
+These are post-hoc checks on a six-colour rule, not completion of the classical
+port and registered archival transfer above. They do not change the transfer
+case, its stopping rule, or the separate Ant Escape plan.

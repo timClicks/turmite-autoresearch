@@ -1,0 +1,20 @@
+---
+title: "A period-220 highway from a blank grid"
+subtitle: "The six-colour ant LLRLRL · Working note for a technical reader"
+---
+
+A six-colour Langton ant with rule `LLRLRL`, started on the all-zero grid, begins a permanent period-220 read-colour sequence after **1,076,356,750 updates**. Its position shifts two cells northwest per period. The highway has the same period, drift and colour counts as the online prepared example accompanying Gajardo, Lutfalla and Rao's *Ants on the highway*, but it follows a different route.
+
+### Finding the highway
+
+Start at the origin facing north. At each update the ant reads the current cell, turns as specified by that colour's letter, increments the colour modulo six, and takes one step. We number a state by the updates already completed and take positive y to be south. At state 1,076,356,750 the ant is at (−709, −599), facing north. After 220 more updates it is at (−711, −601), again facing north. No step in the computation hits the boundary. The earlier [board-size audit](https://timclicks.github.io/turmite-autoresearch/experiments/2026-10-late-highway-board-check/) already detected the corresponding motion in the reflected rule `RRLRLR`; the present check establishes persistence.
+
+### Why it keeps going
+
+Let F be the 63 cells read in that block, d the displacement, and U the union of F and all its forward translates F + kd for integers k ≥ 0. At every p in U, the colour before the block at p equals the colour after the block at p + d. The verifier checks 54,198 in-board cells; farther along each ray both cells are untouched and hence zero. Because U + d is contained in U, the same 220 updates can be repeated on the translated path by induction. The read word has no smaller period. The comparison beginning one step earlier fails, which locates the start of this permanent lag-220 colour sequence. This is not the onset reported by the positional detector.
+
+### Relation to prior work
+
+[Gajardo, Lutfalla and Rao's 2024 preprint](https://arxiv.org/html/2409.10124#S3) reports not observing a highway for this rule from a zero grid after 10 billion steps. The corresponding text of the journal version has not been verified. Their §5 constructs highways from prepared grids. We compared the blank-start word to the authors' [online n = 0 example](https://lutfalla.fr/ant/highway.html?antword=LLRLRL): even after checking all 220 cyclic alignments, at least 95 colour reads and 46 turns differ. This distinguishes the trajectories despite identical aggregate counts; it does not rule out a match to another previously known example.
+
+**Reproduction.** The archived C verifier and Python comparator reproduce the result without the Turmite project's detector or third-party dependencies. See the [experiment README](../../../experiments/archive/2026-12-05-llrlrl-highway/README.md) for commands, exact source provenance and the suggested checks for an independent reader. The draft and checks were prepared with AI assistance; no independent human review has happened yet.
