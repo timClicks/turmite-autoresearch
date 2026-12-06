@@ -261,3 +261,46 @@ word (RLRL = (RL)^2, RLRLRL = (RL)^3, RRLRRL = (RRL)^2), where colour c and c + 
 the other five. The A1 rules have n = 3..7, so n = 12 (the transfer case) is not covered. The d9ec157 commit message also
 says 9; commit messages are not rewritten. Provenance note: `oracle_method_b.log` records Python 3.13.5 and the A1 log
 3.12.15 (CI uses 3.12); both scripts are stdlib only.
+
+### 2026-12-07 09:00 (+1300) · 302a122 · registration
+Review round 2 checks, registered before any of their code is committed or run (this commit holds only this entry; it is
+pushed alone and its CI run IDs are recorded before the first run). Three small checks, stdlib Python, seconds to a few
+minutes of one core. No decision rule of the original experiment, A1, or the frozen results files is changed; every
+output goes to a new file in `results/`.
+
+**H (oracle horizon independent of Method B; amendment A2 to the Method B oracle test).** Script
+`scripts/oracle_method_b_a2.py`, log `results/oracle_method_b_a2.log`, output `results/oracle_method_b_a2.json`.
+Rebuild the 1,116 A1 boards exactly as A1 does (same CSV selection, seed 20261206, same `add_debris`, same order) and
+rerun brute-force `hwy.run` with a horizon that does not call `hwy._thresholds` or Method B's hit list: with
+p(z) = (z - a)·v, |v|^2 = v·v, rho_min/rho_max = min/max of r[i]·v over the plan,
+k_ext = max(0, ceil((max over non-zero z of D of p(z) - rho_min) / |v|^2)) + ceil((rho_max - rho_min) / |v|^2), and
+H_ext = (k_ext + 40) * P (40-period margin). Comparison as in A1 (both verdicts and both first failures, normalised).
+Predictions: (H0) every rebuilt board's rule, index, kind and debris list equals the A1 JSON row (else the run is
+reported as not reproducing A1 and H1 is not scored); (H1) 0 disagreements between `method_b` and the extent-horizon
+brute force on all boards, equivalently 0 changed brute-force results relative to A1 (p ~ 0.95; the reviewer's
+(2 k_bp + 40) P rerun found 0); (H2) H_ext >= the A1 horizon (k_bp + 3) P on every board (expected by construction;
+a violation means a breakpoint beyond the board's extent, i.e. a bug). Exit 1 on any failure; failures are reported, not
+adjusted.
+
+**G (anchor gated on Ke's witness; offline rerun path).** Code change in `scripts/anchor.py`: `anchor_pass` also
+requires `ke_witness.sha_ok` and `ke_witness.embedded_equal`; the witness is read from $KE_WITNESS if set, else from
+the scratch cache, and fetched over the network only when neither exists and ANCHOR_OFFLINE is unset (with
+ANCHOR_OFFLINE=1 and no local copy the check records `missing` and the anchor fails). Runner `scripts/run_gate.sh`
+(fresh CARGO_TARGET_DIR, stops on a failed build, logs UTC start, HEAD, binary sha256, exit statuses) to
+`results/anchor_gate.log`. (G1) with the cached witness (sha256 440ef4af...), offline: exit 0, anchor_pass true, and the
+output JSON byte-identical to the frozen `results/anchor.json` (copied to `results/anchor_gated.json`). (G2) negative
+control: a copy of the witness with one trailing newline appended (sha changes, JSON still parses), offline: exit 1,
+anchor_pass false, sha_ok false, all of A1-A5 still ok (the old `anchor_pass` would have passed this). (G3) offline with
+KE_WITNESS pointing to a missing file and no network: exit 1, anchor_pass false, no network access attempted. G2/G3
+outputs stay in scratch/; their summaries go in the log.
+
+**L (position-aware T2 label).** Code change in `scripts/transfer.py`: add a key `verdict_position_aware` after
+`verdict` ("colour word refused; motion certified (position-only)" when colour-exact refuses and position-only
+accepts; "witness: true obstruction (motion refused)" when both refuse; the two certified cases keep their wording); the
+existing colour-exact `verdict` key is unchanged. Rerun `transfer.py` on the existing scratch dumps after checking their
+sha256 against `results/transfer.log` (ad39b3b9..., 4213ce00...); output `results/transfer_labelled.json`. (L1) dumps
+match; the output equals `results/transfer.json` except for the one added key, whose value is "colour word refused;
+motion certified (position-only)". If the dumps do not match, regenerate them with the unchanged dumper first.
+
+Not registered and not done today: the reviewer's question whether Method B's earliest colour-exact certificate from
+K = 3 is about K = 34 (a new measurement; left open).
