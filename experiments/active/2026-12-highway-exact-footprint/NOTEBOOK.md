@@ -175,3 +175,23 @@ no required board was consistent and finite (47 of 400 plans consistent, 0 finit
 path were never exercised. Cause, read after the run: a random plan reads non-zero colours on cells it enters for the
 first time, and translated along the drift these need non-zero colour on a whole tail, so no finite board realises it.
 The registered design therefore cannot test what the review asked for. It stays committed as run; it is not adjusted.
+
+### 2026-12-06 17:33 (+1300) · fe4a79e · registration
+Amendment A1 to the Method B oracle test, registered before the A1 code exists. Replaces random plans with plans taken
+from certified highways, as the review proposed. The run above stays committed as the record of the failed design.
+Inspected before writing this (no Method B output looked at): the list of certified rows in the archived
+`experiments/archive/2026-10-highway-decider/results/decide_all.csv`; 18 rules with n in 3..7 have a certified row
+(ok and oracle True) at t <= 300000.
+- Script `scripts/oracle_method_b_a1.py` (stdlib only); log `results/oracle_method_b_a1.log`, output
+  `results/oracle_method_b_a1.json`. Rules: those 18, each at its earliest certified t, read from the CSV at run time.
+- Per rule: C = `hwy.run` from the empty board at heading N (as the archive's `verify_from_zero` did) for t updates;
+  plan = `plan_from_board(rule, C, pose, P)`, which must close with drift (dx, dy) or the rule is reported and skipped;
+  R = `required_initial` board when consistent and finite.
+- Boards per rule: C, R (if built), and 60 debris boards (seed 20261206, one `random.Random` for the whole run, rules in
+  CSV-sorted order), alternating base C and base R (C when R was not built). Debris as in the original registration:
+  1 to 6 cells, even-indexed cells on the footprint (phase uniform, k in [0, 12]), odd-indexed off it, colours uniform in
+  1..n-1. Oracle and comparison unchanged: brute-force `hwy.run` for (k_bp + 3) * P updates.
+Predictions: (P1) zero disagreements over all boards; (P2) every C and every built R certified colour-exact; (P3)
+coverage: each of both-ok, colour-refused-but-position-ok and both-refused occurs at least once, and position-refused-
+but-colour-ok never occurs (it is impossible by construction; seeing it means a bug). Any failure is reported with rule
+and board index and left failing.
