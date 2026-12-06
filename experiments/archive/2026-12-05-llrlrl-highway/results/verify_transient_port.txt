@@ -1,0 +1,3 @@
+19 cells: exact onset 215, phase 110, 33 nonzero comparisons.
+Placement preserves 11561 updates, then 215 transient updates and 100 exact cycles.
+The five-cell witness exits at (3, 1) facing south after 7922 updates.

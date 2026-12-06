@@ -43,3 +43,35 @@ The [authors' prepared n=0 trace](README.md#prepared-comparison-provenance) give
 ```
 
 This port has 30 nonzero cells. Both patches use the same first exit from the three-cell example at step 11,561. Both are certified to stay outside the square, repeat every 220 updates, and translate by the same vector. At the exit they agree for 76 further reads; the next read differs in both colour and turn. Across all cyclic alignments their words differ in at least 95 colours and 46 turns. This distinguishes their permanent futures even though the original prefix and the highway period and drift are the same. The [checker](scripts/verify_port.py) checks the two exact certificates and 100 periods after each placement. Neither size is claimed minimal.
+
+## With a transient: between 6 and 19 cells
+
+Let k be the smallest initial nonzero support in y ≤ 0 that sends an LLRLRL ant from (0,0), facing north, onto the blank-start period-220 highway up to cyclic phase and quarter-turn rotation, without ever reading outside y ≤ 0. The bounds here are **6 ≤ k ≤ 19**. The 29-cell construction above still gives immediate entry; the 19-cell construction does not.
+
+An exploratory deletion search found this witness. Its upper-left cell is (−3,−5).
+
+```text
+222.....
+4.2.....
+..332...
+....4122
+..334.52
+..4...4.
+```
+
+The ant stays in the half-plane throughout its transient. After 215 updates it is at (0,−3) facing east. After another 220 it is at (2,−5) facing east. The verifier checks equality on the entire translated sweep by comparing the 33 potentially nonzero pairs there. The word is phase 110 of the blank-start trace. The lag-220 comparison at step 214 fails (1 vs 0), so 215 is the first exact colour-period onset. With the same three-cell example as above, rotating and placing this witness preserves the 11,561 updates through the first square exit, then gives the same 215-update transient and 100 verified periods. The placement argument works for any finite prefix, since neither the transient nor the permanent part reads inside the square.
+
+### Exhaustive lower bound
+
+At a first read the ant sees either zero or a previously undiscovered initially coloured cell (one of colours 1–5). Branch into all these options, decrementing the remaining support budget only for a nonzero choice. Later reads have no such choice: they see exactly what was last written. A finite initial grid induces one branch, and coloured cells never read before exit have no effect. Every finite branch reaching an exit is realizable by making all unread cells zero. This covers the unbounded half-plane without choosing a spatial box of candidate starts. The C implementation stops with an error if a step or coordinate guard is reached on **any** branch; neither guard was reached.
+
+| Initially coloured cells encountered | Effective exits | Maximum updates to first exit |
+| ---: | ---: | ---: |
+| 0 | 1 | 2 |
+| 1 | 10 | 30 |
+| 2 | 115 | 86 |
+| 3 | 3,015 | 330 |
+| 4 | 118,485 | 2,594 |
+| 5 | 6,071,375 | 7,922 |
+
+All 6,193,001 effective branches exit through y = 1. The upper limit of 7,922 updates for **at most** five cells is attained by `(-1,0,4), (-1,-2,2), (-3,-2,2), (0,-5,4), (-1,-7,1)`, with each triple giving x, y, colour. This excludes any permanent trajectory in the half-plane under the stated initial pose and budget, not just the targeted highway. It says nothing about unrestricted seeds that cross the boundary or about budgets 6–18. See [replay commands](README.md#reproduce).

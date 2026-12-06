@@ -3,7 +3,7 @@
 This [working note](../../../research-outputs/working-papers/llrlrl-blank-start/paper.md) certifies permanent exact read-colour period 220 from update 1,076,356,750. The earlier archive's onset was for the positional detector on the mirrored rule RRLRLR. This is an exploratory certificate and independent replay, not a preregistered experiment or a recomputation of the 54-candidate audit.
 
 - [Quick replay](QUICK-REPLAY.md): 25 coloured cells exhibit the exact cycle immediately. Minimality is only across zero-transient phases of this word.
-- [Half-plane port](HALF-PLANE-PORT.md): a 29-cell upper bound for launching this highway beyond any finite prefix.
+- [Half-plane port](HALF-PLANE-PORT.md): 29 cells for immediate entry beyond any finite prefix, or 6–19 cells when a transient is allowed.
 
 ## Reproduce
 
@@ -18,6 +18,10 @@ diff -u "$exp/results/blank-start.txt" target/llrlrl/blank-start.txt
 uv run --no-project "$exp/scripts/compare.py"
 uv run --no-project "$exp/scripts/check_seed.py"
 uv run --no-project "$exp/scripts/verify_port.py"
+uv run --no-project "$exp/scripts/verify_transient_port.py"
+cc -O3 -std=c11 -Wall -Wextra -Werror "$exp/scripts/enumerate_half_plane.c" -o target/llrlrl/enumerate_half_plane
+target/llrlrl/enumerate_half_plane > target/llrlrl/enumerate_half_plane.txt
+diff -u "$exp/results/enumerate_half_plane.txt" target/llrlrl/enumerate_half_plane.txt
 ```
 
 The C check allocates three 8192-square byte arrays. It aborts on any out-of-board read and verifies the last mismatching lag-220 read, the displacement, the least colour period and the full forward footprint. The Python checks use the committed read word; the C replay independently ties it to the blank initial state.
@@ -28,4 +32,4 @@ The seven columns in `compare.py` and the starting pose are a numeric transcript
 
 ## Review
 
-Check the start conventions, rerun the commands, and challenge the induction on the forward footprint. The half-plane port uses a separate placement argument and is not a minimum. This record and its verification code were prepared with AI assistance and await independent human review.
+Check the start conventions, rerun the commands, and challenge the induction on the forward footprint. The half-plane experiments use a separate placement argument and bracket, but do not determine, the minimum. This record and its verification code were prepared with AI assistance and await independent human review.
