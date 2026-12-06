@@ -146,3 +146,22 @@ K = 3 and K = 100 dumps match `transfer.log` byte for byte. README gets an appen
 and the homepage card is reworded. Still open from the review, not done here: a seeded randomised test for Method B's
 position-only and n > 2 paths, a position-aware T2 label in `transfer.py` (regenerate, don't hand-edit the JSON), gating
 `anchor_pass` on the Ke witness, the independence wording at README "What it does not show", and the blog post.
+
+### 2026-12-06 17:30 (+1300) · 59cde45 · registration
+Review response, should-fix 2 (automated review on PR #46): Method B's position-only and n > 2 paths have no oracle test.
+Registered before writing the test. Script `scripts/oracle_method_b.py` (stdlib only, imports `hwy`); log
+`results/oracle_method_b.log`, output `results/oracle_method_b.json`. Design, frozen here:
+- Seed 20261206 (`random.Random`), 400 cases. Rules: length n in {3, 4, 5}, letters drawn uniformly from {L, R},
+  redrawn until at least two colours share a turn letter (always true for n >= 3) and both letters occur.
+- Plan: a random board B (density 0.3, colours uniform in 1..n-1, box [-6, 6]^2), random heading, P uniform in [8, 40];
+  `plan_from_board` at pose (0, 0, h); redraw until the plan closes with non-zero drift. Then `required_initial`.
+- Board families per case: (i) D = required board when consistent and finite; (ii) D = (i) or B, plus 1 to 6 debris
+  cells, half placed on the plan's footprint (k in [0, 12]) and half off it, colours uniform in 1..n-1.
+- Oracle: brute-force `hwy.run` from the plan's pose for (k_bp + 3) * P updates, where k_bp is the largest breakpoint
+  Method B evaluates for that board. Brute-force colour failure = first t with read colour != w[t mod P]; position
+  failure = first t whose turn differs from the plan's turn at that phase. Compare (t, cell, got, want) and both verdicts.
+Predictions: (P1) zero disagreements between `method_b` and the brute-force oracle over all boards; (P2) every required
+board with consistent and finite = True is certified colour-exact by `method_b`; (P3, coverage) at least one board in
+each reachable verdict class: both ok, colour refused but position ok, both refused. Any disagreement is reported with
+its seed and case index, and the test is kept failing rather than adjusted. Limits: the plans are random periodic plans,
+not highways found on real ants, and the oracle is Python `hwy.run`, not Rust `reference::Ant`.
