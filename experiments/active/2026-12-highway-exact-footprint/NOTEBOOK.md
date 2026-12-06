@@ -138,3 +138,11 @@ side. Either way the README's "97 periods earlier" (a comparison with the archiv
 an appended dated note, not an in-place edit. Script: `scripts/scan_k.py`; log `results/scan_k.log`, output
 `results/scan_k.json`. Same commit: runners now stop on a non-zero build status (and `run_transfer.sh` on a non-zero
 dumper exit), as README.md:184 already claimed.
+
+### 2026-12-06 14:45 (+1300) · 68b8095 · observation
+Per-K scan ran as registered (rustc 1.98.1, fresh CARGO_TARGET_DIR, build exit 0; log `results/scan_k.log`). First
+acceptance K = 38 (t = 38,957,704), accepted at every K from 38 to 100, oracle true at all 98 K. The expectation held. The
+K = 3 and K = 100 dumps match `transfer.log` byte for byte. README gets an appended dated correction (35 periods, not 97)
+and the homepage card is reworded. Still open from the review, not done here: a seeded randomised test for Method B's
+position-only and n > 2 paths, a position-aware T2 label in `transfer.py` (regenerate, don't hand-edit the JSON), gating
+`anchor_pass` on the Ke witness, the independence wording at README "What it does not show", and the blog post.

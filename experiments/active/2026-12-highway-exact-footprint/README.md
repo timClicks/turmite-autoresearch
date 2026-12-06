@@ -241,6 +241,18 @@ Each runner logs UTC start/end, `git rev-parse HEAD`, build exit and exit status
   colour-periodic future: after epoch 33 the reads coincide with the word again, but the six written cells differ from the
   clean wake permanently.
 
+### Correction, 2026-12-06 (review of PR #46)
+
+The results paragraph above says the position-only test certifies the motion "97 periods earlier than the old
+checker's K=100". That compares K = 3 with the archived K grid (3, 10, 30, 100), not with the old checker's first
+acceptance. A per-K scan (`scripts/scan_k.py`, registered in NOTEBOOK.md before it ran; `results/scan_k.json`,
+`results/scan_k.log`) runs the unchanged `decide.py` on unchanged dumps at every K from 3 to 100: the old checker first
+accepts at **K = 38** (t = 38,957,704) and accepts at every K from 38 to 100, with the oracle true throughout. The gain
+of the position-only certificate on this board is therefore **35 periods**, not 97. This matches the reviewer's
+independent scan. The K = 3 and K = 100 dumps from the scan are byte-identical to those in `results/transfer.log`.
+Refusals below K = 38 are at clause (d) on the strip cell (-49,-215), clause (b) on the debris cells and their
+neighbours, or clause (c) at K = 27 and 36. Any census follow-up must compare against a per-K scan, not the archived grid.
+
 ## Pruning-index outcome and next question
 
 No signature: the controls are positive, and the transfer failure is a failed outcome prediction, not a disproved
