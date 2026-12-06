@@ -1,6 +1,8 @@
-# A 29-cell outgoing port for LLRLRL
+# Outgoing half-plane ports for LLRLRL
 
-Private working note for technical review. This is a six-colour analogue of [Hao Ke's four-black-cell construction](https://www.kehao.me/papers/langtons-ant-four-cell-port/), not a sharp threshold result.
+Private working note for technical review. This is a six-colour analogue of [Hao Ke's four-black-cell construction](https://www.kehao.me/papers/langtons-ant-four-cell-port/), not a sharp threshold result. With a transient allowed, the minimum is between **6 and 8 cells for any outgoing highway** and between **6 and 13 cells for the specific blank-start period-220 highway**.
+
+## Immediate entry into the blank-start highway
 
 **Claim.** Take any finite-support initial state of the LLRLRL ant and any finite prefix of its trajectory. There is a way to colour 29 initially blank cells, outside any prescribed finite exclusion region, so that all reads, turns and moves in the prefix are unchanged, but the trajectory eventually follows the particular period-220 highway observed from the blank start. The choice of where to put the patch depends on the initial state and prefix.
 
@@ -74,7 +76,22 @@ A local search using deletions, recolourings and nearby relocations found a **13
 
 At step 497 the ant is at (−1,−8) facing east and reading colour 5. At step 717 it is at (1,−10) with the same heading and read colour. All transient and period reads stay in the half-plane. The 220 reads match phase 100 of the blank-start word, the 39 potentially nonzero translated-sweep comparisons all agree, and the lag comparison at step 496 fails (1 vs 2). In the placement example the same prefix is preserved, and the exact phase begins after a 497-update transient at (25,−3) facing south. The checker also replays 100 periods there. The search is not exhaustive; the 19-cell fixture remains a faster example, not a minimum for transient length.
 
-### Exhaustive lower bound
+## Any outgoing highway: between 6 and 8 cells
+
+The five-cell exclusion below does not depend on which highway is targeted. In the same half-plane and boundary pose, two eight-cell starts each enter a permanent translating highway, but neither enters the blank-start period-220 highway. Neither six nor seven cells have been excluded.
+
+Both witnesses use the five-cell extremal exit seed below. Add (23,−18,5), (20,−12,5), (14,−10,5) for period 420, or (17,−24,3), (28,−15,2), (13,−9,2) for period 492. These are (x,y,colour) triples. The search that found them added colours on first visits along candidate trajectories; it was not exhaustive.
+
+| Least read-colour period | Exact onset | First periodic position | Read footprint | Nonzero sweep comparisons |
+| ---: | ---: | --- | ---: | ---: |
+| 420 | 11,352 | (30,−26) | 117 | 63 |
+| 492 | 13,988 | (28,−22) | 156 | 95 |
+
+At the listed positions both ants face north and read colour 2. One period later both have moved by (+2,−2) with the same heading and read colour. Every read through the first period stays in the half-plane, and the translated-sweep equality proves this for every later period. In both cases the immediately preceding period-lag comparison reads 3 versus 4, certifying the exact onset. The placement replay preserves the same 11,561-update prefix and checks 100 periods for each seed. With equal drift and different periods the two highways have different speeds, even though their patches have the same size.
+
+The [2024 preprint](https://arxiv.org/html/2409.10124#S3) lists period 420 and discusses lengths of the form 300 + 24n, which includes 492. This is a claim about these small outgoing seeds, not a novelty claim about either exact cyclic word.
+
+## Exhaustive lower bound
 
 At a first read the ant sees either zero or a previously undiscovered initially coloured cell (one of colours 1–5). Branch into all these options, decrementing the remaining support budget only for a nonzero choice. Later reads have no such choice: they see exactly what was last written. A finite initial grid induces one branch, and coloured cells never read before exit have no effect. Every finite branch reaching an exit is realizable by making all unread cells zero. This covers the unbounded half-plane without choosing a spatial box of candidate starts. The C implementation stops with an error if a step or coordinate guard is reached on **any** branch; neither guard was reached.
 
