@@ -3,7 +3,7 @@
 This [working note](../../../research-outputs/working-papers/llrlrl-blank-start/paper.md) certifies permanent exact read-colour period 220 from update 1,076,356,750. The earlier archive's onset was for the positional detector on the mirrored rule RRLRLR. This is an exploratory certificate and independent replay, not a preregistered experiment or a recomputation of the 54-candidate audit.
 
 - [Quick replay](QUICK-REPLAY.md): 25 coloured cells exhibit the exact cycle immediately. Minimality is only across zero-transient phases of this word.
-- [Half-plane port](HALF-PLANE-PORT.md): 29 cells for immediate entry beyond any finite prefix, or 6–19 cells when a transient is allowed.
+- [Half-plane port](HALF-PLANE-PORT.md): 29 cells for immediate entry beyond any finite prefix, or 6–13 cells when a transient is allowed.
 
 ## Reproduce
 
