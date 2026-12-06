@@ -195,3 +195,15 @@ Predictions: (P1) zero disagreements over all boards; (P2) every C and every bui
 coverage: each of both-ok, colour-refused-but-position-ok and both-refused occurs at least once, and position-refused-
 but-colour-ok never occurs (it is impossible by construction; seeing it means a bug). Any failure is reported with rule
 and board index and left failing.
+
+### 2026-12-06 17:36 (+1300) · 9f1a6d4 · observation
+A1 ran as registered. A first attempt at 9f1a6d4 crashed while reading the CSV (rows with an empty `t`), before any
+comparison; its log was moved to `scratch/` and the fix (skip rows without `t` or `P`) was committed alone before the
+logged run (`results/oracle_method_b_a1.log`, exit 0, 25 s). 18 rules tested, none skipped; every plan closed with the
+archived drift and every `required_initial` board was consistent and finite. (P1) held: 0 disagreements on 1,116 boards.
+(P2) held: all 36 reference boards (C and R) certified colour-exact. (P3) held: both ok 39, colour refused but position
+ok 32 (in 9 rules: RLRL 7, RLRLRL 11, RRLRRL 7, RRLRRLL 3, and one each in RRL, RRLLRLR, RRLR, RRLRRLR), both refused
+1,045, position refused but colour ok 0. Max replay horizon 6,912 updates. A second run gave a byte-identical JSON.
+Confidence high that `method_b` matches brute force on these plans and boards; the oracle is Python `hwy.run`, not
+`reference::Ant`. README gets an appended dated section. Still open from the review: T2's position-aware label, gating
+`anchor_pass` on the Ke witness, the independence wording, the NOTEBOOK 09:00 claim, and the blog post.

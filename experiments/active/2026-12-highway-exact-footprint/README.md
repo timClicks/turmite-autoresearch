@@ -253,6 +253,21 @@ independent scan. The K = 3 and K = 100 dumps from the scan are byte-identical t
 Refusals below K = 38 are at clause (d) on the strip cell (-49,-215), clause (b) on the debris cells and their
 neighbours, or clause (c) at K = 27 and 36. Any census follow-up must compare against a per-K scan, not the archived grid.
 
+### Oracle test for Method B, 2026-12-06 (review of PR #46)
+
+The review noted that no control exercised Method B's position-only path or a rule with n > 2, although the transfer
+conclusion rests on that path. A seeded test now compares `method_b` with brute-force `hwy.run`, including the first
+failure (time, cell, colour read, colour wanted) for both verdicts. Both designs were registered in NOTEBOOK.md first.
+The first design (`scripts/oracle_method_b.py`, random closing plans) **failed its coverage prediction**: no random plan
+is realisable on a finite board, so all 400 boards were refused by both tests and the position-only branch was never
+reached (it agreed with brute force on all 400 first failures). Amendment A1 (`scripts/oracle_method_b_a1.py`;
+`results/oracle_method_b_a1.json`, `results/oracle_method_b_a1.log`) takes plans from the 18 archived certified highways
+with n from 3 to 7 and tests 1,116 boards: each certified board, its `required_initial` board, and 60 debris boards per
+rule. All predictions held: 0 disagreements; every certified and required board certified colour-exact; 39 boards
+certified by both tests, 32 refused colour-exact but certified position-only (in 9 of the 18 rules), 1,045 refused by
+both, and none certified colour-exact but refused position-only. A rerun gave byte-identical output. Limits: the oracle
+is the Python `hwy.run`, not Rust `reference::Ant`, and the debris boards are synthetic.
+
 ## Pruning-index outcome and next question
 
 No signature: the controls are positive, and the transfer failure is a failed outcome prediction, not a disproved
