@@ -9,7 +9,9 @@ mkdir -p "$E/scratch"
 echo "start_utc $(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$LOG"
 echo "head $(git rev-parse HEAD)" >> "$LOG"
 cargo build --release --locked --example highway_exact_footprint_trace > "$E/scratch/build.txt" 2>&1
-echo "build_exit $?" >> "$LOG"
+bst=$?
+echo "build_exit $bst" >> "$LOG"
+if [ "$bst" -ne 0 ]; then echo "abort: build failed" >> "$LOG"; exit "$bst"; fi
 BIN=$CARGO_TARGET_DIR/release/examples/highway_exact_footprint_trace
 {
   echo "== anchor run $(date -u '+%Y-%m-%dT%H:%M:%SZ') head $(git rev-parse HEAD)"

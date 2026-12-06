@@ -128,3 +128,13 @@ contained only the experiment folder. The other registration-push checks passed 
 47190723326, Small reproducibility 47190723378, CUDA 47190723592); Portable GPU 47190723652 was cancelled by a later push.
 Lesson for future registrations: add an `unfiled` atlas entry and a guide row marked "registered, not run" in the
 registration commit. Locally: `cargo test --release --locked` passed (52 test binaries ok, 0 failed) at e13d555's tree.
+
+### 2026-12-06 14:30 (+1300) · 0d53524 · registration
+Review response (automated review on PR #46, head 0d53524). Check registered before running: rerun the old checker
+(`decide.py`, unchanged) on dumps from the unchanged `highway_decider_dump` at every K = 3..100 (t = 38953220 + 118K,
+grid 8192). Expectation, taken from the reviewer's own scan: first acceptance at K = 38 (t = 38,957,704) and acceptance
+at every K from 38 to 100. If the first acceptance is not K = 38, I report the found value and the reviewer's side by
+side. Either way the README's "97 periods earlier" (a comparison with the archived grid 3, 10, 30, 100) is corrected by
+an appended dated note, not an in-place edit. Script: `scripts/scan_k.py`; log `results/scan_k.log`, output
+`results/scan_k.json`. Same commit: runners now stop on a non-zero build status (and `run_transfer.sh` on a non-zero
+dumper exit), as README.md:184 already claimed.
