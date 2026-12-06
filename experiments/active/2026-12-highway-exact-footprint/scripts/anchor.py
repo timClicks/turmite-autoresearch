@@ -8,6 +8,7 @@ pinned witness.json fetched into ../scratch/.
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -43,8 +44,14 @@ def phi(p):
 
 
 def witness_check():
-    path = EXP / "scratch" / "ke_witness_b3429c2.json"
+    """Ke's pinned witness.json: $KE_WITNESS if set, else the scratch cache; fetched over the network only when neither
+    exists and ANCHOR_OFFLINE is unset. Offline rerun: copy the pinned file (sha256 WITNESS_SHA) to
+    ../scratch/ke_witness_b3429c2.json or point KE_WITNESS at it, and set ANCHOR_OFFLINE=1."""
+    env = os.environ.get("KE_WITNESS")
+    path = Path(env) if env else EXP / "scratch" / "ke_witness_b3429c2.json"
     if not path.exists():
+        if env or os.environ.get("ANCHOR_OFFLINE"):
+            return dict(sha256=None, sha_ok=False, embedded_equal=False, missing=str(path))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(urllib.request.urlopen(WITNESS_URL, timeout=60).read())
     raw = path.read_bytes()
@@ -155,7 +162,9 @@ def main():
                               required_subset_of_board=set(req) <= set(b182), consistent=consistent, finite=finite)
     res["A5_exact182"]["ok"] = mb["ok_colour"] and set(req) == want_k and consistent and finite
 
-    res["anchor_pass"] = all(res[k]["ok"] for k in ["A1_launch", "A2_tail", "A3_initial", "A4_decider", "A5_exact182"])
+    res["anchor_pass"] = (all(res[k]["ok"] for k in ["A1_launch", "A2_tail", "A3_initial", "A4_decider", "A5_exact182"])
+                          # gated on Ke's pinned witness since 2026-12-07 (review of PR #46; registered b1d8583)
+                          and res["ke_witness"]["sha_ok"] and res["ke_witness"]["embedded_equal"])
     out_json.write_text(json.dumps(res, indent=1, default=list) + "\n")
     for k in ["ke_witness", "A1_launch", "A2_tail", "A3_initial", "A4_decider", "A5_exact182"]:
         v = res[k]

@@ -52,6 +52,12 @@ def main():
     res["T2"]["verdict"] = ("certified; strip cell off the footprint (unrelated cell inside the bounding strip)"
                             if b3["ok_colour"] and not hits else
                             ("witness: true obstruction" if not b3["ok_colour"] else "certified although strip cell on footprint"))
+    # Position-aware label (added 2026-12-07, registered b1d8583); "verdict" above is chosen from colour-exact only.
+    res["T2"]["verdict_position_aware"] = (
+        ("certified; strip cell off the footprint (unrelated cell inside the bounding strip)" if not hits else
+         "certified although strip cell on footprint") if b3["ok_colour"] else
+        ("colour word refused; motion certified (position-only)" if b3["ok_position"] else
+         "witness: true obstruction (motion refused)"))
     res["T2"]["prediction_held"] = tuple(pose3) == exp_pose and b3["ok_colour"] and not hits
     # T-oracle: Python ant from K = 3 for 97 periods reproduces the K = 100 dump exactly.
     after, pose_after, _ = hwy.run(RULE, C3, pose3, 97 * P)
