@@ -1,0 +1,10 @@
+start_utc 2026-12-06T20:02:35Z
+head 79aba8fddf00ad8a1265dbeabeb4a50e68c740d6
+dumps_match_transfer.log yes
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885  dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e  dump_38965020.txt
+transfer_exit 0
+L1_equal_except_added_key True
+verdict_colour_exact 'witness: true obstruction'
+verdict_position_aware 'colour word refused; motion certified (position-only)'
+end_utc 2026-12-06T20:02:35Z

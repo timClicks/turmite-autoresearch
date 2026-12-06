@@ -304,3 +304,26 @@ motion certified (position-only)". If the dumps do not match, regenerate them wi
 
 Not registered and not done today: the reviewer's question whether Method B's earliest colour-exact certificate from
 K = 3 is about K = 34 (a new measurement; left open).
+
+### 2026-12-07 09:03 (+1300) · 79aba8f · observation
+CI on the registration push b1d8583, run IDs listed at 20:00:47 UTC before any of the three checks ran (first run started
+20:02:12 UTC): pull_request runs CUDA 47694886622, Small reproducibility 47694886727, Simulator 47694886754, Portable GPU
+47694886757, Research blog 47694886752 (all later success), Rust correctness 47694886734 (cancelled by the instrument
+push); push runs CUDA 47694876239, Simulator 47694876294, Small reproducibility 47694876262 (success), Rust correctness
+47694876242 (cancelled). The registration changed no code. Instruments committed alone in 79aba8f (09:02:02 NZDT),
+drafted after the registration push in this session; all three checks ran at 79aba8f (rustc 1.98.1, fresh
+CARGO_TARGET_DIR, build exit 0, trace binary sha256 ffd253d1...; Python 3.12.15).
+- **H (A2)**: as registered, all held. (H0) all 1,116 rebuilt boards equal A1's rows (rule, index, kind, debris).
+  (H1) 0 disagreements between `method_b` and the extent-horizon brute force, and 0 brute-force results changed
+  relative to A1. (H2) H_ext >= the A1 horizon on every board; k_ext from 3 to 26 periods, max H_ext 21,504 updates
+  (A1 max 6,912), smallest ratio H_ext / H_A1 3.1. 2 s; a second run gave a byte-identical JSON.
+  (`results/oracle_method_b_a2.{json,log}`.)
+- **G**: as registered, all held. (G1) cached witness offline: exit 0, anchor_pass true, output byte-identical to the
+  frozen `results/anchor.json` (copied to `results/anchor_gated.json`). (G2) tampered witness: exit 1, anchor_pass
+  false, sha_ok false, A1-A5 all still ok, so the gate is what fails it (the old anchor_pass would have passed).
+  (G3) missing witness offline: exit 1, anchor_pass false, recorded as missing, no fetch. (`results/anchor_gate.log`.)
+- **L**: as registered. Dumps match `transfer.log`; `results/transfer_labelled.json` equals `results/transfer.json`
+  except the added key, verdict_position_aware = "colour word refused; motion certified (position-only)".
+  (`results/transfer_labelled.log`.)
+Interpretation: the Method B oracle agreement does not depend on Method B's own breakpoint list for its horizon, on
+these boards (n = 3..7, synthetic debris); it says nothing new about n = 12. No result of the original experiment changes.

@@ -1,0 +1,13 @@
+start_utc 2026-12-06T20:02:12Z
+head 79aba8fddf00ad8a1265dbeabeb4a50e68c740d6
+build_exit 0
+ffd253d1edfab166ea252f062138a85cc174ac6ac5e052cb013e028d6be9e5c9  highway_exact_footprint_trace
+440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556  ke_witness_b3429c2.json
+G1_exit 0
+  anchor_pass True ke_witness {'sha256': '440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556', 'sha_ok': True, 'embedded_equal': True} A1-A5 ok [True, True, True, True, True]
+G1_byte_identical_to_anchor.json yes
+G2_exit 1
+  anchor_pass False ke_witness {'sha256': '86fb90c413690f703408a23eca56ce585dc779050f064aa9999cacbe73b57913', 'sha_ok': False, 'embedded_equal': False} A1-A5 ok [True, True, True, True, True]
+G3_exit 1
+  anchor_pass False ke_witness {'sha256': None, 'sha_ok': False, 'embedded_equal': False, 'missing': 'experiments/active/2026-12-highway-exact-footprint/scratch/gate/does_not_exist.json'} A1-A5 ok [True, True, True, True, True]
+end_utc 2026-12-06T20:02:33Z

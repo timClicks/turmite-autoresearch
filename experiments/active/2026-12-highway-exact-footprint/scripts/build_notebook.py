@@ -61,6 +61,32 @@ md("""## What this shows, and what it does not
   test certifies the highway's motion from K = 3 while the colour-exact test against the K = 100 word refuses. The
   turn-neutral reading is post hoc and covers one board.
 - Not shown: entry, minimality, any other rule, or anything census-wide. Calibration cases are not held-out confirmation."""),
+md("""## Review responses and corrections (2026-12-06 and 2026-12-07)
+Two automated reviews of PR #46 led to registered follow-up checks (each registered in NOTEBOOK.md before it ran) and dated
+corrections appended to the README; the frozen results above are unchanged.
+- **Gain over the old checker: 35 periods, not 97.** The old checker was first compared only on the archived grid K = 3, 10, 30,
+  100. A per-K scan finds its first acceptance at K = 38 (below).
+- **Method B oracle tests.** The first design (random plans) failed its coverage prediction; amendment A1 (plans from 18 archived
+  certified highways, n = 3..7) found 0 disagreements with brute force on 1,116 boards; amendment A2 reran A1's boards with a
+  brute-force horizon from the board's extent along the drift, not from Method B's breakpoints: again 0 disagreements. Limits:
+  n = 12 (the transfer case) is not covered, 25 of the 32 colour-refused-but-position-certified boards come from repeated-word
+  rules (RLRL, RLRLRL, RRLRRL), and the oracle is the Python ant, not `reference::Ant`.
+- **Anchor gate and T2 label.** The anchor now also requires Ke's pinned witness (a tampered copy fails it), and the T2
+  record gains a position-aware label; the colour-exact label "witness: true obstruction" referred to the colour word only.
+- **Independence.** Methods A and B share `solve_k` and `plan_from_board`, so their agreement is not independent evidence; the
+  independent checks are the `reference::Ant` and Python-ant replays and the old checker."""),
+code("""s = json.loads((R / "scan_k.json").read_text())["summary"]
+print("per-K scan:", s)
+for name in ["oracle_method_b.json", "oracle_method_b_a1.json", "oracle_method_b_a2.json"]:
+    m = json.loads((R / name).read_text())["summary"]
+    print(name, {k: m[k] for k in m if k not in ("by_rule", "skipped")})
+by = json.loads((R / "oracle_method_b_a1.json").read_text())["summary"]["by_rule"]
+cr = {r: v["colour_refused_position_ok"] for r, v in by.items() if v["colour_refused_position_ok"]}
+print("A1 colour-refused-but-position-certified boards by rule:", cr, "rules", len(cr), "boards", sum(cr.values()))
+g = json.loads((R / "anchor_gated.json").read_text())
+print("gated anchor: anchor_pass", g["anchor_pass"], "ke_witness", g["ke_witness"])
+lab = json.loads((R / "transfer_labelled.json").read_text())["T2"]
+print("T2 verdict (colour-exact):", lab["verdict"], "| position-aware:", lab["verdict_position_aware"])"""),
 ]
 nb = nbf.v4.new_notebook()
 nb.cells = cells

@@ -304,3 +304,31 @@ The paragraphs above are not edited; these corrections are appended.
   were drafted is not recorded. Likewise the two 2026-12-06 oracle-test registrations were frozen and pushed before
   their runs, but nothing shows the scripts were written afterwards, and `oracle_method_b.py` ran before it was committed
   (its log says so; committed with the results in `fe4a79e`). Details and commit times: NOTEBOOK.md, 2026-12-07.
+
+### Review-round-2 checks, 2026-12-07 (registered in NOTEBOOK.md at `b1d8583` before their code; run at `79aba8f`)
+
+- **H, amendment A2 to the oracle test** (`scripts/oracle_method_b_a2.py`; `results/oracle_method_b_a2.json`,
+  `results/oracle_method_b_a2.log`). A1's brute-force horizon came from `hwy._thresholds`, part of the method under test.
+  A2 rebuilds A1's 1,116 boards exactly and reruns brute force for `(k_ext + 40) P` updates, where `k_ext` comes from the
+  board's extent along `v` and the plan's offsets only. All three predictions held: every board reproduces A1's row,
+  0 disagreements with `method_b` (and 0 changed brute-force results), and the new horizon is never shorter than A1's
+  (3.1 to several times longer; max 21,504 updates). Same limits as A1: n = 3 to 7, synthetic debris, Python oracle.
+- **G, anchor gated on Ke's witness** (`scripts/anchor.py`, `scripts/run_gate.sh`; `results/anchor_gate.log`,
+  `results/anchor_gated.json`). `anchor_pass` now also requires the pinned witness sha256 and embedded data. With the
+  cached witness, offline, the output is byte-identical to `results/anchor.json`; a copy with one byte appended fails
+  the anchor (A1-A5 still pass), and a missing witness offline fails it without a network fetch. Offline rerun: put the
+  pinned `witness.json` (sha256 `440ef4af...`) at `scratch/ke_witness_b3429c2.json` or point `KE_WITNESS` at it, and set
+  `ANCHOR_OFFLINE=1`.
+- **L, position-aware T2 label** (`scripts/transfer.py`, `scripts/run_review2.sh`; `results/transfer_labelled.json`,
+  `results/transfer_labelled.log`). Regenerated from the hash-checked dumps: identical to `results/transfer.json` except
+  for `verdict_position_aware` = "colour word refused; motion certified (position-only)".
+
+```bash
+export CARGO_TARGET_DIR=...   # fresh build directory
+E=experiments/active/2026-12-highway-exact-footprint
+sh $E/scripts/run_gate.sh       # G (needs the cached witness or network)
+sh $E/scripts/run_review2.sh    # H and L (needs scratch/tdumps from run_transfer.sh)
+```
+
+Still open: whether Method B's earliest colour-exact certificate from K = 3 is about K = 34 (not measured); the oracle
+test at n = 12 and on rules that are not repeated words.
