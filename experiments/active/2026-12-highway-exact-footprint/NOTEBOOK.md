@@ -1,0 +1,218 @@
+# Lab notebook: exact read footprint of a certified highway (Ke four-cell port calibration)
+
+Append-only. Newest entry last. Never edit an old entry; correct it with a new one
+(`corrects: <timestamp>`). Tags: intent, assumption, observation, interpretation,
+surprise, decision, dead-end, question, deviation. See `experiments/README.md`.
+
+### 2026-12-04 08:55 (+1300) · 7757506 · intent
+Session start (2026-12-03 19:55 UTC). Daily bounded run on the 2026-12-04 priority
+(`notes/highway-persistence-priority-2026-12-04.md`). Plan: register the pilot (anchor, four controls, one archival
+transfer case) and commit+push the registration alone on branch `exp/2026-12-highway-exact-footprint`; then stage 1
+(calibration on Hao Ke's four-cell port) and, budget permitting, the exact-footprint check and the registered controls.
+Informs whether checking the cells a certified highway actually reads certifies boards that the archived rectangle-strip
+decider (`experiments/archive/2026-10-highway-decider`) refuses. Not new as an idea: Ke's Lemmas 4-5 (v0.2.1) and
+Jillhewar's chronological-visit criterion already contain it; this is a port of their test to this repo's instruments.
+Before this entry I ran only read-only orientation commands (git log/status, reading AGENTS.md, notes and the decider),
+cloned Ke's artifact at the pinned commit into `/workspace/hwy-exact-scratch` (outside the repo) and downloaded the
+v0.2.1 PDF from Zenodo to read the convention and Lemmas 4-5. No simulation or measurement has been run.
+
+### 2026-12-04 08:57 (+1300) · 7757506 · decision
+Pruning preflight at `77575064faeeeee589db5daf20b17273212a7704` (queries and candidates in README): no signature covers
+highway persistence certificates, the RL port or RRLLRRLLLRLR; run. Registration drafted 08:55-08:57 NZDT in README
+(anchor A1-A5, controls C0-C3, transfer T0-T2 only if controls pass, budget 60 min). No script exists yet; nothing has
+been simulated. The registration commit (this commit) governs the timestamp; it is pushed alone before any measurement.
+Convention map phi(x,y) = (x,-y) frozen from Ke v0.2.1 Section 1 text, not from any simulation.
+
+### 2026-12-04 08:57 (+1300) · 7757506 · assumption
+The archived decider's rectangle-strip condition will certify the port at some K <= 10 after 182 (A4). If it never
+certifies, the controls cannot be run at a common checkpoint as registered. Status: untested.
+
+### 2026-12-04 08:58 (+1300) · 55f37e5 · observation
+Registration `55f37e58ec634589d6eed9cf1f24534a0acbba4a` committed 2026-12-04 08:57:27 NZDT (19:57:27 UTC), pushed 19:57:32
+UTC; PR #46 opened. CI runs on the registration push (head 55f37e5), recorded before any check is run: Simulator checks
+47190723314, Rust correctness 47190723326, Small reproducibility checks 47190723378, CUDA compilation 47190723592, Portable
+GPU compilation 47190723652. Next: draft the stage-1 instruments (none existed at registration).
+
+### 2026-12-04 09:00 (+1300) · 55f37e5 · intent
+Stage-1 instruments drafted after the registration commit (09:00-09:00 NZDT): `scripts/hwy.py` (Python ant, plan
+extraction, Methods A and B, required-initial set), `scripts/anchor.py` (A1-A5), `scripts/run_anchor.sh` (logs UTC start,
+HEAD, build exit, exit status; appends sha256 + git status to provenance.txt), `examples/highway_exact_footprint_trace.rs`
+(reference::Ant replay and decider-format dumps). The Rust example was compiled once (build check, no run). None of these
+has been executed on any board. Committing them before the first execution.
+
+### 2026-12-04 09:00 (+1300) · 1186c7c · deviation
+First launch of run_anchor.sh (20:00:12 UTC) stopped before anchor.py executed: `uv run --frozen --no-project` refused a
+PEP 723 script without a script lockfile (results/anchor.log of that attempt is overwritten by the next run; nothing was
+computed). Launcher changed to the repo convention `uv run --frozen python` and the empty PEP 723 header removed
+(stdlib only). No check, threshold or selection rule changed.
+
+### 2026-12-04 09:00 (+1300) · 2c8fb8b · observation
+`run_anchor.sh` at 2c8fb8b (start 2026-12-03T20:00:28Z, exit 0, <1 s): **anchor pass**. Ke witness.json sha256 matches and
+equals the embedded targets. A1: Python ant and reference::Ant traces identical for 182 updates; pose (5,-1) E; 36 black
+cells equal phi(Ke's set) as full sets; min prefix x = 0. A2: word from 182 = Ke's word = blank-board word from 9977;
+drift (2,-2), phase x in [4,9]; reference::Ant follows the plan for 20 periods. A3: initial board exactly 4 cells. A4: the
+archived decider (sha256 c3fd0769...) refuses K=0 (t=182) at clause (b), cell (6,-8) (W = x 4..9, y -9..-1), accepts
+K=1,2,3,5,10,30,100; oracle True everywhere; t* = 286 (K=1). A5: Method B accepts at 182 (colour and position), 170
+breakpoint evaluations (equal to Ke's 170), required-black set = phi(Ke K_182), 13 cells, subset of the board, consistent.
+Results: results/anchor.json, results/anchor.log.
+
+### 2026-12-04 09:00 (+1300) · 2c8fb8b · interpretation
+Calibration only. The K=0 refusal is the old checker's conservatism on the launch board (a wake cell inside W fails the
+period-shift clause), while the exact test certifies 182 directly, as Ke's Lemma 5 does; this is not a registered control
+and is not counted as the C3 gain. The 170 match suggests my breakpoint set coincides with Ke's (both deduplicate per phase).
+
+### 2026-12-04 09:01 (+1300) · f0c8830 · intent
+Controls instruments drafted 09:01-09:01 NZDT after the anchor passed: `scripts/controls.py` (C0-C3 exactly as the
+registered table; t* = 286 read from committed anchor.json) and `scripts/run_controls.sh`. Committed before first execution.
+
+### 2026-12-04 09:01 (+1300) · 856e62b · observation
+`run_controls.sh` at 856e62b (start 2026-12-03T20:01:26Z, exit 0): **controls pass as registered**. t* = 286, pose (7,-3) E,
+W = x 6..11, y -11..-3; C0 certified by the decider and Method B. C0: all accept. C1 flip (-93,97): decider accept, A/B
+accept, 30-period replays identical. C2 flip (107,-103) = a+50v: decider refuses (d); A and B both give the first
+differing read at offset 5128 = epoch 49, phase 32 (the plan visits the cell at (49,32),(49,36),(49,40),(50,0),(50,20));
+reference::Ant replays identical for the 10-period horizon and first differ at exactly update 5128 (read colour 0 vs 1).
+C3: 4 candidates in W+20v off the footprint with C0 = 0; frozen choice (46,-51); decider refuses (d, "strip cell
+(46, -51) = 1"); A and B accept; replays identical for 30 periods. Improvement over the rectangle-strip checker shown
+(C3). Transfer case unlocked under the registered stop rule. Budget used so far: about 7 min wall, seconds of compute.
+
+### 2026-12-04 09:02 (+1300) · 4d0f7cc · deviation
+Speed-only change to `hwy.method_b` before the transfer case (the 12-colour board at 3.9e7 updates may hold many cells):
+non-zero cells are indexed by the ray invariant v_y*x - v_x*y instead of scanned per phase. Same candidate set by
+construction; checked by rerunning anchor.py and controls.py into scratch/: both JSON outputs byte-identical to the
+committed results. No decision rule changed. Transfer instruments `scripts/transfer.py`, `scripts/run_transfer.sh`
+drafted 09:02-09:02 NZDT (T0-T2 and T-oracle as registered), committed before first execution.
+
+### 2026-12-04 09:03 (+1300) · 3fef639 · observation
+`run_transfer.sh` at 3fef639 (start 2026-12-03T20:02:37Z, exit 0; dumper < 1 s). T0: archived rows reproduced (K=3 refused
+at (d), strip cell (-49,-215) = 1; K=100 accepted; oracle True). T1: K=100 plan closes, drift (1,-1), Method B accepts
+(322 evaluations). T2: pose at K=3 = a100 - 97v, heading 2; the K=3 board's own first period equals the K=100 plan.
+**Colour-exact Method B refuses**: first incompatible read at offset 1982 = epoch 16, phase 94, cell (-66,-198), read colour 1
+where the plan declares 0. **Position-only Method B accepts** (rule letters 0 and 1 are both R). The strip cell (-49,-215)
+**is on the footprint** (epoch 33, phase 94, the same ray). T-oracle: the Python ant from the K=3 dump for 97 periods
+reproduces the K=100 dump exactly (pose and every cell).
+
+### 2026-12-04 09:03 (+1300) · 3fef639 · surprise
+The registered prediction for T2 (accepted, strip cell off the footprint, p ~ 0.6) **failed**, and neither registered
+alternative fits: the strip cell is read by the highway, the exact colour word is broken, yet the motion is certified
+forever. This is the third case the priority note anticipated ("a changed colour need not change the turn"), which I did
+not list as an outcome in T2. The census onset is not contradicted: position-only certification from K=3 proves the same
+positional highway from t = 38,953,574.
+
+### 2026-12-04 09:04 (+1300) · 3fef639 · observation
+POST HOC `scripts/posthoc_transfer.py` (written after the T2 result; results/posthoc_transfer.txt): the K=3 board differs
+from the K=100 colour word at exactly 6 reads, all phase 94 (epochs 16, 21, 23, 24, 32, 33), each an old cell of colour 1
+read where the plan declares 0; 0 turn mismatches (letters 0 and 1 are both R). 40 initially non-zero cells lie on the
+footprint of the 140,390 non-zero cells on the board.
+
+### 2026-12-04 09:04 (+1300) · 3fef639 · interpretation
+The old checker's K=3 refusal is resolved, but not in the way I predicted: the blocking cell is read, harmlessly for the
+motion. The position-only exact test certifies the positional highway from K=3; the colour-exact test against the K=100
+word refuses. Confidence high in the facts (two exact tests plus a 97-period simulation that reproduces the K=100 dump);
+the reading "turn-neutral debris" is post hoc and covers this one board only.
+
+### 2026-12-04 09:04 (+1300) · 3fef639 · decision
+Stop here as registered (anchor, controls, one archival case). No census-wide run, no second archival case. README
+results, pass/fail table and next questions written; no pruning signature (failed prediction, not a disproved mechanism).
+
+### 2026-12-04 09:06 (+1300) · e13d555 · decision
+Write-up: notebook.ipynb built by `scripts/build_notebook.py` and executed from a clean kernel (reads committed results only);
+guide row in blog/experiment-guides.tsv; atlas: filed under persistent-structures (evidence, turn, open question;
+reviewed 2026-12-04; `atlas.py --check` and `test_atlas.py` pass); homepage note under "What we're testing next"; one
+pointer paragraph in notes/ACTIVE.md and a dated outcome section appended to the priority note. No blog post this session.
+
+### 2026-12-04 09:06 (+1300) · 65f81d0 · deviation
+Corrects 2026-12-04 08:57 observation (CI run list). The registration push also started "Research blog" run 47190723385
+(not yet listed when I recorded the IDs). It **failed**, as did the blog job on every push until 65f81d0: test_atlas requires
+every tracked experiment to be filed in blog/atlas.json and have a guide row, and the registration commit deliberately
+contained only the experiment folder. The other registration-push checks passed (Simulator 47190723314, Rust correctness
+47190723326, Small reproducibility 47190723378, CUDA 47190723592); Portable GPU 47190723652 was cancelled by a later push.
+Lesson for future registrations: add an `unfiled` atlas entry and a guide row marked "registered, not run" in the
+registration commit. Locally: `cargo test --release --locked` passed (52 test binaries ok, 0 failed) at e13d555's tree.
+
+### 2026-12-06 14:30 (+1300) · 0d53524 · registration
+Review response (automated review on PR #46, head 0d53524). Check registered before running: rerun the old checker
+(`decide.py`, unchanged) on dumps from the unchanged `highway_decider_dump` at every K = 3..100 (t = 38953220 + 118K,
+grid 8192). Expectation, taken from the reviewer's own scan: first acceptance at K = 38 (t = 38,957,704) and acceptance
+at every K from 38 to 100. If the first acceptance is not K = 38, I report the found value and the reviewer's side by
+side. Either way the README's "97 periods earlier" (a comparison with the archived grid 3, 10, 30, 100) is corrected by
+an appended dated note, not an in-place edit. Script: `scripts/scan_k.py`; log `results/scan_k.log`, output
+`results/scan_k.json`. Same commit: runners now stop on a non-zero build status (and `run_transfer.sh` on a non-zero
+dumper exit), as README.md:184 already claimed.
+
+### 2026-12-06 14:45 (+1300) · 68b8095 · observation
+Per-K scan ran as registered (rustc 1.98.1, fresh CARGO_TARGET_DIR, build exit 0; log `results/scan_k.log`). First
+acceptance K = 38 (t = 38,957,704), accepted at every K from 38 to 100, oracle true at all 98 K. The expectation held. The
+K = 3 and K = 100 dumps match `transfer.log` byte for byte. README gets an appended dated correction (35 periods, not 97)
+and the homepage card is reworded. Still open from the review, not done here: a seeded randomised test for Method B's
+position-only and n > 2 paths, a position-aware T2 label in `transfer.py` (regenerate, don't hand-edit the JSON), gating
+`anchor_pass` on the Ke witness, the independence wording at README "What it does not show", and the blog post.
+
+### 2026-12-06 17:30 (+1300) · 59cde45 · registration
+Review response, should-fix 2 (automated review on PR #46): Method B's position-only and n > 2 paths have no oracle test.
+Registered before writing the test. Script `scripts/oracle_method_b.py` (stdlib only, imports `hwy`); log
+`results/oracle_method_b.log`, output `results/oracle_method_b.json`. Design, frozen here:
+- Seed 20261206 (`random.Random`), 400 cases. Rules: length n in {3, 4, 5}, letters drawn uniformly from {L, R},
+  redrawn until at least two colours share a turn letter (always true for n >= 3) and both letters occur.
+- Plan: a random board B (density 0.3, colours uniform in 1..n-1, box [-6, 6]^2), random heading, P uniform in [8, 40];
+  `plan_from_board` at pose (0, 0, h); redraw until the plan closes with non-zero drift. Then `required_initial`.
+- Board families per case: (i) D = required board when consistent and finite; (ii) D = (i) or B, plus 1 to 6 debris
+  cells, half placed on the plan's footprint (k in [0, 12]) and half off it, colours uniform in 1..n-1.
+- Oracle: brute-force `hwy.run` from the plan's pose for (k_bp + 3) * P updates, where k_bp is the largest breakpoint
+  Method B evaluates for that board. Brute-force colour failure = first t with read colour != w[t mod P]; position
+  failure = first t whose turn differs from the plan's turn at that phase. Compare (t, cell, got, want) and both verdicts.
+Predictions: (P1) zero disagreements between `method_b` and the brute-force oracle over all boards; (P2) every required
+board with consistent and finite = True is certified colour-exact by `method_b`; (P3, coverage) at least one board in
+each reachable verdict class: both ok, colour refused but position ok, both refused. Any disagreement is reported with
+its seed and case index, and the test is kept failing rather than adjusted. Limits: the plans are random periodic plans,
+not highways found on real ants, and the oracle is Python `hwy.run`, not Rust `reference::Ant`.
+
+### 2026-12-06 17:28 (+1300) · a609987 · observation
+Oracle test ran as registered (`results/oracle_method_b.log`, exit 1). Correction to the registration entry above: its
+header says 17:30, but it was committed at 17:26 (before the script existed). Results: (P1) held, 0 disagreements on 400
+boards and 49 distinct rules, with every first failure (t, cell, got, want) matching brute force; (P2) vacuous, because
+no required board was consistent and finite (47 of 400 plans consistent, 0 finite), so no family (i) board was built;
+(P3) **failed**: all 400 boards were refused by both tests, so the colour-refused-but-position-ok path and the certified
+path were never exercised. Cause, read after the run: a random plan reads non-zero colours on cells it enters for the
+first time, and translated along the drift these need non-zero colour on a whole tail, so no finite board realises it.
+The registered design therefore cannot test what the review asked for. It stays committed as run; it is not adjusted.
+
+### 2026-12-06 17:33 (+1300) · fe4a79e · registration
+Amendment A1 to the Method B oracle test, registered before the A1 code exists. Replaces random plans with plans taken
+from certified highways, as the review proposed. The run above stays committed as the record of the failed design.
+Inspected before writing this (no Method B output looked at): the list of certified rows in the archived
+`experiments/archive/2026-10-highway-decider/results/decide_all.csv`; 18 rules with n in 3..7 have a certified row
+(ok and oracle True) at t <= 300000.
+- Script `scripts/oracle_method_b_a1.py` (stdlib only); log `results/oracle_method_b_a1.log`, output
+  `results/oracle_method_b_a1.json`. Rules: those 18, each at its earliest certified t, read from the CSV at run time.
+- Per rule: C = `hwy.run` from the empty board at heading N (as the archive's `verify_from_zero` did) for t updates;
+  plan = `plan_from_board(rule, C, pose, P)`, which must close with drift (dx, dy) or the rule is reported and skipped;
+  R = `required_initial` board when consistent and finite.
+- Boards per rule: C, R (if built), and 60 debris boards (seed 20261206, one `random.Random` for the whole run, rules in
+  CSV-sorted order), alternating base C and base R (C when R was not built). Debris as in the original registration:
+  1 to 6 cells, even-indexed cells on the footprint (phase uniform, k in [0, 12]), odd-indexed off it, colours uniform in
+  1..n-1. Oracle and comparison unchanged: brute-force `hwy.run` for (k_bp + 3) * P updates.
+Predictions: (P1) zero disagreements over all boards; (P2) every C and every built R certified colour-exact; (P3)
+coverage: each of both-ok, colour-refused-but-position-ok and both-refused occurs at least once, and position-refused-
+but-colour-ok never occurs (it is impossible by construction; seeing it means a bug). Any failure is reported with rule
+and board index and left failing.
+
+### 2026-12-06 17:36 (+1300) · 9f1a6d4 · observation
+A1 ran as registered. A first attempt at 9f1a6d4 crashed while reading the CSV (rows with an empty `t`), before any
+comparison; its log was moved to `scratch/` and the fix (skip rows without `t` or `P`) was committed alone before the
+logged run (`results/oracle_method_b_a1.log`, exit 0, 25 s). 18 rules tested, none skipped; every plan closed with the
+archived drift and every `required_initial` board was consistent and finite. (P1) held: 0 disagreements on 1,116 boards.
+(P2) held: all 36 reference boards (C and R) certified colour-exact. (P3) held: both ok 39, colour refused but position
+ok 32 (in 9 rules: RLRL 7, RLRLRL 11, RRLRRL 7, RRLRRLL 3, and one each in RRL, RRLLRLR, RRLR, RRLRRLR), both refused
+1,045, position refused but colour ok 0. Max replay horizon 6,912 updates. A second run gave a byte-identical JSON.
+Confidence high that `method_b` matches brute force on these plans and boards; the oracle is Python `hwy.run`, not
+`reference::Ant`. README gets an appended dated section. Still open from the review: T2's position-aware label, gating
+`anchor_pass` on the Ke witness, the independence wording, the NOTEBOOK 09:00 claim, and the blog post.
+
+### 2026-12-06 17:40 (+1300) · d9ec157 · deviation
+Two record fixes. (1) The 17:36 observation's header names 9f1a6d4, but the logged A1 run was at 086cd4c (the fix
+commit), as `results/oracle_method_b_a1.log` records. (2) The two registration pushes did not have their CI run IDs
+recorded before the checks ran, against the practice adopted from Q33 A9. Recorded now, after the fact: a609987, push
+runs Simulator 47608224349, CUDA 47608224304, Small reproducibility 47608224308, Research blog 47608224312, Portable GPU
+47608224371 (all success), Rust correctness 47608224311 cancelled by a later push; 2d290ef, Simulator 47608364504, CUDA
+47608364505, Research blog 47608364567, Portable GPU 47608364473, Small reproducibility 47608364466 (all success), Rust
+correctness 47608364513 cancelled. Neither registration changed code, so the cancelled Rust runs test nothing new.

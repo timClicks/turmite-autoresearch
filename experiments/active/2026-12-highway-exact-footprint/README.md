@@ -1,0 +1,278 @@
+# Exact read footprint of a certified highway: calibration on Hao Ke's four-cell port
+
+**Registration.** Drafted 2026-12-04 from 08:55 NZDT (2026-12-03 19:55 UTC) on base revision
+`77575064faeeeee589db5daf20b17273212a7704` (branch `exp/2026-12-highway-exact-footprint`). The commit that adds this
+file is the registration; its commit time governs. When it is committed, **no script in this folder exists and nothing has
+been simulated or measured** (stage-1 scripts are written after the registration commit). Priority note:
+[`notes/highway-persistence-priority-2026-12-04.md`](../../../notes/highway-persistence-priority-2026-12-04.md).
+
+## Credit and what is not new
+
+The test registered here is **not a new idea**. Hao Ke's v0.2.1 preprint already uses first differing reads
+(Lemma 4, first-contact coverage) and an exact finite breakpoint test for an infinite translated word (Lemma 5, finite
+parity test), and checks the port tail independently with A. Jillhewar's chronological-visit (periodic-realisability)
+criterion. This experiment ports that test to this repository's conventions and instruments, compares it with the
+archived rectangle-strip decider, and (only if the controls pass) asks whether it transfers to one archived multicolour
+highway. Reproducing the classic port is calibration, not novelty, and nothing here is a held-out confirmation.
+
+Pinned sources:
+
+- H. Ke, *Four-Cell Ports and Composable Highway Scattering for Langton's Ant*, Zenodo, version 0.2.1 (2026-10-26),
+  DOI [10.5281/zenodo.23675974](https://doi.org/10.5281/zenodo.23675974) (concept DOI 10.5281/zenodo.23402413);
+  `paper.pdf` md5 `c4a5006aee22d6d229a69d1e5ae560b9` (Zenodo checksum), sha256
+  `39cd2048aefa7957d812c0ce8c5710e45ccfe95ed07dd51713aa22789ec3fd69` (downloaded 2026-12-04). Lemmas 4 and 5 and the
+  convention of its Section 1 are cited from this version.
+- Artifact: [github.com/kehao95/langtons-ant-core](https://github.com/kehao95/langtons-ant-core) at commit
+  `b3429c25c33519c14f58f0a7171a857092bbd4cc` (committed 2026-11-06 11:46:40 UTC), folder `four_cell_port/`.
+  `four_cell_port/evidence/witness.json` sha256 `440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556`.
+  The artifact README at that commit links a later Zenodo version (0.3.1, DOI 10.5281/zenodo.23844695); the port data
+  (seed, 182-update endpoint, 36 black cells, word, 13-cell minimal tail seed) are compared against `witness.json` at the
+  pinned commit. The artifact has no licence file, so no file of it is copied into this repository; scripts embed only the
+  factual comparison data (coordinates and the 104-letter word) with this citation, and cross-check them against the
+  pinned `witness.json` fetched into the gitignored `scratch/`.
+- A. Jillhewar, *Finite-Support Periodic Highways of Langton's Ant*, v1.3, DOI 10.5281/zenodo.21716510 (cited by Ke for
+  the periodic-realisability criterion; not re-read here).
+
+## Question
+
+The [translated-cycler decider](../../archive/2026-10-highway-decider/README.md) proves persistence when the strip ahead of
+a rectangle `W` (the bounding box of one period's positions) is blank (clauses (a)-(d)). That is sufficient, not
+necessary: a non-zero cell in the strip that the highway never reads blocks the certificate. Ke's Lemma 5 checks the
+cells the periodic plan actually reads. **Can the exact read footprint certify boards the rectangle-strip decider refuses,
+while still producing a specific first-hit witness when an edit lies on the footprint?**
+
+## Conventions (frozen)
+
+Repository frame (as `fast::run`, `reference::Ant` and `decide.py`): x right, **y down**, heading 0 = N = (0,-1),
+1 = E, 2 = S, 3 = W; colour `c` turns by `rule[c]` (R = +1, L = +3), the cell becomes `(c+1) mod n`, then the ant
+steps. Classic ant = rule `RL` (white turns right).
+Ke's frame (v0.2.1 Section 1): y **up**, N = (0,1), right turn `(u,v) -> (v,-u)`; white turns right, black left;
+toggle, then move; `t` counts states before update `t`. The registered map is the reflection
+`phi(x, y) = (x, -y)` with the same heading labels (N, E, S, W = 0..3); it maps right turns to right turns.
+Consequences: Ke's seed `G = {(0,-1),(1,1),(1,3),(2,2)}`, pose `(0,0)` E, becomes
+`{(0,1),(1,-1),(1,-3),(2,-2)}`, pose `(0,0)` heading 1; Ke's drift `(2,2)` becomes `v = (2,-2)`; Ke's endpoint
+`(5,1)` E becomes `(5,-1)` heading 1.
+
+## Instruments (to be written after this registration)
+
+- `scripts/` Python, stdlib only, its own ant written from the rule semantics (no import from `src/`), run under `uv`.
+- `examples/highway_exact_footprint_trace.rs`: loads a finite board and pose into `reference::Ant` (the repo oracle),
+  writes the per-update trace (position, heading, read colour) and, at listed times, dumps in the archived decider's
+  format (including the `ref` line from a separate `reference::Ant` stepped P further).
+- The archived `experiments/archive/2026-10-highway-decider/scripts/decide.py` is used **unchanged** (sha256 recorded);
+  "the old checker".
+- **Method A (relative, first-difference coupling; Ke Lemma 4 style).** Given a reference board `C0` already certified
+  at pose `(a, h)` with period `P`, drift `v`, and first-period read offsets `r[i]` (i < P), and a candidate board `D`
+  at the same pose: for each cell `z` where `D(z) != C0(z)` and each phase `i`, solve `z = a + r[i] + k v` for integer
+  `k >= 0` (both coordinates). The earliest hit `k P + i` is the first differing read (a witness against the exact
+  reference trace); no hit certifies that `D` has the reference trace forever.
+- **Method B (direct; Ke Lemma 5 generalised to n colours).** Declared plan: offsets `r[i]`, drift `v`, declared read
+  colours `w[i]`. Read colour at phase `i`, epoch `k`: `(D(a + r[i] + k v) + N(i,k)) mod n`, with `N(i,k)` the number of
+  `(j, s)` with `r[j] - r[i] = s v`, `0 <= s <= k`, and `s > 0` or (`s = 0` and `j < i`). Evaluate at `k = 0`, every
+  overlap threshold `s`, every initial non-zero hit epoch and its successor; these cover all `k >= 0` including the
+  final constant interval. Two verdicts: **colour-exact** (read colour = `w[i]`) and **position-only** (turn of read
+  colour = turn of `w[i]`). For `RL` they coincide. Reports the earliest failing `(k, i)` and the cells the plan
+  requires to be initially non-zero (for RL, the analogue of Ke's 13-cell `K_182`).
+- **Footprint** `F = {a + r[i] + k v : 0 <= i < P, k >= 0}`. **Replay horizon** of a finite check: `H = 10` periods.
+
+## Stage 1: anchor (calibration on the classic port, rule RL)
+
+- **A1 launch.** From `phi(G)`, pose `(0,0)` heading 1, both the Python ant and `reference::Ant` run 182 updates.
+  Expected: identical traces (position, heading, read colour at every update); final pose `(5,-1)` heading 1; the
+  final black set equals `phi` of Ke's 36 `black_after_182` cells **as complete sets**; every prefix position has
+  `x >= 0`.
+- **A2 reference tail.** The 104 turns from update 182 equal Ke's word; heading after 104 updates is 1 again;
+  displacement `(2,-2)`; phase x-range `[4, 9]`. Independently, the blank-board ant from `(0,0)` heading 0 reads,
+  from update 9977, the same 104-letter word. A `reference::Ant` replay from the port to update 182 + 20*104 matches
+  the periodic plan at every update (finite corroboration only).
+- **A3 full initial colouring.** Initial board = exactly the 4 cells of `phi(G)` (count and commutative hash, every
+  other cell white). The 182-update field is compared as a full set, never a crop.
+- **A4 baseline certificate (old checker).** `decide.py` unchanged, `P = 104`, `v = (2,-2)`, at `t1 = 182 + K*104`,
+  `K in {0, 1, 2, 3, 5, 10, 30, 100}`; every verdict and failing clause recorded. Expected: `K = 0` refused (p ~ 0.6;
+  the 23 dormant residual cells may sit in `W`); some `K <= 10` accepted (p ~ 0.85). The **common checkpoint**
+  `t*` is the smallest accepted K. This does not change the launch-time claim (182). Oracle: the `ref` line must agree
+  (`oracle = True`) at every K.
+- **A5 exact certificate at 182 (Method B).** On the actual 36-cell board at 182 with the plan from A2: accepted; the
+  required-black set equals `phi` of Ke's 13-cell `K_182` (p ~ 0.9). The number of breakpoint evaluations is reported
+  next to Ke's 170 (information only; p ~ 0.5 that the counts agree, since deduplication may differ).
+
+**Anchor pass** = A1, A2, A3, A5 as expected and A4 finds an accepted checkpoint. The convention map is frozen above;
+if A1 fails under it, the anchor fails as registered (other reflections may be tried afterwards only as a labelled
+diagnostic deviation) and nothing further runs.
+
+## Stage 2-3: controls at the common checkpoint `t*` (only if the anchor passes)
+
+`C0` = actual board at `t*` (certified by A4). Every edit is a single-cell flip `c -> (c+1) mod n` of `C0`.
+For each case: old checker verdict and clause; Method A; Method B; **A and B must agree**; oracle = `reference::Ant`
+replays of `C0` and `D` from `t*`, compared update by update.
+
+| Case | Edit (frozen selection) | Old checker | Exact (A and B) | Oracle replay |
+|---|---|---|---|---|
+| C0 baseline | none | accept | accept | (by construction) |
+| C1 off-footprint | `z = a - 50v` (50 periods behind) | accept | accept | identical for 30 periods |
+| C2 on-footprint beyond horizon | `z = a + r[0] + 50v` | refuse, clause (d) | refuse; witness = earliest plan visit of `z`, at epoch `k_w` in `[40, 50]`, and A and B give the same `(k_w, i_w)` | identical for `H` = 10 periods; first differing observation at exactly `t* + k_w P + i_w` |
+| C3 gain | smallest `(x, y)` (lexicographic, x first) cell of `W + 20v` that is outside `W`, outside `F`, and has `C0 = 0` | refuse, clause (d) | accept | identical for 30 periods |
+
+`W` is the decider's rectangle at `t*`. If C3's candidate set is empty, C3 fails (no gain demonstrable on this port).
+**Controls pass** = every row as stated. **Improvement over the old checker is established only by C3**; C1 alone does
+not show that the exact check is sharper.
+
+## Stage 4: one archival transfer case (only if the controls pass)
+
+`RRLLRRLLLRLR`, `P = 118`, `v = (1, -1)`, onset 38,953,220 (`confirmed_v2.csv`); pinned receipt
+[`decide_all.csv` at a9dfa4d](https://github.com/timClicks/turmite-autoresearch/blob/a9dfa4db41fd804621538207b652c955bd8db982/experiments/archive/2026-10-highway-decider/results/decide_all.csv):
+K = 3, 10, 30 refused at (d), strip cell `(-49, -215) = 1` (dump frame, y down); K = 100 accepted.
+Candidate frozen at **K = 3** (`t = 38,953,574`); positive comparison **K = 100** (`t = 38,965,020`). At most two
+snapshots, from one run of the unchanged dumper `examples/highway_decider_dump.rs` (grid 8192, as archived).
+
+- **T0** `decide.py` reproduces the archived K = 3 and K = 100 rows (clause, strip cell, `oracle = True`). p ~ 0.95.
+- **T1** reference plan = K = 100 board's first period (offsets `r`, colour word `w`), certified by `decide.py` and by
+  Method B. p ~ 0.95.
+- **T2** K = 3 candidate: check the pose equals `a100 - 97v`, heading equal; Method B with the K = 100 plan from the
+  K = 3 pose, colour-exact and position-only; report whether `(-49, -215)` is on `F`, and the first incompatible read if
+  any. Prediction: **accepted, and `(-49, -215)` is off the footprint** (an unrelated cell inside the bounding strip),
+  p ~ 0.6. Alternative: a witness at `(-49, -215)` (a true obstruction), which would mean the trace from K = 3 is not the
+  K = 100 trace and the census onset needs another look.
+- **T-oracle** the Python ant run from the K = 3 dump for 97 periods reproduces the K = 100 dump exactly (pose and full
+  cell hash).
+
+Do not select a different case to obtain a positive result. If the dumps cannot be regenerated within budget, record
+a blocker.
+
+## Compute limit and stop rules
+
+- Anchor and controls: seconds to a few minutes of one core. Transfer: one dumper run to 3.9e7 updates (expected under
+  2 min) plus Python checks; hard stop at 15 min for the dumper. Whole session: at most 60 min of compute; 2 threads.
+- Stop after the anchor if it fails. **If the controls do not show the C3 improvement (or any control misbehaves), do not
+  start the transfer case.** If the session budget would be exceeded, stop and record the transfer as the next step.
+- Never tune a decision rule (methods, horizon, edit selection, checkpoints) after seeing data; departures are logged as
+  `deviation` entries and reported.
+- Out of scope: new census, scattering search, minimality claims, entry from blank, any generality claim.
+
+## Pruning-index preflight
+
+- Index revision `77575064faeeeee589db5daf20b17273212a7704` (2026-12-04 08:55 NZDT). Commands: `rg --files
+  notes/pruning-index/entries` (8 entries); `rg -n -i -e highway -e footprint -e persistence -e certificate -e decider
+  -e "four-cell" -e port notes/pruning-index/entries`; `rg -n -F -e RRLLRRLLLRLR -e "RL " notes/pruning-index/entries`.
+- Candidates: matches only incidental words in `NR-20261025-crawler-window-single-letter` ("highway" as a drop-out
+  reason, "position"), `NR-20261022-additive-laws-order-blind` (its exclusions leave highway questions open),
+  `NR-20261025-kappa-exposure-classes-exposed-edge` ("preregistered"), and `NR-20261028-wall-vs-memory-bounded-random-fresh-compact`
+  (`SET = RL` of a fresh-set walker). Titles and membership predicates of all 8 read: none covers highway persistence
+  certificates, the RL four-cell port or `RRLLRRLLLRLR`.
+- Decision: **run**. Objective (exact all-future persistence certificate of a given finite configuration) differs from
+  every recorded signature. Compute budget as above.
+
+## Commands
+
+(Filled in as run.)
+
+## Results, uncertainty and limitations
+
+(None yet.)
+
+## Commands and results (appended 2026-12-04 about 09:03 NZDT; the registration above is not edited)
+
+**Timeline.** Registration `55f37e5` committed 08:57:27 NZDT and pushed alone (CI runs on that push: Simulator checks
+47190723314, Rust correctness 47190723326, Small reproducibility checks 47190723378, CUDA compilation 47190723592, Portable
+GPU compilation 47190723652). Instruments were drafted **after** it and each committed before its first execution:
+anchor `1186c7c` (launcher fix `2c8fb8b`, first execution 20:00:28 UTC), controls `856e62b` (first execution 20:01:26 UTC),
+transfer `3fef639` (first execution 20:02:37 UTC). The post hoc listing `scripts/posthoc_transfer.py` was written after
+the transfer result. All deviations are in `NOTEBOOK.md` (a launcher fix and a speed-only index in `method_b`, checked
+byte-identical on the anchor and control outputs). Total compute: seconds.
+
+```bash
+export CARGO_TARGET_DIR=...   # any fresh build directory; the scripts check the build exit status
+E=experiments/active/2026-12-highway-exact-footprint
+sh $E/scripts/run_anchor.sh     # results/anchor.json, anchor.log
+sh $E/scripts/run_controls.sh   # results/controls.json, controls.log (reads t* from anchor.json)
+sh $E/scripts/run_transfer.sh   # results/transfer.json, transfer.log (dumps in gitignored scratch/tdumps)
+uv run --frozen python $E/scripts/posthoc_transfer.py $E/scratch/tdumps $E/results/posthoc_transfer.txt   # POST HOC
+```
+
+Each runner logs UTC start/end, `git rev-parse HEAD`, build exit and exit status, and appends script/binary sha256 and
+`git status --porcelain --untracked-files=all` to `results/provenance.txt`.
+
+### Pass/fail table
+
+| Check | Registered expectation | Outcome | Verdict |
+|---|---|---|---|
+| Ke witness | pinned sha256 | `440ef4af...` matches; embedded targets equal | pass |
+| A1 launch | traces equal, pose (5,-1) E, 36 cells as full set, x >= 0 | all as stated (Python ant = `reference::Ant` for 182 updates) | pass |
+| A2 tail | Ke word, drift (2,-2), x in [4,9], blank word at 9977 | all as stated; `reference::Ant` follows the plan 20 periods | pass |
+| A3 initial colouring | exactly 4 cells; full-set comparison | as stated | pass |
+| A4 old checker | K=0 refused (p~0.6); some K <= 10 accepted | K=0 refused at (b), cell (6,-8); K=1..100 accepted; `oracle` True; **t\* = 286** | pass |
+| A5 exact at 182 | accepted; required set = Ke's 13 cells | accepted; 13 cells = phi(K_182); **170 evaluations = Ke's 170** | pass |
+| C0 baseline | old accept, exact accept | as stated | pass |
+| C1 off-footprint (-93,97) | old accept, exact accept, replay identical | as stated (30 periods) | pass |
+| C2 on-footprint (107,-103) | old refuse (d); witness epoch in [40,50]; A = B; replay agrees to H, then differs at the witness | old (d); A and B: offset 5128 = epoch 49, phase 32; replay identical for 10 periods, first differs at exactly update 5128 (read 0 vs 1) | pass |
+| C3 gain (46,-51) | old refuse (d), exact accept, replay identical | 4 candidates; old refuses (d, "strip cell (46, -51) = 1"); A and B accept; replay identical 30 periods | **pass: improvement shown** |
+| T0 archived rows | K=3 (d) at (-49,-215); K=100 accept | reproduced; `oracle` True | pass |
+| T1 K=100 plan | certified | decider and Method B (322 evaluations) accept | pass |
+| T2 K=3 candidate | accepted and strip cell off footprint (p~0.6) | pose = a100 - 97v; **colour-exact refused**: first incompatible read at offset 1982 (epoch 16, phase 94), cell (-66,-198), colour 1 vs declared 0; **position-only accepted**; strip cell (-49,-215) **on** the footprint (epoch 33, phase 94) | **prediction failed** |
+| T-oracle | K=3 run for 97 periods = K=100 dump | pose and every cell equal | pass |
+
+### What this shows
+
+- **Calibration.** The classic port is reproduced in this repository's frame by two implementations, Ke's word, endpoint,
+  13-cell required set and even his count of 170 breakpoint evaluations are recovered, and the old checker certifies the
+  port from update 286 (K=1). The launch-time claim (182) is Ke's and is reproduced by Method B directly; the old checker
+  cannot certify 182 because a wake cell inside `W` is not shift-periodic.
+- **Controls.** The exact footprint check behaves as registered on all four controls, and on C3 certifies a board the
+  rectangle-strip checker refuses. C2 shows why a finite replay is not enough: an edit 49 periods ahead is invisible to a
+  10-period replay and is reported at its exact update.
+- **Transfer (negative for the registered prediction).** At K=3 the cell that blocks the old checker is **read** by the
+  highway, so it is not an unrelated cell inside the strip. But it is not an obstruction to the motion either: post hoc
+  (`results/posthoc_transfer.txt`) the K=3 board differs from the K=100 colour word at exactly six reads, all on the
+  fresh phase-94 ray (epochs 16, 21, 23, 24, 32, 33), each reading an old debris cell of colour 1 where the clean highway
+  reads 0. Letters 0 and 1 of `RRLLRRLLLRLR` are both R, so the turn is unchanged; each cell is visited once, so the
+  offset never feeds back. The position-only exact test therefore **certifies the same positional highway forever from
+  t = 38,953,574** (K=3), 97 periods earlier than the old checker's K=100, while the colour-exact certificate of the
+  K=100 word fails there. This is the case the priority note warned about (colours that share a turn), and my T2 outcome
+  list omitted it.
+
+### What it does not show
+
+- Nothing about entry from blank, minimality, other rules or the census as a whole; one archival case only.
+- The port and the planted edits are calibration, not held-out confirmation. The T2 reading (turn-neutral debris) is
+  post hoc description of one board.
+- Method B's verdicts are exact given the plan and the board, but the instance checks run in Python; there is no Lean
+  replay. Methods A and B and the old checker share no code with each other except the board loader in `decide.py`.
+- The colour-exact refusal at K=3 is a statement about the K=100 colour word, not a claim that K=3 has no
+  colour-periodic future: after epoch 33 the reads coincide with the word again, but the six written cells differ from the
+  clean wake permanently.
+
+### Correction, 2026-12-06 (review of PR #46)
+
+The results paragraph above says the position-only test certifies the motion "97 periods earlier than the old
+checker's K=100". That compares K = 3 with the archived K grid (3, 10, 30, 100), not with the old checker's first
+acceptance. A per-K scan (`scripts/scan_k.py`, registered in NOTEBOOK.md before it ran; `results/scan_k.json`,
+`results/scan_k.log`) runs the unchanged `decide.py` on unchanged dumps at every K from 3 to 100: the old checker first
+accepts at **K = 38** (t = 38,957,704) and accepts at every K from 38 to 100, with the oracle true throughout. The gain
+of the position-only certificate on this board is therefore **35 periods**, not 97. This matches the reviewer's
+independent scan. The K = 3 and K = 100 dumps from the scan are byte-identical to those in `results/transfer.log`.
+Refusals below K = 38 are at clause (d) on the strip cell (-49,-215), clause (b) on the debris cells and their
+neighbours, or clause (c) at K = 27 and 36. Any census follow-up must compare against a per-K scan, not the archived grid.
+
+### Oracle test for Method B, 2026-12-06 (review of PR #46)
+
+The review noted that no control exercised Method B's position-only path or a rule with n > 2, although the transfer
+conclusion rests on that path. A seeded test now compares `method_b` with brute-force `hwy.run`, including the first
+failure (time, cell, colour read, colour wanted) for both verdicts. Both designs were registered in NOTEBOOK.md first.
+The first design (`scripts/oracle_method_b.py`, random closing plans) **failed its coverage prediction**: no random plan
+is realisable on a finite board, so all 400 boards were refused by both tests and the position-only branch was never
+reached (it agreed with brute force on all 400 first failures). Amendment A1 (`scripts/oracle_method_b_a1.py`;
+`results/oracle_method_b_a1.json`, `results/oracle_method_b_a1.log`) takes plans from the 18 archived certified highways
+with n from 3 to 7 and tests 1,116 boards: each certified board, its `required_initial` board, and 60 debris boards per
+rule. All predictions held: 0 disagreements; every certified and required board certified colour-exact; 39 boards
+certified by both tests, 32 refused colour-exact but certified position-only (in 9 of the 18 rules), 1,045 refused by
+both, and none certified colour-exact but refused position-only. A rerun gave byte-identical output. Limits: the oracle
+is the Python `hwy.run`, not Rust `reference::Ant`, and the debris boards are synthetic.
+
+## Pruning-index outcome and next question
+
+No signature: the controls are positive, and the transfer failure is a failed outcome prediction, not a disproved
+mechanism or a trivial family. Related signatures re-checked: none (preflight above). Next questions, not registered:
+(1) how many of the census highways refused at small K by the old checker are certified at that K by the position-only
+exact test, and how many need a colour-exact distinction (a census-wide run is out of this pilot's scope and needs its
+own registration); (2) whether a colour-exact certificate with a phase-dependent finite exception list is the right
+object for turn-sharing colours.

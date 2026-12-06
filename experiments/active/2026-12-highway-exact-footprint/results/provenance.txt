@@ -1,0 +1,43 @@
+== anchor run 2026-12-03T20:00:12Z head 1186c7c87319c5cdb7df642feb1f5e8d0eba5756
+344e7c9c35e2ca473a74de36ad1d65363859ae28e21f49c1cb7e6aee5800aa86  experiments/active/2026-12-highway-exact-footprint/scripts/run_anchor.sh
+fcc310ba199d3d4677c5dd41da1b71b6f7af2d931ef08a56b9bbb92e37ebc43b  experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+f308647288357e56cfb88b84737c630ee394d5d971d5872aa101c348f8f154f5  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+61a3aee120a0eb890935074f25cf749f09be561bbf74b6af39eb4bb896173814  examples/highway_exact_footprint_trace.rs
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7  experiments/archive/2026-10-highway-decider/scripts/decide.py
+9f44d9ef977743bdab5ba078bc58e52dbc2ea155a67bc7d386bba77c0d96e6f1  /home/box/turmite-target-hef/release/examples/highway_exact_footprint_trace
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+?? experiments/active/2026-12-highway-exact-footprint/results/anchor.log
+?? experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
+== anchor run 2026-12-03T20:00:28Z head 2c8fb8b1daeff62b1225ffa15a76f682302f81c4
+c96680fd24d44de5053dbba1b3d56168a587000512478d4aa661ebd80bb3ca93  experiments/active/2026-12-highway-exact-footprint/scripts/run_anchor.sh
+cf3fe4a743f9a7eeb700eea11a07650548ffa6a879b1481ec585a0cc311d6fce  experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+f308647288357e56cfb88b84737c630ee394d5d971d5872aa101c348f8f154f5  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+61a3aee120a0eb890935074f25cf749f09be561bbf74b6af39eb4bb896173814  examples/highway_exact_footprint_trace.rs
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7  experiments/archive/2026-10-highway-decider/scripts/decide.py
+9f44d9ef977743bdab5ba078bc58e52dbc2ea155a67bc7d386bba77c0d96e6f1  /home/box/turmite-target-hef/release/examples/highway_exact_footprint_trace
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+ M experiments/active/2026-12-highway-exact-footprint/results/anchor.log
+ M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
+== controls run 2026-12-03T20:01:26Z head 856e62be78e3c05fc0ff9357f97a8f94e5a0975f
+c94fd8feb3935e813a921c3a690dc7c5e9dce682bbeabf3f90d24ba76f9b4256  experiments/active/2026-12-highway-exact-footprint/scripts/run_controls.sh
+cf3fe4a743f9a7eeb700eea11a07650548ffa6a879b1481ec585a0cc311d6fce  experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+f69cafecfb66ed80c69539a83be24a6685226a240294d361de1adbbc6b9c7eb9  experiments/active/2026-12-highway-exact-footprint/scripts/controls.py
+f308647288357e56cfb88b84737c630ee394d5d971d5872aa101c348f8f154f5  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+61a3aee120a0eb890935074f25cf749f09be561bbf74b6af39eb4bb896173814  examples/highway_exact_footprint_trace.rs
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7  experiments/archive/2026-10-highway-decider/scripts/decide.py
+9f44d9ef977743bdab5ba078bc58e52dbc2ea155a67bc7d386bba77c0d96e6f1  /home/box/turmite-target-hef/release/examples/highway_exact_footprint_trace
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+ M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
+?? experiments/active/2026-12-highway-exact-footprint/results/controls.log
+== transfer run 2026-12-03T20:02:37Z head 3fef639485c95fe96083b815da5c75d6ae2d8ba6
+c7005d8e267dc86b79ebe6e139c322e2948cdeae249820d25ecd9d27c6720a14  experiments/active/2026-12-highway-exact-footprint/scripts/run_transfer.sh
+cf3fe4a743f9a7eeb700eea11a07650548ffa6a879b1481ec585a0cc311d6fce  experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+f69cafecfb66ed80c69539a83be24a6685226a240294d361de1adbbc6b9c7eb9  experiments/active/2026-12-highway-exact-footprint/scripts/controls.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+35ad1cbe980a14f45d7b25efde4891e7e3cabf3bd7e64870b43c3aaab70eda41  experiments/active/2026-12-highway-exact-footprint/scripts/transfer.py
+0a4614a4a02514c57263837bf027e58a5b89eddb6996663e85ef153a03194827  examples/highway_decider_dump.rs
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7  experiments/archive/2026-10-highway-decider/scripts/decide.py
+f882555277a41f5067493e9662dc1ef3dd8b0192fce04018814c7014fe2ee56f  /home/box/turmite-target-hef/release/examples/highway_decider_dump
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+ M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
+?? experiments/active/2026-12-highway-exact-footprint/results/transfer.log

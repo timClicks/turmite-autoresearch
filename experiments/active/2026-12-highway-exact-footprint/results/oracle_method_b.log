@@ -1,0 +1,27 @@
+start_utc 2026-12-06T04:27:04Z
+head a609987a0d788daa2409f385d05b4846f2156ff5 (script uncommitted at run time; committed with these results)
+cmd uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b.py experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b.json
+b7fd133e0ed03270068c3e9d0f2831d87cd126979b44d7bc483bbafd07924d6d  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+Python 3.13.5
+{
+ "seed": 20261206,
+ "cases": 400,
+ "boards": 400,
+ "required_boards": 0,
+ "distinct_rules": 49,
+ "classes": {
+  "both_ok": 0,
+  "colour_refused_position_ok": 0,
+  "both_refused": 400,
+  "position_refused_colour_ok": 0
+ },
+ "P1_zero_disagreements": true,
+ "n_disagreements": 0,
+ "P2_required_certified": true,
+ "n_p2_fail": 0,
+ "P3_coverage": false,
+ "max_horizon": 720
+}
+exit_status 1
+end_utc 2026-12-06T04:27:05Z
