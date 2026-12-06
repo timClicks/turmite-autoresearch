@@ -104,3 +104,13 @@ Review and preserve the existing record independently of this change. No
 confirmation runs, reserved starts, new Q33 measurements, or revived excursions
 are authorised here. Keep the previous boundary-access programme as the
 fallback queue, with its original registrations, exclusions and gates intact.
+
+
+## 2026-12-06 follow-on, separate from the registered plan
+
+The [LLRLRL reproduction archive](../experiments/archive/2026-12-05-llrlrl-highway/README.md)
+certifies the blank-start period-220 word. Its separate half-plane experiment
+establishes a six-cell launch threshold for this boundary pose with a transient.
+These are post-hoc checks on a six-colour rule, not completion of the classical
+port and registered archival transfer above. They do not change the transfer
+case, its stopping rule, or the separate Ant Escape plan.

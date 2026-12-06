@@ -100,6 +100,15 @@ preliminary_results: true
   <p class="section-lede">Each of those findings rests on individual experiments. These are the recent ones most worth reading, failed predictions included, each with a note on what it does not show.</p>
   <div class="highlight-grid">
     <article>
+      <p class="eyebrow">Six-colour highway · Exact replay and half-plane launch</p>
+      <h3>LLRLRL builds a highway from blank, and six coloured cells can start it sooner</h3>
+      <p>From a blank grid, the exact 220-read cycle begins after 1,076,356,750 updates. A check of the cells it will ever read proves it keeps going. From a boundary facing into an otherwise blank half-plane, a six-cell patch reaches the same cycle after 735 updates without crossing back. Exhaustive first-read enumeration shows that with five or fewer coloured cells the ant always exits by step 7,922.</p>
+      <p class="homepage-note">Six is the minimum for this rule and boundary setup when a transient is allowed, not for immediate entry or for other rules. This is a post-hoc verification, separate from the registered persistence controls.</p>
+      <a class="text-link" href="{{ '/experiments/2026-12-05-llrlrl-highway/' | relative_url }}">Experiment and notebook ↗</a>
+      <a class="evidence-link" href="{{ site.repository_url }}/blob/aa27709eed54726a65ea1c138aacaee132ff6593/research-outputs/working-papers/llrlrl-blank-start/paper.md">Pinned blank-start proof</a>
+      <a class="evidence-link" href="{{ site.repository_url }}/blob/aa27709eed54726a65ea1c138aacaee132ff6593/experiments/archive/2026-12-05-llrlrl-highway/HALF-PLANE-PORT.md">Pinned six-cell threshold proof</a>
+    </article>
+    <article>
       <p class="eyebrow">Excursion shape · Excluded ant pilot run, uninformative</p>
       <h3>Excluded ant pilot unreadable: n_eff and depth filters bind on 3 of 4 rules</h3>
       <p>Two calibrated readouts, time-weighted collapse (Score_tw) and the depth exponent, were registered for an excluded pilot and applied to four development rules on new seeds. Both readouts agree that RLLRL is area-filling (D, depth slope 1.93). The other three rules could not be read. The effective sample size and depth-bin filters left too few usable windows. In a post hoc diagnostic, the median longest completed duration (estimated by its bin’s lower edge), divided by window width, was 7–17% for those rules and at most 3% for the walker calibrators. Completed durations can include time before the window, so this ratio is not in-window occupancy. Under the registered rule, the pilot is uninformative, and no confirmation was run.</p>
