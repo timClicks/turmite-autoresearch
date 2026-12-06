@@ -327,3 +327,11 @@ CARGO_TARGET_DIR, build exit 0, trace binary sha256 ffd253d1...; Python 3.12.15)
   (`results/transfer_labelled.log`.)
 Interpretation: the Method B oracle agreement does not depend on Method B's own breakpoint list for its horizon, on
 these boards (n = 3..7, synthetic debris); it says nothing new about n = 12. No result of the original experiment changes.
+
+### 2026-12-07 09:04 (+1300) · b9e9543 · decision
+Write-up. notebook.ipynb rebuilt by `scripts/build_notebook.py` with a "Review responses and corrections" section and
+executed from a clean kernel by the new `scripts/execute_notebook.py` (its nbconvert/ipykernel/nbformat come from its
+PEP 723 header, not uv.lock); the provenance cell shows b9e9543. (build_notebook.py and execute_notebook.py were
+committed in b9e9543 with the results; they are write-up tools, not instruments of H, G or L.) Homepage evidence link
+repinned to b9e9543, which holds both dated corrections. A short draft post in `blog/_drafts/` (not published; drafts
+are public source). Still open: the K ~ 34 colour-exact question, the oracle test at n = 12 and on non-repeated words.
