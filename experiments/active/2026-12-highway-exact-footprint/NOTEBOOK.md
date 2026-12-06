@@ -216,3 +216,48 @@ runs Simulator 47608224349, CUDA 47608224304, Small reproducibility 47608224308,
 47608224371 (all success), Rust correctness 47608224311 cancelled by a later push; 2d290ef, Simulator 47608364504, CUDA
 47608364505, Research blog 47608364567, Portable GPU 47608364473, Small reproducibility 47608364466 (all success), Rust
 correctness 47608364513 cancelled. Neither registration changed code, so the cancelled Rust runs test nothing new.
+
+### 2026-12-07 08:59 (+1300) · a33a943 · intent
+Session start, consolidation only (no new experiment): close the open findings of the two automated reviews on PR #46
+(heads 0d53524 and 44283c3). Written after read-only inspection (reviews, inline comments, this folder) and after the
+merge of origin/main into this branch (a33a943, a merge commit; conflicts in blog/experiment-guides.tsv and
+notes/highway-persistence-priority-2026-12-04.md were append-append, both sides kept). Header convention from this
+entry on: the header time is the box wall clock (NZDT) when the entry is written, before the commit that contains it;
+the commit and push times govern.
+
+### 2026-12-07 08:59 (+1300) · a33a943 · deviation
+Corrects 2026-12-04 09:00 intent, 09:01 intent and 09:02 deviation (drafting claims). "Drafted after the registration
+commit (09:00-09:00 NZDT)", "drafted 09:01-09:01" and "drafted 09:02-09:02" are not supported by anything in the record
+and are withdrawn. What the record shows: registration 55f37e5 committed 08:57:27 NZDT and CI-stamped from 19:57:45 UTC
+(08:57:45 NZDT); anchor instruments 1186c7c (449 added lines, including the 80-line Rust example) committed 09:00:07,
+2 min 40 s later; controls 856e62b committed 09:01:22; transfer 3fef639 committed 09:02:32. Each was committed after the
+registration push and first executed after its commit (anchor: failed launch 20:00:12 UTC, logged run 20:00:28 UTC at
+2c8fb8b; controls 20:01:26 UTC; transfer 20:02:37 UTC). When the code was drafted is not shown; the honest statement is
+"committed after registration; not run on data before registration".
+
+### 2026-12-07 08:59 (+1300) · a33a943 · deviation
+Corrects 2026-12-06 17:30 registration ("Registered before writing the test") and 17:33 registration ("registered before
+the A1 code exists"). Record: a609987 committed 17:26:19 NZDT, CI-stamped from 04:26:28 UTC; `oracle_method_b.py` was
+first executed at 04:27:04 UTC (38 s later) while still **uncommitted** (its log says so) and was committed only with its
+results in fe4a79e (17:27:21). That is also a departure from the commit-before-first-execution practice of 2026-12-04,
+not disclosed until now. 2d290ef committed 17:28:02, CI-stamped from 04:28:12 UTC; the 88-line A1 script was committed
+16 s later (9f1a6d4, 17:28:26), its first attempt started 04:28:26 UTC and crashed reading the CSV, and the logged run was
+04:28:35 UTC at 086cd4c. The record supports only: each design was frozen in a commit and pushed (CI-stamped) before its
+run. It does not show that either script was written after its registration; they may have been drafted before. For P1
+(a mechanical agreement test against brute force) this does not change the result, but the wording was wrong.
+
+### 2026-12-07 08:59 (+1300) · a33a943 · deviation
+Corrects the headers of every 2026-12-06 entry: they are **not** wall-clock times. Each is later than the commit that
+contains it: 14:30 registration in 68b8095 (committed 14:23:09); 14:45 observation in 59cde45 (14:24:56; the scan itself
+started 01:24:15 UTC = 14:24:15 NZDT); 17:30 registration in a609987 (17:26:19); 17:28 observation in fe4a79e (17:27:21);
+17:33 registration in 2d290ef (17:28:02); 17:36 observation in d9ec157 (17:29:50); 17:40 deviation in 44283c3 (17:30:42).
+Read those entries by commit time. The 2026-12-04 headers are all at or before their commit times (checked with git blame).
+
+### 2026-12-07 08:59 (+1300) · a33a943 · deviation
+Corrects 2026-12-06 17:36 observation: "in 9 rules" should be **8** (the entry's own list names eight). From
+`results/oracle_method_b_a1.json` summary.by_rule, recounted today: RLRL 7, RLRLRL 11, RRLRRL 7, RRLRRLL 3, RRL 1,
+RRLLRLR 1, RRLR 1, RRLRRLR 1 = 32 boards in 8 of 18 rules. 25 of the 32 come from the three rules that repeat a shorter
+word (RLRL = (RL)^2, RLRLRL = (RL)^3, RRLRRL = (RRL)^2), where colour c and c + |word| always share a turn; 7 come from
+the other five. The A1 rules have n = 3..7, so n = 12 (the transfer case) is not covered. The d9ec157 commit message also
+says 9; commit messages are not rewritten. Provenance note: `oracle_method_b.log` records Python 3.13.5 and the A1 log
+3.12.15 (CI uses 3.12); both scripts are stdlib only.

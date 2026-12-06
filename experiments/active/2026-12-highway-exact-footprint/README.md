@@ -276,3 +276,31 @@ mechanism or a trivial family. Related signatures re-checked: none (preflight ab
 exact test, and how many need a colour-exact distinction (a census-wide run is out of this pilot's scope and needs its
 own registration); (2) whether a colour-exact certificate with a phase-dependent finite exception list is the right
 object for turn-sharing colours.
+
+### Correction, 2026-12-07 (second review of PR #46)
+
+The paragraphs above are not edited; these corrections are appended.
+
+- **Count.** "in 9 of the 18 rules" (Oracle test section) should be **8 of the 18 rules**. `summary.by_rule` in
+  `results/oracle_method_b_a1.json` gives RLRL 7, RLRLRL 11, RRLRRL 7, RRLRRLL 3 and one each in RRL, RRLLRLR, RRLR and
+  RRLRRLR: 32 boards.
+- **Limits of the oracle test (added).** The A1 rules have n = 3 to 7, so the 12-colour transfer case (n = 12) is not
+  covered by the test; its position-only verdict rests on the same code, not on a test at that n. 25 of the 32
+  colour-refused-but-position-certified boards come from three rules that repeat a shorter word (RLRL, RLRLRL, RRLRRL),
+  where colours that share a turn are trivially paired; only 7 come from the five other rules.
+- **Independence.** "Methods A and B and the old checker share no code with each other except the board loader" is
+  wrong for A and B: both use `solve_k` and `plan_from_board` (A through `on_footprint`), so their agreement on C0-C3 is
+  not independent evidence. The independent checks are the `reference::Ant` replays, the Python-ant replay (T-oracle)
+  and the old checker, which shares only the board loader with A and B.
+- **T2 label.** `results/transfer.json` labels T2 "witness: true obstruction". That label is chosen from the
+  colour-exact verdict only; position-only certifies the motion, as the text above says. The frozen JSON is not edited; a
+  regeneration with a position-aware label is registered in NOTEBOOK.md (2026-12-07) and reported below when run. The
+  pass/fail table scores the T2 prediction ("accepted") against the **colour-exact** verdict, the stricter reading.
+- **Anchor expectations.** The A1-A5 targets (Ke's word, endpoint, 36 cells, 13-cell set, 170 evaluations) were read
+  from Ke's artifact and paper before the registration, so the anchor's "p ~" values are calibration expectations, not
+  blind predictions.
+- **Timeline.** "Instruments were drafted **after** it" (Commands and results, Timeline) claims more than the record
+  shows: the instruments were committed after the registration push and each was executed after its commit; when they
+  were drafted is not recorded. Likewise the two 2026-12-06 oracle-test registrations were frozen and pushed before
+  their runs, but nothing shows the scripts were written afterwards, and `oracle_method_b.py` ran before it was committed
+  (its log says so; committed with the results in `fe4a79e`). Details and commit times: NOTEBOOK.md, 2026-12-07.
