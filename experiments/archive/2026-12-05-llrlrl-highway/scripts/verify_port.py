@@ -5,6 +5,9 @@
 """Verify two exact forward-only LLRLRL ports on a shared prefix."""
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Run this verifier with Python assertions enabled.")
+
 RULE = "LLRLRL"
 P = 220
 RESULTS = Path(__file__).resolve().parent.parent / "results"

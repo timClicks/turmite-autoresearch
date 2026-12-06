@@ -6,6 +6,9 @@
 from verify_port import BLANK_WORD, observe, step
 from verify_transient_port import PORT_6
 
+if not __debug__:
+    raise SystemExit("Run this verifier with Python assertions enabled.")
+
 A, B = (197, -211), (402, -416)
 CONTACT_A, CONTACT_B = 22826, 47736
 ONSET_MID, ONSET_END = CONTACT_A + 289, CONTACT_B + 17

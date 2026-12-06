@@ -21,3 +21,5 @@ Validation environment: GCC 14.2.0 and CPython 3.12.16 on Linux x86-64; uv 0.13.
 2026-12-06 UTC · composable slots · base 8772e11. Checked both slot maps on a shared forward region, excluded premature contact with later slots, and replayed 12 mixed slots and a 100-period tail. The unguarded shorter shift fails both the colour check and a direct two-slot replay. The blank-start manuscript and six-cell threshold remain unchanged.
 
 2026-12-06 UTC · compact slot variants · base 68e5055. Moved the second cell back by 99 or 100 periods of the intermediate highway. Reproduced both compact interfaces, the same mixed sequence and the failed unguarded repeats. The larger compact witness includes a full period of the slow word before the second contact; the smaller one does not.
+
+2026-12-06 UTC · review decision · base aa27709. Keep the published claim scoped to the literal blank-start rule, retain the half-plane and scattering checks as separate follow-ons, and reject verifier runs that disable Python assertions. Link the reproduction archive from the homepage without changing the registered transfer case.

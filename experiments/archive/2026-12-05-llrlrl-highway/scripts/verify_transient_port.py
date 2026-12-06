@@ -5,6 +5,9 @@
 """Verify five transient LLRLRL half-plane ports and an extremal exit."""
 from verify_port import BLANK_WORD, observe, rotate, step
 
+if not __debug__:
+    raise SystemExit("Run this verifier with Python assertions enabled.")
+
 PORT_19 = """222.....
 4.2.....
 ..332...

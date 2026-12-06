@@ -27,7 +27,7 @@ target/llrlrl/enumerate_half_plane > target/llrlrl/enumerate_half_plane.txt
 diff -u "$exp/results/enumerate_half_plane.txt" target/llrlrl/enumerate_half_plane.txt
 ```
 
-The C check allocates three 8192-square byte arrays. It aborts on any out-of-board read and verifies the last mismatching lag-220 read, the displacement, the least colour period and the full forward footprint. The Python checks use the committed read word; the C replay independently ties it to the blank initial state.
+The C check allocates three 8192-square byte arrays. It aborts on any out-of-board read and verifies the last mismatching lag-220 read, the displacement, the least colour period and the full forward footprint. Run the Python verifiers with assertions enabled (the default). They use the committed read word; the C replay independently ties it to the blank initial state.
 
 ## Prepared comparison provenance
 

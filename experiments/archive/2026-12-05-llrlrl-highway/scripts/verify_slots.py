@@ -6,6 +6,9 @@
 from verify_scattering import A, B, CONTACT_A, CONTACT_B, ONSET_END, ONSET_MID, P, Q, PORT_6, certify, on_ray, replay, shifted, word_at
 from verify_port import BLANK_WORD
 
+if not __debug__:
+    raise SystemExit("Run this verifier with Python assertions enabled.")
+
 ENTRY = 22621
 MIXED = (0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0)
 

@@ -5,6 +5,9 @@
 """Get the 220-step witness without running the billion-step prefix."""
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Run this verifier with Python assertions enabled.")
+
 RULE = "LLRLRL"
 P = 220
 STEP = ((0,-1),(1,0),(0,1),(-1,0))
