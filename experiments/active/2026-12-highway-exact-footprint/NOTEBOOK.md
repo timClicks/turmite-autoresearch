@@ -207,3 +207,12 @@ ok 32 (in 9 rules: RLRL 7, RLRLRL 11, RRLRRL 7, RRLRRLL 3, and one each in RRL, 
 Confidence high that `method_b` matches brute force on these plans and boards; the oracle is Python `hwy.run`, not
 `reference::Ant`. README gets an appended dated section. Still open from the review: T2's position-aware label, gating
 `anchor_pass` on the Ke witness, the independence wording, the NOTEBOOK 09:00 claim, and the blog post.
+
+### 2026-12-06 17:40 (+1300) · d9ec157 · deviation
+Two record fixes. (1) The 17:36 observation's header names 9f1a6d4, but the logged A1 run was at 086cd4c (the fix
+commit), as `results/oracle_method_b_a1.log` records. (2) The two registration pushes did not have their CI run IDs
+recorded before the checks ran, against the practice adopted from Q33 A9. Recorded now, after the fact: a609987, push
+runs Simulator 47608224349, CUDA 47608224304, Small reproducibility 47608224308, Research blog 47608224312, Portable GPU
+47608224371 (all success), Rust correctness 47608224311 cancelled by a later push; 2d290ef, Simulator 47608364504, CUDA
+47608364505, Research blog 47608364567, Portable GPU 47608364473, Small reproducibility 47608364466 (all success), Rust
+correctness 47608364513 cancelled. Neither registration changed code, so the cancelled Rust runs test nothing new.
