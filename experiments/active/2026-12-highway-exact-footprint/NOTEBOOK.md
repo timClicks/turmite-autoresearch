@@ -165,3 +165,13 @@ board with consistent and finite = True is certified colour-exact by `method_b`;
 each reachable verdict class: both ok, colour refused but position ok, both refused. Any disagreement is reported with
 its seed and case index, and the test is kept failing rather than adjusted. Limits: the plans are random periodic plans,
 not highways found on real ants, and the oracle is Python `hwy.run`, not Rust `reference::Ant`.
+
+### 2026-12-06 17:28 (+1300) · a609987 · observation
+Oracle test ran as registered (`results/oracle_method_b.log`, exit 1). Correction to the registration entry above: its
+header says 17:30, but it was committed at 17:26 (before the script existed). Results: (P1) held, 0 disagreements on 400
+boards and 49 distinct rules, with every first failure (t, cell, got, want) matching brute force; (P2) vacuous, because
+no required board was consistent and finite (47 of 400 plans consistent, 0 finite), so no family (i) board was built;
+(P3) **failed**: all 400 boards were refused by both tests, so the colour-refused-but-position-ok path and the certified
+path were never exercised. Cause, read after the run: a random plan reads non-zero colours on cells it enters for the
+first time, and translated along the drift these need non-zero colour on a whole tail, so no finite board realises it.
+The registered design therefore cannot test what the review asked for. It stays committed as run; it is not adjusted.
