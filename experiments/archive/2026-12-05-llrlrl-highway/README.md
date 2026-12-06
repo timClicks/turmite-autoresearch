@@ -4,7 +4,7 @@ This [working note](../../../research-outputs/working-papers/llrlrl-blank-start/
 
 - [Quick replay](QUICK-REPLAY.md): 25 coloured cells exhibit the exact cycle immediately. Minimality is only across zero-transient phases of this word.
 - [Half-plane port](HALF-PLANE-PORT.md): the exact minimum is six cells if a transient is allowed; 29 cells suffice for immediate entry beyond any finite prefix.
-- [Scattering](SCATTERING.md): two initially coloured cells switch the minimum port from period 220 to 244 and back, with independently delayable contacts.
+- [Scattering](SCATTERING.md): two initially coloured cells switch the minimum port from period 220 to 244 and back, with independently delayable contacts and repeatable slots.
 
 ## Reproduce
 
@@ -21,6 +21,7 @@ uv run --no-project "$exp/scripts/check_seed.py"
 uv run --no-project "$exp/scripts/verify_port.py"
 uv run --no-project "$exp/scripts/verify_transient_port.py"
 uv run --no-project "$exp/scripts/verify_scattering.py"
+uv run --no-project "$exp/scripts/verify_slots.py"
 cc -O3 -std=c11 -Wall -Wextra -Werror "$exp/scripts/enumerate_half_plane.c" -o target/llrlrl/enumerate_half_plane
 target/llrlrl/enumerate_half_plane > target/llrlrl/enumerate_half_plane.txt
 diff -u "$exp/results/enumerate_half_plane.txt" target/llrlrl/enumerate_half_plane.txt
