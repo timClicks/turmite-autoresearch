@@ -3,7 +3,7 @@
 This [working note](../../../research-outputs/working-papers/llrlrl-blank-start/paper.md) certifies permanent exact read-colour period 220 from update 1,076,356,750. The earlier archive's onset was for the positional detector on the mirrored rule RRLRLR. This is an exploratory certificate and independent replay, not a preregistered experiment or a recomputation of the 54-candidate audit.
 
 - [Quick replay](QUICK-REPLAY.md): 25 coloured cells exhibit the exact cycle immediately. Minimality is only across zero-transient phases of this word.
-- [Half-plane port](HALF-PLANE-PORT.md): 29 cells for immediate entry beyond any finite prefix, or, with a transient, 6–13 cells for that highway and 6–8 for any outgoing highway.
+- [Half-plane port](HALF-PLANE-PORT.md): the exact minimum is six cells if a transient is allowed; 29 cells suffice for immediate entry beyond any finite prefix.
 
 ## Reproduce
 
@@ -32,4 +32,4 @@ The seven columns in `compare.py` and the starting pose are a numeric transcript
 
 ## Review
 
-Check the start conventions, rerun the commands, and challenge the induction on the forward footprint. The half-plane experiments use a separate placement argument and bracket, but do not determine, the minimum. This record and its verification code were prepared with AI assistance and await independent human review.
+Check the start conventions, rerun the commands, and challenge the induction on the forward footprint. The half-plane experiments use a separate placement argument and establish a sharp six-cell minimum for the stated boundary pose with a transient. This record and its verification code were prepared with AI assistance and await independent human review.

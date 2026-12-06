@@ -1,6 +1,6 @@
 # Outgoing half-plane ports for LLRLRL
 
-Private working note for technical review. This is a six-colour analogue of [Hao Ke's four-black-cell construction](https://www.kehao.me/papers/langtons-ant-four-cell-port/), not a sharp threshold result. With a transient allowed, the minimum is between **6 and 8 cells for any outgoing highway** and between **6 and 13 cells for the specific blank-start period-220 highway**.
+Private working note for technical review. This is an analogue of [Hao Ke's four-black-cell construction](https://www.kehao.me/papers/langtons-ant-four-cell-port/), in the six-colour rule LLRLRL. Starting north at the boundary of the closed half-plane y ≤ 0, **six initially coloured cells are necessary and sufficient** to launch a permanent translating highway without ever leaving the half-plane. The same six-cell witness launches the specific blank-start period-220 highway. With at most five cells the ant exits by step 7,922; that time is attained. This does not determine the minimum for immediate entry or for starts allowed to cross the boundary.
 
 ## Immediate entry into the blank-start highway
 
@@ -46,9 +46,24 @@ The [authors' prepared n=0 trace](README.md#prepared-comparison-provenance) give
 
 This port has 30 nonzero cells. Both patches use the same first exit from the three-cell example at step 11,561. Both are certified to stay outside the square, repeat every 220 updates, and translate by the same vector. At the exit they agree for 76 further reads; the next read differs in both colour and turn. Across all cyclic alignments their words differ in at least 95 colours and 46 turns. This distinguishes their permanent futures even though the original prefix and the highway period and drift are the same. The [checker](scripts/verify_port.py) checks the two exact certificates and 100 periods after each placement. Neither size is claimed minimal.
 
-## With a transient: between 6 and 13 cells
+## Minimum with a transient: six cells
 
-Let k be the smallest initial nonzero support in y ≤ 0 that sends an LLRLRL ant from (0,0), facing north, onto the blank-start period-220 highway up to cyclic phase and quarter-turn rotation, without ever reading outside y ≤ 0. The bounds here are **6 ≤ k ≤ 13**. The 29-cell construction above still gives immediate entry; the smaller constructions below allow a transient.
+Use the usual initial pose (0,0) north. Colour these cells, in (x,y,colour) order:
+
+```text
+( 0,  0, 2)
+( 1, -1, 2)
+( 1, -2, 3)
+(-1, -4, 4)
+(-3, -7, 3)
+(-2, -1, 1)
+```
+
+After 735 updates the ant is at (0,−7) facing east, reading colour 2. At step 955 it is at (2,−9), with the same heading and read colour. The exact word is phase 0 of the blank-start word. The preceding lag-220 pair is 1 versus 0. Every read through the transient and first period stays in y ≤ 0. The 63-cell footprint gives 28 potentially nonzero comparisons on the translated sweep; all agree. This proves persistence and the half-plane condition indefinitely. In the rotated placement, the existing 11,561-update prefix is unchanged; 735 updates after entry the new orbit is at (24,−2) facing south. The checker compares another 100 periods there.
+
+This witness was the first branch to reach the 100,000-update guard in an exploratory extension of the five-cell search to six cells, with the same branch order and coordinate guard. It was then separately checked by the sparse verifier; the interrupted search at budget six is not part of the lower-bound proof. The exhaustive five-cell exclusion below makes the six-cell result sharp.
+
+### Faster entry with more cells
 
 An exploratory deletion search found this witness. Its upper-left cell is (−3,−5).
 
@@ -76,9 +91,9 @@ A local search using deletions, recolourings and nearby relocations found a **13
 
 At step 497 the ant is at (−1,−8) facing east and reading colour 5. At step 717 it is at (1,−10) with the same heading and read colour. All transient and period reads stay in the half-plane. The 220 reads match phase 100 of the blank-start word, the 39 potentially nonzero translated-sweep comparisons all agree, and the lag comparison at step 496 fails (1 vs 2). In the placement example the same prefix is preserved, and the exact phase begins after a 497-update transient at (25,−3) facing south. The checker also replays 100 periods there. The search is not exhaustive; the 19-cell fixture remains a faster example, not a minimum for transient length.
 
-## Any outgoing highway: between 6 and 8 cells
+## Eight-cell starts for other highways
 
-The five-cell exclusion below does not depend on which highway is targeted. In the same half-plane and boundary pose, two eight-cell starts each enter a permanent translating highway, but neither enters the blank-start period-220 highway. Neither six nor seven cells have been excluded.
+In the same half-plane and boundary pose, two eight-cell starts enter permanent translating highways with different periods. They show that small patches can also choose a future other than the blank-start period-220 highway. We do not know the minimum for either of these two particular cycles.
 
 Both witnesses use the five-cell extremal exit seed below. Add (23,−18,5), (20,−12,5), (14,−10,5) for period 420, or (17,−24,3), (28,−15,2), (13,−9,2) for period 492. These are (x,y,colour) triples. The search that found them added colours on first visits along candidate trajectories; it was not exhaustive.
 
@@ -104,4 +119,4 @@ At a first read the ant sees either zero or a previously undiscovered initially 
 | 4 | 118,485 | 2,594 |
 | 5 | 6,071,375 | 7,922 |
 
-All 6,193,001 effective branches exit through y = 1. The upper limit of 7,922 updates for **at most** five cells is attained by `(-1,0,4), (-1,-2,2), (-3,-2,2), (0,-5,4), (-1,-7,1)`, with each triple giving x, y, colour. This excludes any permanent trajectory in the half-plane under the stated initial pose and budget, not just the targeted highway. It says nothing about unrestricted seeds that cross the boundary or about budgets 6–12. See [replay commands](README.md#reproduce).
+All 6,193,001 effective branches exit through y = 1. The upper limit of 7,922 updates for **at most** five cells is attained by `(-1,0,4), (-1,-2,2), (-3,-2,2), (0,-5,4), (-1,-7,1)`, with each triple giving x, y, colour. This excludes any permanent trajectory in the half-plane under the stated initial pose and budget, not just the targeted highway. It says nothing about unrestricted seeds that cross the boundary. See [replay commands](README.md#reproduce).

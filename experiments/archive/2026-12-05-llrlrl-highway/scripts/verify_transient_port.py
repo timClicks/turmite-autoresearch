@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = []
 # ///
-"""Verify four transient LLRLRL half-plane ports and an extremal exit."""
+"""Verify five transient LLRLRL half-plane ports and an extremal exit."""
 from verify_port import BLANK_WORD, observe, rotate, step
 
 PORT_19 = """222.....
@@ -19,6 +19,7 @@ PORT_13 = """2........
 ...2...4."""
 
 
+PORT_6 = {(0, 0): 2, (1, -1): 2, (1, -2): 3, (-1, -4): 4, (-3, -7): 3, (-2, -1): 1}
 EXIT_SEED = {(-1, 0): 4, (-1, -2): 2, (-3, -2): 2, (0, -5): 4, (-1, -7): 1}
 PORT_420 = EXIT_SEED | {(23, -18): 5, (20, -12): 5, (14, -10): 5}
 PORT_492 = EXIT_SEED | {(17, -24): 3, (28, -15): 2, (13, -9): 2}
@@ -115,6 +116,8 @@ if __name__ == "__main__":
     seed = make_seed(PORT_13, -4)
     transient, word = verify_seed(seed, 13, 497, (-1, -8, 1, 5), 100, (1, 2), 39)
     verify_placement(seed, transient, word, (25, -3, 2))
+    transient, word = verify_seed(PORT_6, 6, 735, (0, -7, 1, 2), 0, (1, 0), 28, footprint_size=63)
+    verify_placement(PORT_6, transient, word, (24, -2, 2))
     verify_exit()
     transient, word = verify_seed(PORT_420, 8, 11352, (30, -26, 0, 2), None,
                                   (3, 4), 63, period=420, footprint_size=117)
