@@ -23,6 +23,8 @@ def certified_rules():
     best = {}
     with open(CSV, newline="") as f:
         for row in csv.DictReader(f):
+            if not row["t"] or not row["P"]:  # rows without a time (e.g. no onset found) cannot be certified
+                continue
             n, t = int(row["n"]), int(row["t"])
             if 3 <= n <= 7 and row["ok"] == "True" and row["oracle"] == "True" and t <= T_MAX:
                 if row["rule"] not in best or t < best[row["rule"]][0]:
