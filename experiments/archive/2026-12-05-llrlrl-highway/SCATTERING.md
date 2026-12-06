@@ -37,3 +37,11 @@ For any finite binary sequence, number the slots starting at zero. To select a s
 **Why phase alone is insufficient.** If the scattering slot ends immediately at the returning phase, using shift (206,−206) instead, the interface differs at normalized cell (195,−210): its entry colour is 2 and aligned output is 0. Two successive unguarded slots diverge from the predicted trace at update 48,221, at (401,−416) facing west. This checks that the omitted cycle matters for these templates, not that one cycle is a general minimum guard.
 
 [The slot verifier](scripts/verify_slots.py) checks the two exact interfaces, the ray exclusions, the failed unguarded repeat, and a 12-slot mixed run. That run uses 18 nonzero cells, matches the concatenated read-and-pose traces through update 312,013, and then matches another 100 pure periods.
+
+## Compact slots
+
+The long slot is not needed to demonstrate a full round trip. Keep the first added cell at (197,−211), and move the second cell back along its d-ray to (204,−218), still with colour 2. This removes 99 period-244 cycles. The first contact and slow onset are unchanged; the second contact is at update 23,580, after 465 reads of the certified slow word. Phase 106 returns at 23,597. With one pure guard cycle both choices advance by (10,−10); the pure choice takes 1,100 updates, and scattering takes 1,196.
+
+For a shorter slot, move the second cell to (202,−216). That cuts the slow segment to 221 reads, less than a complete period-244 cycle, before returning to phase 106. Both choices now advance by (8,−8) in 880 or 952 updates.
+
+The same proof applies separately to each compact template. The checker verifies the early reads against the one-addition run, certifies the exact return, and checks 38 potentially nonzero pairs on each common interface. The same 12-slot mixture ends at update 36,397 for the 10-cell-per-axis variant, or 33,613 for the 8-cell-per-axis variant, before another 100 pure periods. The shorter unguarded repeats diverge in both cases. The variants compare different spacings, not a minimum over all possible placements.

@@ -4,7 +4,7 @@ This [working note](../../../research-outputs/working-papers/llrlrl-blank-start/
 
 - [Quick replay](QUICK-REPLAY.md): 25 coloured cells exhibit the exact cycle immediately. Minimality is only across zero-transient phases of this word.
 - [Half-plane port](HALF-PLANE-PORT.md): the exact minimum is six cells if a transient is allowed; 29 cells suffice for immediate entry beyond any finite prefix.
-- [Scattering](SCATTERING.md): two initially coloured cells switch the minimum port from period 220 to 244 and back, with independently delayable contacts and repeatable slots.
+- [Scattering](SCATTERING.md): two initially coloured cells switch the minimum port from period 220 to 244 and back, with independently delayable contacts and repeatable slots as short as eight cells per axis.
 
 ## Reproduce
 
