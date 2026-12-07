@@ -345,3 +345,14 @@ Method B oracle check at n >= 8: the prediction text, board-selection rule (seed
 highways per n = 8..12, plus the archival n = 12 transfer boards), sample cap (1,860 + 63 boards), horizon rule (board
 extent, as A2) and pass/fail/uninformative criteria are registered in NOTEBOOK.md, entry "2026-12-08 08:58 (+1300) · registration".
 Results will be appended below when run.
+
+### Review-round-3 check N8, 2026-12-08 (registered at `9ffda72` before its code; run at `9a9a2ec`)
+
+`scripts/oracle_method_b_n8.py`, `scripts/run_n8.sh`; `results/oracle_method_b_n8.{json,log}`. Method B compared with
+brute force (A2's extent horizon) on 30 archived certified highways with n = 8..12 (6 per n, seeded sample from pools of
+16, 24, 54, 98 and 197 rules) and on the archival n = 12 transfer case (K = 100 board, K = 3 board, required board and
+60 debris boards): 1,923 boards. All registered predictions held: **0 disagreements**; every certified and required
+board certified colour-exact; on the K = 3 transfer board brute force reproduces Method B's colour-exact refusal at
+update 1982 and its position-only certificate. 54 boards were refused colour-exact but certified position-only (14 of
+them from the repeated word (RL)^6), none the other way round. Limits: 16 of the 30 sampled plans read fewer than n
+colours (6 to 11); the oracle is Python `hwy.run`; debris is synthetic. Details: NOTEBOOK.md, 2026-12-08.

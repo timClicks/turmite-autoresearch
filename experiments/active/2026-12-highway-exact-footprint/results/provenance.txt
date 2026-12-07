@@ -80,3 +80,10 @@ ffd253d1edfab166ea252f062138a85cc174ac6ac5e052cb013e028d6be9e5c9  /tmp/hef-revie
 git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
  M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
 ?? experiments/active/2026-12-highway-exact-footprint/results/review3_checks.log
+== N8 run 2026-12-07T20:00:01Z head 9a9a2ec77b4d9619fc16ba8de0ec2f33b4eed5ae
+18892a7d8a8713e0bb9da7f06e7cc0889f019948f9f2aeb975aff7c15adf44e3  experiments/active/2026-12-highway-exact-footprint/scripts/run_n8.sh
+c038d64cb7546d6a97d0e00bad0ff2572ab4a6e3dde1d7f8a13a7a8e8117bb74  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_n8.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+ M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
+?? experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_n8.log

@@ -411,3 +411,30 @@ reported uninformative; the rest still scored), or the run exceeds 15 min wall a
 (killed, reported incomplete). A first failed attempt (crash) is kept in scratch/ and disclosed; a fix is committed
 alone before the logged run. No census, no reserved input, no confirmation; nothing here changes A1, A2 or a frozen
 result.
+
+### 2026-12-08 09:01 (+1300) · 9a9a2ec · observation
+N8 as registered (9ffda72, committed 08:58:08 NZDT and pushed alone). CI run IDs on 9ffda72, listed 19:58:37 UTC
+(08:58:37 NZDT) before the instrument was committed: push runs Rust correctness 47905838453, CUDA 47905838666, Simulator
+47905838441, Small reproducibility 47905838230; pull_request runs Small reproducibility 47905853381, Portable GPU
+47905853264, Simulator 47905853060, Research blog 47905853315, CUDA 47905853107, Rust correctness 47905853103 (all
+in progress or pending at listing). Instrument committed alone in 9a9a2ec (08:59:58 NZDT), after the registration
+push; drafting time not recorded. Two tool-call slips before the run, neither executed the instrument: one call failed
+to spawn (nothing written), and the next tried to run `run_n8.sh` before the files existed ("cannot open", exit 2,
+no log). Logged run (`results/oracle_method_b_n8.log`): start 20:00:01 UTC (09:00:01 NZDT) at 9a9a2ec, exit 0, 29.5 s,
+Python 3.12.15; dumps' sha256 matched. A second run gave identical JSON apart from the `seconds` field.
+- Selection: pools n = 8..12: 16, 24, 54, 98, 197; 30 rules drawn (6 per n), none skipped, R built for all; boards
+  1,923 (S 1,860, T 63).
+- (N1) held: 0 disagreements between `method_b` and the extent-horizon brute force on all 1,923 boards (max H_ext
+  78,876 updates in S, 18,644 in T).
+- (N2) held: every C and R board in S, and the K = 100 and R boards in T, certified colour-exact.
+- (N3) held: on the K = 3 transfer board `method_b` refuses colour-exact at (1982, 16, 94, (-66, -198), 1, 0) and
+  certifies position-only, and brute force gives exactly the same.
+- (N4) coverage: 54 boards refused colour-exact but certified position-only (S: n = 8: 6, 9: 11, 10: 4, 11: 9, 12: 23;
+  T: 1); 14 of the S ones come from RLRLRLRLRLRL = (RL)^6, a repeated word; 0 boards certified colour-exact but refused
+  position-only. Classes overall: both ok 64, colour refused / position ok 54, both refused 1,805.
+- Caveat on n: 14 of the 30 S plans read all n colours; the others read 6 to 11 (e.g. five rules share a P = 18
+  highway reading 6 colours). In T the plan reads all 12 colours.
+Interpretation: on these plans and boards Method B agrees with brute force at n = 8..12, including the conclusion's own
+n = 12 board, whose position-only verdict is now checked directly by brute force over (k_ext + 40) P updates (a finite
+horizon chosen from the board's extent, not a proof of "forever" beyond what Method B's argument gives). Same limits:
+the oracle is the Python `hwy.run`, debris is synthetic, plans come from certified blank-start highways with t <= 300,000.
