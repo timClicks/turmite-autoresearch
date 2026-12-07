@@ -1,13 +1,20 @@
 #!/bin/sh
 # Review-round-2 check G (registered b1d8583): anchor gated on Ke's witness, offline. G1 cached witness, G2 tampered
 # copy, G3 missing file. Logs UTC start, HEAD, build exit, binary sha256 and each exit status into results/anchor_gate.log;
-# appends provenance to results/provenance.txt. G1's output is copied to results/anchor_gated.json; G2/G3 stay in scratch/.
+# appends provenance to results/provenance.txt. G1's output is copied to results/anchor_gated.json only if G1 exits 0; G2/G3 stay in scratch/.
 # usage (repo root, fresh CARGO_TARGET_DIR): sh experiments/active/2026-12-highway-exact-footprint/scripts/run_gate.sh
 E=experiments/active/2026-12-highway-exact-footprint
 LOG=$E/results/anchor_gate.log
 S=$E/scratch/gate
 mkdir -p "$S"
-: "${CARGO_TARGET_DIR:=target}"
+# Fresh build: without CARGO_TARGET_DIR, build in a new mktemp -d directory; refuse a given directory that already holds
+# the example (stale-build trap; review round 3 of PR #46, Minor 3).
+if [ -z "${CARGO_TARGET_DIR:-}" ]; then
+  CARGO_TARGET_DIR=$(mktemp -d "${TMPDIR:-/tmp}/hef-gate-target.XXXXXX") || exit 2
+elif [ -e "$CARGO_TARGET_DIR/release/examples/highway_exact_footprint_trace" ]; then
+  echo "refusing: $CARGO_TARGET_DIR already holds highway_exact_footprint_trace; use a fresh CARGO_TARGET_DIR" >&2; exit 2
+fi
+export CARGO_TARGET_DIR
 echo "start_utc $(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$LOG"
 echo "head $(git rev-parse HEAD)" >> "$LOG"
 cargo build --release --locked --example highway_exact_footprint_trace > "$S/build.txt" 2>&1
@@ -27,9 +34,11 @@ sha256sum "$BIN" "$W" | sed 's|  .*/|  |' >> "$LOG"
 summ() { python3 -c "import json,sys; r=json.load(open(sys.argv[1])); w=r['ke_witness']; print('  anchor_pass', r['anchor_pass'], 'ke_witness', w, 'A1-A5 ok', [r[k]['ok'] for k in ['A1_launch','A2_tail','A3_initial','A4_decider','A5_exact182']])" "$1" >> "$LOG" 2>&1; }
 # G1: cached pinned witness, offline.
 ANCHOR_OFFLINE=1 KE_WITNESS="$W" uv run --frozen python "$E/scripts/anchor.py" "$BIN" "$S/g1.json" > "$S/g1.out" 2>&1
-echo "G1_exit $?" >> "$LOG"; summ "$S/g1.json"
+g1=$?
+echo "G1_exit $g1" >> "$LOG"; summ "$S/g1.json"
 if cmp -s "$S/g1.json" "$E/results/anchor.json"; then echo "G1_byte_identical_to_anchor.json yes" >> "$LOG"; else echo "G1_byte_identical_to_anchor.json no" >> "$LOG"; fi
-cp "$S/g1.json" "$E/results/anchor_gated.json"
+# results/anchor_gated.json is replaced only by a passing G1 (review round 3, Minor 3).
+if [ "$g1" -eq 0 ]; then cp "$S/g1.json" "$E/results/anchor_gated.json"; else echo "G1_failed results/anchor_gated.json not replaced" >> "$LOG"; fi
 # G2: tampered copy (one trailing newline appended), offline.
 cp "$W" "$S/witness_tampered.json"; printf '\n' >> "$S/witness_tampered.json"
 ANCHOR_OFFLINE=1 KE_WITNESS="$S/witness_tampered.json" uv run --frozen python "$E/scripts/anchor.py" "$BIN" "$S/g2.json" > "$S/g2.out" 2>&1
