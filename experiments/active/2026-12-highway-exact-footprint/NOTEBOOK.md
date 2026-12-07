@@ -335,3 +335,16 @@ PEP 723 header, not uv.lock); the provenance cell shows b9e9543. (build_notebook
 committed in b9e9543 with the results; they are write-up tools, not instruments of H, G or L.) Homepage evidence link
 repinned to b9e9543, which holds both dated corrections. A short draft post in `blog/_drafts/` (not published; drafts
 are public source). Still open: the K ~ 34 colour-exact question, the oracle test at n = 12 and on non-repeated words.
+
+### 2026-12-08 08:54 (+1300) · 11c4521 · intent
+Session start, consolidation (review round 3 of PR #46, automated review of head 11c4521 posted 2026-12-07T17:48Z =
+2026-12-08 06:48 NZDT). Written after read-only inspection (the review, this folder, AGENTS.md, notes/ACTIVE.md, the
+archived `decide_all.csv` row counts by n). Plan: small separate commits for Should-fix 1 and Minors 1, 2, 3, 5, 7;
+verify that the script fixes do not change committed outputs; then, if time allows, register (alone, pushed, CI run ID
+recorded) and only then implement and run an oracle check of Method B at n >= 8 (the review's question). Minor 4
+(registration text or pointer in the README inside the registration commit) applies from today. Minor 6 (1.08 MB JSON):
+not rewritten; future result files stay compact.
+
+### 2026-12-08 08:54 (+1300) · 11c4521 · deviation
+Corrects 2026-12-07 09:03 observation: "Instruments committed alone in 79aba8f (09:02:02 NZDT), drafted after the
+registration push in this session" should read: committed after the registration push; drafting time not recorded.
