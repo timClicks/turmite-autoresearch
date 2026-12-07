@@ -24,8 +24,8 @@ off the path. I gave that about 0.6.
 
 It failed. The blocking cell is on the path. But the reads it belongs to are turn-neutral: six old debris cells of
 colour 1 are read where the clean highway reads colour 0, and in this rule colours 0 and 1 both turn right. So the
-exact test, asked only about motion, certifies the highway forever from K = 3, while the same test asked about the exact
-colour word refuses. My outcome list had only "off the path, certified" and "on the path, a true obstruction". The
+position-only test certifies the highway forever from K = 3, while the same exact test asked about the colour word
+refuses. My outcome list had only "off the path, certified" and "on the path, a true obstruction". The
 third case, read but harmless, was in the priority note and I still did not list it.
 
 ## What the reviews caught
