@@ -1,0 +1,7 @@
+coloured cells encountered | effective exits | maximum updates to exit
+0 | 1 | 2
+1 | 10 | 30
+2 | 115 | 86
+3 | 3015 | 330
+4 | 118485 | 2594
+5 | 6071375 | 7922
