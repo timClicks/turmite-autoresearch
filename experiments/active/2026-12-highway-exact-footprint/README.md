@@ -332,3 +332,9 @@ sh $E/scripts/run_review2.sh    # H and L (needs scratch/tdumps from run_transfe
 
 Still open: whether Method B's earliest colour-exact certificate from K = 3 is about K = 34 (not measured); the oracle
 test at n = 12 and on rules that are not repeated words.
+
+### Correction, 2026-12-08 (third review of PR #46)
+
+The paragraphs above are not edited. In the review-round-2 H bullet, "3.1 to several times longer" should give the
+committed range: H_ext / H_A1 runs from **3.1 to 11.0** over the 1,116 boards (min 3.105, max 11.0, computed from the
+`rows` of `results/oracle_method_b_a2.json`).
