@@ -56,14 +56,21 @@ def witness_check():
         path.write_bytes(urllib.request.urlopen(WITNESS_URL, timeout=60).read())
     raw = path.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
-    d = json.loads(raw)
-    g = d["gate"]
-    same = (sha == WITNESS_SHA and [tuple(c) for c in d["seed"]] == KE_SEED
-            and sorted(tuple(c) for c in g["black_after_182"]) == sorted(KE_B182)
-            and tuple(g["head"]) == KE_END[0] and g["heading"] == KE_END[1] and d["reference"]["word"] == KE_WORD
-            and sorted(tuple(c) for c in g["canonical_tail"]["minimal_seed"]) == sorted(KE_K182)
-            and g["updates_before_tail"] == 182 and d["reference"]["blank_entry"] == KE_BLANK_ENTRY)
-    return dict(sha256=sha, sha_ok=sha == WITNESS_SHA, embedded_equal=same)
+    # A wrong sha fails the gate before parsing, so any file (malformed, non-JSON, or another JSON) is recorded as
+    # sha_ok false instead of crashing (review round 3 of PR #46, Minor 1).
+    if sha != WITNESS_SHA:
+        return dict(sha256=sha, sha_ok=False, embedded_equal=False)
+    try:
+        d = json.loads(raw)
+        g = d["gate"]
+        same = ([tuple(c) for c in d["seed"]] == KE_SEED
+                and sorted(tuple(c) for c in g["black_after_182"]) == sorted(KE_B182)
+                and tuple(g["head"]) == KE_END[0] and g["heading"] == KE_END[1] and d["reference"]["word"] == KE_WORD
+                and sorted(tuple(c) for c in g["canonical_tail"]["minimal_seed"]) == sorted(KE_K182)
+                and g["updates_before_tail"] == 182 and d["reference"]["blank_entry"] == KE_BLANK_ENTRY)
+    except (ValueError, KeyError, TypeError) as e:
+        return dict(sha256=sha, sha_ok=True, embedded_equal=False, parse_error=f"{type(e).__name__}: {e}")
+    return dict(sha256=sha, sha_ok=True, embedded_equal=same)
 
 
 def rust_trace(binary, rule, board, pose, steps, dumps=None, P=0):
