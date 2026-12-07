@@ -348,3 +348,25 @@ not rewritten; future result files stay compact.
 ### 2026-12-08 08:54 (+1300) · 11c4521 · deviation
 Corrects 2026-12-07 09:03 observation: "Instruments committed alone in 79aba8f (09:02:02 NZDT), drafted after the
 registration push in this session" should read: committed after the registration push; drafting time not recorded.
+
+### 2026-12-08 08:56 (+1300) · 5795912 · observation
+Review round 3 fixes, one commit each: Should-fix 1 (dated correction above, 098af04); Minor 1 `scripts/anchor.py`
+returns sha_ok false before parsing when the witness sha differs, and a parse failure of a correct-sha file is caught
+(ValueError, KeyError, TypeError) and recorded, so a failed-gate JSON is always written (3427771); Minor 2
+`scripts/execute_notebook.py` pins nbformat 5.11.1, nbconvert 7.17.2, ipykernel 7.4.0, the versions in the uv cache
+environment created 2026-12-07 09:03:53 NZDT, 33 s before the notebook commit 11c4521 (so very likely the one that
+executed the committed notebook); `execute_notebook.py.lock` (uv lock --script) resolves to the same versions as that
+environment's freeze (`execute_notebook.versions.txt`, 49 packages) plus 4 platform-only packages; uv.lock untouched;
+the notebook was not re-executed (9f0d71c); Minor 3 `scripts/run_gate.sh` builds in a fresh `mktemp -d` target when
+CARGO_TARGET_DIR is unset, refuses a given one that already holds the example, and replaces
+`results/anchor_gated.json` only when G1 exits 0 (de8abf3); Minor 5 appended README correction, ratio range 3.1 to
+11.0 (37c17be); Minor 7 blog draft now says "the position-only test certifies..." (25d41bc, a draft, edited directly).
+Minor 4 adopted from today; Minor 6 left as is (file not rewritten).
+Check (`scripts/check_review3.sh`, committed in 5795912 before it ran; `results/review3_checks.log`): first and only
+run started 19:55:54 UTC (08:55:54 NZDT), exit 0, 42 s wall, in a throwaway worktree of 5795912, offline, rustc 1.98.1.
+R1 run_gate.sh in a fresh target: build 0, G1 0 and anchor_gated.json byte-identical to the frozen anchor.json, G1-G3
+log lines identical to the committed anchor_gate.log, trace binary sha256 ffd253d1... (same as 2026-12-07). R2 the
+populated target is refused (exit 2). R3 well-formed non-Ke JSON, R4 missing file, R5 non-JSON file: each exit 1 with
+the output JSON written, sha_ok false, anchor_pass false (R4 records `missing`). R6 no CARGO_TARGET_DIR: mktemp build,
+non-Ke witness, G1 exit 1 and anchor_gated.json left as committed. No committed result changed. Not re-run: run_review2.sh
+(H/L), whose scripts were not touched.

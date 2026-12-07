@@ -69,3 +69,14 @@ git status --porcelain (incl. untracked under experiments/active/2026-12-highway
  M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
 ?? experiments/active/2026-12-highway-exact-footprint/results/anchor_gate.log
 ?? experiments/active/2026-12-highway-exact-footprint/results/anchor_gated.json
+== review3 checks 2026-12-07T19:56:36Z head 57959123d45283d7b6fcb8300496d4aa4f079f80
+295958da1143a8c8fd91e003a5815731fc2b1f1a0772eb81ad87f600d2303674  experiments/active/2026-12-highway-exact-footprint/scripts/check_review3.sh
+301ed6fec6d99b3866d4ebe5865157f5b4987da2fc906ed8bc8c19b496e5ffb5  experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+baa84fe742bd73b3e982edacad8ca16b0e1c8fde9b70492c2b6ed86d7c536b57  experiments/active/2026-12-highway-exact-footprint/scripts/run_gate.sh
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+61a3aee120a0eb890935074f25cf749f09be561bbf74b6af39eb4bb896173814  examples/highway_exact_footprint_trace.rs
+ffd253d1edfab166ea252f062138a85cc174ac6ac5e052cb013e028d6be9e5c9  /tmp/hef-review3-target.LtG634/release/examples/highway_exact_footprint_trace
+440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556  /workspace/turmite-autoresearch/experiments/active/2026-12-highway-exact-footprint/scratch/ke_witness_b3429c2.json
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+ M experiments/active/2026-12-highway-exact-footprint/results/provenance.txt
+?? experiments/active/2026-12-highway-exact-footprint/results/review3_checks.log
