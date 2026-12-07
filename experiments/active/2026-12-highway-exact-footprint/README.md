@@ -338,3 +338,10 @@ test at n = 12 and on rules that are not repeated words.
 The paragraphs above are not edited. In the review-round-2 H bullet, "3.1 to several times longer" should give the
 committed range: H_ext / H_A1 runs from **3.1 to 11.0** over the 1,116 boards (min 3.105, max 11.0, computed from the
 `rows` of `results/oracle_method_b_a2.json`).
+
+### Registration N8, 2026-12-08 08:58 NZDT (review round 3; not yet run)
+
+Method B oracle check at n >= 8: the prediction text, board-selection rule (seeded sample of up to 6 archived certified
+highways per n = 8..12, plus the archival n = 12 transfer boards), sample cap (1,860 + 63 boards), horizon rule (board
+extent, as A2) and pass/fail/uninformative criteria are registered in NOTEBOOK.md, entry "2026-12-08 08:58 (+1300) · registration".
+Results will be appended below when run.

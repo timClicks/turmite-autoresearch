@@ -370,3 +370,44 @@ populated target is refused (exit 2). R3 well-formed non-Ke JSON, R4 missing fil
 the output JSON written, sha_ok false, anchor_pass false (R4 records `missing`). R6 no CARGO_TARGET_DIR: mktemp build,
 non-Ke witness, G1 exit 1 and anchor_gated.json left as committed. No committed result changed. Not re-run: run_review2.sh
 (H/L), whose scripts were not touched.
+
+### 2026-12-08 08:58 (+1300) · eefb75c · registration
+**N8: Method B oracle check at n >= 8 (review round 3 question), registered before any of its code is committed or
+run.** This commit holds only this entry and a README pointer; it is pushed alone and its CI run IDs are recorded before
+the first run. What I looked at before writing this: the archived `decide_all.csv` (sha256 d8eff1e3...) row counts and
+the P values of eligible rules by n (pool sizes below; every eligible P <= 1,968), and that the archival transfer case
+RRLLRRLLLRLR (n = 12) is in the CSV only at t >= 38,965,020. No Method B or brute-force output at n >= 8 has been
+computed. Script `scripts/oracle_method_b_n8.py` (stdlib, imports `hwy`, `add_debris`, `norm` and A2's `k_ext` and
+`brute_h` unchanged), log `results/oracle_method_b_n8.log` (UTC start, HEAD, input sha256s, exit status), output
+`results/oracle_method_b_n8.json` kept compact (summary, failures and one short row per board; Minor 6).
+
+Stratum S (sample of archived certified highways). Eligibility exactly as A1 except n: rows with t and P present,
+ok True, oracle True, t <= 300,000, 8 <= n <= 12; per rule the smallest such t with its P and drift. Pool: n = 8: 16
+rules, 9: 24, 10: 54, 11: 98, 12: 197. Selection, fixed here: for each n in 8..12, sorted(eligible rules of length n),
+then `random.Random(20261208 + n).sample(pool, min(6, len(pool)))`, sorted; at most 30 rules. Per rule, as A1: blank
+run to t, `plan_from_board`; a rule whose plan does not close or whose drift differs from the archive is skipped and
+recorded. Boards as A1: C (the blank-start board at t), R (`required_initial`, if consistent and finite) and 60
+debris boards from `add_debris` (alternating C/R base as in A1), one `random.Random(20261208)` stream over the
+selected rules in sorted order. Cap: 30 x 62 = 1,860 boards.
+Stratum T (the archival n = 12 case itself). From the hash-checked dumps in `scratch/tdumps` (sha256 ad39b3b9...,
+4213ce00..., as `results/transfer.log`): the K = 100 board with its own plan (T1's plan), the K = 3 board with that
+plan moved to the K = 3 pose (T2's plan3), R = `required_initial(plan100)` if built, and 60 debris boards on the
+K = 100 board, `random.Random(20261208 + 100)`. If a dump hash differs, T is not run (reported uninformative; no
+regeneration in this check).
+Horizon rule (as A2): brute-force `hwy.run` for H_ext = (k_ext + 40) P, k_ext from the board's extent along v and the
+plan's offsets only (no `_thresholds`, no Method B hit list). Comparison as A1/A2: both verdicts and both normalised
+first failures.
+
+Predictions. (N1) 0 disagreements between `method_b` and the extent-horizon brute force on every tested board of S
+and T (p ~ 0.9). (N2) every C and R board of S, and the K = 100 and R boards of T, certified colour-exact (p ~ 0.9).
+(N3) the K = 3 board of T: `method_b` colour-exact refused with first failure (1982, 16, 94, (-66, -198), 1, 0) and
+position-only certified, as in `results/transfer.json`, and brute force agrees (p ~ 0.9). (N4, coverage, not a pass
+condition) at least one S board refused colour-exact but certified position-only (p ~ 0.6), and 0 boards certified
+colour-exact but refused position-only (any is a bug). Reported descriptively: classes by n, distinct colours read by
+each plan's word (an n-colour rule whose highway reads few colours tests less than its n suggests), max H_ext, time.
+Pass: N1, N2 and N3 hold. Fail: any of them fails; a failure is reported as a failure, not adjusted, and the instrument
+exits 1. Uninformative: the script crashes before the comparisons, or fewer than 3 rules are tested at some n (that n is
+reported uninformative; the rest still scored), or the run exceeds 15 min wall at RAYON_NUM_THREADS=2-scale compute
+(killed, reported incomplete). A first failed attempt (crash) is kept in scratch/ and disclosed; a fix is committed
+alone before the logged run. No census, no reserved input, no confirmation; nothing here changes A1, A2 or a frozen
+result.
