@@ -478,3 +478,12 @@ both-refused boards, **803 (44%)** have their first colour-exact and first posit
 (S 779, T 24; always the same cell), and **1,002 (56%)** fail colour-exact first (S 966, median gap 20 updates, range 1
 to 1,307; T 36, median 68, range 4 to 196), 129 of them at a different cell. So on just over half of the
 refusals N1 compared two distinct first failures; on the rest it was one comparison. No verdict changes.
+
+### 2026-12-09 08:53 (+1300) · f03f0ca · decision
+Write-up of review round 4. `scripts/build_notebook.py` gained an N8 section (2b: coverage by kind, the full-colour
+n = 12 plan, the post hoc timing table); notebook rebuilt and executed from a clean kernel with the pinned
+`execute_notebook.py` (13 cells, 0 errors). The draft post's "What I am unsure about" now says the n = 12 split case has
+been checked by brute force once. The draft stays unpublished until Tim decides on the PR. Homepage card and atlas
+unchanged (they make no N8 claim). Review Minor 3 (a debris variant that places only turn-neutral substitutions on the read
+path, to exercise the position-only certify branch at n >= 8) is not started; if wanted it needs its own registration.
+Nothing here is new data on any rule; no census, no reserved input, no confirmation.
