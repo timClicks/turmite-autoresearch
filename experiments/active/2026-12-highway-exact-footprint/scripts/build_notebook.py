@@ -87,6 +87,31 @@ g = json.loads((R / "anchor_gated.json").read_text())
 print("gated anchor: anchor_pass", g["anchor_pass"], "ke_witness", g["ke_witness"])
 lab = json.loads((R / "transfer_labelled.json").read_text())["T2"]
 print("T2 verdict (colour-exact):", lab["verdict"], "| position-aware:", lab["verdict_position_aware"])"""),
+md("""## Oracle check at n = 8..12 (N8, 2026-12-08) and its coverage (review round 4, 2026-12-09)
+This supersedes the "n = 12 is not covered" limit in the section above (which is kept as written). N8 (registered before
+its code) compared Method B with brute force on 30 archived certified highways with n = 8..12 and on the n = 12 transfer
+boards: 0 disagreements on 1,923 boards. Its coverage is narrow: 94% of the boards are refused both ways, and the only
+board where a plan reading all 12 colours is colour-refused but position-certified is the K = 3 transfer board itself.
+So the conclusion's own case is checked by brute force, but that is n = 1. The post hoc timing table (descriptive, no
+prediction) counts how often a both-refused board fails colour-exact and position-only at the same update."""),
+code("""import collections
+n8 = json.loads((R / "oracle_method_b_n8.json").read_text())
+s8 = n8["summary"]
+print({k: s8[k] for k in ["boards", "boards_S", "boards_T", "classes", "n_disagreements", "N1_zero_disagreements",
+                          "N2_reference_boards_certified", "N3_K3_reproduced_and_agrees", "verdict"]})
+kinds = collections.Counter()
+for st, rule, idx, kind, H, oc, op, ag in n8["rows"]:
+    c = "both_ok" if oc and op else "colour_refused_position_ok" if op else "both_refused"
+    kinds[(st, "debris" if "debris" in kind else kind, c)] += 1
+for k in sorted(kinds):
+    print(k, kinds[k])
+full = [r for r, v in s8["plans"].items() if v["n"] == 12 and v["colours_read"] == 12]
+print("sampled n = 12 plans reading all 12 colours:", full)
+split = collections.Counter((r[1], s8["plans"][r[1]]["colours_read"]) for r in n8["rows"]
+                            if r[0] == "S" and s8["plans"][r[1]]["n"] == 12 and r[5] == 0 and r[6] == 1)
+print("S n = 12 colour-refused/position-certified boards by (rule, colours read):", dict(split))
+ph = json.loads((R / "posthoc_n8_failure_timing.json").read_text())
+print("post hoc timing:", {k: ph[k] for k in ["both_refused_total", "same_update_total", "colour_earlier_gap_updates"]})"""),
 ]
 nb = nbf.v4.new_notebook()
 nb.cells = cells
