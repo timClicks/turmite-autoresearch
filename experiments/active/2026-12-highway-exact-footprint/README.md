@@ -356,3 +356,22 @@ board certified colour-exact; on the K = 3 transfer board brute force reproduces
 update 1982 and its position-only certificate. 54 boards were refused colour-exact but certified position-only (14 of
 them from the repeated word (RL)^6), none the other way round. Limits: 16 of the 30 sampled plans read fewer than n
 colours (6 to 11); the oracle is Python `hwy.run`; debris is synthetic. Details: NOTEBOOK.md, 2026-12-08.
+
+### Correction and additions, 2026-12-09 (fourth review of PR #46)
+
+The N8 section above is not edited, but its coverage is narrower than "0 disagreements on 1,923 boards" suggests. 1,805
+of the 1,923 boards (94%) are refused both ways, so they test only that the two methods name the same first failures.
+By kind: certified and required boards 62, all certified both ways; the K = 3 transfer board, colour refused and position
+certified; S debris 1,800 = 1,745 both refused, 53 colour refused / position certified, 2 both certified; T debris 60, all
+both refused. Only one sampled n = 12 plan (RRRLLLRRLRRL) reads all 12 colours, and none of its boards splits the two
+verdicts; the 23 split boards at n = 12 come from plans reading 6 to 11 colours (14 from (RL)^6). So **for a plan that
+reads all 12 colours, a position-only certificate that differs from the colour-exact verdict is checked against brute
+force on one board: the K = 3 transfer board itself (N3).** That checks the conclusion's own case, but it is n = 1; N8
+does not show the position-only path is oracle-tested at n = 12 in general.
+
+Post hoc and descriptive (`scripts/posthoc_n8_failure_timing.py`, committed before it ran; `results/posthoc_n8_failure_timing.{json,log}`):
+of the 1,805 both-refused boards, 803 (44%) fail colour-exact and position-only at the same update and 1,002 (56%) fail
+colour-exact first (median gap 20 updates in S, 68 in T). Script fixes: `oracle_method_b_n8.py` now reports
+"uninformative_T" (exit 3) instead of "fail" when the transfer dumps are absent, as registered, and no longer writes wall
+time to its JSON; `run_gate.sh` removes the build directory it created. The committed results did not change (rerun
+identical apart from the old `seconds` field).

@@ -452,3 +452,29 @@ update) needs first failures that the committed JSON does not store: answered by
 committed before it runs, with no prediction and no effect on any verdict. Committed results are not rewritten; a rerun
 of N8 with the edited script goes to scratch/ and is compared with the committed JSON (expected identical apart from
 `seconds` and the verdict field's wording).
+
+### 2026-12-09 08:52 (+1300) · d679fe9 · observation
+Review round 4 fixes and checks. Should-fix 3 + Minor 2 (52e23f3): `oracle_method_b_n8.py` now writes verdict
+"pass" / "fail" / "uninformative_T" and exits 0 / 1 / 3; wall time goes to stderr (so into run_n8.sh's log), not the
+JSON. Check, run 2026-12-09 08:50:01-08:50:58 NZDT by file mtimes (not logged to results/; outputs in
+scratch/r4/): rerun with the hash-checked dumps exit 0 in 29.5 s, JSON equal to the committed
+`results/oracle_method_b_n8.json` with its `seconds` field removed; rerun with a missing dump directory exit 3,
+verdict "uninformative_T", N1 and N2 true, N3 null (previously "fail", exit 1). Committed result file not rewritten (it
+keeps its `seconds` field). Minor 1 (d6b34b4): `run_gate.sh` sets an EXIT trap that removes the mktemp target only
+when the script created it; checked with the same snippet on a stub (directory gone after exit 5); the full gate (a
+release build) was not rerun.
+Should-fix 2, coverage of N8, counted from the committed rows: certified and required boards (S C/R 60, T K100/R 2)
+62, all certified both ways; T K3 board 1, colour refused / position certified; S debris 1,800: both refused 1,745,
+colour refused / position certified 53, both certified 2; T debris 60: 60 / 0 / 0. Of the 6 sampled n = 12 plans only
+RRRLLLRRLRRL reads all 12 colours, and none of its boards is colour-refused but position-certified; the 23 such S
+boards at n = 12 come from plans reading 10 ((RL)^6, 14 boards), 11 (2), 8 (2) and 6 (5) colours. So for a plan that
+reads all 12 colours, a position-only certificate that differs from the colour-exact verdict is checked against brute
+force on exactly **one** board, the K = 3 transfer board (N3). That is a direct check of the conclusion's own case, but
+n = 1; N8 does not show that the position-only path is oracle-tested at n = 12 in general. Most of N8's agreement (1,805
+of 1,923 boards, 94%) is agreement on refusals.
+Question 1 (post hoc, descriptive; script d679fe9 committed before it ran; `results/posthoc_n8_failure_timing.{json,log}`,
+run 19:51:30-19:52:00 UTC = 08:51-08:52 NZDT, exit 0; it reran N8 and its rows equal the committed rows): of the 1,805
+both-refused boards, **803 (44%)** have their first colour-exact and first position-only failure at the same update
+(S 779, T 24; always the same cell), and **1,002 (56%)** fail colour-exact first (S 966, median gap 20 updates, range 1
+to 1,307; T 36, median 68, range 4 to 196), 129 of them at a different cell. So on just over half of the
+refusals N1 compared two distinct first failures; on the rest it was one comparison. No verdict changes.
