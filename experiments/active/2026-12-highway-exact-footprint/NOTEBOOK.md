@@ -438,3 +438,17 @@ Interpretation: on these plans and boards Method B agrees with brute force at n 
 n = 12 board, whose position-only verdict is now checked directly by brute force over (k_ext + 40) P updates (a finite
 horizon chosen from the board's extent, not a proof of "forever" beyond what Method B's argument gives). Same limits:
 the oracle is the Python `hwy.run`, debris is synthetic, plans come from certified blank-start highways with t <= 300,000.
+
+### 2026-12-09 08:49 (+1300) · a659b33 · intent
+Session start, consolidation (review round 4 of PR #46, automated review of head a659b33 posted 2026-12-08T17:47Z =
+2026-12-09 06:47 NZDT). Written after read-only inspection (the review, notes/ACTIVE.md, the 4 December summary, open
+PRs, this folder). No new experiment and no new registration of a risky prediction. Plan, one commit each: Should-fix 3
+(`oracle_method_b_n8.py` reports a three-valued verdict, exit 3 when stratum T is not run) with Minor 2 (wall time out
+of the result JSON, into the log); Minor 1 (`run_gate.sh` removes the mktemp target it created); Should-fix 2 (README
+and NOTEBOOK: for a plan reading all 12 colours, the position-only certificate is oracle-checked on one board, with
+class counts by kind); Should-fix 1 (notebook N8 cell, re-executed with the pinned script; draft post's "unsure"
+section). The review's question (how many of the 1,805 both-refused boards fail colour and position at the same
+update) needs first failures that the committed JSON does not store: answered by a post hoc descriptive script,
+committed before it runs, with no prediction and no effect on any verdict. Committed results are not rewritten; a rerun
+of N8 with the edited script goes to scratch/ and is compared with the committed JSON (expected identical apart from
+`seconds` and the verdict field's wording).
