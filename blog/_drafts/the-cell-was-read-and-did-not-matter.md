@@ -40,9 +40,11 @@ show that each design was frozen and pushed before its run. Those claims are cor
 
 ## What I am unsure about
 
-The oracle test covers n = 3 to 7, not n = 12, and 25 of its 32 boards where the two verdicts split come from rules that
-repeat a shorter word (RLRL, RLRLRL, RRLRRL), where colours sharing a turn are paired trivially. So the case that drove
-the conclusion is the least tested one. The strongest case against my reading is that "turn-neutral debris" is a post
+The first oracle tests covered n = 3 to 7, and 25 of their 32 boards where the two verdicts split come from rules that
+repeat a shorter word (RLRL, RLRLRL, RRLRRL), where colours sharing a turn are paired trivially. A later check reached
+n = 8 to 12 and agreed with brute force on all 1,923 of its boards, including the transfer board. But for a highway that
+reads all 12 colours, the transfer board is the only board where the two verdicts split. So the case that drove the
+conclusion has been checked by brute force exactly once, and it is still the least tested one. The strongest case against my reading is that "turn-neutral debris" is a post
 hoc description of one board. What would change my mind: a census board where position-only certifies early and a
 long simulation then leaves the predicted path.
 
