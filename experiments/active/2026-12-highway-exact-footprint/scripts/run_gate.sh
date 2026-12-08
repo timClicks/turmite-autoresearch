@@ -9,8 +9,12 @@ S=$E/scratch/gate
 mkdir -p "$S"
 # Fresh build: without CARGO_TARGET_DIR, build in a new mktemp -d directory; refuse a given directory that already holds
 # the example (stale-build trap; review round 3 of PR #46, Minor 3).
+CREATED_TARGET=
 if [ -z "${CARGO_TARGET_DIR:-}" ]; then
   CARGO_TARGET_DIR=$(mktemp -d "${TMPDIR:-/tmp}/hef-gate-target.XXXXXX") || exit 2
+  CREATED_TARGET=$CARGO_TARGET_DIR
+  # Remove only a target this script created, on every exit path (review round 4 of PR #46, Minor 1).
+  trap '[ -n "$CREATED_TARGET" ] && rm -rf "$CREATED_TARGET"' EXIT
 elif [ -e "$CARGO_TARGET_DIR/release/examples/highway_exact_footprint_trace" ]; then
   echo "refusing: $CARGO_TARGET_DIR already holds highway_exact_footprint_trace; use a fresh CARGO_TARGET_DIR" >&2; exit 2
 fi
