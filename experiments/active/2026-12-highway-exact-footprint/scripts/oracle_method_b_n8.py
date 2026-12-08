@@ -2,7 +2,9 @@
 with n = 8..12 (stratum S) and the archival n = 12 transfer boards (stratum T), brute force with A2's extent horizon.
 
 usage (repo root): uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_n8.py TDUMPS_DIR OUT_JSON
-Stdlib only. Exit status 1 if N1, N2 or N3 fails.
+Stdlib only. Exit status 1 if N1, N2 or N3 fails (verdict "fail"); 3 if N1 and N2 hold but stratum T was not run
+(dump missing or hash differs; verdict "uninformative_T", as registered); 0 on "pass". Wall time is not written to the
+JSON (review round 4 of PR #46, Minor 2), so reruns can be compared with cmp; run_n8.sh logs start and end times.
 """
 import csv
 import hashlib
@@ -155,17 +157,23 @@ def main():
                    n_n2_fail=len(n2_fail), N3_K3_reproduced_and_agrees=n3,
                    N4_coverage_S=any(r[0] == "S" and r[5] == 0 and r[6] == 1 for r in rows),
                    N4_no_colour_ok_position_refused=classes["position_refused_colour_ok"] == 0,
-                   max_H_ext=max((r[4] for r in rows), default=0), by_stratum_n=by_n, plans=plans, T=t_info,
-                   seconds=round(time.time() - t0, 1))
-    passed = bool(n1 and n2 and n3)
-    summary["verdict"] = "pass" if passed else "fail"
+                   max_H_ext=max((r[4] for r in rows), default=0), by_stratum_n=by_n, plans=plans, T=t_info)
+    # Three-valued verdict (review round 4, Should-fix 3): T not run is "uninformative", as registered, not "fail".
+    if not (n1 and n2) or n3 is False:
+        verdict, status = "fail", 1
+    elif n3 is None:
+        verdict, status = "uninformative_T", 3
+    else:
+        verdict, status = "pass", 0
+    summary["verdict"] = verdict
     out.write_text(json.dumps(dict(summary=summary, disagreements=dis[:20], n2_fail=n2_fail[:20],
                                    row_fields=["stratum", "rule", "board", "kind", "H_ext", "ok_colour", "ok_position",
                                                "agree"],
                                    rows=rows), separators=(",", ":")) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k not in ("plans", "by_stratum_n")}, indent=1))
     print("by_stratum_n", json.dumps(by_n))
-    sys.exit(0 if passed else 1)
+    print(f"wall_seconds {time.time() - t0:.1f}", file=sys.stderr)
+    sys.exit(status)
 
 
 if __name__ == "__main__":
