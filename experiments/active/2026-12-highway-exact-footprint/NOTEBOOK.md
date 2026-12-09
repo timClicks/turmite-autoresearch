@@ -502,3 +502,23 @@ tabulation added to the same post hoc script: post hoc, descriptive, no predicti
 run. Runs: (a) a fresh clone without scratch/ (expect exit 3 and the committed S figures 779 / 842 / 124, n = 966,
 median 20); (b) this clone with the hash-checked scratch/tdumps (expect exit 0 and the committed T figures 24 / 31 / 5).
 New outputs get new file names; the committed `results/posthoc_n8_failure_timing.{json,log}` are not rewritten.
+
+### 2026-12-10 08:55 (+1300) · f1f5543 · observation
+Review round 5 fixes and runs. Times: the script edits (e872f4b, committed 08:49 NZDT) and `run_posthoc_n8.sh`
+(f505274, committed 08:49 NZDT, pushed before any run) were drafted in this session after the 08:48 entry; neither was run
+on data before its commit. Logged runs, both at head f505274:
+- Fresh clone of the pushed branch, no `scratch/` (command and paths in
+  `results/posthoc_n8_failure_timing_r5_fresh_noT.log`; `sh experiments/active/2026-12-highway-exact-footprint/scripts/run_posthoc_n8.sh experiments/active/2026-12-highway-exact-footprint/scratch/tdumps posthoc_n8_failure_timing_r5_fresh_noT`):
+  start 19:49:51 UTC (08:49:51 NZDT), N8 rerun exit 3, all 1,860 S rows identical to the committed ones, script exit 3,
+  T "not run". S: same update / same cell 779, colour earlier / same cell 842, colour earlier / other cell 124; gaps
+  n = 966, min 1, median 20.0 (upper median 20), max 1,307. Matches the committed round-4 S figures. The two output files
+  were copied unchanged into this clone's `results/`.
+- This clone, dumps sha256-matched (`sh experiments/active/2026-12-highway-exact-footprint/scripts/run_posthoc_n8.sh`,
+  `results/posthoc_n8_failure_timing_r5.log`): start 19:49:44 UTC (08:49:44 NZDT), N8 rerun exit 0, all 1,923 rows
+  identical, script exit 0. T: 24 / 31 / 5, gaps n = 36, min 4, median 68.0 (upper median 68), max 196. No committed
+  number changes (Minor 2: both medians equal their upper medians). S per-plan rows identical between the two runs.
+Question (post hoc, descriptive, no prediction): the 129 colour-first refusals at another cell are spread across plans:
+28 of 31 plans have at least one; max 12 per plan (RRLRRLLRRL, reading 6 colours); top three 32 of 129; (RL)^6 6 of 46;
+plans starting RLRLRL 33 of 220 both-refused; T rule 5 of 60. Interpretation: no plan family dominates, so this does not
+point to a short list of plans for exercising the position-only path. A future registered position-only check is only a
+possibility; nothing is registered, run, or scheduled.

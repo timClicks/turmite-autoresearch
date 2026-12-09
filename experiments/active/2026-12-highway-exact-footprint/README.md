@@ -375,3 +375,30 @@ colour-exact first (median gap 20 updates in S, 68 in T). Script fixes: `oracle_
 "uninformative_T" (exit 3) instead of "fail" when the transfer dumps are absent, as registered, and no longer writes wall
 time to its JSON; `run_gate.sh` removes the build directory it created. The committed results did not change (rerun
 identical apart from the old `seconds` field).
+
+### Additions, 2026-12-10 (fifth review of PR #46)
+
+Nothing above is edited. **Provenance note on the 2026-12-09 section:** its closing sentence, "The committed results did
+not change (rerun identical apart from the old `seconds` field)", rests on a rerun of N8 that was not logged to
+`results/` (dated only by file mtimes; NOTEBOOK.md, 2026-12-09 08:52). The round-5 reviewer's independent rerun with no
+dumps (exit 3) confirmed the S half (all 1,860 S rows identical); the logged runs below confirm the rows again, both
+halves, through the post hoc script's row check.
+
+Post hoc script fixes: `scripts/posthoc_n8_failure_timing.py` now tabulates stratum S alone and exits 3 when the
+transfer dumps (gitignored `scratch/tdumps`) are absent, instead of tabulating nothing and exiting 1; its gap `median` is
+now `statistics.median` (the earlier figure was the upper median, kept as `upper_median`); `scripts/run_posthoc_n8.sh`
+logs the command, arguments, output paths, UTC start, HEAD, sha256s and exit status. Logged runs at `f505274`:
+from a fresh clone with no `scratch/` (`results/posthoc_n8_failure_timing_r5_fresh_noT.{json,log}`, exit 3) S
+reproduces 779 / 842 / 124 with gap n = 966, median 20; with the hash-checked dumps
+(`results/posthoc_n8_failure_timing_r5.{json,log}`, exit 0) T reproduces 24 / 31 / 5 with gap n = 36, median 68.0.
+**No committed number changes**: the conventional medians equal the upper medians (20 and 68). The round-4 files are
+not rewritten.
+
+Post hoc and descriptive (no prediction, changes no verdict): the 129 both-refused boards whose first colour-exact
+failure is earlier and at a different cell from the first position-only failure are **spread across plans, not
+concentrated**: 28 of the 31 plans (30 S plus the T rule) have at least one, at most 12 per plan (of 46 to 60
+both-refused boards each); the top three plans hold 32 of 129 (RRLRRLLRRL 12, RLRLRLRLRRLL 11, RLRLRLRR 9). (RL)^6
+itself has 6 of its 46 both-refused boards; the four plans starting RLRLRL hold 33 of their 220 both-refused boards. The
+T rule has 5 of 60. Per-plan table: `colour_earlier_other_cell_by_plan` in `results/posthoc_n8_failure_timing_r5.json`.
+So this table gives no short list of plans that would most exercise the position-only path. A registered check that
+places edits only where position-only and colour-exact disagree is a possibility for later; nothing is registered or run.
