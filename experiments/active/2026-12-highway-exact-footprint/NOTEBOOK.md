@@ -530,3 +530,8 @@ new result files; apart from execution timestamps, only the provenance cell's ou
 cba4457). The notebook's N8 timing cell still reads the round-4 `posthoc_n8_failure_timing.json` (its figures are
 unchanged); the per-plan table is in the README only, not added to the notebook. Draft post unchanged and unpublished.
 End of the round-5 chunk: no new registration, confirmation, census or check; nothing run beyond the two post hoc runs.
+
+### 2026-12-10 08:53 (+1300) · 7791e40 · deviation
+Correction to the 2026-12-10 "08:55" observation entry above (not edited): its timestamp is wrong. It was written and
+committed at about 08:51 NZDT (commit cba4457), before the 08:52 decision entry; "08:55" was an estimate entered
+before writing.
