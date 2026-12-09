@@ -535,3 +535,11 @@ End of the round-5 chunk: no new registration, confirmation, census or check; no
 Correction to the 2026-12-10 "08:55" observation entry above (not edited): its timestamp is wrong. It was written and
 committed at about 08:51 NZDT (commit cba4457), before the 08:52 decision entry; "08:55" was an estimate entered
 before writing.
+
+### 2026-12-10 08:51 (+1300) · 5c7e0de · deviation
+Further timestamp correction (entries above not edited; header time here taken from `date`). By commit times, the
+round-5 entries were written: "08:48" intent (correct, commit a015866 08:49:35 NZDT); "08:55" observation at about
+08:51 (cba4457, 08:51:12); "08:52" decision at about 08:51 (7791e40, 08:51:27); "08:53" deviation at about 08:51
+(5c7e0de). The headers' minutes were estimates written ahead of time; commit times are authoritative. Order of events
+is unchanged: scripts committed and pushed (08:49) before both logged runs (start 19:49:44 and 19:49:51 UTC = 08:49:44
+and 08:49:51 NZDT).
