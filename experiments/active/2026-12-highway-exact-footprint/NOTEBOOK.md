@@ -522,3 +522,11 @@ Question (post hoc, descriptive, no prediction): the 129 colour-first refusals a
 plans starting RLRLRL 33 of 220 both-refused; T rule 5 of 60. Interpretation: no plan family dominates, so this does not
 point to a short list of plans for exercising the position-only path. A future registered position-only check is only a
 possibility; nothing is registered, run, or scheduled.
+
+### 2026-12-10 08:52 (+1300) · cba4457 · decision
+Notebook re-executed from a clean kernel with the pinned `scripts/execute_notebook.py` (`uv run --script
+experiments/active/2026-12-highway-exact-footprint/scripts/execute_notebook.py`) so the provenance cell lists the four
+new result files; apart from execution timestamps, only the provenance cell's output changed (4 new hashes, git
+cba4457). The notebook's N8 timing cell still reads the round-4 `posthoc_n8_failure_timing.json` (its figures are
+unchanged); the per-plan table is in the README only, not added to the notebook. Draft post unchanged and unpublished.
+End of the round-5 chunk: no new registration, confirmation, census or check; nothing run beyond the two post hoc runs.
