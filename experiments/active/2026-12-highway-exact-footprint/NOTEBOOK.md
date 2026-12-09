@@ -487,3 +487,18 @@ been checked by brute force once. The draft stays unpublished until Tim decides 
 unchanged (they make no N8 claim). Review Minor 3 (a debris variant that places only turn-neutral substitutions on the read
 path, to exercise the position-only certify branch at n >= 8) is not started; if wanted it needs its own registration.
 Nothing here is new data on any rule; no census, no reserved input, no confirmation.
+
+### 2026-12-10 08:48 (+1300) · 5ec5e71 · intent
+Session start, consolidation (review round 5 of PR #46, automated review of head 5ec5e71 posted 2026-12-09T17:46Z =
+2026-12-10 06:46 NZDT; no blocking or should-fix items). Written after read-only inspection (the review, AGENTS.md,
+notes/ACTIVE.md, this folder; clone clean and equal to origin at 5ec5e71). No new experiment, registration,
+confirmation, census or check. Plan, small commits: Minor 1 (`posthoc_n8_failure_timing.py`: when the N8 rerun exits 3
+because stratum T was not run, compare and tabulate S rows only, record T "not run", exit 3); Minor 2 (gap median via
+`statistics.median`, the old upper median kept as `upper_median` so the change is visible); Minor 3 (`run_posthoc_n8.sh`
+mirroring `run_n8.sh`, logging command, arguments, output locations, UTC start, HEAD, sha256s and exit status; README
+note that "the committed results did not change" for the round-4 N8 rerun rests on an unlogged rerun). The review's
+question (are the 129 colour-first refusals at a different cell concentrated in a few plans?) is answered by a per-plan
+tabulation added to the same post hoc script: post hoc, descriptive, no prediction, script committed before its logged
+run. Runs: (a) a fresh clone without scratch/ (expect exit 3 and the committed S figures 779 / 842 / 124, n = 966,
+median 20); (b) this clone with the hash-checked scratch/tdumps (expect exit 0 and the committed T figures 24 / 31 / 5).
+New outputs get new file names; the committed `results/posthoc_n8_failure_timing.{json,log}` are not rewritten.
