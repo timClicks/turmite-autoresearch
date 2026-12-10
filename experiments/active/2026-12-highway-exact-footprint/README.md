@@ -412,3 +412,35 @@ the rate leans lower for plans reading more colours, but not monotonically: 6 co
 `scripts/posthoc_plan_heterogeneity.py` (committed `33fbc6f` before its run), output and log
 `results/posthoc_plan_heterogeneity_r6.{json,log}`. If a position-only check is ever registered, stratify it by colours
 read rather than by plan family. Nothing is registered or run.
+
+### Two external onset fixtures
+
+Liam Welsh (lcww1), Turmite Highway Atlas. Both runs start on a blank plane at (0, 0) facing north. Clocks count completed moves before departure. Coordinates here use this repository’s east/south frame.
+
+| Rule in this runner | Period | Drift | First position | First pose | First full event | Atlas record and period trace |
+|---|---:|---|---:|---:|---:|---|
+| `RLLRLRLLRLRR` | 308 | (−2, +2) | 501,869,307 | 501,869,308 | 501,869,324 | [Mirrored atlas rule](https://github.com/lcww1/turmite-highway-atlas/blob/23786f9438032df2bbf0f452f8ab4bc7c3b3c11b/rules/12/LRRLRLRRLRLL.md) · [Trace](https://github.com/lcww1/turmite-highway-atlas/blob/23786f9438032df2bbf0f452f8ab4bc7c3b3c11b/data/traces/LRRLRLRRLRLL.csv) |
+| `LLRLLLLRLLRLLRRR` | 2,788 | (−8, +8) | 126,542,106 | 126,542,107 | 126,542,108 | [Atlas rule](https://github.com/lcww1/turmite-highway-atlas/blob/23786f9438032df2bbf0f452f8ab4bc7c3b3c11b/rules/16/LLRLLLLRLLRLLRRR.md) · [Trace](https://github.com/lcww1/turmite-highway-atlas/blob/23786f9438032df2bbf0f452f8ab4bc7c3b3c11b/data/traces/LLRLLLLRLLRLLRRR.csv) |
+
+The last failed P308 comparisons pair each departure with the one 308 moves later.
+
+| Quantity | Last failing move | Observed pair |
+|---|---:|---|
+| Position | 501,869,306 | (−639, −175) to (−639, −173) gives (0, +2). The highway requires (−2, +2). |
+| Pose | 501,869,307 | Positions now differ by (−2, +2). Incoming headings are east and west. |
+| Full event | 501,869,323 | Both heads face east at translated positions. The reads are 11 and 0. Both turn right. |
+
+Run from the repository root:
+
+```sh
+uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/check_atlas_onsets.py
+```
+
+Each fixture starts one move before the first periodic position. Each comparison records `[x, y, incoming heading, read colour]` at the failing move and one period later, with headings numbered north, east, south, west from zero. Its hexadecimal rows store the starting colours needed by the short lead-in and the periodic read footprint. Missing cells are zero. Method B certifies motion from the pose onset and exact colours from the full onset. The preceding pair of translated positions extends the motion result back one move. To regenerate the source checkpoints from blank with this branch’s Rust reference walker:
+
+```sh
+cargo run --release --locked --example highway_exact_footprint_trace -- RLLRLRLLRLRR - 0 0 0 501869324 - 501869306,501869324 308 dumps/atlas-p308
+cargo run --release --locked --example highway_exact_footprint_trace -- LLRLLLLRLLRLLRRR - 0 0 0 126542108 - 126542105,126542108 2788 dumps/atlas-p2788
+```
+
+P308 uses the whole-word mirror of the atlas literal, whose east/north drift is (+2, −2). P2,788 uses the same literal as the atlas, whose east/north drift is (−8, −8).
