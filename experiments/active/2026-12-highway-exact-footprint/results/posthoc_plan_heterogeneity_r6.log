@@ -1,0 +1,7 @@
+cmd: python3 /workspace/turmite-autoresearch/experiments/active/2026-12-highway-exact-footprint/scripts/posthoc_plan_heterogeneity.py /workspace/turmite-autoresearch/experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.json /workspace/turmite-autoresearch/experiments/active/2026-12-highway-exact-footprint/results/posthoc_plan_heterogeneity_r6.json
+utc_start: 2026-12-10T19:55:40Z
+head: 33fbc6ff76ed63cdb831867033b1b027cb66303c
+script_sha256: f76bf411cf01facd69f2f4d12089101c40adc6096d9c958e26d77dad691ebee6
+input_sha256: 94701c76735466ba9e63907973194b2b14d5f06bc00c3e6de092aba1b4249dd6
+{"both_refused": 1805, "by_colours_read": [{"both_refused": 521, "colour_earlier_other_cell": 46, "colours_read": 6, "plans": 9, "rate": 0.0883}, {"both_refused": 468, "colour_earlier_other_cell": 37, "colours_read": 8, "plans": 8, "rate": 0.0791}, {"both_refused": 117, "colour_earlier_other_cell": 7, "colours_read": 9, "plans": 2, "rate": 0.0598}, {"both_refused": 401, "colour_earlier_other_cell": 19, "colours_read": 10, "plans": 7, "rate": 0.0474}, {"both_refused": 178, "colour_earlier_other_cell": 14, "colours_read": 11, "plans": 3, "rate": 0.0787}, {"both_refused": 120, "colour_earlier_other_cell": 6, "colours_read": 12, "plans": 2, "rate": 0.05}], "chi2_2xplans": 76.99, "chi2_df30_q999": 59.7, "chi2_yes_cells_only": 71.49, "colour_earlier_other_cell": 129, "df": 30, "plans": 31, "pooled_rate": 0.0715}
+exit: 0

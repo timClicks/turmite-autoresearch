@@ -1,0 +1,797 @@
+{
+ "summary": {
+  "rule": "RRLLRRLLLRLR",
+  "P": 118,
+  "onset": 38953220,
+  "first_accept_K": 38,
+  "accepts_every_K_from_first": true,
+  "all_oracle": true,
+  "gain_periods_vs_position_only_K3": 35
+ },
+ "rows": [
+  {
+   "K": 3,
+   "t": 38953574,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 4,
+   "t": 38953692,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 5,
+   "t": 38953810,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 6,
+   "t": 38953928,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 7,
+   "t": 38954046,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 8,
+   "t": 38954164,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 9,
+   "t": 38954282,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 10,
+   "t": 38954400,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 11,
+   "t": 38954518,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 12,
+   "t": 38954636,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 13,
+   "t": 38954754,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 14,
+   "t": 38954872,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 15,
+   "t": 38954990,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 16,
+   "t": 38955108,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 17,
+   "t": 38955226,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 18,
+   "t": 38955344,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 19,
+   "t": 38955462,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-66, -198): after 2 vs shifted 1",
+   "oracle": true
+  },
+  {
+   "K": 20,
+   "t": 38955580,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-65, -199): after 1 vs shifted 2",
+   "oracle": true
+  },
+  {
+   "K": 21,
+   "t": 38955698,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 22,
+   "t": 38955816,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 23,
+   "t": 38955934,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 24,
+   "t": 38956052,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-61, -203): after 2 vs shifted 1",
+   "oracle": true
+  },
+  {
+   "K": 25,
+   "t": 38956170,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-60, -204): after 1 vs shifted 2",
+   "oracle": true
+  },
+  {
+   "K": 26,
+   "t": 38956288,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-59, -205): after 2 vs shifted 1",
+   "oracle": true
+  },
+  {
+   "K": 27,
+   "t": 38956406,
+   "ok": false,
+   "clause": "c",
+   "detail": "leading cell (-58, -206) = 1",
+   "oracle": true
+  },
+  {
+   "K": 28,
+   "t": 38956524,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-57, -207): after 1 vs shifted 2",
+   "oracle": true
+  },
+  {
+   "K": 29,
+   "t": 38956642,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 30,
+   "t": 38956760,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 31,
+   "t": 38956878,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 32,
+   "t": 38956996,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 33,
+   "t": 38957114,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 34,
+   "t": 38957232,
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 35,
+   "t": 38957350,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-50, -214): after 2 vs shifted 1",
+   "oracle": true
+  },
+  {
+   "K": 36,
+   "t": 38957468,
+   "ok": false,
+   "clause": "c",
+   "detail": "leading cell (-49, -215) = 1",
+   "oracle": true
+  },
+  {
+   "K": 37,
+   "t": 38957586,
+   "ok": false,
+   "clause": "b",
+   "detail": "cell (-48, -216): after 1 vs shifted 2",
+   "oracle": true
+  },
+  {
+   "K": 38,
+   "t": 38957704,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 39,
+   "t": 38957822,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 40,
+   "t": 38957940,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 41,
+   "t": 38958058,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 42,
+   "t": 38958176,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 43,
+   "t": 38958294,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 44,
+   "t": 38958412,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 45,
+   "t": 38958530,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 46,
+   "t": 38958648,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 47,
+   "t": 38958766,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 48,
+   "t": 38958884,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 49,
+   "t": 38959002,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 50,
+   "t": 38959120,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 51,
+   "t": 38959238,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 52,
+   "t": 38959356,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 53,
+   "t": 38959474,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 54,
+   "t": 38959592,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 55,
+   "t": 38959710,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 56,
+   "t": 38959828,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 57,
+   "t": 38959946,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 58,
+   "t": 38960064,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 59,
+   "t": 38960182,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 60,
+   "t": 38960300,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 61,
+   "t": 38960418,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 62,
+   "t": 38960536,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 63,
+   "t": 38960654,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 64,
+   "t": 38960772,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 65,
+   "t": 38960890,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 66,
+   "t": 38961008,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 67,
+   "t": 38961126,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 68,
+   "t": 38961244,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 69,
+   "t": 38961362,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 70,
+   "t": 38961480,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 71,
+   "t": 38961598,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 72,
+   "t": 38961716,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 73,
+   "t": 38961834,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 74,
+   "t": 38961952,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 75,
+   "t": 38962070,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 76,
+   "t": 38962188,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 77,
+   "t": 38962306,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 78,
+   "t": 38962424,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 79,
+   "t": 38962542,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 80,
+   "t": 38962660,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 81,
+   "t": 38962778,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 82,
+   "t": 38962896,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 83,
+   "t": 38963014,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 84,
+   "t": 38963132,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 85,
+   "t": 38963250,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 86,
+   "t": 38963368,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 87,
+   "t": 38963486,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 88,
+   "t": 38963604,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 89,
+   "t": 38963722,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 90,
+   "t": 38963840,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 91,
+   "t": 38963958,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 92,
+   "t": 38964076,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 93,
+   "t": 38964194,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 94,
+   "t": 38964312,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 95,
+   "t": 38964430,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 96,
+   "t": 38964548,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 97,
+   "t": 38964666,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 98,
+   "t": 38964784,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 99,
+   "t": 38964902,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  },
+  {
+   "K": 100,
+   "t": 38965020,
+   "ok": true,
+   "clause": null,
+   "detail": null,
+   "oracle": true
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "rule": "RRLLRRLLLRLR",
+ "P": 118,
+ "v": [
+  1,
+  -1
+ ],
+ "onset": 38953220,
+ "t3": 38953574,
+ "t100": 38965020,
+ "n3": 140390,
+ "n100": 141548,
+ "T0": {
+  "K3": {
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (-49, -215) = 1",
+   "oracle": true,
+   "W": [
+    -89,
+    -82,
+    -187,
+    -181
+   ]
+  },
+  "K100": {
+   "ok": true,
+   "clause": null,
+   "oracle": true,
+   "W": [
+    8,
+    15,
+    -284,
+    -278
+   ]
+  },
+  "ok": true
+ },
+ "T1": {
+  "plan_closes": true,
+  "drift": [
+   1,
+   -1
+  ],
+  "method_b_colour": true,
+  "method_b_position": true,
+  "first": null,
+  "evals": 322,
+  "decider": true,
+  "ok": true
+ },
+ "T2": {
+  "pose3": [
+   -89,
+   -181,
+   2
+  ],
+  "expected_pose": [
+   -89,
+   -181,
+   2
+  ],
+  "pose_ok": true,
+  "own_first_period_equals_plan": true,
+  "method_b_colour": false,
+  "method_b_position": true,
+  "first_colour": [
+   1982,
+   16,
+   94,
+   [
+    -66,
+    -198
+   ],
+   1,
+   0
+  ],
+  "first_position": null,
+  "evals": 332,
+  "strip_cell": [
+   -49,
+   -215
+  ],
+  "strip_cell_colour": 1,
+  "strip_cell_footprint_hits": [
+   [
+    33,
+    94
+   ]
+  ],
+  "verdict": "witness: true obstruction",
+  "prediction_held": false
+ },
+ "T_oracle": {
+  "pose_equal": true,
+  "cells_equal": true,
+  "ok": true
+ }
+}
