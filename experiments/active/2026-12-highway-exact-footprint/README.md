@@ -402,3 +402,13 @@ itself has 6 of its 46 both-refused boards; the four plans starting RLRLRL hold 
 T rule has 5 of 60. Per-plan table: `colour_earlier_other_cell_by_plan` in `results/posthoc_n8_failure_timing_r5.json`.
 So this table gives no short list of plans that would most exercise the position-only path. A registered check that
 places edits only where position-only and colour-exact disagree is a possibility for later; nothing is registered or run.
+
+Review round 6 (Minor 1), post hoc and descriptive (no prediction, changes no verdict): "spread across plans, not
+concentrated" above means no short list of plans, **not** homogeneous rates. Against the pooled rate 129 / 1,805 = 7.1%,
+the Pearson χ² of the 2 × 31 plan table is 77.0 on 30 df (71.5 summing the "yes" cells only, the reviewer's figure);
+the 99.9th percentile of χ²(30) is 59.7, so the per-plan counts are more uneven than binomial scatter. By colours read
+the rate leans lower for plans reading more colours, but not monotonically: 6 colours 46 / 521 (8.8%), 8 37 / 468
+(7.9%), 9 7 / 117 (6.0%), 10 19 / 401 (4.7%), 11 14 / 178 (7.9%), 12 6 / 120 (5.0%). Script
+`scripts/posthoc_plan_heterogeneity.py` (committed `33fbc6f` before its run), output and log
+`results/posthoc_plan_heterogeneity_r6.{json,log}`. If a position-only check is ever registered, stratify it by colours
+read rather than by plan family. Nothing is registered or run.

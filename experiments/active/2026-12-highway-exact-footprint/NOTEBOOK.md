@@ -543,3 +543,14 @@ round-5 entries were written: "08:48" intent (correct, commit a015866 08:49:35 N
 (5c7e0de). The headers' minutes were estimates written ahead of time; commit times are authoritative. Order of events
 is unchanged: scripts committed and pushed (08:49) before both logged runs (start 19:49:44 and 19:49:51 UTC = 08:49:44
 and 08:49:51 NZDT).
+
+### 2026-12-11 08:55 (+1300) · 33fbc6f · observation
+Review round 6 (no blocking or should-fix items). Minor 1: the round-5 phrase "spread across plans" could read as
+homogeneous. Post hoc, descriptive, no prediction: `scripts/posthoc_plan_heterogeneity.py` (stdlib only) was committed
+and pushed (33fbc6f, 08:55 NZDT) before its one logged run (start 19:55:40 UTC = 08:55:40 NZDT, exit 0,
+`results/posthoc_plan_heterogeneity_r6.{json,log}`) on the committed `results/posthoc_n8_failure_timing_r5.json`.
+Pooled rate 129 / 1,805 = 7.1%; Pearson χ² of the 2 × 31 table 77.0 on 30 df (71.5 over the "yes" cells only, matching
+the review); χ²(30) 99.9th percentile 59.7. By colours read: 6 8.8%, 8 7.9%, 9 6.0%, 10 4.7%, 11 7.9%, 12 5.0%, so a
+lean towards plans reading fewer colours, not monotone. Interpretation unchanged (no short list of plans), now stated as
+broad but uneven; a README paragraph is appended. Minor 2 noted: this header's time is from `date` at write time.
+No new registration, check, census or confirmation; no committed number changes; notebook not re-executed.

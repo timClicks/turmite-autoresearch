@@ -1,0 +1,54 @@
+{
+ "both_refused": 1805,
+ "by_colours_read": [
+  {
+   "both_refused": 521,
+   "colour_earlier_other_cell": 46,
+   "colours_read": 6,
+   "plans": 9,
+   "rate": 0.0883
+  },
+  {
+   "both_refused": 468,
+   "colour_earlier_other_cell": 37,
+   "colours_read": 8,
+   "plans": 8,
+   "rate": 0.0791
+  },
+  {
+   "both_refused": 117,
+   "colour_earlier_other_cell": 7,
+   "colours_read": 9,
+   "plans": 2,
+   "rate": 0.0598
+  },
+  {
+   "both_refused": 401,
+   "colour_earlier_other_cell": 19,
+   "colours_read": 10,
+   "plans": 7,
+   "rate": 0.0474
+  },
+  {
+   "both_refused": 178,
+   "colour_earlier_other_cell": 14,
+   "colours_read": 11,
+   "plans": 3,
+   "rate": 0.0787
+  },
+  {
+   "both_refused": 120,
+   "colour_earlier_other_cell": 6,
+   "colours_read": 12,
+   "plans": 2,
+   "rate": 0.05
+  }
+ ],
+ "chi2_2xplans": 76.99,
+ "chi2_df30_q999": 59.7,
+ "chi2_yes_cells_only": 71.49,
+ "colour_earlier_other_cell": 129,
+ "df": 30,
+ "plans": 31,
+ "pooled_rate": 0.0715
+}
