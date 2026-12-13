@@ -1,0 +1,29 @@
+#!/bin/sh
+# Post hoc plan-heterogeneity run (review rounds 6-7 of PR #46; descriptive, no prediction). Logs the exact command,
+# UTC start, HEAD, sha256 of this script, the Python script and its input, Python version, git status and exit status
+# to results/NAME.log.
+# usage (repo root): sh experiments/active/2026-12-highway-exact-footprint/scripts/run_plan_heterogeneity.sh [NAME DRAWS SEED]
+#   defaults: NAME=posthoc_plan_heterogeneity_r7 DRAWS=20000 SEED=20261214. Outputs: $E/results/NAME.{json,log}.
+E=experiments/active/2026-12-highway-exact-footprint
+NAME=${1:-posthoc_plan_heterogeneity_r7}
+DRAWS=${2:-20000}
+SEED=${3:-20261214}
+IN=$E/results/posthoc_n8_failure_timing_r5.json
+OUT=$E/results/$NAME.json
+LOG=$E/results/$NAME.log
+CMD="uv run --frozen python $E/scripts/posthoc_plan_heterogeneity.py $IN $OUT $DRAWS $SEED"
+echo "start_utc $(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$LOG"
+echo "head $(git rev-parse HEAD)" >> "$LOG"
+echo "invocation sh $0 $*" >> "$LOG"
+echo "args name=$NAME draws=$DRAWS seed=$SEED" >> "$LOG"
+echo "outputs json=$OUT log=$LOG" >> "$LOG"
+echo "cmd $CMD" >> "$LOG"
+sha256sum "$0" "$E"/scripts/posthoc_plan_heterogeneity.py "$IN" >> "$LOG"
+echo "git status --porcelain (incl. untracked under $E):" >> "$LOG"
+git status --porcelain --untracked-files=all -- "$E" >> "$LOG"
+uv run --frozen python -V >> "$LOG" 2>&1
+$CMD >> "$LOG" 2>&1
+st=$?
+echo "exit_status $st" >> "$LOG"
+echo "end_utc $(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$LOG"
+exit $st
