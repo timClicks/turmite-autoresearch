@@ -412,3 +412,12 @@ the rate leans lower for plans reading more colours, but not monotonically: 6 co
 `scripts/posthoc_plan_heterogeneity.py` (committed `33fbc6f` before its run), output and log
 `results/posthoc_plan_heterogeneity_r6.{json,log}`. If a position-only check is ever registered, stratify it by colours
 read rather than by plan family. Nothing is registered or run.
+
+Review round 7 (Minor 1), appended 2026-12-14, post hoc and descriptive (not a registered test, changes no verdict):
+every plan's expected "yes" count under the pooled rate is below 5 (smallest 3.3), so the χ²(30) reference above is a
+weak approximation; a permutation test that shuffles the 129 "yes" labels over the 1,805 both-refused boards (plan
+sizes fixed; 20,000 draws, `random.Random(20261214)`) gave 0 draws with Pearson χ² ≥ the observed 76.99 (largest
+draw 74.67), p = (0 + 1) / (20,000 + 1) ≈ 5.0 × 10⁻⁵, so "more uneven than binomial scatter" stands. Script
+`scripts/posthoc_plan_heterogeneity.py` with `scripts/run_plan_heterogeneity.sh` (committed and pushed alone as
+`5b77903` before the run), output and log `results/posthoc_plan_heterogeneity_r7.{json,log}`; the χ² fields match
+`results/posthoc_plan_heterogeneity_r6.json` exactly (r6 file not rewritten).

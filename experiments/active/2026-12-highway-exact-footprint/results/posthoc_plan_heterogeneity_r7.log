@@ -1,0 +1,15 @@
+start_utc 2026-12-13T19:56:37Z
+head 5b7790309452b55645ce10ce85f69d2c3b4fa418
+invocation sh experiments/active/2026-12-highway-exact-footprint/scripts/run_plan_heterogeneity.sh 
+args name=posthoc_plan_heterogeneity_r7 draws=20000 seed=20261214
+outputs json=experiments/active/2026-12-highway-exact-footprint/results/posthoc_plan_heterogeneity_r7.json log=experiments/active/2026-12-highway-exact-footprint/results/posthoc_plan_heterogeneity_r7.log
+cmd uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/posthoc_plan_heterogeneity.py experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.json experiments/active/2026-12-highway-exact-footprint/results/posthoc_plan_heterogeneity_r7.json 20000 20261214
+7242c1e74361fc4732749a90aff7306aa3cbcf21c2c048d14dc30950e7c736c2  experiments/active/2026-12-highway-exact-footprint/scripts/run_plan_heterogeneity.sh
+9133bb713fe6a33a7fe3b7307e15ee1761e551a4e6ac2f11039efb13d1c9de0e  experiments/active/2026-12-highway-exact-footprint/scripts/posthoc_plan_heterogeneity.py
+94701c76735466ba9e63907973194b2b14d5f06bc00c3e6de092aba1b4249dd6  experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.json
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+?? experiments/active/2026-12-highway-exact-footprint/results/posthoc_plan_heterogeneity_r7.log
+Python 3.12.15
+{"both_refused": 1805, "by_colours_read": [{"both_refused": 521, "colour_earlier_other_cell": 46, "colours_read": 6, "plans": 9, "rate": 0.0883}, {"both_refused": 468, "colour_earlier_other_cell": 37, "colours_read": 8, "plans": 8, "rate": 0.0791}, {"both_refused": 117, "colour_earlier_other_cell": 7, "colours_read": 9, "plans": 2, "rate": 0.0598}, {"both_refused": 401, "colour_earlier_other_cell": 19, "colours_read": 10, "plans": 7, "rate": 0.0474}, {"both_refused": 178, "colour_earlier_other_cell": 14, "colours_read": 11, "plans": 3, "rate": 0.0787}, {"both_refused": 120, "colour_earlier_other_cell": 6, "colours_read": 12, "plans": 2, "rate": 0.05}], "chi2_2xplans": 76.99, "chi2_df30_q999": 59.7, "chi2_yes_cells_only": 71.49, "colour_earlier_other_cell": 129, "df": 30, "permutation": {"draws": 20000, "draws_ge_observed": 0, "max_draw_chi2": 74.67, "min_expected_yes_per_plan": 3.29, "observed_chi2_2xplans": 76.989871, "p_value_k1_n1": 5e-05, "plans_expected_yes_lt5": 31, "post_hoc_descriptive_not_registered": true, "rng": "random.Random(seed).shuffle of the K yes / N-K no labels, plan sizes fixed, rows in input order", "seed": 20261214}, "plans": 31, "pooled_rate": 0.0715}
+exit_status 0
+end_utc 2026-12-13T19:56:43Z

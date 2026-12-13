@@ -554,3 +554,21 @@ the review); χ²(30) 99.9th percentile 59.7. By colours read: 6 8.8%, 8 7.9%, 9
 lean towards plans reading fewer colours, not monotone. Interpretation unchanged (no short list of plans), now stated as
 broad but uneven; a README paragraph is appended. Minor 2 noted: this header's time is from `date` at write time.
 No new registration, check, census or confirmation; no committed number changes; notebook not re-executed.
+
+### 2026-12-14 08:57 (+1300) · 5b77903 · observation
+Review round 7 (automated, posted 2026-12-12 06:41 NZDT, reviewing e56a649...1663f6a; no blocking or should-fix
+items). Minor 1: every plan's expected "yes" count is < 5 (min 3.29; all 31 plans), so the χ²(30) reference is weak.
+Minor 2: the script docstring said `python3`; it now says `uv run --frozen python`. Post hoc, descriptive, not a
+registered test: `scripts/posthoc_plan_heterogeneity.py` gained optional `<draws> <seed>` arguments (permutation of the
+129 "yes" labels over the 1,805 boards, plan sizes fixed, `random.Random(seed).shuffle`, stdlib only; p =
+(count + 1) / (draws + 1)); without them its output is the round-6 output byte for byte (checked against
+`results/posthoc_plan_heterogeneity_r6.json` with `cmp`, scratch output). New wrapper `scripts/run_plan_heterogeneity.sh`
+logs UTC start, HEAD, sha256s, git status, Python version and exit status. Both committed and pushed alone as 5b77903
+(08:56:10 NZDT); CI run IDs on that push, listed before the run: push 49156345991 (Rust correctness), 49156345814
+(Small reproducibility checks), 49156345852 (Simulator checks), 49156345804 (CUDA compilation); pull_request
+49156349713, 49156349708, 49156349668, 49156349637, 49156349646, 49156349685. One logged run (start 19:56:37 UTC =
+08:56:37 NZDT, exit 0, `results/posthoc_plan_heterogeneity_r7.{json,log}`): 20,000 draws, seed 20261214, **0** draws
+with χ² ≥ observed 76.989871 (max draw 74.67), p = 1 / 20,001 ≈ 5.0e-5. Same count as the reviewer's 0 / 20,000 with
+their seed. χ² fields identical to r6; a rerun with PYTHONHASHSEED=7 to scratch was byte-identical. Interpretation
+unchanged (broad but uneven); README paragraph appended. No new registration, check, census or confirmation; no
+verdict or committed number changes; notebook not re-executed.
