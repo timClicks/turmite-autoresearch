@@ -1,6 +1,6 @@
 # Reproduce the board-size note
 
-[Read the working draft](paper.md). The census result comes from the archived audit; a small independent replay tests one labelled tail. It does not depend on the cube-root manuscript, its build system, or its figures.
+[Read the working draft](paper.md). The archived audit supplies the census counts. A JavaScript replay checks the filler and a later C certificate proves persistence for one matched blank start. Both implementations run independently of the Rust detector. The draft and checks were AI-assisted and await independent human review.
 
 ## Independent small check
 
@@ -9,6 +9,22 @@ node research-outputs/working-papers/board-size-highways/verify-filler.mjs
 ```
 
 This stdlib-only replay checks the exact exit step and visited bounding box at widths 1,024, 2,048 and 4,096. On the 2,048 board it also checks every period-16 displacement from step 4,141,550 through the first mismatch at step 4,145,552. The 1,024 boundary is crossed at step 4,145,548. The replay uses the archived onset, period and drift as inputs; it does not discover them or rerun the Rust detector. Expected exit steps: 4,145,548; 16,678,284; 66,909,580.
+
+## Check the two onsets
+
+For `RRLRLR`, compare the [32,768 census row](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-highways-unresolved-rules-1e10-1e11/results/h1e10/chunk_46.csv#L11) and [65,536 control row](https://github.com/timClicks/turmite-autoresearch/blob/77575064faeeeee589db5daf20b17273212a7704/experiments/archive/2026-10-late-highway-board-check/results/control_65536.csv#L2). Both give `period,dx,dy,onset = 220,2,-2,1076356698` for positions through escape.
+
+The [certificate archive](https://github.com/timClicks/turmite-autoresearch/blob/93f5016159bdcc6014abd2e6ed88ccb552df3e37/experiments/archive/2026-12-05-llrlrl-highway/README.md) postdates the audit. From the root of a separate checkout at `93f5016159bdcc6014abd2e6ed88ccb552df3e37`, run the blank-start check with a C11 compiler.
+
+```sh
+exp=experiments/archive/2026-12-05-llrlrl-highway
+mkdir -p target/llrlrl
+cc -O3 -std=c11 -Wall -Wextra -Werror "$exp/scripts/verify_blank.c" -o target/llrlrl/verify_blank
+target/llrlrl/verify_blank > target/llrlrl/blank-start.txt
+diff -u "$exp/results/blank-start.txt" target/llrlrl/blank-start.txt
+```
+
+Expect an empty diff. The verifier checks a supplied onset on the north-facing, all-zero `LLRLRL` start. Its 220 updates take the ant from (−709, −599) to (−711, −601), facing north at both ends. Reflecting x gives the census drift. The last unequal lag-220 reads (1 and 0) locate the exact colour onset at 1,076,356,750 completed updates, **1,076,356,750 − 1,076,356,698 = 52** updates later. The forward-footprint check establishes persistence. This replay neither estimates the positional onset nor reclassifies the other candidates.
 
 ## Compare with the later Rust checkout
 
