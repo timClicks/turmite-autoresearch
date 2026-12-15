@@ -2,8 +2,10 @@
 # Post hoc plan-heterogeneity run (review rounds 6-7 of PR #46; descriptive, no prediction). Logs the exact command,
 # UTC start, HEAD, sha256 of this script, the Python script and its input, Python version, git status and exit status
 # to results/NAME.log.
-# usage (repo root): sh experiments/active/2026-12-highway-exact-footprint/scripts/run_plan_heterogeneity.sh [NAME DRAWS SEED]
+# usage (from any directory; it changes to the repo root holding this script first): sh experiments/active/2026-12-highway-exact-footprint/scripts/run_plan_heterogeneity.sh [NAME DRAWS SEED]
 #   defaults: NAME=posthoc_plan_heterogeneity_r7 DRAWS=20000 SEED=20261214. Outputs: $E/results/NAME.{json,log}.
+ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel) || exit 1
+cd "$ROOT" || exit 1
 E=experiments/active/2026-12-highway-exact-footprint
 NAME=${1:-posthoc_plan_heterogeneity_r7}
 DRAWS=${2:-20000}
