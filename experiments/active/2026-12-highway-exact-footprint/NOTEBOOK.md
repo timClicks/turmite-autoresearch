@@ -572,3 +572,18 @@ with χ² ≥ observed 76.989871 (max draw 74.67), p = 1 / 20,001 ≈ 5.0e-5. Sa
 their seed. χ² fields identical to r6; a rerun with PYTHONHASHSEED=7 to scratch was byte-identical. Interpretation
 unchanged (broad but uneven); README paragraph appended. No new registration, check, census or confirmation; no
 verdict or committed number changes; notebook not re-executed.
+
+### 2026-12-16 08:50 (+1300) · d4b931e · observation
+Review round 8 (automated, posted 2026-12-15 06:42 NZDT, reviewing 1663f6a...2ab5868; no blocking or should-fix
+items). Minor 1: `scripts/run_plan_heterogeneity.sh` used repo-relative paths, so a run from another directory failed
+after starting to write its log. Fixed in d4b931e: the wrapper now resolves the repo root from its own location
+(`git -C "$(dirname "$0")" rev-parse --show-toplevel`) and changes there before anything else, exiting 1 if that fails;
+the usage comment says so. (A plain `cd "$(git rev-parse --show-toplevel)"` was tried first and does not work outside
+the repo, because `cd ""` succeeds in dash.) Checked by two scratch runs (name `zz_scratch_r8`, 20,000 draws, seed
+20261214), one from `/tmp` and one from `scripts/`: both exit 0 and their JSON is byte-identical to the committed
+`results/posthoc_plan_heterogeneity_r7.json`; the scratch outputs were deleted and not committed. The wrapper's sha256
+changes (`7242c1e7…` → `7c184cd4…`), so the sha in `results/posthoc_plan_heterogeneity_r7.log` is that of the version at
+5b77903, which is the version that produced it. Gap in the 2026-12-14 entry (not edited): the Rust correctness runs
+listed for 5b77903 (push 49156345991, pull_request 49156349713) were **cancelled** when 2ab5868 was pushed, not passed;
+Rust correctness passed on 2ab5868 and no Rust changed between them. No new registration, check, census or
+confirmation; no verdict or committed number changes; notebook not re-executed.
