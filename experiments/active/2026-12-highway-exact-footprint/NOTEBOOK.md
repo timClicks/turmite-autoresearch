@@ -587,3 +587,16 @@ changes (`7242c1e7…` → `7c184cd4…`), so the sha in `results/posthoc_plan_h
 listed for 5b77903 (push 49156345991, pull_request 49156349713) were **cancelled** when 2ab5868 was pushed, not passed;
 Rust correctness passed on 2ab5868 and no Rust changed between them. No new registration, check, census or
 confirmation; no verdict or committed number changes; notebook not re-executed.
+
+### 2026-12-17 08:55 (+1300) · d0452d5 · observation
+Review round 9 (automated, posted 2026-12-17 06:42 NZDT, reviewing 2ab5868...3d3de95; no blocking or should-fix
+items). Minor 1: after the round-8 `cd` to the repo root, `sha256sum "$0"` failed when the wrapper was started by a
+relative path, so the log silently lost the wrapper's own hash (stderr only; exit 0). The run from `scripts/` reported
+in the 2026-12-16 entry presumably hit this; nothing from it was committed. Fixed in d0452d5: the wrapper takes an absolute
+path of itself (`SELF`) before the `cd`, hashes and logs `$SELF`, and stops with exit 1 (after a log line) if
+`sha256sum` fails. Checked by three scratch runs (names `zz_r9a`-`c`, 20,000 draws, seed 20261214) at 3d3de95 plus the
+uncommitted edit: from `scripts/` with `sh run_plan_heterogeneity.sh`, from `results/` with `sh ../scripts/...`, and
+from `/tmp` with an absolute path. All exit 0, all logs hold three sha256 lines, and all JSON is byte-identical to the
+committed `results/posthoc_plan_heterogeneity_r7.json`; the scratch outputs were deleted and not committed. The
+failure branch was not exercised. Wrapper sha256 `7c184cd4…` → `dd4469d4…`. No new registration, check, census or
+confirmation; no verdict or committed number changes; notebook not re-executed.
