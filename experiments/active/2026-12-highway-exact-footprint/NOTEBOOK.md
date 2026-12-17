@@ -600,3 +600,17 @@ from `/tmp` with an absolute path. All exit 0, all logs hold three sha256 lines,
 committed `results/posthoc_plan_heterogeneity_r7.json`; the scratch outputs were deleted and not committed. The
 failure branch was not exercised. Wrapper sha256 `7c184cd4…` → `dd4469d4…`. No new registration, check, census or
 confirmation; no verdict or committed number changes; notebook not re-executed.
+### 2026-12-18 08:55 (+1300) · 0d789c6 · observation
+Review round 10 (automated, posted 2026-12-18 06:42 NZDT, reviewing 3d3de95...f5d89f5; no blocking or should-fix
+items). Minor 1: the `|| exit 1` on the `SELF=...` line never fired, because an assignment takes the status of its last
+command substitution (`basename`); a failed `cd` only stopped the run one line later, with nothing logged. Fixed in
+0d789c6: the directory is taken on its own line (`DIR=$(cd "$(dirname "$0")" && pwd) || exit 1`), so a failed `cd`
+exits there. Minor 2: the log's `invocation` and first sha256 lines carried an absolute, machine-specific path. Fixed in
+0d789c6: after the `cd` to the repo root, `SELF` is the repo-relative `$E/scripts/run_plan_heterogeneity.sh`, which is
+what is logged and hashed. Checked by three scratch runs (names `zz_r10a`-`c`, 20,000 draws, seed 20261214) on
+f5d89f5 plus the uncommitted edit: from `scripts/`, from `results/` with `sh ../scripts/...`, and from `/tmp` with an
+absolute path. All exit 0, every log holds three sha256 lines and no `/home` path, and all JSON is byte-identical to the
+committed `results/posthoc_plan_heterogeneity_r7.json`; the scratch outputs were deleted and not committed. The failed-`cd`
+branch was exercised by running the script text with `$0=/nonexistent/x` from `/tmp`: exit 1 at the `DIR` line, no log
+written. Wrapper sha256 `dd4469d4…` → `b1f8baa3…`. No new registration, check, census or confirmation; no verdict or
+committed number changes; notebook not re-executed.
