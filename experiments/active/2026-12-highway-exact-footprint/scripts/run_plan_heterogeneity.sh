@@ -4,21 +4,24 @@
 # to results/NAME.log.
 # usage (from any directory; it changes to the repo root holding this script first): sh experiments/active/2026-12-highway-exact-footprint/scripts/run_plan_heterogeneity.sh [NAME DRAWS SEED]
 #   defaults: NAME=posthoc_plan_heterogeneity_r7 DRAWS=20000 SEED=20261214. Outputs: $E/results/NAME.{json,log}.
-# Absolute path of this script, taken before the cd so a relative $0 still resolves (review round 9, Minor 1).
-SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0") || exit 1
-ROOT=$(git -C "$(dirname "$SELF")" rev-parse --show-toplevel) || exit 1
+# Directory of this script, taken before the cd so a relative $0 still resolves (review round 9, Minor 1); split from the
+# basename so a failed cd exits here (review round 10, Minor 1).
+DIR=$(cd "$(dirname "$0")" && pwd) || exit 1
+ROOT=$(git -C "$DIR" rev-parse --show-toplevel) || exit 1
 cd "$ROOT" || exit 1
 E=experiments/active/2026-12-highway-exact-footprint
 NAME=${1:-posthoc_plan_heterogeneity_r7}
 DRAWS=${2:-20000}
 SEED=${3:-20261214}
+# Repo-relative path of this script, so committed logs carry no machine-specific path (review round 10, Minor 2).
+SELF=$E/scripts/$(basename "$0")
 IN=$E/results/posthoc_n8_failure_timing_r5.json
 OUT=$E/results/$NAME.json
 LOG=$E/results/$NAME.log
 CMD="uv run --frozen python $E/scripts/posthoc_plan_heterogeneity.py $IN $OUT $DRAWS $SEED"
 echo "start_utc $(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$LOG"
 echo "head $(git rev-parse HEAD)" >> "$LOG"
-echo "invocation sh $0 $* (script $SELF)" >> "$LOG"
+echo "invocation sh $SELF $*" >> "$LOG"
 echo "args name=$NAME draws=$DRAWS seed=$SEED" >> "$LOG"
 echo "outputs json=$OUT log=$LOG" >> "$LOG"
 echo "cmd $CMD" >> "$LOG"
