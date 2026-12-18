@@ -6,6 +6,10 @@ the retained backlog is context, not a list of simultaneous commitments. Remove 
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
 `notes/open-questions-hypotheses.md`; this file only tracks what is unfinished.
 
+## 2026-12-18 · Q15 and Q36, late six-visit growth
+
+The [billion-move extension](https://github.com/timClicks/turmite-autoresearch/tree/92090bcda89cc913065106559dcdb2df9ee6ddc7/experiments/active/2026-10-boundary-excursion-durations) found a second unusual start. RLLRLLLLLL@2026121811 first crossed the block growth threshold in [52,428,800, 53,477,376). Does the local edge repeat under RLLRLL? The matched suffix contrast persisted at 2^26, but may mix different growth patterns.
+
 ## 2026-12-18 · Q36, occupation and turn order
 
 Matching interior area widened the gap between the six rules. Moving one R later in the word had opposite average effects depending on the next letters. The [length-ten comparison](https://github.com/timClicks/turmite-autoresearch/tree/a01f0ea54c3dc8b10af1c10d69e0942591484e45/experiments/active/2026-10-boundary-excursion-durations) includes a patched RLLLRLLLLL start averaging close to two moves per site. Its spatial pattern and the origin of the suffix dependence remain open.

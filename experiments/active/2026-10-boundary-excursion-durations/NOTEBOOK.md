@@ -357,3 +357,6 @@ The visit property generator initially supplied invalid one-letter rules. Retain
 
 ### 2026-12-18 17:08:41 +13:00 · 65f22d19 · observation
 All 14 area checks against probe passed. Exact departure fractions 536097501/536574023 and 169602692/170484013 both passed 99%. First flagged block for RLLRLLLLLL@2026121811 starts at 52428800. Both Node summaries matched the README, SVG parsed with eight series and the seeded default release suite passed.
+
+### 2026-12-18 17:10:15 +13:00 · 92090bcd · decision
+The earlier stop missed a major change. Preserve the finite counterexample as NR-20261218-seven-slow-comparisons. Leave onset and edge mechanics open. The 28-cell notebook parsed after a Markdown addition. Python cells and Jekyll preview were not run. The release suite passed with PROPTEST_RNG_SEED=20261019 cargo test --release --locked --offline -j 3. No additional depth imputation or extension.
