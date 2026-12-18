@@ -223,3 +223,19 @@ The two unavailable repository references in the manifest are in
 tiled-grid-backend and kappa-rule-space, unrelated to these revisions.
 The home page links point at the new proof revision. No change to any
 archived results. Human review of the hand proofs remains desirable.
+
+### The square behind the reunion · 2026-12-18 20:34 NZDT
+
+ddcb39d33fe1bddf9f27174fa77dce0468946c21 · intent. Listed the pruning
+entries, checked predicates and searched LLRLRL|RLRLLL|reunion|erasure|retrieval|record.time.
+NR-20261205-excursion-linear-scale concerns a duration panel.
+NR-20261218-bounded-passage-delays, NR-20261218-positive-speed-retrieval
+and NR-20261218-record-time exclude asymptotic constructions. Skip those,
+run only the two existing single_mark.json replays. No new starts or RNG.
+
+Test the conjecture from the post that both pairs first split again on
+the square departed immediately before their first joint pose. Record
+every shared departure through the first opposite turns within the
+original +4096 window. Restore just the rear square in the altered board
+at reunion. Predict this prevents that split through the same update
+in both cases. Check by also restoring just the actual split site.
