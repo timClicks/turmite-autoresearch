@@ -36,3 +36,18 @@ The seven columns in `compare.py` and the starting pose are a numeric transcript
 ## Review
 
 Check the start conventions, rerun the commands, and challenge the induction on the forward footprint. The half-plane experiments use a separate placement argument and establish a sharp six-cell minimum for the stated boundary pose with a transient. This record and its verification code were prepared with AI assistance and await independent human review.
+
+## 2026-12-18 17:34 NZDT · 18a924ea · intent · independent replay
+
+Index 18a924ea, searched LLRLRL, half.plane, first.read and reviewed predicates.
+NR-20261205-excursion-linear-scale is a substring hit on other rules and concerns
+duration quartiles. NR-20261022-additive-laws-order-blind covers this length but
+only additive invariants. No applicable exclusions. Include only LLRLRL north
+at (0,0), y <= 0, budget 0..5. Reproduce the archived table exactly using
+reference::Ant from scratch for each seed. Fail if any run exceeds 7,922 updates,
+a seed is read out of order, or any count or maximum differs. No new search
+at budget six. This is verification of known targets, not a blind prediction.
+
+Run `cargo run --release --locked --example llrlrl_highway_replay` at the
+repository root. The program compares stdout with results/enumerate_half_plane.txt
+internally (normalizing line endings). No random input or new data files.
