@@ -3,9 +3,12 @@ use rayon::prelude::*;
 use std::io::Read;
 use turmite::{
     DIRS, Rule,
-    first_passage::{CLAMP, DepthField},
+    first_passage::DepthField,
     walkers::{PatchedAnt, Walker},
 };
+
+// A/P can exceed four times the first-passage instrument's 65-cell limit.
+const CLAMP: u8 = u8::MAX;
 
 #[derive(Default, Debug)]
 struct Count {
@@ -52,7 +55,7 @@ struct Geometry([u64; CLAMP as usize + 1]);
 
 impl Geometry {
     fn insert(&mut self, f: &mut DepthField, i: usize, x: i64, y: i64) -> [f64; 2] {
-        f.visit_observing(i, x, y, |old, new| {
+        f.visit_observing::<CLAMP>(i, x, y, |old, new| {
             if let Some(d) = old {
                 self.0[d as usize] -= 1;
             }
@@ -207,6 +210,20 @@ fn main() {
 mod tests {
     use super::*;
     use turmite::walkers::{RandomWalk, Rotor};
+    #[test]
+    fn beyond_first_passage_limit() {
+        let mut f = DepthField::new(160);
+        let mut geo = Geometry([0; CLAMP as usize + 1]);
+        for y in -75..=75 {
+            for x in -75..=75 {
+                geo.insert(&mut f, ((80 + y) * 160 + 80 + x) as usize, x, y);
+            }
+        }
+        assert_eq!(f.depth(80 * 161), 75);
+        for d in 0..=75 {
+            assert_eq!(geo.0[d..].iter().sum::<u64>(), (151 - 2 * d as u64).pow(2));
+        }
+    }
     #[test]
     fn square_with_hole() {
         let mut f = DepthField::new(64);

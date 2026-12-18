@@ -321,3 +321,6 @@ All five controls passed. The --ten --specs manifest has 224 lines. Only the acc
 
 ### 2026-12-18 16:50:24 +13:00 · fc999aed · deviation
 The length-ten run aborted on h > 65. No CSV written or sign decisions inspected. Original decision inconclusive. At fc999aed15b8562399fe6227dd5ffdb1f7a576ae repeated the nine-entry suffix check adding |clamp. Same six matches (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread). No predicate covers the changed instrument. Reopen this inconclusive run only. Register a higher-range instrument on exactly the same inputs, with no exclusions.
+
+### 2026-12-18 16:51:14 +13:00 · 24f2d5ca · observation
+Six release example tests passed, including every histogram tail up through depth 75 on a 151-by-151 square. Require the archived raw nine-letter panel to match before retrying.
