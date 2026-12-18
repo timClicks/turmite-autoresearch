@@ -36,3 +36,28 @@ the seed. If a cheap such history repeats, the intervening block must
 retreat deeper or pump forever. Charge each retreat only for records
 within a scale-dependent distance. Disjoint depth bands should prevent
 charging one huge retreat at every scale.
+
+### 2026-12-18 19:51 +1300 · a5d68ed0 · surprise
+
+One retreat of depth d can spoil at most min(M, (d-b) positive part)
+starts within its block of M levels. This is exactly the part of the
+depth interval in (b,b+M]. Take the next b equal to b+M. This avoids
+assuming uniform integrability of the passage durations. For a strip,
+feed just the rightward crossings into an initially blank half-plane.
+
+### 2026-12-18 19:51 +1300 · a5d68ed0 · observation
+
+Checked archive L5, in particular lean/{Model,L4Data,Plane,PlaneForever}.lean.
+The ideal phase-zero RLRLLL window with m=2 returns after three cycles
+with offset (-9,-3), extending the bulk by six. Summing clockQ gives
+3034+216j for triple j. This answers the weaker motion question already.
+The arbitrary real blank-start apron is outside the proof. Checked Hennie,
+Jeandel, Ke, Gajardo et al., Lutfalla and rotor range for scope. No priority claim.
+
+### 2026-12-18 19:54 +1300 · a5d68ed0 · decision
+
+Wrote PROOF.md including the disjoint-depth inequality, crossing bound,
+slow counter contrast and autonomous west-record observer for the ideal
+sweeper. Registered P1/P2 on the same two rules and synthetic controls.
+No new sweep or change of scope. Use the sparse archive and verify the
+phase-zero seed literally. No asymptotic classification from finite data.

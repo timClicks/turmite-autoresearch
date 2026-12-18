@@ -17,3 +17,38 @@ NR-20261025-crawler-window-single-letter, NR-20261205-excursion-linear-scale
 and NR-20261026-wall-vs-memory-no-wall-porous address laws, mutations,
 boundary times or noise. No matching exclusion for the unbounded geometry.
 Proceed with analysis and small controls. No census rerun.
+
+## Registration · 2026-12-18 19:54 NZDT, a5d68ed0
+
+[Deductive result](PROOF.md). The proof requires no sampling. Try to
+catch mistakes with a separate trace analysis. Use the archived sparse
+c1_ant simulator and verify its inputs and poses. No RNG for ant starts.
+
+* For reads at 0,…,H−1, link consecutive visits a < b if the departure
+  at a writes nonzero. At each pre-read cut a < t ≤ b, measure number
+  of links, farthest Manhattan distance, largest full return span b−a,
+  and overlap (sum of unordered simultaneous pairs over cuts). Count
+  unread initial colours separately, and report the number of live
+  writes still unresolved at H. Compare H and H/2 on identical cuts.
+* Gate on exact agreement with brute force at every cut on short
+  synthetic paths including erasure, overlapping intervals, straight,
+  out-and-back and random walk. Check censor monotonicity. Validate the
+  archived seed against the Lean table and six-cell poses against the
+  paper. No fit, no distributional inference. One CPU, under a million
+  ant updates. Stop on gate failure and record repairs.
+* LLRLRL paper seed and seed plus compact program 01101001 (j from
+  zero, see paper §5), H=65536. P1. For pure at t=23000,…,23999
+  the three link statistics repeat after 220 and the radius is < 32.
+  For the program at pre-slot cut 22621 there are exactly eight
+  observed pending seed cells. Predict the program breaks at least
+  one of the three equalities at lag 220 within that same window.
+  Predict no difference between H/2 and H for either run on that window.
+* RLRLLL ideal C(2,0), H=131072. P2. The triple joins in PROOF §5
+  through H match. On cuts [H/4,H/2) the minimum witnessed radius
+  exceeds the maximum pure-window radius, and extending H/2 to H raises
+  at least one radius. A single failure rejects the respective conjunct.
+  Inspect overlap and span descriptively. No other specs or exclusions.
+  These tests check the instrument and finite predictions, never
+  classify unknown tails. The census archive already supplies the
+  growing sweeper (Q8) and warns of board-induced false positives
+  (Q19). No long open-ended candidate search is needed.
