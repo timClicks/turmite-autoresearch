@@ -189,8 +189,8 @@
       "slug": "persistent-structures",
       "question": "Can persistent structures be proved?",
       "state": "partial-formal",
-      "state_summary": "One column sweeper is checked for every even height, with Lean proofs of a single cycle and of the ideal plane, and census highways carry a certificate with a Lean soundness theorem. The straight edge of the square-ring fillers is proved for every k by hand; their corners are only observed. Entry from a blank board and the real board's agreement with the ideal plane are not proved. An exact read-footprint check, ported from Hao Ke's four-cell port proof and calibrated on it, certifies boards the strip check refuses; on one archived twelve-colour highway it certifies the motion from an earlier snapshot but not the exact colour word.",
-      "reviewed": "2026-12-04",
+      "state_summary": "A record argument forces eventual translation at positive upper speed from finite seeds. The ideal sweeper illustrates aperiodic advance at zero speed. One column sweeper is checked for every even height, with Lean proofs of a single cycle and of the ideal plane, and census highways carry a certificate with a Lean soundness theorem. The straight edge of the square-ring fillers is proved for every k by hand; their corners are only observed. Entry from a blank board and the real board's agreement with the ideal plane are not proved. An exact read-footprint check, ported from Hao Ke's four-cell port proof and calibrated on it, certifies boards the strip check refuses; on one archived twelve-colour highway it certifies the motion from an earlier snapshot but not the exact colour word.",
+      "reviewed": "2026-12-18",
       "claims": [],
       "evidence": [
         {"ref": "2026-10-rlrlll-macro-transition"},
@@ -199,20 +199,22 @@
         {"ref": "2026-10-g1-ribbon-breakout"},
         {"ref": "2026-10-rlrlll-portrait"},
         {"ref": "2026-10-square-ring-fillers"},
-        {"ref": "2026-12-highway-exact-footprint"}
+        {"ref": "2026-12-highway-exact-footprint"},
+        {"ref": "2026-12-record-speed"}
       ],
       "counter": [
         {"ref": "2026-10-sweeper-generalisation", "why": "The other census escapes are not further sweepers."},
         {"ref": "2026-10-g1-ribbon-breakout", "why": "The shared global geometry proposed for other escapes failed its registered test."}
       ],
       "also": ["2026-10-falsification-harness", "2026-10-invariant-mining-snf", "2026-10-crystal-rules"],
-      "posts": ["2026-10-20-the-sweeper-that-cannot-stop.md", "2026-10-23-proving-an-ant-never-stops.md", "2026-10-23-the-blank-rows-a-proof-spends.md", "2026-10-23-three-escapes-that-were-the-board.md", "2026-10-21-a-highway-needs-almost-nothing.md", "2026-10-25-the-ant-that-fills-by-looping-in-place.md"],
+      "posts": ["2026-12-18-the-price-of-going-back.md", "2026-10-20-the-sweeper-that-cannot-stop.md", "2026-10-23-proving-an-ant-never-stops.md", "2026-10-23-the-blank-rows-a-proof-spends.md", "2026-10-23-three-escapes-that-were-the-board.md", "2026-10-21-a-highway-needs-almost-nothing.md", "2026-10-25-the-ant-that-fills-by-looping-in-place.md"],
       "open": [
         {"text": "What triggers the switch inside the blob, and can entry from a blank board be proved at all?", "source": "notes/proof-track-2026-10-20.md"},
         {"text": "Does the base case need an independent re-simulation to be trusted?", "source": "experiments/archive/2026-10-rlrlll-macro-transition/NOTEBOOK.md"},
         {"text": "How far does the Lean model, a transcription of the rule, depend on agreement with the Rust ant?", "source": "experiments/archive/2026-10-highway-decider/README.md"},
         {"text": "Q29: can the corner of the square ring be proved for every k, closing the ring as a macro-transition?", "source": "experiments/archive/2026-10-square-ring-fillers/README.md"},
-        {"text": "Which census highways refused by the strip check at early snapshots does the exact footprint certify, and is a colour-exact certificate the right object when colours share a turn?", "source": "experiments/active/2026-12-highway-exact-footprint/README.md"}
+        {"text": "Which census highways refused by the strip check at early snapshots does the exact footprint certify, and is a colour-exact certificate the right object when colours share a turn?", "source": "experiments/active/2026-12-highway-exact-footprint/README.md"},
+        {"text": "Can a left/right ant carry a growing counter in a strip of fixed width?", "source": "experiments/active/2026-12-record-speed/PROOF.md"}
       ],
       "turns": [
         {"ref": "2026-10-g1-ribbon-breakout", "change": "RLRLLL is seen to switch from blob to column sweeper."},
@@ -220,7 +222,8 @@
         {"ref": "2026-10-highway-decider", "change": "Census highways are certified against a machine-checked soundness theorem."},
         {"ref": "2026-10-sweeper-generalisation", "change": "Three other escapes turn out to be different things."},
         {"ref": "2026-10-square-ring-fillers", "change": "The board fillers' edge crawler is proved for every k and their exits are predicted exactly."},
-        {"ref": "2026-12-highway-exact-footprint", "change": "Checking only the cells a highway reads beats the strip check on a planted control."}
+        {"ref": "2026-12-highway-exact-footprint", "change": "Checking only the cells a highway reads beats the strip check on a planted control."},
+        {"ref": "2026-12-record-speed", "change": "Counting retreats at disjoint depths rules out aperiodic linear escape."}
       ]
     },
     {

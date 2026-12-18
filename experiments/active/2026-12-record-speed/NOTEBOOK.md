@@ -104,3 +104,12 @@ counts 1,4,4,2,1 exhaust the affine clock up to O(1). An empty row of
 pending writes would have 3 or 7 departures so far. Window overlap
 also bounds future reads to 16 cycles ahead. Added §7 post hoc.
 No new measurements or extrapolation from P2.
+
+### 2026-12-18 20:01 +1300 · b676d441 · observation
+
+Reran controls.py, byte-identical. SHA-256 checked against Git bytes.
+First nbclient execution printed all checks and wrote the notebook but
+exited 1 without traceback. Fresh kernel with WindowsSelectorEventLoopPolicy
+and immediate shutdown exited 0, all cells passed and nbformat validated.
+Recorded NR-20261218-record-time for the new rate exclusion. The positive
+speed signature already exists. Updated notes, post, guide and atlas.

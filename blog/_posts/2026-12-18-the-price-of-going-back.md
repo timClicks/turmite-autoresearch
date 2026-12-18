@@ -49,3 +49,28 @@ Can an ant transport a more compact counter? The [strip bound and
 binary example](https://github.com/timClicks/turmite-autoresearch/blob/f8bdbfd8fddafdab4fa4a110cf079e6ad24b11b7/experiments/active/2026-12-record-speed/PROOF.md)
 leave a lot of room between an ordinary tape machine and that sweeper.
 I don't yet know how much of it a left/right rule can use.
+
+## Later that evening · The row that cannot go quiet
+
+I counted earlier nonzero writes with a visible next read. At every
+cut I asked how far away the most distant one was. On the prepared
+sweeper the smallest answer in the chosen window exceeded even the
+largest on the pure highway. More follow-up changed some answers.
+[The registered controls](https://github.com/timClicks/turmite-autoresearch/blob/b676d4418bbff3a41f1f5cc3b1938bcf93983a19/experiments/active/2026-12-record-speed/README.md)
+give the exact starts, windows, oracle and command, with
+[all counts here](https://github.com/timClicks/turmite-autoresearch/blob/b676d4418bbff3a41f1f5cc3b1938bcf93983a19/experiments/active/2026-12-record-speed/results/controls.json).
+These are individual fixtures. The data cannot tell us that a mark
+will never be read.
+
+What surprised me was that a question about memory came down to
+parity. In the middle of a sweep, imagine one ordinary row had used
+up every old mark and had yet to leave a new one for the next pass.
+Counting the visits it must have made gives an odd number. But a
+quarter-turn ant enters the row vertically, steps sideways, and
+leaves vertically. Each completed visit costs two departures.
+
+[The argument and its exceptions](https://github.com/timClicks/turmite-autoresearch/blob/b676d4418bbff3a41f1f5cc3b1938bcf93983a19/experiments/active/2026-12-record-speed/PROOF.md)
+give a growing number of marks awaiting actual rereads at every late
+instant. An entire row of repeated symbols can have a short description.
+Counting reads tells us about physical access. I would hesitate to
+call it a count of bits.

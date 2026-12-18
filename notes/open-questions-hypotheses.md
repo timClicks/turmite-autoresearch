@@ -708,3 +708,20 @@ RLLLRLLLLL@2026121814 made 2^24 moves on 8,324,940 sites and registered zero dep
 RLLLRLLLLL@2026121814 still adds about one site per two steps. RLLRLLLLLL@2026121811 moved from 99,485 sites at 2^24 to 170,484,013 at 2^30. At the latter stop 99.91% and 99.48% of their sites respectively had exactly two and six departures. First flagged high-growth block on the second start [52,428,800, 53,477,376). [All eight starts, direct counts and reproduction](https://github.com/timClicks/turmite-autoresearch/tree/92090bcda89cc913065106559dcdb2df9ee6ddc7/experiments/active/2026-10-boundary-excursion-durations). Can the six-turn table RLLRLL support a repeating edge profile on this start? No classification or asymptotic claim tested.
 
 The octave-26 adjusted suffix gap is bounded at 11.22–18.36 points, 13.60 without the LLLLL pair. One depth path bounded, 223 measured. How much of this contrast reflects the onset of different growth patterns? The eight long starts are selected and the panel extension reuses seeds. [Paired differences and between-seed SDs](https://github.com/timClicks/turmite-autoresearch/tree/92090bcda89cc913065106559dcdb2df9ee6ddc7/experiments/active/2026-10-boundary-excursion-durations/README.md).
+
+## 2026-12-18 · How slowly must a non-highway escape?
+
+For a finite seed, any positive limsup of net displacement divided by
+elapsed time forces eventual translation. See the [tilted cuts](https://github.com/timClicks/turmite-autoresearch/blob/3b52751c9906abc38d11d535c0364a33133ce375/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+and [record proof](https://github.com/timClicks/turmite-autoresearch/blob/b676d4418bbff3a41f1f5cc3b1938bcf93983a19/experiments/active/2026-12-record-speed/PROOF.md). Beyond the seed,
+N new coordinate levels take Ω(N log* N) updates on a non-highway,
+Ω(N log N) in a fixed strip. See NR-20261218-record-time.
+The prepared Q8 RLRLLL sweeper reaches p+j(−9,−3) at 108j²+2926j
+and has Θ(√t) live writes at every late cut by row parity. This uses
+the archived ideal-plane theorem, without assuming blank-start entry.
+[Controls, registration and recipe](https://github.com/timClicks/turmite-autoresearch/blob/b676d4418bbff3a41f1f5cc3b1938bcf93983a19/experiments/active/2026-12-record-speed/README.md)
+and [observations](https://github.com/timClicks/turmite-autoresearch/blob/b676d4418bbff3a41f1f5cc3b1938bcf93983a19/experiments/active/2026-12-record-speed/results/controls.json),
+`uv run --frozen experiments/active/2026-12-record-speed/scripts/controls.py`.
+Can LLRLRL escape aperiodically at zero speed? Is a sublinear maximum
+passage radius in target index possible for any such L/R counter?
+Can a fixed strip suffice? No population classification inferred.
