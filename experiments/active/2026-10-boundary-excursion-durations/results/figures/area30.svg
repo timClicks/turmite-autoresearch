@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 442" role="img" aria-label="Two of eight starts show much faster growth, one after the old stopping point."><rect width="910" height="442" fill="white"/><g font-family="Arial,sans-serif" fill="#172f44">
+<text x="22" y="31" font-size="22" text-anchor="start" fill="#172f44">Visited sites across eight starts</text>
+<path d="M85 362H637" stroke="#dce3ea"/>
+<text x="73" y="367" font-size="14" text-anchor="end" fill="#172f44">10k</text>
+<path d="M85 297H637" stroke="#dce3ea"/>
+<text x="73" y="302" font-size="14" text-anchor="end" fill="#172f44">100k</text>
+<path d="M85 232H637" stroke="#dce3ea"/>
+<text x="73" y="237" font-size="14" text-anchor="end" fill="#172f44">1m</text>
+<path d="M85 167H637" stroke="#dce3ea"/>
+<text x="73" y="172" font-size="14" text-anchor="end" fill="#172f44">10m</text>
+<path d="M85 102H637" stroke="#dce3ea"/>
+<text x="73" y="107" font-size="14" text-anchor="end" fill="#172f44">100m</text>
+<path d="M85 37H637" stroke="#dce3ea"/>
+<text x="73" y="42" font-size="14" text-anchor="end" fill="#172f44">1bn</text>
+<text x="85" y="387" font-size="14" text-anchor="middle" fill="#172f44">22</text>
+<text x="154" y="387" font-size="14" text-anchor="middle" fill="#172f44">23</text>
+<text x="223" y="387" font-size="14" text-anchor="middle" fill="#172f44">24</text>
+<text x="292" y="387" font-size="14" text-anchor="middle" fill="#172f44">25</text>
+<text x="361" y="387" font-size="14" text-anchor="middle" fill="#172f44">26</text>
+<text x="430" y="387" font-size="14" text-anchor="middle" fill="#172f44">27</text>
+<text x="499" y="387" font-size="14" text-anchor="middle" fill="#172f44">28</text>
+<text x="568" y="387" font-size="14" text-anchor="middle" fill="#172f44">29</text>
+<text x="637" y="387" font-size="14" text-anchor="middle" fill="#172f44">30</text>
+<text x="361" y="421" font-size="16" text-anchor="middle" fill="#172f44">Moves (powers of two)</text>
+<path d="M223 72V362" stroke="#596069" stroke-dasharray="5 4"/>
+<text x="223" y="64" font-size="13" text-anchor="middle" fill="#172f44">Earlier stop</text>
+<polyline points="85,319.91374974371104 154,307.37679115178184 223,296.04415513527675 292,281.2964035062315 361,268.86001708542767 430,253.54801041827847 499,245.19801243414145 568,222.45330617026892 637,204.95594435151403" stroke="#687997" stroke-width="1.8" fill="none"><title>RLLRLLLLLL@2026121814</title></polyline>
+<circle cx="85" cy="319.91374974371104" r="2" fill="#687997"/>
+<circle cx="154" cy="307.37679115178184" r="2" fill="#687997"/>
+<circle cx="223" cy="296.04415513527675" r="2" fill="#687997"/>
+<circle cx="292" cy="281.2964035062315" r="2" fill="#687997"/>
+<circle cx="361" cy="268.86001708542767" r="2" fill="#687997"/>
+<circle cx="430" cy="253.54801041827847" r="2" fill="#687997"/>
+<circle cx="499" cy="245.19801243414145" r="2" fill="#687997"/>
+<circle cx="568" cy="222.45330617026892" r="2" fill="#687997"/>
+<circle cx="637" cy="204.95594435151403" r="2" fill="#687997"/>
+<polyline points="85,315.5413305528711 154,302.69278490812735 223,291.0812191341987 292,278.41231335914256 361,265.9642620943219 430,253.43715629570704 499,239.29489465786668 568,226.26223753862544 637,212.28526304819587" stroke="#687997" stroke-width="1.8" fill="none"><title>RLLLRLLLLL@2026121813</title></polyline>
+<circle cx="85" cy="315.5413305528711" r="2" fill="#687997"/>
+<circle cx="154" cy="302.69278490812735" r="2" fill="#687997"/>
+<circle cx="223" cy="291.0812191341987" r="2" fill="#687997"/>
+<circle cx="292" cy="278.41231335914256" r="2" fill="#687997"/>
+<circle cx="361" cy="265.9642620943219" r="2" fill="#687997"/>
+<circle cx="430" cy="253.43715629570704" r="2" fill="#687997"/>
+<circle cx="499" cy="239.29489465786668" r="2" fill="#687997"/>
+<circle cx="568" cy="226.26223753862544" r="2" fill="#687997"/>
+<circle cx="637" cy="212.28526304819587" r="2" fill="#687997"/>
+<polyline points="85,321.3627190730002 154,305.6897867215294 223,296.4537224962313 292,269.50308300546357 361,264.91109299763747 430,255.9326844600982 499,246.1401179309907 568,231.81912379488324 637,220.21147763056055" stroke="#687997" stroke-width="1.8" fill="none"><title>RLLRLLLLLL@2026121813</title></polyline>
+<circle cx="85" cy="321.3627190730002" r="2" fill="#687997"/>
+<circle cx="154" cy="305.6897867215294" r="2" fill="#687997"/>
+<circle cx="223" cy="296.4537224962313" r="2" fill="#687997"/>
+<circle cx="292" cy="269.50308300546357" r="2" fill="#687997"/>
+<circle cx="361" cy="264.91109299763747" r="2" fill="#687997"/>
+<circle cx="430" cy="255.9326844600982" r="2" fill="#687997"/>
+<circle cx="499" cy="246.1401179309907" r="2" fill="#687997"/>
+<circle cx="568" cy="231.81912379488324" r="2" fill="#687997"/>
+<circle cx="637" cy="220.21147763056055" r="2" fill="#687997"/>
+<polyline points="85,318.0012498352379 154,305.3925667570186 223,290.907336493617 292,278.81720111831737 361,265.04874413416326 430,251.61865637281346 499,238.67543674549282 568,225.73983227404645 637,212.85237386768358" stroke="#687997" stroke-width="1.8" fill="none"><title>RLLLRLLLLL@2026121812</title></polyline>
+<circle cx="85" cy="318.0012498352379" r="2" fill="#687997"/>
+<circle cx="154" cy="305.3925667570186" r="2" fill="#687997"/>
+<circle cx="223" cy="290.907336493617" r="2" fill="#687997"/>
+<circle cx="292" cy="278.81720111831737" r="2" fill="#687997"/>
+<circle cx="361" cy="265.04874413416326" r="2" fill="#687997"/>
+<circle cx="430" cy="251.61865637281346" r="2" fill="#687997"/>
+<circle cx="499" cy="238.67543674549282" r="2" fill="#687997"/>
+<circle cx="568" cy="225.73983227404645" r="2" fill="#687997"/>
+<circle cx="637" cy="212.85237386768358" r="2" fill="#687997"/>
+<polyline points="85,324.4376531319634 154,309.1072640751256 223,289.33085835410935 292,278.5464849013613 361,266.55329507315054 430,254.97700400082 499,245.75425554868764 568,231.2971933455178 637,218.54697418071262" stroke="#687997" stroke-width="1.8" fill="none"><title>RLLRLLLLLL@2026121812</title></polyline>
+<circle cx="85" cy="324.4376531319634" r="2" fill="#687997"/>
+<circle cx="154" cy="309.1072640751256" r="2" fill="#687997"/>
+<circle cx="223" cy="289.33085835410935" r="2" fill="#687997"/>
+<circle cx="292" cy="278.5464849013613" r="2" fill="#687997"/>
+<circle cx="361" cy="266.55329507315054" r="2" fill="#687997"/>
+<circle cx="430" cy="254.97700400082" r="2" fill="#687997"/>
+<circle cx="499" cy="245.75425554868764" r="2" fill="#687997"/>
+<circle cx="568" cy="231.2971933455178" r="2" fill="#687997"/>
+<circle cx="637" cy="218.54697418071262" r="2" fill="#687997"/>
+<polyline points="85,317.4943849834689 154,304.9600072438361 223,291.47049740053876 292,278.1114376551943 361,264.6517856288619 430,252.74532588046605 499,239.08882991948911 568,225.86332854047637 637,212.83341288124666" stroke="#687997" stroke-width="1.8" fill="none"><title>RLLLRLLLLL@2026121811</title></polyline>
+<circle cx="85" cy="317.4943849834689" r="2" fill="#687997"/>
+<circle cx="154" cy="304.9600072438361" r="2" fill="#687997"/>
+<circle cx="223" cy="291.47049740053876" r="2" fill="#687997"/>
+<circle cx="292" cy="278.1114376551943" r="2" fill="#687997"/>
+<circle cx="361" cy="264.6517856288619" r="2" fill="#687997"/>
+<circle cx="430" cy="252.74532588046605" r="2" fill="#687997"/>
+<circle cx="499" cy="239.08882991948911" r="2" fill="#687997"/>
+<circle cx="568" cy="225.86332854047637" r="2" fill="#687997"/>
+<circle cx="637" cy="212.83341288124666" r="2" fill="#687997"/>
+<polyline points="85,322.2207352745413 154,308.9947851629752 223,297.1457557217835 292,284.5487820247948 361,203.8179398254206 430,157.70405423047632 499,130.62856832982123 568,107.94409964041182 637,86.94056212436078" stroke="#b94017" stroke-width="3.4" fill="none"><title>RLLRLLLLLL@2026121811</title></polyline>
+<circle cx="85" cy="322.2207352745413" r="4" fill="#b94017"/>
+<circle cx="154" cy="308.9947851629752" r="4" fill="#b94017"/>
+<circle cx="223" cy="297.1457557217835" r="4" fill="#b94017"/>
+<circle cx="292" cy="284.5487820247948" r="4" fill="#b94017"/>
+<circle cx="361" cy="203.8179398254206" r="4" fill="#b94017"/>
+<circle cx="430" cy="157.70405423047632" r="4" fill="#b94017"/>
+<circle cx="499" cy="130.62856832982123" r="4" fill="#b94017"/>
+<circle cx="568" cy="107.94409964041182" r="4" fill="#b94017"/>
+<circle cx="637" cy="86.94056212436078" r="4" fill="#b94017"/>
+<text x="651" y="91.94056212436078" font-size="15" text-anchor="start" fill="#b94017">RLLRLLLLLL@2026121811</text>
+<polyline points="85,211.7331762583799 154,191.892175508007 223,172.17522771241076 292,152.52389423036405 361,132.90799677355648 430,113.31177666655199 499,93.72679804994806 568,74.14842940058332 637,54.57407317418199" stroke="#006960" stroke-width="3.4" fill="none"><title>RLLLRLLLLL@2026121814</title></polyline>
+<circle cx="85" cy="211.7331762583799" r="4" fill="#006960"/>
+<circle cx="154" cy="191.892175508007" r="4" fill="#006960"/>
+<circle cx="223" cy="172.17522771241076" r="4" fill="#006960"/>
+<circle cx="292" cy="152.52389423036405" r="4" fill="#006960"/>
+<circle cx="361" cy="132.90799677355648" r="4" fill="#006960"/>
+<circle cx="430" cy="113.31177666655199" r="4" fill="#006960"/>
+<circle cx="499" cy="93.72679804994806" r="4" fill="#006960"/>
+<circle cx="568" cy="74.14842940058332" r="4" fill="#006960"/>
+<circle cx="637" cy="54.57407317418199" r="4" fill="#006960"/>
+<text x="651" y="59.57407317418199" font-size="15" text-anchor="start" fill="#006960">RLLLRLLLLL@2026121814</text>
+<text x="651" y="218" font-size="15" text-anchor="start" fill="#687997">Six other starts</text>
+</g></svg>

@@ -1176,3 +1176,86 @@ node experiments/active/2026-10-boundary-excursion-durations/scripts/long_summar
 Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il 'RLLLRLLLLL|RLLRLLLLLL|two-visit|six-visit|square-ring|filler|visit histogram' notes/pruning-index/entries matched NR-20261025-crawler-window-single-letter (mutants), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds), NR-20261028-wall-vs-memory-bounded-random-fresh-compact (other walkers). Run direct counts.
 
 Selected after the area analysis. On RLLLRLLLLL@2026121814 and RLLRLLLLLL@2026121811, replay the same boards (32768 and 16384), north and radius-2 patch to 2^30. Predict respectively over 99% of visited sites have exactly two and six departures at the end, counting the final arrival as visited and excluding patch colours from counts. Require an independent reference check on tiny cases and exact probe area matches at octaves 24–30. Descriptively locate the first aligned 2^20-step block after 2^25 with new-site fraction above 0.10 for the latter. This brackets a high-growth block, not exact onset.
+
+### Longer depth results · 18 December 2026
+
+Both continuation criteria passed. O and G are defined exactly as at octave 24. All 224 baseline rows matched, then 223 paths ran to 2^26. The one E left unmeasured is RLLLRLLLLL@2026121814. It enters the LLLLL mean with weight 1/4 and the LL group with weight 1/28. Evaluating the full gap at E = −1 and +1 gives sharp bounds using only the range of E. The resulting interval measures missingness, not sampling error. Per-suffix SDs use four paired starts and group SDs use suffix means. SDs involving the missing start describe the two endpoint scenarios only.
+
+```text
+E bound -1 suffix mean SD
+LLLLL -0.341987 0.585338
+LLLRL -0.013070 0.013566
+LLLRR -0.020855 0.010210
+LLRLL -0.010399 0.012018
+LLRLR -0.010725 0.013560
+LLRRL -0.003624 0.014391
+LLRRR 0.007180 0.007684
+LRLLL 0.173579 0.020488
+LRLRL 0.021304 0.006194
+LRLRR -0.000918 0.013263
+LRRLL 0.039766 0.006879
+LRRLR 0.009734 0.013786
+LRRRL 0.006004 0.005514
+RLLLL 0.169649 0.008866
+RLLRL 0.187732 0.007143
+RLLRR 0.147138 0.018903
+RLRLL 0.212832 0.010682
+RLRLR 0.148525 0.060059
+RLRRL 0.166707 0.008924
+RLRRR 0.155707 0.003076
+RRLLL 0.197139 0.016039
+RRLLR 0.167806 0.011934
+RRLRL 0.191138 0.011160
+RRLRR 0.164211 0.022063
+RRRLL 0.157687 0.028882
+RRRLR 0.164811 0.021429
+RRRRL 0.186605 0.019509
+RRRRR 0.007747 0.029298
+LL mean SD -0.056211 0.126314 negative 6
+other mean SD 0.127376 0.075523 positive 20
+gap 0.183588 excluding LLLLL 0.135959
+E bound 1 suffix mean SD
+LLLLL 0.158013 0.468056
+LL mean SD 0.015217 0.063562 negative 5
+other mean SD 0.127376 0.075523 positive 20
+gap 0.112159 excluding LLLLL 0.135959
+```
+
+The contrast remains 0.135959 without LLLLL. Twenty of the other 21 suffix means are positive. Five LL signs are definitely negative, one positive and one unresolved. These are the original trajectories at a later time. RLLRLLLLLL@2026121811 changes its growth during this very window, so the comparison mixes behaviours.
+
+Use the depth binary built under Area results (7a587d4e, driver 12e90cd8). Six example controls passed before replay.
+
+```powershell
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long.mjs depth target/q36-long-7a587d4e/release/examples/boundary_excursion_depth.exe > experiments/active/2026-10-boundary-excursion-durations/results/ten26.log 2>&1; Get-Content experiments/active/2026-10-boundary-excursion-durations/results/ten26.log -Tail 10; exit $LASTEXITCODE
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long_summary.mjs depth
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long_plot.mjs
+```
+
+![Eight area trajectories and the earlier stop](results/figures/area30.svg)
+
+### Direct count results · 18 December 2026
+
+The visit replay matched probe area on both paths at all seven stops. At 2^30 moves RLLLRLLLLL@2026121814 had exactly two departures on 536,097,501 of 536,574,023 sites (99.911%). RLLRLLLLLL@2026121811 had exactly six on 169,602,692 of 170,484,013 (99.483%). Its first flagged block was [52,428,800, 53,477,376). Zero in first_block_start denotes no qualifying block yet. These are two selected trajectories, one per pattern. Neither supplies a between-seed estimate of the frequency of a pattern. The counts support comparison with the two-visit builders and the unexamined RLLRLL table in the [square-ring study](../../archive/2026-10-square-ring-fillers/README.md). They establish neither a permanent regime nor an edge mechanism. No classification claim was attacked.
+
+Instrument 65f22d19, binary SHA256 C7B9C9F0F721C784C9033A40B4F35D064B628737BAAE4D3BE9E6AF4030E40DDF. The first property generator included invalid length-one words. Restricting it to valid lengths 2–10 gave step agreement with reference. PowerShell production commands below write the CSV. For replay use a fresh target and omit Set-Content to retain the archived file.
+
+```powershell
+$env:PROPTEST_RNG_SEED='20261019'
+cargo test --release --offline --locked --example boundary_excursion_visits
+$env:CARGO_TARGET_DIR='target/q36-visits-65f22d19'
+$env:PROPTEST_RNG_SEED='20261019'
+cargo build --release --offline --locked --example boundary_excursion_visits
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_visits.exe"
+Get-FileHash $exe | Format-List
+$data=& $exe
+if ($LASTEXITCODE -or $data.Count -ne 15) {throw 'incomplete'}
+$d='experiments/active/2026-10-boundary-excursion-durations/results'
+$probe=Import-Csv "$d/area30.csv"
+foreach ($row in ($data | ConvertFrom-Csv)) {
+  $found=@($probe | Where-Object { $_.rule -eq $row.spec -and $_.k -eq $row.k })
+  if ($found.Count -ne 1 -or $found[0].area -ne $row.area) {throw 'area mismatch'}
+}
+$data | Set-Content -Encoding ascii "$d/visits30.csv"
+$data
+```

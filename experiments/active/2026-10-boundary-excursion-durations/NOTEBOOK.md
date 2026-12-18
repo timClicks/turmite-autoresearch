@@ -354,3 +354,6 @@ Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il '
 
 ### 2026-12-18 17:06:11 +13:00 · 843eb3e2 · observation
 The visit property generator initially supplied invalid one-letter rules. Retained the regression, restricted the generator to valid lengths 2–10 and passed with PROPTEST_RNG_SEED=20261019. No ant measurement with the visit instrument before this check. The 223 longer depth runs all completed. Other-minus-LL gap 0.112159–0.183588, 20 positive others, five or six negative LL. Gap without LLLLL 0.135959.
+
+### 2026-12-18 17:08:41 +13:00 · 65f22d19 · observation
+All 14 area checks against probe passed. Exact departure fractions 536097501/536574023 and 169602692/170484013 both passed 99%. First flagged block for RLLRLLLLLL@2026121811 starts at 52428800. Both Node summaries matched the README, SVG parsed with eight series and the seeded default release suite passed.
