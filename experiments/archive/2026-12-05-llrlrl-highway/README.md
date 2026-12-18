@@ -55,3 +55,20 @@ The [separate six-cell draft](../../../research-outputs/scholarly-articles/six-c
 gives the ordered-seed coverage proof. Replay revision ae38478c matched the
 archived counts and extrema. The infinite-sequence corollary uses the same
 finite slot checks with unbounded initial support.
+
+## 2026-12-18 18:11 NZDT · 162f6012 · intent · can the ant supply the switches?
+
+Index 162f6012, all 12 predicates as in the earlier review. Search terms
+LLRLRL, first.read, delay schedule, slot, bounded revisit. Hits
+NR-20261205-excursion-linear-scale (substring of other rules) and
+NR-20261113-leak-handedness-composition-sign (random turn slots) concern
+different observables and dynamics. No applicable exclusion.
+Check only the previously certified LLRLRL compact pair with stride (8,-8)
+and its pure control, from PORT_6 north at the origin. No sweep or new seeds.
+
+Prediction before the check. Even the position trace alone forces two initially
+nonzero cells per slow slot. B must turn right immediately. A turns left as
+zero would, but I expect a second departure from A in the slot turning right.
+Check both via consecutive positions, ignoring the recorded colours. If A
+does not force a nonzero cell, retain only the weaker bound. The separate
+finite-memory proof for bounded passages uses no trajectory measurements.
