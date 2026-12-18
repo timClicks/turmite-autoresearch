@@ -295,3 +295,13 @@ four moves after departure) and holds for LLRLRL (29260 to pose 29262).
 Count this as a retrospective check. Keep the edit and phase tests
 unchanged. The shared .venv had a Linux layout, so I used the existing
 Windows target/record-env and target/record-cache for frozen uv.
+
+2026-12-18 20:45 NZDT · a9da60fa · observation. Ran
+`uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/detours.py`.
+Both registered separations found. Of 105 and 80 edits, 2 and 8 gave
+M=17 with D≠3, 2 and 4 gave D=3 with M≠17. No first match in 37 and 17,
+a meeting but no next split in 1 and 2. All phase checks gave RLRLLL.
+The copy departs S at 8,12,16 vs 1,9,13. In the latter (-274,138)
+0→3 keeps those times, pose and S while delaying M by four. The
+M=17 counterexamples change which square is read next or its history.
+Ask whether fixing the original path and S would force the count.
