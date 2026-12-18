@@ -291,3 +291,6 @@ node experiments/active/2026-10-boundary-excursion-durations/scripts/depth24.mjs
 
 ### 2026-12-18 16:05:16 +13:00 · 2cdde65e · decision
 All six registered lower means passed. Keep the inference at one threshold and one window. The next comparison should account for the available interior area. The notebook's new Markdown table matched the Node summary exactly. Python 3.12 unavailable offline and uv sync --frozen stalled and was interrupted, so the existing code cells were not rerun. No change to Python dependencies.
+
+### 2026-12-18 16:41:45 +13:00 · 432a93ab · intent
+Test whether the observed spread shrinks after matching available area at each interior instant. Pruning at 432a93abb4c6db4f4564c3467a2eebb8cd2128a8. Reviewed eight records. rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion|uniform|geometry' notes/pruning-index/entries matched NR-20261205-excursion-linear-scale (same panel, different objective), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261025-kappa-exposure-classes-exposed-edge (other seeds and boundary class). Run the geometry comparison at both thresholds. No refit or exclusion.
