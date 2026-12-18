@@ -113,3 +113,24 @@ exited 1 without traceback. Fresh kernel with WindowsSelectorEventLoopPolicy
 and immediate shutdown exited 0, all cells passed and nbformat validated.
 Recorded NR-20261218-record-time for the new rate exclusion. The positive
 speed signature already exists. Updated notes, post, guide and atlas.
+
+### 2026-12-18 20:06 +1300 · dd87a8c2 · decision
+
+Windows offline cache lacked nbconvert. Used Ubuntu WSL, uv frozen
+offline blog group and RVM Ruby 3.3.5. Ran blog/scripts/experiments.py
+--baseurl /turmite-autoresearch then blog/scripts/atlas.py. All 140
+experiments covered. Only unavailable source references were in older
+tiled-grid-backend and kappa-rule-space records. Production bundle exec
+jekyll build --strict_front_matter --baseurl /turmite-autoresearch
+--destination ../target/record-site and bundle exec ruby scripts/check.rb
+../target/record-site /turmite-autoresearch passed, 338 pages. Checked
+the saved outputs and parity discussion in the rendered pages.
+
+### 2026-12-18 20:06 +1300 · dd87a8c2 · question
+
+Close the positive-speed construction search under the proved assumptions.
+Keep the instrument active. Can LLRLRL carry a slow autonomous counter,
+and can any ant do so with sublinear excursion radius in target index?
+No assertion of sharpness in the plane or machine verification of the
+new arguments. No Lean rebuild, no large simulations or new classification
+claims from a finite horizon.
