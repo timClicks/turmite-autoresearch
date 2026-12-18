@@ -23,3 +23,77 @@ Validation environment: GCC 14.2.0 and CPython 3.12.16 on Linux x86-64; uv 0.13.
 2026-12-06 UTC · compact slot variants · base 68e5055. Moved the second cell back by 99 or 100 periods of the intermediate highway. Reproduced both compact interfaces, the same mixed sequence and the failed unguarded repeats. The larger compact witness includes a full period of the slow word before the second contact; the smaller one does not.
 
 2026-12-06 UTC · review decision · base aa27709. Keep the published claim scoped to the literal blank-start rule, retain the half-plane and scattering checks as separate follow-ons, and reject verifier runs that disable Python assertions. Link the reproduction archive from the homepage without changing the registered transfer case.
+
+## 2026-12-18 17:34 NZDT · 18a924ea · intent · independent replay
+
+Index 18a924ea, searched LLRLRL, half.plane, first.read and reviewed predicates.
+NR-20261205-excursion-linear-scale is a substring hit on other rules and concerns
+duration quartiles. NR-20261022-additive-laws-order-blind covers this length but
+only additive invariants. No applicable exclusions. Include only LLRLRL north
+at (0,0), y <= 0, budget 0..5. Reproduce the archived table exactly using
+reference::Ant from scratch for each seed. Fail if any run exceeds 7,922 updates,
+a seed is read out of order, or any count or maximum differs. No new search
+at budget six. This is verification of known targets, not a blind prediction.
+
+Run `cargo run --release --locked --example llrlrl_highway_replay` at the
+repository root. The program compares stdout with results/enumerate_half_plane.txt
+internally (normalizing line endings). No random input or new data files.
+
+2026-12-18 17:36 NZDT · 18a924ea · observation. The example test reproduced
+the extremal exit. The release replay matched all six rows, including the
+7,922 maximum. Rust 1.99.1, Windows x64. Ran uv run --frozen on verify_port.py,
+verify_transient_port.py, verify_scattering.py and verify_slots.py (dependency-free
+inline metadata, uv warns that script locks are absent, CPython 3.12.11).
+Each stdout matched its archived results file line for line. No data replaced.
+
+2026-12-18 17:36 NZDT · 18a924ea · interpretation. The same forward exclusions
+work at every finite prefix of an infinite slot sequence. Derive velocities
+separately from the finite-support claim. No measurement involved.
+
+2026-12-18 17:43 NZDT · ae38478c · decision. Prepared the separate review
+draft and blog reflection. The shortest slot contains only 221 slow reads.
+The two progressions share a diagonal but are disjoint modulo eight.
+Full cargo test --release --locked -j 3 passed (PROPTEST_RNG_SEED=20261023).
+Validated notebook and matched saved stdout in a clean nbclient kernel
+under uv run --frozen. Used an isolated uv environment after default setup
+stalled. Built and inspected the five-page PDF. No C rerun this session,
+no new sweep or classification. Leave publication and human audit pending.
+
+## 2026-12-18 18:11 NZDT · 162f6012 · intent · can the ant supply the switches?
+
+Index 162f6012, all 12 predicates as in the earlier review. Search terms
+LLRLRL, first.read, delay schedule, slot, bounded revisit. Hits
+NR-20261205-excursion-linear-scale (substring of other rules) and
+NR-20261113-leak-handedness-composition-sign (random turn slots) concern
+different observables and dynamics. No applicable exclusion.
+Check only the previously certified LLRLRL compact pair with stride (8,-8)
+and its pure control, from PORT_6 north at the origin. No sweep or new seeds.
+
+Prediction before the check. Even the position trace alone forces two initially
+nonzero cells per slow slot. B must turn right immediately. A turns left as
+zero would, but I expect a second departure from A in the slot turning right.
+Check both via consecutive positions, ignoring the recorded colours. If A
+does not force a nonzero cell, retain only the weaker bound. The separate
+finite-memory proof for bounded passages uses no trajectory measurements.
+
+2026-12-18 18:11:49 NZDT · e2cc8e2b · observation. The position-only test
+passed. Pure LLR at both sites forces zero. Slow LRLR forces 1 at A,
+and R permits 2 or 4 at B. Consecutive positions give these constraints
+without relying on the simulation's reported colours. Combine with the
+prefix exit bound to count six more cells. No assertion of unique colours.
+
+2026-12-18 18:13 NZDT · e2cc8e2b · interpretation. Repeated the registered
+check with exact local colour sets asserted, same output. A bounded passage
+radius suffices by convexity at a join, even without a time cap. Aperiodic
+motion requires distant nonzero sites awaiting rereads at every late cut.
+These are deductions. The future-dependent radius cannot be certified small
+from a truncated replay. No unbounded-detour seed was tested.
+
+2026-12-18 18:16 NZDT · 4030fe6f · decision. All five verify_*.py outputs
+matched their receipts line by line using uv run --offline --frozen
+(CPython 3.12.11, no inline dependencies, script lock warning). Notebook
+validated and both code outputs matched in a fresh nbclient kernel. Repeated
+PROPTEST_RNG_SEED=20261023 cargo test --release --locked -j 3, the example
+test and full ordered-seed replay per README. All passed. Added the bounded
+case to the draft and NR-20261218-bounded-passage-delays. Keep unbounded
+detours open. No new classification, broad search or publication.
