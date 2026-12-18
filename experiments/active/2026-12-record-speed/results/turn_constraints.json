@@ -1,0 +1,85 @@
+{
+  "LLRLRL": {
+    "counts": {
+      "legal": {
+        "1": 49,
+        "3": 1
+      },
+      "same_split": {
+        "1": 49,
+        "3": 1
+      }
+    },
+    "examples": {
+      "1": {
+        "edits": [
+          [
+            264,
+            -265,
+            3,
+            0
+          ],
+          [
+            265,
+            -266,
+            0,
+            1
+          ],
+          [
+            265,
+            -265,
+            0,
+            1
+          ]
+        ],
+        "turns": "LLLLLLRLLLLLLRLLRL",
+        "visits": [
+          16
+        ]
+      },
+      "3": {
+        "edits": [],
+        "turns": "LLLLLLLRRLLLLLLLRL",
+        "visits": [
+          8,
+          12,
+          16
+        ]
+      }
+    },
+    "mandatory_departures": [
+      16
+    ],
+    "minimum_phase_locks": []
+  },
+  "RLRLLL": {
+    "counts": {
+      "legal": {
+        "3": 2
+      },
+      "same_split": {
+        "3": 1
+      }
+    },
+    "examples": {
+      "3": {
+        "edits": [],
+        "turns": "RRRRLLLLRLLLLRLRRR",
+        "visits": [
+          1,
+          9,
+          13
+        ]
+      }
+    },
+    "mandatory_departures": [
+      1,
+      9,
+      13
+    ],
+    "minimum_phase_locks": [
+      []
+    ]
+  },
+  "fixed_sha256": "753f241b0143d3060607c7c382abb2484788d848a7098e7935ea6382fde2fc06"
+}

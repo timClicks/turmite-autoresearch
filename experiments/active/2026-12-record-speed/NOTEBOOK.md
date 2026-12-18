@@ -353,3 +353,13 @@ find the smallest subset of the original's read sites (excluding the
 mark) whose exact phases force three visits among the paths already
 consistent with both events, or explain why none can. Check each
 surviving pair with an actual board. Same finite budget, no RNG.
+
+2026-12-18 20:48 NZDT · 2fc74c4d · observation. Ran
+`uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/turn_constraints.py`.
+Both turn-only predictions held. Two sweeper paths reach the reunion,
+both visiting S at 1,9,13. One retains the next split. No extra
+phase locks required. For LLRLRL all 50 legal paths can retain both
+events and only departure 16 is compulsory at S. Even all original
+read colours allow one visit. Independent branching reproduced the
+fixed-read counts. Hand check for the sweeper from departure 10
+reduces the last approach to three orders of two south and one north.
