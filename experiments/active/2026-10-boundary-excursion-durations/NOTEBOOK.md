@@ -294,3 +294,6 @@ All six registered lower means passed. Keep the inference at one threshold and o
 
 ### 2026-12-18 16:41:45 +13:00 · 432a93ab · intent
 Test whether the observed spread shrinks after matching available area at each interior instant. Pruning at 432a93abb4c6db4f4564c3467a2eebb8cd2128a8. Reviewed eight records. rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion|uniform|geometry' notes/pruning-index/entries matched NR-20261205-excursion-linear-scale (same panel, different objective), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261025-kappa-exposure-classes-exposed-edge (other seeds and boundary class). Run the geometry comparison at both thresholds. No refit or exclusion.
+
+### 2026-12-18 16:42:59 +13:00 · 2c266c68 · observation
+cargo test --release --locked --offline --example boundary_excursion_depth passed five tests. After each control insertion the full histogram matched independent shell enumeration. The filled square, repaired hole and unequal-time checks passed. Proceed with the registered panel.

@@ -9,6 +9,8 @@ use turmite::{
 
 #[derive(Default, Debug)]
 struct Count {
+    expected: [f64; 2],
+    fixed: u64,
     interior: u64,
     deep: u64,
     reached: u64,
@@ -16,6 +18,15 @@ struct Count {
     hit: bool,
 }
 impl Count {
+    fn sample(&mut self, d: u8, h: u64, inside: bool, available: [f64; 2]) {
+        self.observe(d, h, inside);
+        if inside && d > 0 {
+            self.fixed += u64::from(d >= 8);
+            for (sum, share) in self.expected.iter_mut().zip(available) {
+                *sum += share;
+            }
+        }
+    }
     fn observe(&mut self, d: u8, h: u64, inside: bool) {
         if d == 0 {
             self.pending = 0;
@@ -37,12 +48,57 @@ impl Count {
     }
 }
 
+struct Geometry([u64; CLAMP as usize + 1]);
+
+impl Geometry {
+    fn insert(&mut self, f: &mut DepthField, i: usize, x: i64, y: i64) -> [f64; 2] {
+        f.visit_observing(i, x, y, |old, new| {
+            if let Some(d) = old {
+                self.0[d as usize] -= 1;
+            }
+            self.0[new as usize] += 1;
+        });
+        let a = f.region.area;
+        let p = f.region.perimeter;
+        assert_eq!(self.0[0], p);
+        assert_eq!(self.0.iter().sum::<u64>(), a);
+        if a == p {
+            return [0.; 2];
+        }
+        let h = a.div_ceil(4 * p);
+        assert!(h <= CLAMP as u64);
+        [h, 8].map(|k| self.0[k as usize..].iter().sum::<u64>() as f64 / (a - p) as f64)
+    }
+
+    fn check(&self, f: &DepthField, sites: &[usize]) {
+        let mut direct = [0; CLAMP as usize + 1];
+        let n = f.size as isize;
+        for &i in sites {
+            let r = (1..=CLAMP as isize).find(|&r| {
+                (-r..=r).any(|x| {
+                    let y = r - x.abs();
+                    [y, -y]
+                        .iter()
+                        .any(|z| !f.region.visited((i as isize + x + n * z) as usize))
+                })
+            });
+            direct[r.map_or(CLAMP as usize, |k| k as usize - 1)] += 1;
+        }
+        assert_eq!(self.0, direct);
+    }
+}
+
 fn replay(mut w: impl Walker, n: usize, steps: usize, oracle: bool) -> (Count, u64, u64) {
     let mut f = DepthField::new(n);
     let mut grid = vec![0u8; n * n];
     let (mut x, mut y, mut heading) = (0i64, 0i64, 0u8);
     let mut i = n / 2 * (n + 1);
-    f.visit(i, x, y);
+    let mut geo = Geometry([0; CLAMP as usize + 1]);
+    let mut available = geo.insert(&mut f, i, x, y);
+    let mut sites = vec![i];
+    if oracle {
+        geo.check(&f, &sites);
+    }
     grid[i] = w.initial_cell(x, y);
     let mut c = Count::default();
     for t in 0..steps {
@@ -63,7 +119,7 @@ fn replay(mut w: impl Walker, n: usize, steps: usize, oracle: bool) -> (Count, u
                 .unwrap();
             assert_eq!(d, (empty - 1).min(CLAMP as isize) as u8);
         }
-        c.observe(d, h, t >= steps / 2);
+        c.sample(d, h, t >= steps / 2, available);
         w.step(&mut grid[i], &mut heading);
         let (dx, dy) = DIRS[heading as usize];
         x += dx as i64;
@@ -71,7 +127,11 @@ fn replay(mut w: impl Walker, n: usize, steps: usize, oracle: bool) -> (Count, u
         assert!(x.abs().max(y.abs()) < n as i64 / 2 - 2);
         i = ((n as i64 / 2 + y) * n as i64 + n as i64 / 2 + x) as usize;
         if !f.region.visited(i) {
-            f.visit(i, x, y);
+            available = geo.insert(&mut f, i, x, y);
+            if oracle {
+                sites.push(i);
+                geo.check(&f, &sites);
+            }
             grid[i] = w.initial_cell(x, y)
         }
     }
@@ -90,6 +150,7 @@ fn replay(mut w: impl Walker, n: usize, steps: usize, oracle: bool) -> (Count, u
 }
 
 fn main() {
+    let geometry = std::env::args().any(|a| a == "--geometry");
     let mut csv = String::new();
     std::io::stdin().read_to_string(&mut csv).unwrap();
     let rows: Vec<_> = csv
@@ -113,13 +174,21 @@ fn main() {
             assert_eq!(p.to_string(), v[9]);
             assert_eq!(c.interior.to_string(), v[5]);
             assert!(c.reached > 0);
-            format!(
+            let mut row = format!(
                 "{},{a},{p},{},{},{},{}",
                 v[0], c.interior, c.deep, c.reached, c.pending
-            )
+            );
+            if geometry {
+                let [g, g8] = c.expected.map(|s| s / c.interior as f64);
+                row.push_str(&format!(",{g:.12},{},{g8:.12}", c.fixed));
+            }
+            row
         })
         .collect();
-    println!("spec,area,perimeter,interior,D,R,U");
+    println!(
+        "spec,area,perimeter,interior,D,R,U{}",
+        if geometry { ",G,D8,G8" } else { "" }
+    );
     for row in out {
         println!("{row}")
     }
@@ -129,6 +198,42 @@ fn main() {
 mod tests {
     use super::*;
     use turmite::walkers::{RandomWalk, Rotor};
+    #[test]
+    fn square_with_hole() {
+        let mut f = DepthField::new(64);
+        let mut geo = Geometry([0; CLAMP as usize + 1]);
+        let mut sites = vec![];
+        let centre = 32 * 65;
+        for y in -10i64..=10 {
+            for x in -10i64..=10 {
+                if (x, y) == (0, 0) {
+                    continue;
+                }
+                let i = (centre as i64 + x + 64 * y) as usize;
+                geo.insert(&mut f, i, x, y);
+                sites.push(i);
+            }
+        }
+        geo.check(&f, &sites);
+        let shares = geo.insert(&mut f, centre, 0, 0);
+        sites.push(centre);
+        geo.check(&f, &sites);
+        // ceil(441 / (4*80)) = 2, leaving 17² out of 19² interior sites.
+        assert_eq!(shares, [289. / 361., 25. / 361.]);
+    }
+    #[test]
+    fn unequal_times() {
+        let mut c = Count::default();
+        c.sample(8, 2, false, [1., 1.]);
+        c.sample(0, 2, true, [1., 1.]);
+        for _ in 0..3 {
+            c.sample(1, 2, true, [0.5, 0.25]);
+        }
+        c.sample(0, 2, true, [0., 0.]);
+        c.sample(8, 2, true, [1., 0.5]);
+        assert_eq!(c.expected, [2.5, 1.25]);
+        assert_eq!((c.interior, c.deep, c.fixed), (4, 1, 1));
+    }
     #[test]
     fn controls() {
         let seed = 20261218;

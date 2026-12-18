@@ -69,8 +69,15 @@ impl DepthField {
     }
 
     pub fn visit(&mut self, idx: usize, x: i64, y: i64) {
+        self.visit_observing(idx, x, y, |_, _| {});
+    }
+
+    /// Report the insertion (None) and each subsequent depth repair.
+    /// Allows a caller to maintain a histogram without rescanning the territory.
+    pub fn visit_observing(&mut self, idx: usize, x: i64, y: i64, mut change: impl FnMut(Option<u8>, u8)) {
         self.region.visit(idx, x, y);
         self.depth[idx] = self.recompute(idx);
+        change(None, self.depth[idx]);
         for d in self.nbr {
             let j = (idx as isize + d) as usize;
             if self.region.visited(j) {
@@ -89,6 +96,7 @@ impl DepthField {
                 self.raised += 1;
             }
             self.depth[c] = new;
+            change(Some(old), new);
             for d in self.nbr {
                 let j = (c as isize + d) as usize;
                 if self.region.visited(j) {
