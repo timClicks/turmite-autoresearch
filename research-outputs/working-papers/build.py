@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 SLUGS = ('growth-census', 'boundary-transport', 'ant-rotor-boundaries',
-         'board-size-highways', 'llrlrl-blank-start')
+         'board-size-highways', 'llrlrl-blank-start', 'speed-and-memory')
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -17,11 +17,14 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--font-path', type=Path, default=Path('/usr/share/fonts/truetype/lato'))
+    parser.add_argument('--paper', choices=SLUGS, help='Build one issue with its own build.json')
     args = parser.parse_args()
     version = subprocess.check_output(['typst', '--version'], text=True).strip()
     records = {}
     notes = HERE.parent / 'technical-notes'
-    for folder in [*(HERE / slug for slug in SLUGS), *sorted(p.parent for p in notes.glob('*/main.typ'))]:
+    folders = [HERE / args.paper] if args.paper else [
+        *(HERE / slug for slug in SLUGS), *sorted(p.parent for p in notes.glob('*/main.typ'))]
+    for folder in folders:
         slug = folder.name
         is_note = folder.parent == notes
         command = ['typst', 'compile', '--root', str(ROOT)]
@@ -36,6 +39,8 @@ def main():
         paths = {folder/'main.typ', HERE.parent/'press.typ'}
         if is_note:
             paths.add(notes/'series.typ')
+        elif slug == 'speed-and-memory':
+            paths.update([HERE/'editorial.typ', folder/'figures.typ'])
         elif (folder/'paper.md').exists():
             paths.update([HERE/'editorial.typ', folder/'paper.md'])
         else:
@@ -74,7 +79,8 @@ def main():
     manifest = {'typst': version, 'git_commit_at_build': subprocess.check_output(
         ['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip(),
         'note': 'Sources may be uncommitted; content hashes identify actual inputs.', 'papers': records}
-    (HERE/'build.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    output = HERE / args.paper if args.paper else HERE
+    (output/'build.json').write_text(json.dumps(manifest, indent=2)+'\n')
 
 if __name__ == '__main__':
     main()

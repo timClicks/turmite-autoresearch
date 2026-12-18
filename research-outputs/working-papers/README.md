@@ -1,8 +1,8 @@
 # Focused research papers
 
-Five working papers, revised 18 December 2026. This edition uses existing results. The explanatory illustrations replay the original examples.
+Six working papers, revised 18 December 2026. The illustrations use archived results and exact formulas.
 
-Each draft folder has a `CITATION.bib` with an `@unpublished` entry. The highway papers retain their Markdown originals alongside the new Typst editions.
+Each draft folder has a `CITATION.bib` with an `@unpublished` entry. Issues 04 and 05 retain their Markdown originals alongside the new Typst editions.
 
 This folder was `research-outputs/focused-papers/` until 2026-10-28. The drafts read the synthesis's figure recipes, numbers and bibliography from `../scholarly-articles/cube-root-growth/`, and the rule census and walker-reference datasets are in `../data-papers/`.
 
@@ -13,6 +13,7 @@ This folder was `research-outputs/focused-papers/` until 2026-10-28. The drafts 
 | Where ants and rotors part ways | How can ant and rotor bulk profiles agree while surface growth differs? | [PDF](ant-rotor-boundaries/main.pdf) |
 | When the board invents a highway | Which apparent highways disappear if the ant can keep walking? | [PDF](board-size-highways/main.pdf) |
 | A highway after a billion steps | How can a finite calculation prove a path repeats forever? | [PDF](llrlrl-blank-start/main.pdf) |
+| Escape without repetition | Can an ant keep setting new records without settling into a cycle? | [PDF](speed-and-memory/main.pdf) |
 
 Each folder contains editable Typst source, provenance and a PDF. The third paper is a developing comparison, not an interface-class claim. The transport draft explicitly distinguishes the original within-cohort prefix score from the later failed family hold-out.
 
@@ -32,6 +33,8 @@ Use `plates.py` for the working-paper edition. Each chart should answer one comp
 - Keep vector text and lines. Preserve the original scales, exclusions, image normalisations and bin edges. Check the rendered page at reading size, particularly the labels on log axes and the smallest panels.
 
 ## Build and check
+
+For [issue 06](speed-and-memory/README.md), pass `--paper speed-and-memory` to build just that issue. Its [manifest](speed-and-memory/build.json) records the inputs separately so the earlier PDFs stay unchanged.
 
 Run from the repository root with Typst 0.15.1, Lato and DejaVu Sans Mono available. For an ordinary text edit the committed PDFs in `fig/` are sufficient.
 
