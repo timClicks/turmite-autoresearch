@@ -117,3 +117,11 @@ PROPTEST_RNG_SEED=20261023 cargo test --release --locked -j 3 passed.
 Notebook JSON parsed, only Markdown changed. Project uv could not replace
 the Unix environment on Windows. Used SHA-256 of LF bytes with matching
 Git blob ID. No trace runs. Leave sublinear retrieval open.
+
+2026-12-18 19:55 NZDT · f8bdbfd8 · interpretation. Independent AI review
+of 55539dcb found no gap. Added an explicit vertical-cut counterexample
+to naive separation, the referee's uniform minimum argument and a
+literature comparison in FORWARD-SPEED-REVIEW.md. Checked the separate
+record-depth argument in §§1–2 of the concurrent investigation. No
+equivalent published implication located, priority unresolved. Deductive
+review only, no simulations or changes to executable code.

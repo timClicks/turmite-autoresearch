@@ -114,3 +114,7 @@ This does not rule out positive mean speed with rare large excursions,
 nor settle the existence of such an LLRLRL seed. For a finite trace,
 recording the largest distance to a known future reread gives a lower
 bound on R(t). A low observed value near the horizon proves nothing.
+
+**Later on 18 December 2026.** The [tilted-cut argument](FORWARD-SPEED.md)
+rules out those rare excursions at positive upper forward speed. The
+sublinear case remains open for LLRLRL.
