@@ -97,3 +97,15 @@ PROPTEST_RNG_SEED=20261023 cargo test --release --locked -j 3, the example
 test and full ordered-seed replay per README. All passed. Added the bounded
 case to the draft and NR-20261218-bounded-passage-delays. Keep unbounded
 detours open. No new classification, broad search or publication.
+
+2026-12-18 19:48 NZDT · 68aaee2e · intent. Test the unbounded-detour
+loophole by deduction. Assume positive lower projected speed at all late
+times. Try tilted cuts to control widely separated entries. The bounded
+passage signature does not decide this. No sweep or new measurement.
+
+2026-12-18 19:49 NZDT · 68aaee2e · interpretation. The exceptional tilts
+are interval endpoints over countably many finite restarts. This controls
+distant marks even with unbounded spacing along a cut. Strengthen the
+lower-speed argument to limsup by stopping at distant records and keeping
+cuts in the middle portion. The last observed episode has diverging length,
+so the uniform finite-exit bound must make it permanent.

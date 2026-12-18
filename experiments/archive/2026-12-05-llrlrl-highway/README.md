@@ -90,3 +90,11 @@ Slot composition and the prefix bound use the existing checkers above.
 
 [NR-20261218-bounded-passage-delays](../../../notes/pruning-index/entries/NR-20261218-bounded-passage-delays.md)
 records the precise exclusion for aperiodic schedules.
+
+### 18 December 2026 · Allowing arbitrary detours
+
+[Positive upper forward speed forces a highway](FORWARD-SPEED.md) gives
+a deductive extension. Even a subsequence with linear net displacement
+forces eventual translation from finite support. No new measurements,
+classification of individual seeds or sweep. The unresolved timing
+question now concerns sublinear progress.
