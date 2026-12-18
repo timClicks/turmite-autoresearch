@@ -12,20 +12,23 @@
 
 #import "../editorial.typ": editorial
 #show: editorial.with(
-  title: "The cost of the edge", short: "BOUNDARY TRANSPORT", issue: "02", accent: rgb("#a14d2b"),
-  deck: [Rule dependence, prediction and unresolved transport in generalised Langton’s ants],
-  abstract: [Growth requires reaching a boundary and entering fresh ground. We separate those events through an exact accounting identity, then ask which parts admit independent prediction. An opening-run law predicts edge-entry cost on fresh stationary rules, with weaker broader validation. Prefix models predict occupation within a restricted cohort, while a conditioning control reproduces an apparent opening-run association without a direct occupation effect. A growth-adjusted uniform reference sharpens the measured occupation deficit. Forecasts and failed mechanism tests constrain explanations without deriving a transport closure.],
-  takeaway: [Predictive regularities for entry and occupation, a corrected occupation baseline, and controls that separate an accounting identity from a physical explanation.],
-  hero: "/research-outputs/scholarly-articles/cube-root-growth/fig/edge.pdf",
+  title: "The cost of the edge", short: "BOUNDARY TRANSPORT", issue: "02",
+  headline: [The cost of \ the edge],
+  deck: [An ant can be quick to cross a boundary and still take a long time to reach it. Which delay can we predict from its rule?],
+  hero: "/research-outputs/working-papers/fig/edge.pdf",
+  legend: [The territory of `RLL` after $2^16$ steps. In the enlargement, black outlines mark the cells from which the ant could step onto fresh ground.],
+  abstract: [The opening run of identical letters helps predict how many steps at the edge an ant needs to gain a cell. Predicting how often it reaches the edge is harder. A model that reads eight letters worked within a selected group of rules. In a separate test that held out whole families, prefix prediction failed to beat the training mean.],
 )
 
-= Growth as a boundary-access problem <sec:introduction>
+= Two ways to grow slowly <sec:introduction>
 
-A slow-growing territory may be hard to escape from even when the walker readily enters fresh ground once it reaches the boundary. Separating these events makes rule dependence measurable. It also creates a danger: the resulting factorization is exact by construction and can look like an explanation before any transport law has been supplied.
+Imagine two ants that each discover one cell every hundred steps. One spends ten steps at the edge for every discovery. The other reaches the edge just once and crosses it immediately.
 
-This paper distinguishes accounting, held-out prediction and intervention. The earlier boundary-return picture of Meng and Cohen @meng1994 motivates the question, while the calibrated census in the companion paper supplies the finite-time growth context. Neither that census nor the identity below derives boundary occupation from the microscopic rule.
+Their growth rates are identical. Their routes to fresh ground are quite different. Following the boundary-return argument of Meng and Cohen @meng1994, we count both opportunities and crossings. Multiplying the opportunity rate by the fraction of successful crossings recovers the growth rate exactly.
 
-= Measurement and scope <sec:methods>
+The test is whether we can predict either count before watching the ant. We start with the harder one, time spent at the edge, then turn to the surprisingly informative first letters of the rule.
+
+= Counting opportunities <sec:methods>
 
 == Rules, cohort selection and measurement windows <sec:rules>
 
@@ -54,7 +57,7 @@ $ a = (1 + gamma_c + gamma_kappa) / (2 - beta), quad alpha approx a / 2. $ <eq:a
 Geometry contributes to the growth prefactor too. In a continuous stationary approximation, writing $P=G sqrt(A)$ gives $A(t) approx [A(t_0)^(3/2)+(3/2)c kappa G(t-t_0)]^(2/3)$. Thus a prefactor prediction needs independent values for $c$, $kappa$ and the geometric amplitude $G$, as well as their persistence. Same-window collapse using measured factors supplies none of these independently; finite octave budgets require the discrete expression in @sec:forecast.
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/edge.pdf", width: 100%),
+  image("../fig/edge.pdf", width: 100%),
   caption: [The quantities in @eq:rate on a real territory (`RLL`, $2^16$ steps). Grey: cells visited so far, area $A$. Black: the _edge_, visited cells with at least one never-visited neighbour, size $P$. Only a step taken from an edge cell can enter new ground; $c$ is the fraction of edge steps that do, and $kappa$ compares the share of time the ant spends on the edge with the share of the territory that is edge. The right panel zooms on the boxed stretch of coastline.],
 ) <fig:edge>
 
@@ -62,20 +65,30 @@ Geometry contributes to the growth prefactor too. In a continuous stationary app
 
 All simulation is deterministic and seeded: rules start from a blank board, so a rule has one trajectory; seeds enter in stochastic walkers and patched-start controls. The fast simulator is tested step for step against a reference implementation. Census summaries, prefix-prediction summaries and forecast errors are read from saved analysis outputs; some follow-up values are transcribed from their recorded summaries. Bootstrap intervals use fixed seeds. Exact producers, recipes and registration records are collected in the #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[supplementary reproducibility audit].
 
-= Edge transport: predictions and mechanism tests <sec:factors>
+= How often does the ant reach the edge? <sec:factors>
 
 == Stationary factors and the rotor comparison
 
-Over all #N.probe.blob blob rules, the medians (and quartile ranges) of the factors are $c = #f(N.mf_blob.c.at(1), d: 2)$ #iqr(N.mf_blob.c), $kappa = #f(N.mf_blob.kappa.at(1), d: 2)$ #iqr(N.mf_blob.kappa) and $beta = #f(N.mf_blob.beta.at(1), d: 3)$ #iqr(N.mf_blob.beta, d: 3), with territory fill (area over bounding box) #f(N.mf_blob.fill.at(1), d: 2) #iqr(N.mf_blob.fill). Restricting to the #N.probe.core rules in the band $0.30 < alpha < 0.37$ (the "core", used in earlier drafts for comparison with the rotor) moves these medians by at most 0.01: $c$ #f(N.mf_core.c.at(1), d: 2), $kappa$ #f(N.mf_core.kappa.at(1), d: 2), $beta$ #f(N.mf_core.beta.at(1), d: 3).
+How much does the choice of rules affect the comparison? Start with all #N.probe.blob blob rules. Then keep only the #N.probe.core rules whose width exponent lies between 0.30 and 0.37. The medians shift by at most 0.01.
 
-The drift exponents are small, but the 0.05 threshold is loose: through @eq:a a drift of 0.05 shifts $a$ by about 0.033 and $alpha$ by about 0.017, as much as the rule-to-rule differences we are trying to explain. These fractions therefore say that $c$ and $kappa$ drift by less than the effect size of interest, not that they are exactly constant, and only the six $2^32$ runs probe much smaller drifts. $|gamma_c| < 0.05$ for #pct(N.identity.frac_blob_gc_small) and $|gamma_kappa| < 0.05$ for #pct(N.identity.frac_blob_gk_small) of all #N.probe.blob blob rules (the fractions are computed on the whole class, because "core" is itself defined by a width exponent near 1/3 and would make small drifts nearly automatic).
+#table(
+  columns: (1fr, auto, auto, auto), align: (left, right, right, right),
+  [*Measure*], [*All blobs*], [*Middle 50%*], [*Restricted median*],
+  [Entry probability $c$], [#f(N.mf_blob.c.at(1), d: 2)], [#iqr(N.mf_blob.c)], [#f(N.mf_core.c.at(1), d: 2)],
+  [Relative occupation $kappa$], [#f(N.mf_blob.kappa.at(1), d: 2)], [#iqr(N.mf_blob.kappa)], [#f(N.mf_core.kappa.at(1), d: 2)],
+  [Boundary exponent $beta$], [#f(N.mf_blob.beta.at(1))], [#iqr(N.mf_blob.beta, d: 3)], [#f(N.mf_core.beta.at(1))],
+  [Area / bounding box], [#f(N.mf_blob.fill.at(1), d: 2)], [#iqr(N.mf_blob.fill)], [—],
+)
+
+We chose this smaller group (the “core”) using the very quantity we want to explain. We use it only to check sensitivity and compare with the rotor.
+
+The drift exponents are small, but the 0.05 threshold is loose: through @eq:a a drift of 0.05 shifts $a$ by about 0.033 and $alpha$ by about 0.017, as much as the rule-to-rule differences we are trying to explain. Even a rule that passes this test could drift enough to matter. Only the six $2^32$ runs probe much smaller drifts. $|gamma_c| < 0.05$ for #pct(N.identity.frac_blob_gc_small) and $|gamma_kappa| < 0.05$ for #pct(N.identity.frac_blob_gk_small) of all #N.probe.blob blob rules (the fractions are computed on the whole class, because "core" is itself defined by a width exponent near 1/3 and would make small drifts nearly automatic).
 
 @fig:ck shows the long runs: both factors plateau from $2^17$ to $2^32$ for six rules. These observations characterize the measured cube-root regime; the predictions P1–P4 were written down before the analysis (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 9]) and specify its proposed stationary factors. P4 predicted $beta$ close to $1/2$, and the measured $beta$ is #f(N.mf_core.beta.at(1), d: 3) (core median), equal to the rotor's #f(N.calib_A.rotor.beta.median, d: 3) in the same window (#link("../../scholarly-articles/cube-root-growth/main.pdf")[the synthesis calibration table]). The original registration's P5 treated reconstruction of the exponent as a mechanism test; that criterion was not independent and is not used as evidence here. Calibration assesses estimator bias, not the validity of a transport closure.
 
-The headline medians are for the whole blob class; the core band is selected on the outcome and appears only as a sensitivity check.
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/ck_time.pdf", width: 100%),
+  image("../fig/ck_time.pdf", width: 100%),
   caption: [Edge-entry probability $c$ and edge-occupancy ratio $kappa$ against $log_2 t$ for six rules run to $2^32$. Both are flat after $2^20$; $kappa$ fluctuates by roughly ten percent from octave to octave.],
 ) <fig:ck>
 
@@ -102,7 +115,7 @@ A further nine-level noisy-rotor scan (eight seeds per level) rejects monotone i
 The relative time spent on the edge varies between rules more reproducibly than the width exponent does. We quantify that reproducibility with intraclass correlations, as in the #link("../growth-census/main.pdf")[growth-census seed-variability analysis].
 
 *Occupation is more rule-specific than the width exponent.* Replicated starts show _moderately reproducible_ differences (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 10]; the within-rule sd is nearly as large as the between-rule sd): 99 random rules, each run from 12 random $5 times 5$ patches, have a between-rule sd of $kappa$ of 0.44 against a within-rule sd of 0.37 in the core band (ICC 0.58; 0.63 for $log kappa$; 58 further core rules give 0.50 and 0.63). The width exponent on this design (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 11]) has ICC 0.12 (0.065 in the #link("../growth-census/main.pdf")[growth-census seed-variability analysis], a different set of rules and starts), so $kappa$ is much more rule-specific than the measured width exponent.
-== Longer prefixes predict occupation in fresh stationary rules <sec:prefix>
+== How well do eight letters predict time at the edge? <sec:prefix>
 
 *The first eight letters carry information that simple letter summaries miss.* The test transfers a prefix lookup from census rules to fresh, longer rules. Its predictive success is restricted to rules selected for a measured stationary regime; it is not a mechanism for $kappa$.
 
@@ -112,10 +125,10 @@ The lookup predicts mean $ln kappa$ from census rules sharing the first eight le
 
 Adding the lookup to a regression on $ln A(2^22)$ raises $R^2$ from #f(KP.area_r2) to #f(KP.combined_r2): gain #f(KP.gain), rule-bootstrap 95% interval [#f(KP.ci.at(0)), #f(KP.ci.at(1))] (2000 resamples, seed 20261045). This passes the registered gain threshold of 0.15 with a positive lower bound. The six-letter gain, #f(KP.gain6), is below the same threshold, limiting transfer at that prefix length.
 
-The size-controlled model uses measured early area, so its score is not prediction from the rule string alone; the prefix-only score is, conditional on the measured regime filter.
+What would we know before the first step? The prefix is printed on the rule. The early area requires us to watch the ant for $2^22$ steps. Even the prefix-only score depends on a decision made after observing the run, because the test set includes only rules that pass the stationarity check.
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/prefix_lookup.pdf", width: 100%),
+  image("../fig/prefix_lookup.pdf", width: 100%),
   caption: [Measured against predicted $ln kappa$ on the fresh rules (leave-one-out prefix lookup, linear $ln A(2^22)$ term; scores recomputed from the audit-12 prediction file, not refitted). (a) Stationary cohort, area term only. (b) Stationary cohort, area plus eight-letter prefix lookup. (c) All retained rules, the same model: the gain largely disappears when the stationarity restriction is removed, so the lookup is a conditional predictor (dashed line: identity). Training-set and cohort definitions are in the text.],
 ) <fig:prefix>
 
@@ -125,7 +138,7 @@ The predictive gain is specific to the stationary cohort. An exploratory crossed
 
 The current conclusion is that a prefix lookup carries predictive information about finite-window $kappa$ in the stationary cohort, including information beyond this particular area regression. It is not a derivation of $kappa$, a demonstration of a size-independent effect, or an unrestricted predictor for the census. Core-band and stationarity filters use measured dynamics, the bootstrap holds the training set fixed, and prefix families intentionally overlap between training and test. This tests transfer within prefix families to longer rules, not prediction of unseen families.
 
-*Transfer remains a separate question.* The score above is within the selected stationary-rule setting. Subsequent registered six-letter-family hold-outs failed to beat their training-mean baseline (`experiments/archive/2026-10-kappa-prefix-family-holdout/`; status summarized in `notes/ACTIVE.md`, 2026-10-20). Thus prefix prediction must not be described as transfer to unseen families. This later qualification changes the interpretation of the existing score, not its value; the original model and family hold-out use different splits.
+*Would the model work on a new family?* Testing on new rules can leave rules with the same first six letters on both sides of the split. A later #link("../../../experiments/archive/2026-10-kappa-prefix-family-holdout/README.md")[registered test] held out whole six-letter families. The predictor failed to beat the training mean. Only the second test asks whether the model transfers to unfamiliar families.
 
 === Conditioning on area can induce an opening-run association
 
@@ -161,7 +174,7 @@ An exploratory check, specified after the primary result, uses the median early 
 
 *This forecast tests persistence of growth, not the separate transport factors.* @eq:budget uses only area endpoints. Its success therefore cannot show that measuring $c$ and $kappa$ adds predictive information beyond early area history, or validate their physical interpretation. An independent factor model would have to predict boundary access on held-out trajectories without using their measured boundary occupation or future growth, then improve growth forecasts against an area-history baseline. No such mechanistic closure is established here.
 
-== Mechanism tests: local transport, board memory and boundary trapping <sec:mechanisms>
+== What keeps an ant away from the edge? <sec:mechanisms>
 
 The tests bound what can set boundary occupation by separating three proposed sources: local transport statistics, stochastic spatial memory, and near-boundary geometry. @tab:exclusion collects the resulting constraints. Local summaries leave substantial rule dependence unresolved; the tested forms of stochastic memory do not reproduce growth and occupation together; and similar edge dwell times coexist with widely differing occupation. These constraints apply to the specified models and finite windows. They do not exhaust all stochastic models or establish that deterministic arrow updates are mathematically necessary. A successful mechanism must explain the joint growth and occupation regime, as well as its rule dependence.
 
@@ -199,7 +212,7 @@ Layer profiles bound explanations based on shallow trapping (#link("../../schola
 The other nine have deeper occupation within 30% of uniform and $kappa=0.82$–$0.96$, a range narrowed by selection.
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/layers.pdf", width: 60%),
+  image("../fig/layers.pdf", width: 60%),
   caption: [Layer profiles $rho(d)$ for the 24 selected blank-board ant rules (15 with a crust, 9 without; thin lines), the rotor (mean of 12 seeds) and a persistent walk (mean of 5 runs), windows $k >= 22$, recomputed from the committed layer counts. Layer 0 is the edge, so $rho(0) = kappa$; the right-hand point pools all depths $>= 5$. Crust rules are depleted at depths 2–4 and span $kappa$ from 0.13 to 18 (the text above; the plotted values are window means); the non-crust rules, the rotor and the persistent walk stay close to 1 beyond the edge layer. The crust label comes from the exploratory split described in the text.],
 ) <fig:layers>
 
@@ -231,7 +244,7 @@ Together these constraints require an explanation beyond the tested local reflec
 These deviations locate the limit of the stationary-factor description: the outlying growth exponents accompany drifting edge occupation, the departure specified in advance ("$kappa$ drifting strongly with $t$"). Through @eq:a this identifies which measured factor carries the deviation; the physical origin of its drift remains open.
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/deviations.pdf", width: 100%),
+  image("../fig/deviations.pdf", width: 100%),
   caption: [Left: width exponent against the drift exponent of $kappa$; shared observables enter both axes. Right: area exponent against its reconstruction from @eq:a; the agreement is by construction up to fit error (see text). Neither panel tests a mechanism.],
 ) <fig:dev>
 
@@ -283,7 +296,7 @@ Chirality reduces squared error by #f(100 * CB.comparisons.letter1.sse_reduction
 Within the broad L and R groups, chirality still has $R^2 = #f(CB.primary_groups.L.r2)$ and #f(CB.primary_groups.R.r2), with #CB.primary_groups.L.n and #CB.primary_groups.R.n held-out rules. It therefore has some discrimination beyond one-letter grouping. After subtracting each three-letter group's held-out mean from both observations and predictions, however, its pooled within-group $R^2$ is approximately zero (#f(CB.grouping.letters123.centered_within_r2.chirality, d: 5)); the corresponding raw within-group score, which also penalises group-mean errors, is #f(CB.grouping.letters123.raw_within_r2.chirality). Thus the three-letter lookup is the stronger predictor, and the chirality model supplies essentially no additional residual discrimination within those groups. This observational comparison does not explain the growth exponent. Reproduction and per-group scores are recorded in #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 42].
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/cmodel.pdf", width: 55%),
+  image("../fig/cmodel.pdf", width: 55%),
   caption: [Held-out edge-entry probability: model against measurement. Predictions concentrate near 0.33 and 0.53 (rules with predicted $c approx 0.53$ have measured $c$ from about 0.25 to 0.67). The letter-group comparison in @tab:c-baselines quantifies the limitation: modest skill remains within one-letter groups, but essentially none after centering within three-letter groups.],
 ) <fig:cm>
 
@@ -303,21 +316,18 @@ Time to mix across the territory is a fraction #f(N.mixing.mix.at(1), d: 3) (med
 
 For #pct(N.mixing.uni_n / N.mixing.typ_n) of the sampled rules, these particular interior statistics are compatible with the persistent-walk approximation. They do not establish a random-environment description of the full dynamics, uniform spatial occupation, or stationarity of $kappa$. Boundary occupation and its drift must be measured separately; @fig:ck reports those measurements for six rules.
 
-= Prediction has advanced further than explanation
+= Where the prediction breaks down
 
 Opening rule letters predict part of entry cost and, within a selected stationary cohort, occupation. The broader-validation failure and the conditioning control limit the reach of those statements. The corrected uniform reference identifies an occupation deficit but does not explain why it occurs.
 
-The tested local, stochastic-memory and shallow-trapping constructions do not close the transport problem. A useful next account must predict occupation on independent starts and previously unseen rule families, preserve the window convention, and survive interventions that change the proposed transport structure. Such a closure remains prospective; no unrun first-passage test is evidence for it.
+The tested local, stochastic-memory and shallow-trapping constructions do not close the transport problem. Return to the two ants that each gained one cell in a hundred steps. Can we tell, from a rule in a family we have never seen, which ant spent ten steps at the edge? A convincing explanation would predict that count on independent starts, using the same time windows. It would also predict how the count changes when we intervene in the proposed mechanism.
 
-= Evidence, provenance and draft status
+= Sources and methods
 
-This is an editorial split of existing research, not a new measurement. Exact commands, seed schedules, windows, exclusions and registration limits remain in the #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[shared reproducibility audit]. The companion manuscripts reuse evidence and should not be treated as independent replication. Source snapshot and numerical-input hashes are recorded beside this draft in `provenance.json`.
+The three papers draw on overlapping datasets. They report existing measurements and cannot serve as independent replications. For commands, seeds, fitting windows, exclusions and registration limits, see the #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[shared reproducibility audit]. The repository records the source history in `provenance.json` and input hashes in `build.json`.
 
 *Availability.* Repository archive URL and DOI remain to be supplied before submission. The simulator, committed result summaries, #link("../../data-papers/rule-census/README.md")[supplementary rule census] and #link("../../data-papers/walker-reference/README.md")[walker-reference table] live in the accompanying repository.
 
 *Authorship and assistance.* T.S. McNamara directs the research. Existing code, analyses and prose were developed with AI assistance as described in the synthesis; Codex assisted this editorial split and typesetting. Author review, funding and competing-interest statements must be finalized before submission.
 
-#pagebreak(weak: true)
 #bibliography("../../scholarly-articles/cube-root-growth/refs.bib", style: "ieee")
-
-

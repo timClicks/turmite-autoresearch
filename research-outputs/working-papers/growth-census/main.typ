@@ -12,27 +12,28 @@
 
 #import "../editorial.typ": editorial
 #show: editorial.with(
-  title: "Eight times the steps", short: "GROWTH & ITS LIMITS", issue: "01", accent: rgb("#24584d"),
-  deck: [A calibrated census of cube-root growth in generalised Langton’s ants],
-  abstract: [How fast do generalised Langton’s ants expand before a highway is detected? Across #N.probe.analysed analysed rules, the blob-class median width exponent is #f(N.alpha_w_blob.at(0)). Rotor calibration supports approximate cube-root growth to about $plus.minus 0.01$, rather than the precision suggested by a large census alone. Longer runs and replicated starts establish persistent finite-time rule differences while leaving their asymptotic interpretation open. A late transition to column sweeping demonstrates why a long blob transient cannot establish permanence.],
-  takeaway: [A common measured growth regime, a calibrated limit on exponent precision, and explicit counterexamples to treating finite-time classification as an asymptotic theorem.],
-  hero: "/research-outputs/scholarly-articles/cube-root-growth/fig/growth_curves.pdf",
+  title: "Eight times the steps", short: "GROWTH & ITS LIMITS", issue: "01",
+  headline: [Eight times \ the steps],
+  deck: [How long does it take a Langton’s ant to double the width of its territory?],
+  hero: "/research-outputs/working-papers/fig/timelapse.pdf",
+  legend: [The same ant (`RLL`) at four ages. Each frame fits the territory to the panel. Read the widths below the images to see how much ground the ant has gained.],
+  abstract: [We measured #N.probe.analysed rules. Among those that spread in compact patches, the median exponent for width was #f(N.alpha_w_blob.at(0)). A test on a walker with a known exponent puts our precision at about $plus.minus 0.01$, consistent with cube-root growth. Even billions of steps can give a misleading impression of stability. One ant abruptly began sweeping columns.],
 )
 
-= A common growth law, with a finite horizon <sec:introduction>
+= What the snapshots hide <sec:introduction>
 
-A territory whose width grows as $t^(1/3)$ needs eight times as many steps to double in size. Generalised Langton’s ants provide a large deterministic family in which to ask how often this slow regime appears, how much rule-to-rule variation survives replication, and when apparent stability fails.
+In the first frame, the ant has crossed a span of 42 cells. In the last, the span is 370. The patch looks much the same, yet the ant has taken 512 times as many steps. If width grows as $t^(1/3)$, each doubling costs a factor of eight in elapsed time.
 
-The contribution here is empirical: a multicolour census with a known-answer calibration, explicit exclusions and longer follow-ups. Earlier work on flipping rotators measured growth in different initial media @meng1994 @mishra2016. The present blank-board multicolour census does not establish a new theorem or explain the microscopic origin of the exponent.
+How much of that story survives a change of rule? Earlier studies of flipping rotators varied the medium in which the walker starts @meng1994 @mishra2016. Here every ant in the census starts on a blank board. We vary the instructions it follows when it returns to a cell.
 
-Boundary occupation is used below only as a diagnostic: $kappa$ is the window boundary-step fraction divided by the endpoint boundary fraction $P/A$. The companion transport paper defines and tests this decomposition. It is not needed to infer the census exponent.
+Two tests put limits on the answer. We measure a rotor walker to see how far a short run can shift a known exponent. Then we follow selected ants for longer to see whether the same description still fits.
 
 = Census design and measurements <sec:methods>
 
 == Rule census and finite-horizon classification <sec:rules>
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/mechanics.pdf", width: 100%),
+  image("../fig/mechanics.pdf", width: 100%),
   caption: [The first steps of two ants. The ant (black triangle) looks at the colour of the cell it stands on, turns left or right as the rule's letter for that colour says, changes the cell to the next colour (cyclically), and steps forward. `RL` has two colours, so a cell flips between blank and green; `RLL` has three (blank, green, orange).],
 ) <fig:mech>
 
@@ -59,23 +60,29 @@ The census therefore partitions every rule of length 2--12 into four empirical p
   caption: [Complete partition of the sweep. The highway rules were removed by the sweep; the other three phases partition the #N.census.rules census rules.],
 ) <tab:phases>
 
-That about three quarters of the non-highway rules fall into a single macroscopic phase is itself a result. The question of the paper is how growth varies within that phase, so the headline statistics below are for the whole blob class, not for a subset selected on its exponent.
+About three quarters of the rules left in the census spread in compact patches. We call these patches _blobs_. How much does the measured growth of a typical blob depend on where we draw the line between slow and fast growth?
 
-A rule is _log-growing_ (#N.census.log rules) if the fitted width exponent from $t=2^21$ to $2^27$ is below 0.15, and otherwise _blob_ (#N.census.blob rules). The exponent distribution is bimodal (Hartigan dip #f(N.alpha_gap.dip, d: 3) on #N.alpha_gap.dip_n non-builder rules, $p < 0.001$; a two-component Gaussian mixture has means #f(N.alpha_gap.gmm_means.at(0), d: 2) and #f(N.alpha_gap.gmm_means.at(1), d: 2) with weights #pct(N.alpha_gap.gmm_weights.at(0)) and #pct(N.alpha_gap.gmm_weights.at(1)); @fig:alphagap). The dip test only rejects unimodality. The cut at 0.15 was set by eye and is _not_ in an empty gap: the log-growers' density tails off across 0.10--0.17 (#N.alpha_gap.n_per_bin_015 rules within 0.005 of the cut) and the trough is at 0.17--0.26, where bins hold at most four rules. The cut was fixed before the sensitivity analysis, which was registered afterwards (experiment `2026-10-alpha-gap`), and it matters little: the blob median width exponent is #f(N.alpha_gap.cuts.at("0.1"), d: 4), #f(N.alpha_gap.cuts.at("0.15"), d: 4), #f(N.alpha_gap.cuts.at("0.2"), d: 4) and #f(N.alpha_gap.cuts.at("0.25"), d: 4) for cuts at 0.10, 0.15, 0.20 and 0.25 (spread #f(N.alpha_gap.at("spread_0.15_0.25"), d: 4) for cuts from 0.15 to 0.25; #f(N.alpha_gap.at("spread_0.10_0.25"), d: 4) when 0.10 is included, which exceeds the 0.001 we predicted in advance; a cut at 0.05 gives #f(N.alpha_gap.cuts.at("0.05"), d: 4)).
+A rule is _log-growing_ (#N.census.log rules) if the fitted width exponent from $t=2^21$ to $2^27$ is below 0.15, and otherwise _blob_ (#N.census.blob rules). The exponent distribution is bimodal (Hartigan dip #f(N.alpha_gap.dip, d: 3) on #N.alpha_gap.dip_n non-builder rules, $p < 0.001$; a two-component Gaussian mixture has means #f(N.alpha_gap.gmm_means.at(0), d: 2) and #f(N.alpha_gap.gmm_means.at(1), d: 2) with weights #pct(N.alpha_gap.gmm_weights.at(0)) and #pct(N.alpha_gap.gmm_weights.at(1)); @fig:alphagap). The dip test tells us that a single peak is a poor description. It cannot tell us where to draw the line.
+
+We chose 0.15 by eye. Look closely at the logarithmic panel of @fig:alphagap. At the dividing line, the log-growers' density tails off across 0.10--0.17 (#N.alpha_gap.n_per_bin_015 rules within 0.005 of the cut) and the trough is at 0.17--0.26, where bins hold at most four rules.
+
+We registered a sensitivity check after choosing the cut (experiment `2026-10-alpha-gap`). The blob median width exponent is #f(N.alpha_gap.cuts.at("0.1"), d: 4), #f(N.alpha_gap.cuts.at("0.15"), d: 4), #f(N.alpha_gap.cuts.at("0.2"), d: 4) and #f(N.alpha_gap.cuts.at("0.25"), d: 4) for cuts at 0.10, 0.15, 0.20 and 0.25 (spread #f(N.alpha_gap.at("spread_0.15_0.25"), d: 4) for cuts from 0.15 to 0.25; #f(N.alpha_gap.at("spread_0.10_0.25"), d: 4) when 0.10 is included, which exceeds the 0.001 we predicted in advance; a cut at 0.05 gives #f(N.alpha_gap.cuts.at("0.05"), d: 4)).
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/alpha_gap.pdf", width: 90%),
+  image("../fig/alpha_gap.pdf", width: 90%),
   caption: [Census width exponent for the non-builder rules; the line marks the log/blob cut at 0.15. There is a density trough, but at 0.17--0.26 rather than at the cut.],
 ) <fig:alphagap>
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/census.pdf", width: 80%),
+  image("../fig/census.pdf", width: 80%),
   caption: [Outcome of every rule in the sweep (4083 rules of length 2–12; the single length-2 rule is `RL` and is not shown), by rule length. Highway builders are a third to two fifths of the length-3 and length-4 rules and about one in seven from length 6 on. "Frame" builders (mostly rules that fill a frame slowly, a few that leave the grid) are a small slice. The two top classes, blob and log-growing, are the subject of this paper.],
 ) <fig:census>
 
-== Growth observables, fitting windows and exclusions <sec:runs>
+== Measuring width and area <sec:runs>
 
-The probe (`src/probe.rs`) tracks the _visited_ set (every cell the ant has ever stood on), its area $A$, its _boundary_ $P$ (visited cells with at least one unvisited 4-neighbour), and, in octave windows $[2^k, 2^(k+1))$, the number of steps that start on a boundary cell and the number of steps that enter a never-visited cell. It also gives the bounding box, the radius of gyration $R_g$ of the visited set, and the ant's own spread. For each rule we fit log–log slopes over windows $k = 20 ... 26$:
+Imagine marking every square the ant has ever stood on, even if its colour has since returned to blank. The number of marks is the area $A$. A marked square belongs to the boundary if one of its four neighbours is unmarked. We count those boundary squares to obtain $P$.
+
+The probe (`src/probe.rs`) also records the bounding box, the radius of gyration $R_g$ of the marked squares and the spread of the ant itself. Each time the step count doubles, we close an observation window $[2^k, 2^(k+1))$. Within each window we count steps that start on the boundary and steps that discover a new square. Over windows $k = 20 ... 26$ we fit three sets of log–log slopes.
 
 - width exponent $alpha$ (bounding-box side against $t$) and $R_g$ exponent $alpha_g$;
 - area exponent $a$ ($A tilde t^a$; $a$ is always the area exponent and $alpha$ always the width exponent, with $a approx 2 alpha$);
@@ -121,17 +128,17 @@ A reservation: for the rotor, the true limit exponent is known, but only by proo
 = Census evidence for cube-root growth <sec:census-results>
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/growth_curves.pdf", width: 100%),
+  image("../fig/growth_curves.pdf", width: 100%),
   caption: [How the territory grows with the number of steps $t$ (log scales, so a power law is a straight line). Three ant rules (blue and purple) and the rotor walker (red) climb parallel to the dashed guide lines, slope $1/3$ for the width and $2/3$ for the visited area; doubling the width takes about eight times as many steps. The log-growing rule `RRLRLR`#sym.dots.h`LLL` (teal) falls away, and the random walk (grey), the negative control, grows much faster, with width $tilde t^(1/2)$.],
 ) <fig:growth>
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/timelapse.pdf", width: 100%),
-  caption: [One rule (`RLL`) at four times, each panel rescaled to the same size. Eight times as many steps buys a territory only twice as wide ($8^(1/3) = 2$), and the shape stays the same round blob: it looks self-similar, and the roundness statistics of the companion ant–rotor study (anisotropy 0.05--0.07) agree, but we did not test scaling beyond that.],
+  image("../fig/timelapse.pdf", width: 100%),
+  caption: [One rule (`RLL`) at four times, each panel rescaled to the same size. Each eightfold increase in elapsed steps roughly doubles the width ($8^(1/3) = 2$), and the shape stays the same round blob: it looks self-similar, and the roundness statistics of the companion ant–rotor study (anisotropy 0.05--0.07) agree, but we did not test scaling beyond that.],
 ) <fig:timelapse>
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/exponents.pdf", width: 100%),
+  image("../fig/exponents.pdf", width: 100%),
   caption: [Fitted exponents of #N.probe.blob blob-class ant rules and #N.calib_A.rotor.alpha_w.n rotor seeds. Dashed line: $1/3$. The ants' distribution is wider than the rotor's: sd ratio #f(N.calib_A.sd_ratio_alpha_w, d: 1) (width), #f(N.calib_A.sd_ratio_alpha_rg, d: 1) ($R_g$).],
 ) <fig:exp>
 
@@ -151,7 +158,7 @@ The median is flat in $n$: Spearman $rho$ between $alpha$ and $n$ is #f(N.spearm
 
 *Long runs.* Six typical rules were run to $2^32$ steps; their width exponents fitted from $2^17$ are between #f(N.cube.long_alpha.at(0)) and #f(N.cube.long_alpha.at(1)), and neither factor in the decomposition drifts (#link("../../scholarly-articles/cube-root-growth/main.pdf")[the synthesis transport-factor figure]).
 
-== Seed variability and reproducible rule differences <par:noise>
+== What changes when the starting board changes <par:noise>
 
 The between-rule scatter is mostly run-to-run: re-running #N.calib_C.rules rules from #N.calib_C.runs random $5 times 5$ starting patches gives within-rule sd #f(N.calib_C.alpha_w.sd_within) for $alpha$ and a between-rule true sd of only #f(N.calib_C.alpha_w.sd_between_true) (intraclass correlation #f(N.calib_C.alpha_w.icc, d: 2)).
 
@@ -171,9 +178,11 @@ One rule (`RRLLLLLLR`) does not self-average: its seed-to-seed spread rises with
 
 == Replicated starts preserve extreme growth exponents
 
-We re-ran the #N.item21.high_n fastest and #N.item21.low_n slowest blob rules from 12 random patches each. If their exponents had been run-to-run noise they would regress to the middle. They mostly do not: only #pct(N.item21.high_regress) of the fast rules fall below 0.37 and #pct(N.item21.low_regress) of the slow rules rise above 0.30; the Spearman correlation between census and re-measured exponent is #f(N.item21.spearman_census, d: 2), and the re-measured exponent correlates with $gamma_kappa$ at #f(N.item21.spearman_gk, d: 2). So the outliers are real properties of the rules over $2^20$–$2^27$ steps, with edge occupation drifting; whether they are different asymptotes or very slow transients is untestable at this length (the #link(<par:universality>)[exponent comparison] shows even typical rules differ by about 0.02 at $2^30$).
+Relative edge occupation $kappa$ compares the fraction of steps starting on the boundary with the fraction of marked squares on the boundary at the end of the window. We use its drift as a diagnostic. The companion paper _The cost of the edge_ explains the timing convention.
 
-The replication bounds the noise interpretation to typical rules, narrowing our earlier statement about between-rule scatter: there it is (within-rule sd 0.016 against a between-rule sd of 0.004), but the tails are not.
+We re-ran the #N.item21.high_n fastest and #N.item21.low_n slowest blob rules from 12 random patches each. If their exponents had been run-to-run noise they would regress to the middle. They mostly do not: only #pct(N.item21.high_regress) of the fast rules fall below 0.37 and #pct(N.item21.low_regress) of the slow rules rise above 0.30; the Spearman correlation between census and re-measured exponent is #f(N.item21.spearman_census, d: 2), and the re-measured exponent correlates with the drift exponent $gamma_kappa$ at #f(N.item21.spearman_gk, d: 2). So the outliers are real properties of the rules over $2^20$–$2^27$ steps, with edge occupation drifting; whether they are different asymptotes or very slow transients is untestable at this length (the #link(<par:universality>)[exponent comparison] shows even typical rules differ by about 0.02 at $2^30$).
+
+For typical rules, changing the starting patch produces more scatter than changing the rule (standard deviations 0.016 and 0.004 respectively). At the extremes, the identity of the rule still matters.
 
 == A blob becomes a column sweeper after billions of steps <sec:late-switch>
 
@@ -186,24 +195,22 @@ Three columns of $L$ cells per $approx 12 L$ steps is 4 steps per new cell, and 
 The two values of $L$ come from the same single trajectory, so this is a consistency check on the sweep picture, not a test of the $L tilde |x|$ law; why the pattern has period 3 and what triggers the switch are unexplained. Three further board escapes without a recognised highway in the $10^11$ sample may be of this kind but were not traced.
 
 #figure(
-  image("../../scholarly-articles/cube-root-growth/fig/late_switch.pdf", width: 100%),
+  image("../fig/late_switch.pdf", width: 100%),
   caption: [*A late switch to a period-3 column sweeper (`RLRLLL`).* (a) Steps per newly visited cell fall abruptly near $t=1.2677 times 10^10$ to about 4. Each dot is one window: $10^8$ steps through $1.2 times 10^10$, then $10^6$ steps (the final window is partial); upper ticks mark windows with no discoveries. (b) An actual $36 times 48$-cell crop of the wake at $t=1.28004 times 10^10$, with square cells and unvisited ground white. Lag-3 column agreement over the full extracted wake is 0.994. The adjacent trajectory covers $4 times 10^5$ steps starting at $1.28 times 10^10$, sampled every 100 steps, and shows slow traverses and fast returns. (c) The sweep model predicts $d |x|^2 slash d t = |x| slash (2 L)$: 0.86 and 0.84 against 0.86 and 0.83 measured. Measurement uses the local slope of $|x|$ in strict $plus.minus 2 times 10^7$-step windows (39 samples each), multiplied by $2|x|$ at the dump time. These are two checks on one deterministic blank-board trajectory; no between-seed uncertainty is available, and this post-hoc agreement does not explain the switch.],
 ) <fig:late-switch>
 
-= What survives the calibration
+= How far the eightfold rule travels
 
-The evidence supports a widespread finite-time cube-root regime in measured blob rules. The census size makes the median stable but cannot remove estimator bias, correlated rule structure or slow convergence. Replicated starts preserve extreme rules, and the late column-sweeper transition makes the finite-horizon qualification essential.
+For a typical spreading patch, eight times the steps is a good estimate of the cost of doubling its width. For an individual rule, the estimate can fail in two ways. Some ants consistently grow faster or slower across starting patches. Others, like `RLRLLL`, change the way they move after billions of steps.
 
-A universal asymptotic exponent remains undecided. The next decisive evidence would be registered longer follow-ups that separate rule-dependent corrections from persistent exponent differences, with the same known-answer calibration and explicit treatment of stalled and escaped runs. Boundary-transport mechanisms and ant–rotor surface comparisons are developed in the companion drafts.
+Do the fast and slow rules gradually converge on the same exponent? A larger census alone cannot tell us. We need longer observations of the same rules, with a rotor calibration at each horizon and an explicit account of ants that stall or leave the grid.
 
-= Evidence, provenance and draft status
+= Sources and methods
 
-This is an editorial split of existing research, not a new measurement. Exact commands, seed schedules, windows, exclusions and registration limits remain in the #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[shared reproducibility audit]. The companion manuscripts reuse evidence and should not be treated as independent replication. Source snapshot and numerical-input hashes are recorded beside this draft in `provenance.json`.
+The three papers draw on overlapping datasets. They report existing measurements and cannot serve as independent replications. For commands, seeds, fitting windows, exclusions and registration limits, see the #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[shared reproducibility audit]. The repository records the source history in `provenance.json` and input hashes in `build.json`.
 
 *Availability.* Repository archive URL and DOI remain to be supplied before submission. The simulator, committed result summaries, #link("../../data-papers/rule-census/README.md")[supplementary rule census] and #link("../../data-papers/walker-reference/README.md")[walker-reference table] live in the accompanying repository.
 
 *Authorship and assistance.* T.S. McNamara directs the research. Existing code, analyses and prose were developed with AI assistance as described in the synthesis; Codex assisted this editorial split and typesetting. Author review, funding and competing-interest statements must be finalized before submission.
 
-#pagebreak(weak: true)
 #bibliography("../../scholarly-articles/cube-root-growth/refs.bib", style: "ieee")
-

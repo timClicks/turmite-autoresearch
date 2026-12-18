@@ -18,7 +18,7 @@ import style as st
 
 ROOT = Path(__file__).resolve().parents[3]
 G1 = ROOT / "experiments/archive/2026-10-g1-ribbon-breakout/results"
-OUT = Path(__file__).resolve().parent / "fig"
+OUT = st.OUT
 TIMES = (12_800_000_000, 12_900_000_000)
 HALF_WINDOW = 20_000_000
 

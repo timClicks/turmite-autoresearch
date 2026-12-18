@@ -30,7 +30,7 @@ def main():
         if run.returncode:
             raise RuntimeError(f'{slug}: compilation failed: {run.stderr}')
         source = (folder/'main.typ').read_text(encoding='utf-8-sig')
-        paths = {folder/'main.typ', HERE/'editorial.typ', HERE/'provenance/synthesis-source.typ.txt'}
+        paths = {folder/'main.typ', HERE/'editorial.typ', HERE/'plates.py', HERE/'provenance/synthesis-source.typ.txt'}
         if slug == 'boundary-transport':
             paths.add(ROOT/'experiments/archive/2026-10-kappa-prefix-family-holdout/README.md')
             paths.add(ROOT/'experiments/archive/2026-10-kappa-prefix-family-holdout/results/holdout.json')
@@ -42,10 +42,10 @@ def main():
         inputs = {str(p.relative_to(ROOT)): sha(p) for p in sorted(paths)}
         font_hashes = {}
         if args.font_path.is_dir():
-            for p in sorted(args.font_path.glob('georg*.ttf')):
+            for p in sorted(args.font_path.glob('arial*.ttf')):
                 font_hashes[p.name] = sha(p)
         records[slug] = {'command': command, 'inputs_sha256': inputs,
-                         'georgia_fonts_sha256': font_hashes,
+                         'arial_fonts_sha256': font_hashes,
                          'pdf_sha256': sha(folder/'main.pdf'),
                          'diagnostics': run.stderr}
         provenance = json.loads((folder/'provenance.json').read_text())

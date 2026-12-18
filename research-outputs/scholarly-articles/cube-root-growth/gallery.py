@@ -18,7 +18,7 @@ import style as st  # noqa: E402
 
 st.apply()
 GAL = Path(os.environ.get("GAL", Path.home() / "gal"))
-OUT = R / "research-outputs" / "scholarly-articles" / "cube-root-growth" / "fig"
+OUT = st.OUT
 
 
 def load(rule):

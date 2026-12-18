@@ -17,7 +17,7 @@ import style as st
 
 ROOT = Path(__file__).resolve().parents[3]
 R = ROOT / "experiments/archive/2026-10-a4-boundary-width/results"
-OUT = Path(__file__).resolve().parent / "fig"
+OUT = st.OUT
 FILES = {"ants": ["a4_shape_ants.csv", "a4c_shape_ants.csv"], "rotor": ["a4_shape_rotor.csv", "a4c_shape_rotor.csv"]}
 COL = {"ants": st.ANT, "rotor": st.ROTOR}
 KAPRI = .13  # alpha/3 reported by Kapri and Dhar, as quoted in the paper

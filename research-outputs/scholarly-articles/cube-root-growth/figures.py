@@ -13,7 +13,7 @@ sys.path.insert(0, str(R / "research-outputs" / "scholarly-articles" / "cube-roo
 import style as st  # noqa: E402
 
 st.apply()  # shared palette and conventions: research-outputs/scholarly-articles/cube-root-growth/style.py
-OUT = R / "research-outputs" / "scholarly-articles" / "cube-root-growth" / "fig"
+OUT = st.OUT
 OUT.mkdir(exist_ok=True)
 
 summ = pl.read_csv(D / "experiments/archive/2026-10-probe-growth-census/results/probe_summary.csv")
