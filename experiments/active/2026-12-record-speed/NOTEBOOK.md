@@ -179,3 +179,23 @@ matched all outputs including the plot. Initial Windows proactor
 shutdown returned an invalid handle after matching outputs. Setting
 asyncio.WindowsSelectorEventLoopPolicy before nbclient resolved it.
 Keep the pose matches descriptive and longer-term recovery open.
+
+### 2026-12-18 20:25 +1300 · 5c186b71 · interpretation
+
+Three first-round referees found no counterexample to the main theorems.
+The sweeper pose citation needs forever with good_ideal. first_arrival
+identifies the marked times exactly. Replaced the tilted subsequence
+proof with a finite first-read tree and derived a uniform period bound
+using a short block beyond the seed. New agents without the conversation
+checked each revised argument. The count profile uses tile decomposition
+where the coarser theorem uses only the row budget. All are deductions.
+
+### 2026-12-18 20:25 +1300 · 5c186b71 · observation
+
+Fresh WSL Lean 4.35.0 rebuild of the archive passed (14 jobs, existing
+deprecation/linter warnings). Two initial shell launches failed before
+the build due to a login hook with nounset and an incorrect WSL flag.
+The first RecordJoins check accepted the triple pose and row arithmetic
+but failed on hi.le in the prefix proof. Replaced by Nat.le_of_lt hi,
+then all three passed. Added an explicit phase table check for the
+fresh reproducible build. No archive data replaced.

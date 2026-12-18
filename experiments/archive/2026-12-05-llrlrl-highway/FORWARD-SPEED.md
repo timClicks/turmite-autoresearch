@@ -41,79 +41,121 @@ Indeed s ± ε both belong to I(Y) for some ε > 0. The two lower bounds
 on h(Y) ± ε b · Y together with an upper bound on h(Y) bound both
 coordinates. This statement permits infinitely many visits to a finite set.
 
-## 2. Find arbitrarily distant cuts with few entries
+## 2. A finite tree for one episode
 
-At time t_j consider H_m = {x : h(x) ≥ m} for integer m between
-c t_j / 3 and 2c t_j / 3. For large j these all start blank, with the
-ant outside. Count entries only through t_j. Each step enters at most
-ceil(|a + s b|) such half-planes. The total is O(t_j) over a number of
-levels proportional to t_j. Choose one level per j with uniformly bounded
-count. Pass to a subsequence with increasing levels and exactly k ≥ 1
-observed entries each.
+Revision after adversarial review. The [original induction by subsequences](https://github.com/timClicks/turmite-autoresearch/blob/0199dbc858b57dc9b84aeda060002a484edc408d/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+can be replaced by a uniform statement, using the first-read idea of
+the six-cell proof. Write M = |a+s b|, an upper bound on absolute
+height change per step. An entry into H_m = {x : h(x) ≥ m} starts
+before the arrival cell is read. Its episode ends on the first step
+out, counting that step. Translate the entry to zero. The inside now
+has h ≥ −δ with 0 ≤ δ ≤ M. Outside marks are irrelevant until exit.
 
-An episode starts at an entry site before reading it and ends on stepping
-out. The last observed episode is still in progress at t_j. Its observed
-duration tends to infinity since it has gained at least c t_j / 3 minus
-one step's height and steps have bounded height. All entry sites have height in
-[m, m + |a + s b|]. Pass to a subsequence fixing the k entry states.
-For each pair of entry sites their vector difference can also be taken
-constant or tending to infinity in norm, by successive subselection on
-the lattice. Group sites with constant relative offsets together.
+**Uniform episode lemma.** Suppose at entry the inside contains at most
+r nonzero cells, all in |h| ≤ B in these coordinates. There is a common
+finite bound on every finite episode duration. Every infinite episode
+has one of finitely many relative traces (positions, head states, reads
+and writes). The bounds depend on the machine, h, r and B. They are
+uniform over all placements, entry states and δ.
 
-## 3. Why distant writes cannot intervene on the chosen subsequence
+For each entry state build a tree. A node is a partial assignment A
+of the initially nonzero marks, starting empty. Run the full-plane
+trajectory Y_A with just A present and zero elsewhere. This is among
+the countable restarts of §1. At the node choose a time τ and finite
+candidate set as follows.
 
-Induct over the k episodes. After further subselection each completed
-episode has exactly the same finite trace relative to its entry across
-the subsequence. Here is the induction step, also handling the final entry.
+* If h(Y_A) is unbounded below, choose τ with h(Y_A(τ)) < −M. Use
+  the sites read before τ. For any δ the isolated run exits by τ.
+* Otherwise §1 gives only finitely many distinct sites visited in
+  |h| ≤ B. Use all of them, even if visited very late. The visited
+  sites at height ≤ 0 also form a finite set, by the lower bound,
+  and include the origin. Take τ attaining the global minimum.
+  For every δ simultaneously this run exits by τ or stays forever.
+  Equality with −δ stays inside.
 
-Centre the current entry at zero. The board inside H_m was blank initially.
-Earlier episodes in its group have left a fixed finite pattern by induction.
-Earlier episodes in other groups have left at most a fixed number of cells
-whose distances tend to infinity. Nothing done outside H_m writes inside,
-even on the step entering it. The exterior can influence the state and
-location of re-entry. We have already fixed the former and classified
-relative offsets for the latter. The claim concerns only the time from
-that entry up to the next exit.
+At depth less than r add children assigning any one candidate outside
+A a nonzero symbol, retaining the other assignments. The tree is finite.
+It is a proof device. We need no algorithm to decide boundedness or
+to list the finitely many relevant sites from an infinite run.
 
-Run the current state on the full plane with just the fixed pattern,
-blank elsewhere. Call this trajectory Y. The actual episode agrees until
-exit or contact with a distant cell. The translated half-plane is
-h ≥ −δ_m with 0 ≤ δ_m ≤ |a + s b|.
+To see coverage, let U be the actual set of marks at episode entry.
+Follow nodes with A a restriction of U. Until the first read of a
+site of U omitted from A, or exit if earlier, the actual and isolated
+runs agree. Every earlier read and write, **including a write of zero**,
+is identical. Such a first read before exit occurs at a candidate
+site, so pass to that child and argue again from the original entry.
+After at most r additions there is no such read. At this last node the
+whole episode equals the isolated run up to exit or forever. Taking
+the maximum τ over nodes and keeping the finite list of possible
+infinite traces proves the lemma.
 
-* If h(Y) is unbounded below, a fixed finite prefix goes below
-  −|a + s b|. Distant cells miss that prefix for all sufficiently large
-  levels in the subsequence. Exit is therefore uniformly early.
-* Otherwise put M = |a + s b| and let L be the largest length of an
-  earlier fixed trace (zero if none). Every earlier write relative to
-  this entry has absolute height at most M(1 + L), by the entry band
-  and the step bound. By §1 the sites Y visits in that band form a
-  fixed finite set. The distant writes eventually miss that entire set.
-  In particular the first differing read cannot occur before exit.
-  Also Y visits only finitely many sites of height ≤ 0, since h(Y) is
-  bounded below. They include the origin. Hence h(Y) attains its global
-  minimum at some finite time τ. For **every** δ_m simultaneously, Y
-  crosses strictly below −δ_m by τ or never does. Equality stays inside.
+## 3. Uniformity over the first k entries
 
-For an episode before k, select a common finite exit time and hence a
-common trace. For episode k the observed duration eventually exceeds the
-uniform bound on any finite exit. Thus there is no exit even after t_j,
-the second case applies and the whole infinite future is Y. This proves
-the induction without
-requiring any control on time spent outside or on the spacing of entries.
+Choose an integer H strictly above the starting head and all initial
+nonzero sites in height. Every H_m with integer m ≥ H starts blank.
+For any fixed positive k the first k episodes at **each** such level
+have a common finite duration bound L_k when they exit, and a common
+finite set of possible permanent traces of size F_k otherwise.
 
-## 4. Compare two last entries
+Indeed, before the first entry use r = 0. Suppose the preceding
+completed episodes at that cut cost at most R steps in total, using
+the bounds already obtained. At most R nonzero marks remain inside.
+Each came from a write **inside** H_m. Relative to the new entry its
+absolute height is at most M(1+R), since both entry heights are in
+[m,m+M] and the previous episode had length at most R. Outside steps,
+including the one entering the half-plane, write only outside. Apply
+the lemma with r = R, B = M(1+R), then add the resulting finite-exit
+bound to R for the next induction step. A permanent entry prevents
+any further entries at that cut. This proof allows arbitrary time
+away, transverse offsets and information carried by the returned state.
 
-Choose two levels in the remaining subsequence far enough apart that their
-entry bands are disjoint. The higher last entry occurs later, since after
-it the ant cannot be in the lower band. Their infinite futures agree up
-to translation. Subtracting their times and positions gives P and D.
-The original speed hypothesis gives a · D / P > 0.
+## 4. Count deep cuts at an arbitrary time
 
-Consequently the forward drawdown from the running maximum is bounded.
-So is the gap between visits to the same site on the tail. If F is the
-set visited in one period, visits n periods apart require n|D| ≤ diam(F).
-This excludes even sparse retrievals of increasingly old writes. The
-argument gives no effective transient bound or test from a finite prefix.
+Suppose the trajectory has no translating tail. Put C = ceil(M).
+One step enters at most C integer levels, since entry uses an interval
+open on the left and closed on the right. At time t consider integers
+
+    H ≤ m < h(X(t)) − M(1+L_k).
+
+The current episode at such a level, if among the first k entries,
+has already lasted more than L_k steps. It must be permanent, even
+beyond the observation horizon. Any one of the F_k relative infinite
+traces can start at most once in time. Two different start times
+would give equal infinite futures up to translation. The shift would
+be nonzero because the head reaches arbitrarily large heights by
+the hypothesis of §1. More generally this argument applies whenever
+h is unbounded above. The same entry step can serve at most C levels.
+
+Thus at most C F_k of these levels have at most k entries through t.
+The rest cost at least k+1 entries each. Counting integers gives
+
+    C t ≥ (k+1) [h(X(t)) − M(1+L_k) − H − C F_k].
+
+For fixed k divide by t and take limsup. This gives an upper bound
+C/(k+1) for the upper speed in height. Letting k grow contradicts
+the positive lower bound c along the chosen times. Thus there is a
+translating tail. Its velocity is D/P by periodicity, with a · D > 0
+by the original speed hypothesis.
+
+**Uniform consequence.** For a fixed machine and ε > 0 there are only
+finitely many eventual periodic traces up to phase and translation
+with ||D/P||∞ ≥ ε across all finite seeds. Choose a generic tilt with
+|s| < ε/2 for each of the four signed coordinate axes. For a qualifying
+velocity, one tilted projection exceeds ε/2 (unit step bound). Fix k
+with C/(k+1) < ε/2 for that tilt. If no permanent episode among the
+first k entries ever occurred at any level m ≥ H, the same count
+would hold with F_k replaced by zero, a contradiction. Thus the tail
+comes from a finite trace list in §3, independent of H and the seed.
+The [record proof](../../active/2026-12-record-speed/PROOF.md)
+even gives a computable upper bound on the period.
+
+For any one translating tail the drawdown in the original direction
+a from the running maximum is bounded. So is the gap between visits
+to the same site. If F is the set visited in one period, visits in
+period blocks whose indices differ by n require n|D| ≤ diam(F).
+Their time gap is less than (n+1)P. This excludes even sparse retrievals
+of increasingly old writes. The argument gives no transient bound or
+decision from measured prefix speed alone.
 
 In particular, applying the contrapositive to both signs of both coordinate
 axes gives |X(t)| = o(t) for every trajectory without a translating tail.

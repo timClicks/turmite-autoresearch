@@ -125,3 +125,13 @@ literature comparison in FORWARD-SPEED-REVIEW.md. Checked the separate
 record-depth argument in §§1–2 of the concurrent investigation. No
 equivalent published implication located, priority unresolved. Deductive
 review only, no simulations or changes to executable code.
+
+2026-12-18 20:25 NZDT · 5c186b71 · decision. A separate adversarial
+review of the tilted proof at 0199dbc8 found no counterexample and
+suggested exposing marks by a finite tree. Adopted this as the main
+proof and retained the original by permalink. A second agent reviewed
+the finite tree independently. Only inside writes matter and finite
+exit bounds include equality cases at the threshold. An additional
+consequence is finiteness of the fast traces for each fixed positive
+threshold. See the record-speed review for the effective proof. Pure
+deduction, no new measurements.
