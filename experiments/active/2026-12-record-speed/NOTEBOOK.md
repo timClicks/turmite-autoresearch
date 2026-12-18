@@ -211,3 +211,15 @@ three. Repeated LEAN_NUM_THREADS=3 bash experiments/active/2026-12-record-speed/
 in Ubuntu WSL with Lean 4.35.0. Fresh build and audit passed. No new
 empirical classifications, pruning decisions or changes to the two
 existing speed signatures. Both exclusions stand.
+
+### 2026-12-18 20:30 +1300 · 8985b5e4 · decision
+
+Close the referee pass. The updated notebook reproduced all five saved
+code outputs in a fresh kernel (CPython 3.12.11 under frozen uv).
+Regenerated experiment pages and atlas with the frozen blog group,
+then ran production Jekyll with --strict_front_matter and base URL
+/turmite-autoresearch in WSL. The checker passed all 339 pages.
+The two unavailable repository references in the manifest are in
+tiled-grid-backend and kappa-rule-space, unrelated to these revisions.
+The home page links point at the new proof revision. No change to any
+archived results. Human review of the hand proofs remains desirable.
