@@ -1,20 +1,25 @@
 {
   "date": "2026-12-18",
-  "checks": "Typst 0.15.1 compiled all three papers without diagnostics. Page contact sheets and enlarged sample pages reviewed. PyMuPDF word bounds checked against page boxes. Figure and source hashes verified. Release tests passed with PROPTEST_RNG_SEED=20261023 and RAYON_NUM_THREADS=3 using cargo test --release --locked --jobs 3.",
+  "checks": "Typst 0.15.1 compiled three working papers and technical note 01 without diagnostics. Reviewed contact sheets and enlarged sample pages, including both pages of the note. PyMuPDF word bounds checked against media boxes. Figure, input and PDF hashes verified. Release tests passed in the first editorial pass with PROPTEST_RNG_SEED=20261023 and RAYON_NUM_THREADS=3 using cargo test --release --locked --jobs 3. No Rust edits.",
   "papers": {
     "ant-rotor-boundaries": {
       "pages": 6,
-      "pdf_sha256": "58a27d54bd59c460defda3e5f8973ad3c90eefc7903ecde7618f0e54c3c373b7",
+      "pdf_sha256": "8b7321a12c8bdfc371a46151a887e634f46c9b1c4881efeecc1abd40b7c05ec9",
       "pages_with_text_outside_media_box": []
     },
     "boundary-transport": {
-      "pages": 15,
-      "pdf_sha256": "e23136b1b06fca363e83ec674dde3b846b8e9edbbb47a7960c0e4ec8f6de32e8",
+      "pages": 17,
+      "pdf_sha256": "26939c0db137f47739a833e8fc7bccfa1f4adbe455b6c6cb569f9d2fcb6b6f1d",
       "pages_with_text_outside_media_box": []
     },
     "growth-census": {
-      "pages": 9,
-      "pdf_sha256": "6078330931596f52cf163cbae54a4c166e88f4015d491cd089a210e30318da63",
+      "pages": 10,
+      "pdf_sha256": "676a569baf0af9ae4e09720c7de01948765d361205ec7c9b7251b50aa9bf6d51",
+      "pages_with_text_outside_media_box": []
+    },
+    "technical-notes/edge-occupation": {
+      "pages": 2,
+      "pdf_sha256": "3f93d1035dbd25500d50350828752b73f98c69b8ffaee94f009cadb28c2c678a",
       "pages_with_text_outside_media_box": []
     }
   }

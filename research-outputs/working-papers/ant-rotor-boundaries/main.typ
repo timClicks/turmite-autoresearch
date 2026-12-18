@@ -10,14 +10,14 @@
 #let iqr(v, d: 2) = "[" + f(v.at(0), d: d) + ", " + f(v.at(2), d: d) + "]"
 
 
-#import "../editorial.typ": editorial
+#import "../editorial.typ": editorial, margin-note
 #show: editorial.with(
-  title: "A shared bulk, a different edge", short: "ANTS & ROTORS", issue: "03",
-  headline: [A shared bulk, \ a different edge],
-  deck: [Two walkers leave almost the same record of visits near the centre. Why do their outlines grow rougher at different rates?],
+  title: "Where ants and rotors part ways", short: "ANTS & ROTORS", issue: "03",
+  headline: [Where ants and \ rotors part ways],
+  deck: [Near the centre, ants and rotor walkers leave remarkably similar maps of their visits. Follow the outline instead and a difference emerges. In the runs we compared, the ants’ boundary width grew with roughly twice the exponent.],
   hero: "/research-outputs/working-papers/fig/hero.pdf",
   legend: [An ant and a rotor walker after $2^22$ steps. Darkness counts visits relative to the mean for each map. The scale saturates at four times the mean. Each patch fills its own frame.],
-  abstract: [Across the inner ten of fifteen rings, average visit profiles differed by at most #pct(N.shape.max_rel_diff_ants_rotor_shells0_9). At the boundary, the exponent for growth in surface width was roughly twice as large for the ants in a longer comparison. The gap survives two checks, measuring growth against radius and tracing only the outer rim. Its size depends on the interval we fit.],
+  abstract: [Average visit profiles differed by at most #pct(N.shape.max_rel_diff_ants_rotor_shells0_9) across the inner ten of fifteen rings. The gap at the rim persisted when we compared growth against radius and traced only the outer boundary. Its size depends on the interval we fit.],
 )
 
 = Reading the same map twice <sec:introduction>
@@ -36,11 +36,20 @@ The following analyses use different recorded cohorts and horizons. Counts, fitt
 
 = From the centre to the rim
 
-== Why the profile looks like a cone
+== Why older cells look darker
 
-Divide each territory into rings about its centroid. Measure distance in units of the equivalent radius and visits per cell in units of the mean $t slash A$. On these scales both profiles fall almost linearly with distance. In the original units the corresponding cone is $n(r) = 3 (1 - r slash R_("eq")) t slash A$. Over the first ten of fifteen radial shells the ants' profile (#N.shape.ants.runs runs of 11 rules, $2^#N.shape.ants.kmax$ steps) and the rotor's (#N.shape.rotor.runs seeds, $2^#N.shape.rotor.kmax$ steps) differ by at most #pct(N.shape.max_rel_diff_ants_rotor_shells0_9), and the ant profile differs from the cone by at most #pct(N.shape.max_rel_diff_ants_cone_shells0_9)\; the across-rule relative sd at mid-radius is #pct(N.shape.ants.profile_rel_sd_shell6). This agreement bounds the bulk-profile differences despite the distinct microscopic updates, contrary to the registered prediction of differing profiles. It is not independent evidence for the cube root, because the cone is conditionally implied by the exponent together with approximately uniform instantaneous occupancy and compact circular growth with coherent discovery radii.
+Divide each territory into rings about its centroid. Measure distance in units of the equivalent radius and visits per cell in units of the mean $t slash A$. On these scales both profiles fall almost linearly with distance. In the original units the corresponding cone is $n(r) = 3 (1 - r slash R_("eq")) t slash A$.
 
-Suppose the walker is spread uniformly over the current territory, $n(r, t') = 1 slash A(t')$ for $r < R(t')$, and $A(t) prop t^a$. A cell at radius $r$ is inside from the time $t_r$ at which $R(t_r) = r$, so its accumulated visits are $rho(r) = integral_(t_r)^t d t' slash A(t') = (t slash ((1-a) A)) (1 - (r slash R)^(2(1-a) slash a))$. For $a = 2/3$ this is exactly $(3 t slash A)(1 - r slash R)$, and it integrates to $t$ over the disc. The cone is therefore the footprint of a uniformly mixing walker inside a disc growing as $t^(2/3)$; nothing specific to rotors or ants enters beyond these occupancy, geometry and discovery-time assumptions (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 19], A3). It also explains why ants and rotor agree although their $kappa$ differ (about 0.9 against 2.0): $kappa$ changes only a thin edge layer, not the bulk integral. The profile checks consistency with these joint assumptions; accumulated visits alone do not establish instantaneous uniform occupancy. Kapri and Dhar instead motivate the rotor cone by approximately equal subsequent local-time increments @kapri2009, so matching the cone does not distinguish the mechanisms.
+#margin-note[Reading the rings][The first rings sample the interior. The outer rings also reflect the shape of the rim and the age of newly discovered sites.]
+Over the first ten of fifteen radial shells the ants' profile (#N.shape.ants.runs runs of 11 rules, $2^#N.shape.ants.kmax$ steps) and the rotor's (#N.shape.rotor.runs seeds, $2^#N.shape.rotor.kmax$ steps) differ by at most #pct(N.shape.max_rel_diff_ants_rotor_shells0_9), and the ant profile differs from the cone by at most #pct(N.shape.max_rel_diff_ants_cone_shells0_9)\; the across-rule relative sd at mid-radius is #pct(N.shape.ants.profile_rel_sd_shell6). This agreement bounds the bulk-profile differences despite the distinct microscopic updates, contrary to the registered prediction of differing profiles. It is not independent evidence for the cube root, because the cone is conditionally implied by the exponent together with approximately uniform instantaneous occupancy and compact circular growth with coherent discovery radii.
+
+Imagine a disc that grows steadily from the centre. A cell near the centre has been collecting visits for almost the entire run. A cell at the rim has only just joined the disc.
+
+Suppose the walker is spread uniformly over the current territory, $n(r, t') = 1 slash A(t')$ for $r < R(t')$, and $A(t) prop t^a$. A cell at radius $r$ is inside from the time $t_r$ at which $R(t_r) = r$, so its expected visit count is
+
+$ rho(r) = integral_(t_r)^t d t' slash A(t') = (t slash ((1-a) A)) (1 - (r slash R)^(2(1-a) slash a)). $
+
+For $a = 2/3$ this is exactly $(3 t slash A)(1 - r slash R)$, and it integrates to $t$ over the disc. The cone is therefore the footprint of a uniformly mixing walker inside a disc growing as $t^(2/3)$; nothing specific to rotors or ants enters beyond these occupancy, geometry and discovery-time assumptions (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 19], A3). It also explains why ants and rotor agree although their $kappa$ differ (about 0.9 against 2.0): $kappa$ changes only a thin edge layer, not the bulk integral. The profile checks consistency with these joint assumptions; accumulated visits alone do not establish instantaneous uniform occupancy. Kapri and Dhar instead motivate the rotor cone by approximately equal subsequent local-time increments @kapri2009, so matching the cone does not distinguish the mechanisms.
 
 With the measured rotor exponent $a = 0.687$ the formula gives a centre prefactor $1 slash (1-a) = 3.19$ rather than 3, against a measured 2.87 (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 29]) that the 0.075 $R_("eq")$ shell width lowers by roughly 3--4%, so the data do not separate $a = 2/3$ from 0.687 at better than about 5%.
 
@@ -90,13 +99,13 @@ The wavelength follow-up finds relatively greater low-mode excess, but its regis
 
 These are growth-trajectory slopes, not spatial roughness exponents; physical-distance height correlations, local widths, spectral scaling and phase persistence beyond the already removed modes 0–2 are needed, together with a justified growth clock, to test a KPZ or other interface universality class @kpz1986 @ramasco2000 (#link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[Audit 33]).
 
+#pagebreak(weak: true)
 = What a wide rim can hide
 
-Bulk-profile agreement and a finite-window surface-growth gap coexist in the measured ant and rotor cohorts. Radius refits and outer-hull checks preserve the difference, but the slope ratio varies with fitting range. Neither an exact factor-two law nor census-wide boundary behaviour is established.
+The central shading on the cover could have come from either walker. The changing outline gives us a better clue. The difference survives when we follow only the outer hull and compare patches by radius. How large that difference looks depends on which stretch of the run we measure. We cannot yet extend it to the entire census.
 
 A long-lived bulge and a constantly shifting fringe can give the same surface width. To tell them apart, we need to follow particular stretches of the rim. Do neighbouring heights rise together? Does a bulge stay in place as the territory grows? Measuring correlations at fixed physical distances, local widths and the spectrum of fluctuations would help distinguish these possibilities.
 
-#pagebreak(weak: true)
 = Sources and methods
 
 The three papers draw on overlapping datasets. They report existing measurements and cannot serve as independent replications. For commands, seeds, fitting windows, exclusions and registration limits, see the #link("../../scholarly-articles/cube-root-growth/supplementary/reproducibility-audit.pdf")[shared reproducibility audit]. The repository records the source history in `provenance.json` and input hashes in `build.json`.
