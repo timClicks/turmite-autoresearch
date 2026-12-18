@@ -305,3 +305,26 @@ The copy departs S at 8,12,16 vs 1,9,13. In the latter (-274,138)
 0→3 keeps those times, pose and S while delaying M by four. The
 M=17 counterexamples change which square is read next or its history.
 Ask whether fixing the original path and S would force the count.
+
+### 2026-12-18 20:45 NZDT · Holding the next split fixed · intent
+
+f9a082f6f15ca483d4023039743797a375d184e0. Rechecked the 20:43 search
+with `|path enumeration` appended. Same six IDs and decisions, no
+change in the index. Run a different conditioning test for the same
+two pairs only. The one-site examples could simply redirect the heads
+to another square. Freeze the original's entire read sequence through
+its next split inclusive by freezing all those sites at restart.
+Keep the same mark erasure. Allow arbitrary colours elsewhere, common
+to both boards, no RNG. Predict for **each** pair that some legal copy
+first meets at the identical pose and +17 and first splits again at
+the same update and site S, yet visits S just once before reunion.
+
+Enumerate at most 2^17 copy turn choices after the initial forced move
+through the reunion. Count distinct paths, with no weight for the
+number of boards that realise them. Filter by consistency of successive
+reads on each site, first equal pose, then the prescribed common moves
+and opposite turn. Compare with the unrestricted count at reunion
+before requiring the subsequent split. Replay a realising assignment
+for every surviving reunion path with the existing oracle. Report the
+fewest changed initial sites among witnesses. These counts are exact
+within the stated conditions and give no sampling frequencies.
