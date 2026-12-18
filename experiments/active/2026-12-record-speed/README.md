@@ -172,3 +172,26 @@ Stop on oracle failure. Predictions on each listed level unless specified:
 * Pure LLRLRL R≤32 throughout. Ideal RLRLLL vertical R>50 at m=256
   and larger there than at m=32. Compare tilted cuts descriptively.
   A failed bound rejects only that finite prediction.
+
+2026-12-18 20:17 NZDT · ef6482dae8fd7dab6c8f19371b02134c5aed6066 · observation.
+All 36 radial replay pairs passed and every smaller radius changed a move.
+All registered finite predictions held. At level 256 the column control's
+first two entries needed 257, 0, 2 cells of radius (s=0,−1/4,+1/4),
+while maxima over all entries were 257, 343, 252. Tilting relocates
+the long reads to later entries. No rational tilt certified generic.
+The two ant traces changed motion immediately on their first differing read.
+Repeated the same index search at ef6482da, same four IDs and predicates
+as 5427d018. Keep the two ant controls for a finite single-site follow-up,
+skip construction searches. No other specifications.
+
+### Single-site follow-up · 2026-12-18 20:17 NZDT
+
+Post hoc choice after the radial test. Take just the two ants at vertical
+level 256, same horizons and earliest maximising episode. At entry erase
+only the first cell whose read changed at R−1. Predict the first changed
+move is at exactly the radial offset (logical check), and the pose still
+differs 4096 steps after the changed move for both starts (new prediction).
+Compare poses at equal times, no phase alignment. Count re-encounters of
+the same pose in that window descriptively. Independently check all
+unmodified steps to the end of this window. No inference about eventual
+recovery.

@@ -143,3 +143,14 @@ NR-20261218-bounded-passage-delays and NR-20261205-excursion-linear-scale.
 Skip excluded constructions and the unrelated duration panel. Run finite
 half-plane erasures on the three named controls only. This directly probes
 the separation argument, distinct from counts of live writes at time cuts.
+
+2026-12-18 20:17 NZDT · ef6482dae8fd7dab6c8f19371b02134c5aed6066 · observation.
+All 36 radial replay pairs passed and every smaller radius changed a move.
+All registered finite predictions held. At level 256 the column control's
+first two entries needed 257, 0, 2 cells of radius (s=0,−1/4,+1/4),
+while maxima over all entries were 257, 343, 252. Tilting relocates
+the long reads to later entries. No rational tilt certified generic.
+The two ant traces changed motion immediately on their first differing read.
+Repeated the same index search at ef6482da, same four IDs and predicates
+as 5427d018. Keep the two ant controls for a finite single-site follow-up,
+skip construction searches. No other specifications.
