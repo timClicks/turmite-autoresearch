@@ -276,3 +276,6 @@ Tracing the compass words in depth.md gave the same footprint and maximum with o
 
 ### 2026-12-18 15:58:05 +13:00 · e1383855 · decision
 Linked the construction from Q36 and the blog. The default release suite passed with PROPTEST_RNG_SEED=20261019 and `cargo test --release --locked --offline`. Parsed the notebook JSON after adding a Markdown cell. No code cells changed or ran. Bundler unavailable for site preview.
+
+### 2026-12-18 16:00:00 +13:00 · 5292c22d · intent
+Replay the registered starts for step depth, absent from the duration tables. Endpoint widths were inspected for instrument range only. Use octave 24 to stay within depth precision. Pruning at 5292c22da0f1f7711a4d3f196d6575098a076268. Reviewed all eight titles and predicates. Search with rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion' notes/pruning-index/entries found NR-20261205-excursion-linear-scale (same starts, different observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other controls), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds and boundary observable). Run occupation only. No duration refit.

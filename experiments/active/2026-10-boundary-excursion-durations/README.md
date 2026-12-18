@@ -889,3 +889,13 @@ uv run --frozen python "$exp/scripts/plot_rev4.py"
 ```
 
 Both rev4_*_recipe.json files give revisions, binary and input hashes, commands, seeds and runtime. The CSVs include the full candidate band. The JSONs give attempts, support, scores and SDs. A clean-checkpoint replay with the same binary reproduced both CSVs, both panel JSONs and the synthetic JSON byte for byte. [Frozen results and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results). Empirical signature NR-20261205-excursion-linear-scale applies only to this comparison.
+
+## Depth occupation registration · 2026-12-18 16:00 +13:00 · 5292c22d
+
+Pruning at 5292c22da0f1f7711a4d3f196d6575098a076268. Reviewed all eight titles and predicates. Search with rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion' notes/pruning-index/entries found NR-20261205-excursion-linear-scale (same starts, different observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other controls), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds and boundary observable). Run occupation only. No duration refit.
+
+For each results/rev4_specs.txt start replay the radius-2 patch, grid 4096, heading 0, from zero through 2^24 moves. Count interior step starts in [2^23,2^24). Define deep by 4d ≥ A/P, d the cardinal distance to any boundary site. This modest threshold probes escape from the edge layer, not arrival at the centre. A/P stays fixed on a trip. Abort on escape, threshold above 65 or mismatch with rev4 area or perimeter at octave 24.
+
+D counts deep steps and R counts window steps on trips ever deep, including pre-window hits. Resolve a trip still open at the stop if it has hit. Otherwise add its window overlap U only to the upper reach count. Predict that in each rule the eight-start mean of D/(R+U) exceeds 1/2. If mean D/R ≤ 1/2 the prediction fails for that rule, otherwise a straddling interval is unresolved. Require R positive. Report SD across starts and D/interior as context. Reused cohort, descriptive finite test only.
+
+Before ants require exact near/far synthetic counts from depth.md at m=8 (threshold 9), window and censoring checks, and independent direct distance checks on rotor and random walk seed 20261218 through 4096 moves. No inferred scaling exponent.
