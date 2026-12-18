@@ -1,6 +1,6 @@
 {
   "typst": "typst 0.15.1 (unknown commit)",
-  "git_commit_at_build": "8ef8132bce8912597a3cbc2e96f17f4aebce5a8a",
+  "git_commit_at_build": "7d5ae243fbb7aa379734a3ff9189113cb25a111c",
   "note": "Sources may be uncommitted; content hashes identify actual inputs.",
   "papers": {
     "growth-census": {
@@ -24,7 +24,7 @@
         "research-outputs/scholarly-articles/cube-root-growth/refs.bib": "8bf34dcde8af24c77598d2283d1c18382a74d9a868debd8b3d02421ad1f0385f",
         "research-outputs/scholarly-articles/cube-root-growth/tail_budget.json": "e804991c19cba1c22929043c28858cb0215334f33c70d194be53c25c61d6b3eb",
         "research-outputs/working-papers/cover.py": "aa178d1793eaad992527b3e1d7adfd6cc6585d37262c72971dd5df6d67c6dbf4",
-        "research-outputs/working-papers/editorial.typ": "0bec9ac139931c292cd1de0c1695ed0ba406fdc755da626ade2c30f5e5d844bb",
+        "research-outputs/working-papers/editorial.typ": "7a37f37dfe32966bf5a20cbca5607e3b9b1171c8609ab678b076fd4602ffb314",
         "research-outputs/working-papers/fig/alpha_gap.pdf": "2fe3bc1e0b50af1dc9987a613ffbf578d8135ed4c184636e05c9d63e22328f02",
         "research-outputs/working-papers/fig/census.pdf": "61b2f1c8b7f725deba1e89b018cb57d681f4b5b925fed15914aaff88a48c7fc9",
         "research-outputs/working-papers/fig/exponents.pdf": "03aab40416346abfa02a5cb894ffe2836425dd8d7a08b4b4cbb7fe0e2f1f5080",
@@ -57,7 +57,7 @@
         "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
         "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
       },
-      "pdf_sha256": "676a569baf0af9ae4e09720c7de01948765d361205ec7c9b7251b50aa9bf6d51",
+      "pdf_sha256": "e02cf57b94d2bfc41417b8daf48b5b619112e00e36558f38c463f97214e61d13",
       "diagnostics": ""
     },
     "boundary-transport": {
@@ -85,7 +85,7 @@
         "research-outputs/scholarly-articles/cube-root-growth/tail_budget.json": "e804991c19cba1c22929043c28858cb0215334f33c70d194be53c25c61d6b3eb",
         "research-outputs/working-papers/boundary-transport/main.typ": "9b4c3e3f7d8777b6418876874b0bc6c5154ff461862f709b8dba4bdf4e38841e",
         "research-outputs/working-papers/control.typ": "2cae9fc5dd9b95c5b723a2768f0f933eb9e95723fd1de56df6b7dc4026433559",
-        "research-outputs/working-papers/editorial.typ": "0bec9ac139931c292cd1de0c1695ed0ba406fdc755da626ade2c30f5e5d844bb",
+        "research-outputs/working-papers/editorial.typ": "7a37f37dfe32966bf5a20cbca5607e3b9b1171c8609ab678b076fd4602ffb314",
         "research-outputs/working-papers/fig/ck_time.pdf": "1d186fbb7de926e1cbcc8685addc43e884a480a2195878d91174ee5185e74c74",
         "research-outputs/working-papers/fig/cmodel.pdf": "be50f4dad7b5389f734f82f48cb3abc934af619b8d7f73772d82ed7bbe843ffd",
         "research-outputs/working-papers/fig/deviations.pdf": "ab5e08585faaf28b6cdc27d92016903abdbe7962f918245ba4c69d0bae38918f",
@@ -115,7 +115,7 @@
         "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
         "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
       },
-      "pdf_sha256": "26939c0db137f47739a833e8fc7bccfa1f4adbe455b6c6cb569f9d2fcb6b6f1d",
+      "pdf_sha256": "c1448a808d0e3ba73f086c05a2ca60bf1ebba6fd68c45e9a4739a4161e1dc8ff",
       "diagnostics": ""
     },
     "ant-rotor-boundaries": {
@@ -139,7 +139,7 @@
         "research-outputs/scholarly-articles/cube-root-growth/refs.bib": "8bf34dcde8af24c77598d2283d1c18382a74d9a868debd8b3d02421ad1f0385f",
         "research-outputs/scholarly-articles/cube-root-growth/tail_budget.json": "e804991c19cba1c22929043c28858cb0215334f33c70d194be53c25c61d6b3eb",
         "research-outputs/working-papers/ant-rotor-boundaries/main.typ": "089c906ce41d64b901a44115fea9e1171f9c43d5f5522ec339a2365f91167147",
-        "research-outputs/working-papers/editorial.typ": "0bec9ac139931c292cd1de0c1695ed0ba406fdc755da626ade2c30f5e5d844bb",
+        "research-outputs/working-papers/editorial.typ": "7a37f37dfe32966bf5a20cbca5607e3b9b1171c8609ab678b076fd4602ffb314",
         "research-outputs/working-papers/fig/edge_gap.pdf": "934ad330828d390a95566e44c8846c5396f7276535e4fd76cb4234526b78c30c",
         "research-outputs/working-papers/fig/hero.pdf": "3d9a98c0c3e5de4518e2c8ba6ad1c3b7f618d0dfee53364aaab8ae1894f570bf",
         "research-outputs/working-papers/fig/rotor.pdf": "9d548b9dbd9b9bc72b325cc0b962900c948e6be60af155b3b3754dc4cdc5e82e",
@@ -166,7 +166,90 @@
         "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
         "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
       },
-      "pdf_sha256": "8b7321a12c8bdfc371a46151a887e634f46c9b1c4881efeecc1abd40b7c05ec9",
+      "pdf_sha256": "397b85332de3d668d870eb93386fe1c4acb96a1deeac89fd52105ab02833f94f",
+      "diagnostics": ""
+    },
+    "board-size-highways": {
+      "command": [
+        "typst",
+        "compile",
+        "--root",
+        "/mnt/f/Code/turmite",
+        "--font-path",
+        "/usr/share/fonts/truetype/lato",
+        "/mnt/f/Code/turmite/research-outputs/working-papers/board-size-highways/main.typ",
+        "/mnt/f/Code/turmite/research-outputs/working-papers/board-size-highways/main.pdf"
+      ],
+      "inputs_sha256": {
+        "experiments/archive/2026-10-late-highway-board-check/results/classify.txt": "5b7f09c589709aaff2a59e678f18c014961d934bcd231d38ac9c7a1e79af340a",
+        "research-outputs/press.typ": "842df0841938dda2c714f25b125b2d8288dcde3880288132df2267b76e821b40",
+        "research-outputs/working-papers/board-size-highways/main.typ": "362a1e3fd0f1251b30621cb047e2318bdc1507358b043a3ff8ded3ee2b9c973b",
+        "research-outputs/working-papers/board-size-highways/paper.md": "0b22bbba8ac5186b77d7b0c94e69b0375deec6541b69f596ac7ffeeb64bdc03c",
+        "research-outputs/working-papers/editorial.typ": "7a37f37dfe32966bf5a20cbca5607e3b9b1171c8609ab678b076fd4602ffb314"
+      },
+      "lato_fonts_sha256": {
+        "Lato-Black.ttf": "4ed66fa3928ae769205635c916b4f9e6a63f6a77f5d9693ac31a83d0d96ae1ef",
+        "Lato-BlackItalic.ttf": "0ae5310fe1ed156ab6af26a8c0be61aee44c166896765d5a9473670ad9c28dbc",
+        "Lato-Bold.ttf": "bf1b8130069b44b9148eeece35e5423bedac49777ba746615b826b8276574a7b",
+        "Lato-BoldItalic.ttf": "e2f9244fdcd20840f2480f91370cea885bf99230c49d153199fa64853ad74b69",
+        "Lato-Hairline.ttf": "80dc280e8a05b80d7a566a15b379bba422a776e5bc58b92a9b8f3a9bbea7eb03",
+        "Lato-HairlineItalic.ttf": "9e469d156b0471556f202358939cc7fd2cab421659e3a3638136431d3c46ec8b",
+        "Lato-Heavy.ttf": "4ce7ec20cd9c391b271b4149ad8cf5a71301d98965403f14fc5530d017146dbb",
+        "Lato-HeavyItalic.ttf": "4c9af8df580f1b7a2e3336d69b225a38364a636dc014d8fd9c2b72adea68dd2d",
+        "Lato-Italic.ttf": "8c863f833b12bc8486671d26e3a58b13b0f9eaff1d6b10398e7c107a9b7ee05a",
+        "Lato-Light.ttf": "e9d59afb6d9cb9cf6e8d8159d4639d5b577e29efc64a15182f228659cfc1e818",
+        "Lato-LightItalic.ttf": "8926c41622b7400d7f6f7dbf31cea50495f31230cf40904b8b83e634bf3cf6c6",
+        "Lato-Medium.ttf": "be8bbf7105500e8fc1f9429307fb396905a0e6cff63fe1eb751bb319d0f1b0db",
+        "Lato-MediumItalic.ttf": "0739be048a122e3abb0cb731b49f6c07ac212a54eb182ebaa25a65829d5ac0cf",
+        "Lato-Regular.ttf": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+        "Lato-Semibold.ttf": "2dc5d31e2cf1e29f3430eb2dfa1ba9911e08ee401b61dd12f40e0acb047a17a3",
+        "Lato-SemiboldItalic.ttf": "0aa594079c213d1dba417a2fc34b8170445d0f03af02a3b35f16b9b775eef398",
+        "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
+        "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
+      },
+      "pdf_sha256": "4db2dd016a9744abe0bc141acda22e4407483f39777c4ee1280964b69b595ab9",
+      "diagnostics": ""
+    },
+    "llrlrl-blank-start": {
+      "command": [
+        "typst",
+        "compile",
+        "--root",
+        "/mnt/f/Code/turmite",
+        "--font-path",
+        "/usr/share/fonts/truetype/lato",
+        "/mnt/f/Code/turmite/research-outputs/working-papers/llrlrl-blank-start/main.typ",
+        "/mnt/f/Code/turmite/research-outputs/working-papers/llrlrl-blank-start/main.pdf"
+      ],
+      "inputs_sha256": {
+        "experiments/archive/2026-12-05-llrlrl-highway/results/blank-start.txt": "ada63edece5cb428d4d9339514101885458c6f2a428506ab37e02a52d85ed642",
+        "experiments/archive/2026-12-05-llrlrl-highway/results/compare.txt": "15bcda4ab6c3e410a954eedbdeffd33c02fea70d8ddabf90933c8c3c8b40a7ea",
+        "research-outputs/press.typ": "842df0841938dda2c714f25b125b2d8288dcde3880288132df2267b76e821b40",
+        "research-outputs/working-papers/editorial.typ": "7a37f37dfe32966bf5a20cbca5607e3b9b1171c8609ab678b076fd4602ffb314",
+        "research-outputs/working-papers/llrlrl-blank-start/main.typ": "1729ba251e1ecc3dc692c9327dbb636a9f889173039cd0d0a867f2f18ce431a1",
+        "research-outputs/working-papers/llrlrl-blank-start/paper.md": "43e8f731df726edd26b63cad7f645f771d3b84df90f99845185fbcce1b40bb68"
+      },
+      "lato_fonts_sha256": {
+        "Lato-Black.ttf": "4ed66fa3928ae769205635c916b4f9e6a63f6a77f5d9693ac31a83d0d96ae1ef",
+        "Lato-BlackItalic.ttf": "0ae5310fe1ed156ab6af26a8c0be61aee44c166896765d5a9473670ad9c28dbc",
+        "Lato-Bold.ttf": "bf1b8130069b44b9148eeece35e5423bedac49777ba746615b826b8276574a7b",
+        "Lato-BoldItalic.ttf": "e2f9244fdcd20840f2480f91370cea885bf99230c49d153199fa64853ad74b69",
+        "Lato-Hairline.ttf": "80dc280e8a05b80d7a566a15b379bba422a776e5bc58b92a9b8f3a9bbea7eb03",
+        "Lato-HairlineItalic.ttf": "9e469d156b0471556f202358939cc7fd2cab421659e3a3638136431d3c46ec8b",
+        "Lato-Heavy.ttf": "4ce7ec20cd9c391b271b4149ad8cf5a71301d98965403f14fc5530d017146dbb",
+        "Lato-HeavyItalic.ttf": "4c9af8df580f1b7a2e3336d69b225a38364a636dc014d8fd9c2b72adea68dd2d",
+        "Lato-Italic.ttf": "8c863f833b12bc8486671d26e3a58b13b0f9eaff1d6b10398e7c107a9b7ee05a",
+        "Lato-Light.ttf": "e9d59afb6d9cb9cf6e8d8159d4639d5b577e29efc64a15182f228659cfc1e818",
+        "Lato-LightItalic.ttf": "8926c41622b7400d7f6f7dbf31cea50495f31230cf40904b8b83e634bf3cf6c6",
+        "Lato-Medium.ttf": "be8bbf7105500e8fc1f9429307fb396905a0e6cff63fe1eb751bb319d0f1b0db",
+        "Lato-MediumItalic.ttf": "0739be048a122e3abb0cb731b49f6c07ac212a54eb182ebaa25a65829d5ac0cf",
+        "Lato-Regular.ttf": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+        "Lato-Semibold.ttf": "2dc5d31e2cf1e29f3430eb2dfa1ba9911e08ee401b61dd12f40e0acb047a17a3",
+        "Lato-SemiboldItalic.ttf": "0aa594079c213d1dba417a2fc34b8170445d0f03af02a3b35f16b9b775eef398",
+        "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
+        "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
+      },
+      "pdf_sha256": "6ded3f05c147814c75a396a00c91af43128506950c7a6a8d9c2c3c5eea7f31b9",
       "diagnostics": ""
     },
     "technical-notes/edge-occupation": {
@@ -208,7 +291,7 @@
         "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
         "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
       },
-      "pdf_sha256": "3f93d1035dbd25500d50350828752b73f98c69b8ffaee94f009cadb28c2c678a",
+      "pdf_sha256": "78547256490368afc0b5aca14ad2640be10edfa93bfe781605d29699d3b3cca7",
       "diagnostics": ""
     }
   }

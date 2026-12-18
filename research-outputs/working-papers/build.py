@@ -8,7 +8,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-SLUGS = ('growth-census', 'boundary-transport', 'ant-rotor-boundaries')
+SLUGS = ('growth-census', 'boundary-transport', 'ant-rotor-boundaries',
+         'board-size-highways', 'llrlrl-blank-start')
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -35,6 +36,8 @@ def main():
         paths = {folder/'main.typ', HERE.parent/'press.typ'}
         if is_note:
             paths.add(notes/'series.typ')
+        elif (folder/'paper.md').exists():
+            paths.update([HERE/'editorial.typ', folder/'paper.md'])
         else:
             paths.update([HERE/'editorial.typ', HERE/'plates.py', HERE/'provenance/synthesis-source.typ.txt'])
         if slug == 'growth-census':
@@ -46,7 +49,7 @@ def main():
             paths.add(HERE/'control.typ')
             paths.add(ROOT/'experiments/archive/2026-10-kappa-prefix-family-holdout/README.md')
             paths.add(ROOT/'experiments/archive/2026-10-kappa-prefix-family-holdout/results/holdout.json')
-        for value in re.findall(r'(?:json|image|bibliography|csv)\("([^"]+)"', source):
+        for value in re.findall(r'(?:json|image|bibliography|csv|read)\("([^"]+)"', source):
             paths.add((folder/value).resolve())
         # The hero path is relative to Typst's project root.
         for value in re.findall(r'hero: "([^"]+)"', source):
@@ -62,7 +65,7 @@ def main():
                          'pdf_sha256': sha(folder/'main.pdf'),
                          'diagnostics': run.stderr}
         print(f'{key}: compiled', flush=True)
-        if is_note:
+        if is_note or not (folder/'provenance.json').exists():
             continue
         provenance = json.loads((folder/'provenance.json').read_text())
         provenance['draft_sha256'] = sha(folder/'main.typ')

@@ -1,8 +1,8 @@
 # Focused research papers
 
-Three working papers, first drafted 20 October 2026 and revised 18 December 2026. This edition uses existing results. The explanatory illustrations replay the original examples.
+Five working papers, revised 18 December 2026. This edition uses existing results. The explanatory illustrations replay the original examples.
 
-Each draft folder has a `CITATION.bib` with an `@unpublished` entry marked "Working paper": `mcnamara2026eighttimes`, `mcnamara2026costedge` and `mcnamara2026sharedbulk`.
+Each draft folder has a `CITATION.bib` with an `@unpublished` entry. The highway papers retain their Markdown originals alongside the new Typst editions.
 
 This folder was `research-outputs/focused-papers/` until 2026-10-28. The drafts read the synthesis's figure recipes, numbers and bibliography from `../scholarly-articles/cube-root-growth/`, and the rule census and walker-reference datasets are in `../data-papers/`.
 
@@ -11,6 +11,8 @@ This folder was `research-outputs/focused-papers/` until 2026-10-28. The drafts 
 | Eight times the steps | How widespread is calibrated cube-root growth, and where does the evidence stop? | [PDF](growth-census/main.pdf) |
 | What does one new cell cost? | Which transport quantities can rules predict, and which mechanisms survive controls? | [PDF](boundary-transport/main.pdf) |
 | Where ants and rotors part ways | How can ant and rotor bulk profiles agree while surface growth differs? | [PDF](ant-rotor-boundaries/main.pdf) |
+| When the board invents a highway | Which apparent highways disappear if the ant can keep walking? | [PDF](board-size-highways/main.pdf) |
+| A highway after a billion steps | How can a finite calculation prove a path repeats forever? | [PDF](llrlrl-blank-start/main.pdf) |
 
 Each folder contains editable Typst source, provenance and a PDF. The third paper is a developing comparison, not an interface-class claim. The transport draft explicitly distinguishes the original within-cohort prefix score from the later failed family hold-out.
 
@@ -57,6 +59,6 @@ The census cover uses a common lattice pitch with white for colour zero, includi
 
 ## Scope and publication gates
 
-The three outputs share data and some methods. They must not be presented as independent replications. Detailed registration records and full controls remain in the original supplementary audit. All drafts need author review, final archive/DOI and disclosure statements, and a scientific reconciliation before submission. The current research frontier is newer than some paragraphs inherited from the synthesis; this split does not claim a comprehensive incorporation of every ongoing experiment.
+The first three papers share data and methods. Detailed registration records and full controls remain in the original supplementary audit. Papers 04 and 05 share one highway and distinguish the finite board check from a proof for one blank start. Their source records and replay commands are in the [board audit](board-size-highways/README.md) and [blank-start paper](llrlrl-blank-start/README.md). All drafts need author review, final archive/DOI and disclosure statements, and a scientific reconciliation before submission.
 
-Verification is editorial: compile all sources, check internal references, render every page in contact sheets, inspect cover/reading/figure pages at larger scale, and record output hashes. No simulator, estimator or experimental result was changed; Rust tests were not rerun for these manuscript-only changes.
+Verification covers compilation, contact sheets, enlarged pages, bounds and output hashes. See `verification.json` for the checks performed. No simulator, estimator or experimental result was changed.

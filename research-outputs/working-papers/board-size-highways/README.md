@@ -1,4 +1,8 @@
-# Reproduce the board-size note
+# When the board invents a highway
+
+[Fieldnotes 04 · PDF](main.pdf) · [Typst source](main.typ) · [Original Markdown](paper.md)
+
+Compile from the repository root with `typst compile --root . research-outputs/working-papers/board-size-highways/main.typ`. The cover counts status labels in the per-rule section of the archived ledger. The displacement graphic shows the last comparison on the smaller board and the next four comparisons from the replay below.
 
 [Read the working draft](paper.md). The archived audit supplies the census counts. A JavaScript replay checks the filler and a later C certificate proves persistence for one matched blank start. Both implementations run independently of the Rust detector. The draft and checks were AI-assisted and await independent human review.
 

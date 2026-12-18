@@ -6,8 +6,8 @@
 
   #body
 ])
-#let editorial(title: "", headline: [], short: "", issue: "", deck: [], abstract: [], hero: "", legend: [], body) = {
-  set document(title: title, author: "T.S. McNamara")
+#let editorial(title: "", headline: [], short: "", issue: "", deck: [], abstract: [], hero: "", legend: [], author: "T.S. McNamara", affiliation: [Accelerant Ltd \ Wellington], body) = {
+  set document(title: title, author: author)
   set text(font: face, size: 10.8pt, fill: ink, lang: "en", region: "GB")
   set par(justify: false, leading: .53em, spacing: .79em)
   set page(paper: "a4", margin: (left: 53mm, right: 17mm, top: 25mm, bottom: 23mm),
@@ -19,7 +19,7 @@
     ],
     footer: context if counter(page).get().first() > 1 [
       #place(left, dx: -36mm, text(size: 11pt, weight: "bold", counter(page).display("01")))
-      #grid(columns: (1fr, auto), text(size: 8pt, title), text(size: 8pt)[T.S. McNamara])
+      #grid(columns: (1fr, auto), text(size: 8pt, title), text(size: 8pt, author))
     ])
   set heading(numbering: "1.1")
   show heading.where(level: 1): it => block(above: 19pt, below: 16pt, sticky: true)[
@@ -62,7 +62,7 @@
     #set par(leading: .38em)
     #text(size: 14pt, weight: 500, tracking: -.13pt, deck)])
   v(1fr)
-  image(hero, width: 100%)
+  if type(hero) == str { image(hero, width: 100%) } else { hero }
   v(3mm)
   grid(columns: (36mm, 1fr), label[ON THE COVER], [
     #set par(leading: .42em)
@@ -70,7 +70,7 @@
   v(1fr)
   line(length: 100%, stroke: .8pt + ink)
   grid(columns: (36mm, 1fr), [
-    #text(size: 9pt)[*T.S. McNamara* \ Accelerant Ltd \ Wellington]
+    #text(size: 9pt)[*#author*#if affiliation != none [ \ #affiliation]]
   ], [
     #set text(size: 11.6pt)
     #set par(leading: .45em)

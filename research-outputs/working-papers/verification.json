@@ -1,25 +1,36 @@
 {
   "date": "2026-12-18",
-  "checks": "Typst 0.15.1 compiled three working papers and technical note 01 without diagnostics. Reviewed contact sheets and enlarged sample pages, including both pages of the note. PyMuPDF word bounds checked against media boxes. Figure, input and PDF hashes verified. Release tests passed in the first editorial pass with PROPTEST_RNG_SEED=20261023 and RAYON_NUM_THREADS=3 using cargo test --release --locked --jobs 3. No Rust edits.",
+  "checks": "Typst 0.15.1 compiled five working papers and technical note 01 without diagnostics. Reviewed both new papers at reading size. PyMuPDF checked word bounds on all 41 pages. Earlier papers and note matched the text and rendered pages at 7d5ae243. Source and output hashes verified. Release tests passed with PROPTEST_RNG_SEED=20261023 and RAYON_NUM_THREADS=3 using cargo test --release --locked --jobs 3.",
+  "highway_checks": "At 7d5ae243 the Node v22.19.0 verify-filler.mjs replay matched the three exits, footprints and first mismatch. The archived verify_blank.c (GCC 13.3.0, -O3 -std=c11 -Wall -Wextra -Werror) and compare.py (uv run --frozen --no-project) reproduced blank-start.txt and compare.txt byte for byte. No new sweep.",
   "papers": {
     "ant-rotor-boundaries": {
       "pages": 6,
-      "pdf_sha256": "8b7321a12c8bdfc371a46151a887e634f46c9b1c4881efeecc1abd40b7c05ec9",
+      "pdf_sha256": "397b85332de3d668d870eb93386fe1c4acb96a1deeac89fd52105ab02833f94f",
+      "pages_with_text_outside_media_box": []
+    },
+    "board-size-highways": {
+      "pages": 3,
+      "pdf_sha256": "4db2dd016a9744abe0bc141acda22e4407483f39777c4ee1280964b69b595ab9",
       "pages_with_text_outside_media_box": []
     },
     "boundary-transport": {
       "pages": 17,
-      "pdf_sha256": "26939c0db137f47739a833e8fc7bccfa1f4adbe455b6c6cb569f9d2fcb6b6f1d",
+      "pdf_sha256": "c1448a808d0e3ba73f086c05a2ca60bf1ebba6fd68c45e9a4739a4161e1dc8ff",
       "pages_with_text_outside_media_box": []
     },
     "growth-census": {
       "pages": 10,
-      "pdf_sha256": "676a569baf0af9ae4e09720c7de01948765d361205ec7c9b7251b50aa9bf6d51",
+      "pdf_sha256": "e02cf57b94d2bfc41417b8daf48b5b619112e00e36558f38c463f97214e61d13",
+      "pages_with_text_outside_media_box": []
+    },
+    "llrlrl-blank-start": {
+      "pages": 3,
+      "pdf_sha256": "6ded3f05c147814c75a396a00c91af43128506950c7a6a8d9c2c3c5eea7f31b9",
       "pages_with_text_outside_media_box": []
     },
     "technical-notes/edge-occupation": {
       "pages": 2,
-      "pdf_sha256": "3f93d1035dbd25500d50350828752b73f98c69b8ffaee94f009cadb28c2c678a",
+      "pdf_sha256": "78547256490368afc0b5aca14ad2640be10edfa93bfe781605d29699d3b3cca7",
       "pages_with_text_outside_media_box": []
     }
   }
