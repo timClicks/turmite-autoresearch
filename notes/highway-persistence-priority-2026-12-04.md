@@ -148,3 +148,13 @@ eventual highway from any finite seed. See
 The remaining question is whether LLRLRL can use unbounded detours to
 carry timing information from distant nonzero writes and return to the
 successive targets. A finite prefix cannot settle this.
+
+## 2026-12-18 · Unbounded detours at positive speed
+
+The [tilted cut argument](../experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+at 55539dcb closes the positive-speed part of the preceding question.
+Even a subsequence with linear net displacement forces eventual translation.
+A generic direction chosen for all finite restarts keeps distant marks from
+interrupting a long excursion along a cut. No new measurement is involved.
+Can LLRLRL retrieve increasingly old writes during sublinear escape?
+See [the exclusion](pruning-index/entries/NR-20261218-positive-speed-retrieval.md).

@@ -109,3 +109,11 @@ distant marks even with unbounded spacing along a cut. Strengthen the
 lower-speed argument to limsup by stopping at distant records and keeping
 cuts in the middle portion. The last observed episode has diverging length,
 so the uniform finite-exit bound must make it permanent.
+
+2026-12-18 19:50 NZDT · 55539dcb · decision. Retain the limsup proof.
+The last observed entry must be permanent because the exit bound applies
+to the full isolated trajectory. No uniform computable bound claimed.
+PROPTEST_RNG_SEED=20261023 cargo test --release --locked -j 3 passed.
+Notebook JSON parsed, only Markdown changed. Project uv could not replace
+the Unix environment on Windows. Used SHA-256 of LF bytes with matching
+Git blob ID. No trace runs. Leave sublinear retrieval open.

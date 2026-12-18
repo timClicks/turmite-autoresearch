@@ -26,3 +26,19 @@ The more interesting objection is that I could change the path. Give the ant spa
 [The proof](https://github.com/timClicks/turmite-autoresearch/blob/4030fe6fb70da53cdcaaf002d6647bc09794555f/experiments/archive/2026-12-05-llrlrl-highway/FINITE-SEED.md) works for every fixed allowance. At each join, imagine erasing everything the ant will never read again. A surviving mark must be close to an earlier join that let the ant write it and a later join that will let the ant read it. Those joins bracket the current one on a straight line. The mark is close to this one too. Eventually the ant must encounter the same remaining board in the same orientation.
 
 So the question I would now ask is where the ant could go to fetch a distant instruction. A large excursion is easy to imagine. Getting back to exactly the next join, with a reason to make a still larger excursion later, is the part I cannot yet explain.
+
+### 18 December, a line the ant rarely crosses
+
+I thought a long sideways trip might save the idea. Even if the ant crosses
+a line just three times, the third crossing could be miles from the first.
+Counting crossings seems to lose exactly the information we need.
+
+The escape from that objection is to tilt the line. Each possible finite
+restart has at most two limiting slopes in a one-parameter family where
+its path can stay on one side and still reach arbitrarily far along the
+boundary. There are countably many restarts. We get to choose the slope.
+
+[The argument](https://github.com/timClicks/turmite-autoresearch/blob/55539dcb0f8e954cdc36cb761ec1d7deb2b65d5a/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+leaves me wondering how close to linear a growing retrieval schedule could
+get. Even one fast subsequence would force a permanent highway. A loss of
+a logarithmic factor would already put the question beyond this proof.
