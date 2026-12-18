@@ -51,3 +51,7 @@ at budget six. This is verification of known targets, not a blind prediction.
 Run `cargo run --release --locked --example llrlrl_highway_replay` at the
 repository root. The program compares stdout with results/enumerate_half_plane.txt
 internally (normalizing line endings). No random input or new data files.
+The [separate six-cell draft](../../../research-outputs/scholarly-articles/six-cell-port/README.md)
+gives the ordered-seed coverage proof. Replay revision ae38478c matched the
+archived counts and extrema. The infinite-sequence corollary uses the same
+finite slot checks with unbounded initial support.

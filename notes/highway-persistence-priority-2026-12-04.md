@@ -123,3 +123,13 @@ establishes a six-cell launch threshold for this boundary pose with a transient.
 These are post-hoc checks on a six-colour rule, not completion of the classical
 port and registered archival transfer above. They do not change the transfer
 case, its stopping rule, or the separate Ant Escape plan.
+
+## 2026-12-18 · verification of the six-cell follow-on
+
+The [draft and replay commands](../research-outputs/scholarly-articles/six-cell-port/README.md)
+separate the boundary minimum from the blank-start observation. At ae38478c,
+`cargo run --release --locked --example llrlrl_highway_replay` with the sparse
+reference ant reproduced [all six exit rows](../experiments/archive/2026-12-05-llrlrl-highway/results/enumerate_half_plane.txt).
+The [slot certificates](../experiments/archive/2026-12-05-llrlrl-highway/results/verify_slots.txt)
+also imply velocities (8,−8)/(880+72ρ) for an infinite program of density ρ.
+Finite programs have the ordinary limiting velocity. No change to the registered transfer.

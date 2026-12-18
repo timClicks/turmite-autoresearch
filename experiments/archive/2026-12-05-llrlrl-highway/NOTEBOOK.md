@@ -49,3 +49,12 @@ Each stdout matched its archived results file line for line. No data replaced.
 2026-12-18 17:36 NZDT · 18a924ea · interpretation. The same forward exclusions
 work at every finite prefix of an infinite slot sequence. Derive velocities
 separately from the finite-support claim. No measurement involved.
+
+2026-12-18 17:43 NZDT · ae38478c · decision. Prepared the separate review
+draft and blog reflection. The shortest slot contains only 221 slow reads.
+The two progressions share a diagonal but are disjoint modulo eight.
+Full cargo test --release --locked -j 3 passed (PROPTEST_RNG_SEED=20261023).
+Validated notebook and matched saved stdout in a clean nbclient kernel
+under uv run --frozen. Used an isolated uv environment after default setup
+stalled. Built and inspected the five-page PDF. No C rerun this session,
+no new sweep or classification. Leave publication and human audit pending.
