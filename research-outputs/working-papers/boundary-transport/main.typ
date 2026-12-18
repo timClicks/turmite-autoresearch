@@ -14,7 +14,7 @@
 #show: editorial.with(
   title: "The cost of the edge", short: "BOUNDARY TRANSPORT", issue: "02",
   headline: [The cost of \ the edge],
-  deck: [An ant can be quick to cross a boundary and still take a long time to reach it. Which delay can we predict from its rule?],
+  deck: [What takes a Langton’s ant longer, reaching the edge of its territory or stepping across it?],
   hero: "/research-outputs/working-papers/fig/edge.pdf",
   legend: [The territory of `RLL` after $2^16$ steps. In the enlargement, black outlines mark the cells from which the ant could step onto fresh ground.],
   abstract: [The opening run of identical letters helps predict how many steps at the edge an ant needs to gain a cell. Predicting how often it reaches the edge is harder. A model that reads eight letters worked within a selected group of rules. In a separate test that held out whole families, prefix prediction failed to beat the training mean.],
