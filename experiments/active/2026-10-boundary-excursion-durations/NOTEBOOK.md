@@ -342,3 +342,9 @@ User asked about longer trajectories. At aef8a913239b256daf8edbb9a5cc59cc3bd844c
 
 ### 2026-12-18 17:00:36 +13:00 · b602788c · observation
 All six release example controls passed after adding --extend for octave 26. The existing probe handles the larger area run independently. Check all early counts before interpreting growth.
+
+### 2026-12-18 17:03:30 +13:00 · 7a587d4e · observation
+Octave-24 depth replay gate passed on all 224. The growth runner flagged RLLRLLLLLL@2026121811 escaping the 8192 grid after producing 20 windows. Automatic 16384 retry in progress. The summary attempted before output existed gave ENOENT. No later counts read before the eight-start check.
+
+### 2026-12-18 17:04:34 +13:00 · 7a587d4e · surprise
+The doubled retry and all eight overlap checks passed. RLLLRLLLLL@2026121814 ends at 536574023 sites, each new octave near half a site per move. The seven-comparison prediction failed. RLLRLLLLLL@2026121811 jumped from 155438 at 2^25 to 2713752 at 2^26 and finished at 170484013 with a late rate near 1/6. The archived square-ring note lists RLLRLL among unexamined tables. Test actual local visit counts before interpreting averages.

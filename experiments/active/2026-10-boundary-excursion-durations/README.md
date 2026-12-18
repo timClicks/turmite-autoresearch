@@ -833,14 +833,6 @@ uv run --frozen python "$exp/scripts/run_rev3.py" calibration --binary "$bin"
 uv run --frozen python "$exp/scripts/run_rev3.py" confirmation --binary "$bin"
 ```
 
-## Longer trajectories · registration 2026-12-18 16:59:44 +13:00 · aef8a913
-
-At aef8a913239b256daf8edbb9a5cc59cc3bd844cd reviewed all ten index records. rg -il 'RLLLRLLLLL|RLLR|RLLL|depth|geometry|occupation|builder|two-visit|suffix|swap' notes/pruning-index/entries returned NR-20261025-kappa-exposure-classes-exposed-edge (different seeds/observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrids), NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread (other cohorts) and NR-20261218-nine-letter-swap (length nine only). Run both longer horizons. No duplicate or reopening.
-
-**A. Persistence of anomalous growth.** Replay both LLLLL-suffix rules RLLLRLLLLL and RLLRLLLLLL, seeds 2026121811–14, radius 2, north, using probe to 2^30. Use 32768 grid for RLLLRLLLLL@2026121814 and 8192 otherwise. Require all octave-24 areas, perimeters and interior counts to match ten24.csv before reading later rows. Retry board exits only on a doubled grid, otherwise incomplete is inconclusive. Predict the anomalous start adds between 0.49 and 0.51 new sites per move in **each** octave 25–30 and its final area is within 1% of half the move count. Predict every other start finishes below 0.05 sites per move (cumulative). Record bounding box and occupancy. These are finite checks of the earlier two-visit resemblance, no regime or exponent fit.
-
-**B. Order persistence.** Repeat the length-ten panel in [2^25,2^26) with the same seeds, swaps, thresholds and weights. This is a continuation, not an independent sample. The exceptional trajectory's quarter-width threshold already approached the 255-cell cap. Bound its E by [−1,1] without a depth replay. Compute the other 223 with the previous instrument (4096 grid, double for escape). If another trajectory exceeds range, bound its E identically and disclose. Keep all 28 pairs and propagate endpoints through paired means and the other-minus-LL contrast. Predict a conservative quarter-width gap above 0.05 and at least 16 of 21 other suffixes positive even at their lower bounds. Report LL signs and the gap excluding LLLLL separately. Check the six instrument controls before measuring, and the same driver's octave-24 mode against committed rows. No changed inclusion based on late outcomes.
-
 The two results/rev3_*_recipe.json files give original commands, all input specs, code revision, binary and window-summary SHA-256, machine and toolchain. The CSV tables contain every in-band window, step exposure, missing mass, sample count and weighted quantile bounds. The JSON files give seed-level support and score intervals. Evidence is in [the frozen tables](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results). No classifier or falsification-harness claim was made about an ant's long-time regime.
 
 ## Follow-up registration · 2026-12-05 09:59:16 +13:00
@@ -1132,4 +1124,49 @@ $rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
 if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
 $rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
 node "$d/scripts/order24.mjs" --ten
+```
+
+## Longer trajectories · registration 2026-12-18 16:59:44 +13:00 · aef8a913
+
+At aef8a913239b256daf8edbb9a5cc59cc3bd844cd reviewed all ten index records. rg -il 'RLLLRLLLLL|RLLR|RLLL|depth|geometry|occupation|builder|two-visit|suffix|swap' notes/pruning-index/entries returned NR-20261025-kappa-exposure-classes-exposed-edge (different seeds/observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrids), NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread (other cohorts) and NR-20261218-nine-letter-swap (length nine only). Run both longer horizons. No duplicate or reopening.
+
+**A. Persistence of anomalous growth.** Replay both LLLLL-suffix rules RLLLRLLLLL and RLLRLLLLLL, seeds 2026121811–14, radius 2, north, using probe to 2^30. Use 32768 grid for RLLLRLLLLL@2026121814 and 8192 otherwise. Require all octave-24 areas, perimeters and interior counts to match ten24.csv before reading later rows. Retry board exits only on a doubled grid, otherwise incomplete is inconclusive. Predict the anomalous start adds between 0.49 and 0.51 new sites per move in **each** octave 25–30 and its final area is within 1% of half the move count. Predict every other start finishes below 0.05 sites per move (cumulative). Record bounding box and occupancy. These are finite checks of the earlier two-visit resemblance, no regime or exponent fit.
+
+**B. Order persistence.** Repeat the length-ten panel in [2^25,2^26) with the same seeds, swaps, thresholds and weights. This is a continuation, not an independent sample. The exceptional trajectory's quarter-width threshold already approached the 255-cell cap. Bound its E by [−1,1] without a depth replay. Compute the other 223 with the previous instrument (4096 grid, double for escape). If another trajectory exceeds range, bound its E identically and disclose. Keep all 28 pairs and propagate endpoints through paired means and the other-minus-LL contrast. Predict a conservative quarter-width gap above 0.05 and at least 16 of 21 other suffixes positive even at their lower bounds. Report LL signs and the gap excluding LLLLL separately. Check the six instrument controls before measuring, and the same driver's octave-24 mode against committed rows. No changed inclusion based on late outcomes.
+
+### Area results · 2026-12-18 17:04 +13:00
+
+All eight overlap checks passed. The exceptional rate prediction held. The comparison prediction failed on RLLRLLLLLL@2026121811. Its bounding box grew from 402 by 398 at 2^25 to 1652 by 1646 at 2^26. It required the registered 16384 retry. At octave 30 it added 89,471,461 sites in 536,870,912 moves. This is close to one per six. No path classification follows from a ratio. Group SDs below include the exceptional starts.
+
+```text
+k area new/move width height fill
+24 8324940 0.49883473 2886 2886 0.99951303
+25 16699725 0.49917608 4088 4087 0.99952531
+26 33457413 0.49941802 5785 5785 0.99973669
+27 66984245 0.49958873 8185 8185 0.99985103
+28 134054078 0.49970920 11579 11579 0.99985707
+29 268216630 0.49979445 16378 16378 0.99991704
+30 536574023 0.49985460 23165 23165 0.99991949
+spec area area/moves
+RLLLRLLLLL@2026121814 536574023 0.49972350
+RLLRLLLLLL@2026121811 170484013 0.15877561
+RLLLRLLLLL@2026121811 1971835 0.00183641
+RLLRLLLLLL@2026121812 1610533 0.00149993
+RLLLRLLLLL@2026121812 1970511 0.00183518
+RLLRLLLLLL@2026121813 1518315 0.00141404
+RLLLRLLLLL@2026121813 2010498 0.00187242
+RLLRLLLLLL@2026121814 2606528 0.00242752
+RLLLRLLLLL area mean SD 135631716.750000 267294871.476722
+RLLRLLLLLL area mean SD 44054847.250000 84287550.502034
+```
+
+Instrument 7a587d4e, Rust 1.99.1, Node 22.19.0, PowerShell production commands from root. Probe SHA256 CBD39EDCA2706F3E7E949BE7CC5F548EC247A26FA3B3730DE7ED66D4890240F4, depth SHA256 07B20BE178A4C23F6B58907EC44946E4287ED40B2425DF7047BC6173EC88BDE8. The Node runner uses four Rayon workers and immutable per-batch checkpoints in scratch/long keyed by input and binary. Use a fresh target for a new build.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-long-7a587d4e'
+cargo build --release --locked --offline --bin probe --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+Get-FileHash "$env:CARGO_TARGET_DIR/release/probe.exe","$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe" | Format-List
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long.mjs area target/q36-long-7a587d4e/release/probe.exe > experiments/active/2026-10-boundary-excursion-durations/results/area30.log 2>&1; Get-Content experiments/active/2026-10-boundary-excursion-durations/results/area30.log -Tail 10; exit $LASTEXITCODE
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long_summary.mjs area
 ```
