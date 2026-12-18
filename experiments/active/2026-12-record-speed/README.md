@@ -290,3 +290,39 @@ right and the copy left. Restoring that site's original colour at
 reunion kept each pair together through that turn. Three extra visits
 in each copy during the detour explain the colour differences. One
 selected event per rule, no between-start SD or long-run recovery test.
+
+### 2026-12-18 20:43 NZDT · Detour geometry · intent
+
+36b690083b7912a00409ad495ad7465c967022a3. Listed entries and checked
+predicates. `rg -il 'LLRLRL|RLRLLL|reunion|erasure|detour|extra visits|additive laws' notes/pruning-index/entries`
+matched NR-20261218-rear-square (skip duplicate rear repairs),
+NR-20261022-additive-laws-order-blind (skip mining for differences),
+NR-20261205-excursion-linear-scale (different panel),
+NR-20261218-bounded-passage-delays, NR-20261218-positive-speed-retrieval
+and NR-20261218-record-time (infinite objectives, skip). Run the two
+saved first splits and local edits below only. The frozen F2 check
+`uv run --frozen --offline experiments/_lib/lawmod.py LLRLRL RLRLLL --family F2`
+gave equal factors 2,2,2,12,12. Both split squares start on R,L,R,L
+in the cyclic table. The recorded visit gaps 4,4 vs 8,4 already rule
+out one identical time-labelled path with that square distinguished.
+
+Hypothesis. The third departure from the eventual split square turns
+right and routes the copy into the reunion. Predict for both originals
+that the copy takes exactly one more step after that departure to
+reach the common pose (count the departure separately). Test whether
+that route is compulsory by changing the common board immediately
+before the first divergent update. Keep the erased site fixed. Try
+each other site read by either ant through the baseline second split,
+all five alternative colours, one site at a time. No RNG. Use 64 moves
+including the divergent one, one CPU. Check paths against an independent
+oracle. Call the offset of first equal pose M (divergent move ends at
++0), the next opposite-turn site S, and the copy minus original
+departures at S before reunion D. Censor missing events.
+
+Predict in each neighbourhood at least one M=17 with D≠3 and at
+least one D=3 with M≠17, requiring an observed next split in both.
+Also check whether witnesses preserve S and the reunion pose. Inspect
+the return loops and the simultaneous approach directly. As a control
+at the observed reunion set only the copy's S colour to original + k
+modulo six, k=0..5. Predict opposite turns for 1,3,4,5 only.
+These artificial restarts need not occur on the unmodified runs.
