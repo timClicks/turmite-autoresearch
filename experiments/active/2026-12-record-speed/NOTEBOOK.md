@@ -328,3 +328,28 @@ before requiring the subsequent split. Replay a realising assignment
 for every surviving reunion path with the existing oracle. Report the
 fewest changed initial sites among witnesses. These counts are exact
 within the stated conditions and give no sampling frequencies.
+
+2026-12-18 20:47 NZDT · e98a1c9e · observation. Ran
+`uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/fixed_split.py`.
+LLRLRL has 50 legal reunion paths. Of these 42 with one visit and
+one with three preserve the split. Minimum three initial site edits
+for one visit. RLRLLL has one legal reunion path even before checking
+the subsequent split. The sweeper prediction failed. Its copy's
+first step lands on S, and the original sees R,L,R on the reunion
+square and R,L directly west of the mark. These force much of the
+copy's prefix even without the read colours.
+
+### 2026-12-18 20:47 NZDT · Which colours matter? · intent
+
+e98a1c9eee6c839d0a749529d0f0d013805d4181. Repeated the index check
+adding `path enumeration|phase constraints` to the 20:43 terms, same
+six matches, predicates and decisions. Use the same two searches,
+now keep only the original **turns** through the second split and
+the same erasure (including mark colour). Allow every common initial
+phase consistent with those turns. Predict the RLRLLL copy still has
+to visit S at departures 1 and 9, and exactly one path survives the
+reunion and next split. Count by visit multiplicity. For each rule
+find the smallest subset of the original's read sites (excluding the
+mark) whose exact phases force three visits among the paths already
+consistent with both events, or explain why none can. Check each
+surviving pair with an actual board. Same finite budget, no RNG.

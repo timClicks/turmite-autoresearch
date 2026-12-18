@@ -1,0 +1,85 @@
+{
+  "LLRLRL": {
+    "counts": {
+      "geometry": {
+        "1": 867,
+        "2": 515,
+        "3": 220,
+        "4": 48
+      },
+      "legal": {
+        "1": 49,
+        "3": 1
+      },
+      "same_split": {
+        "1": 42,
+        "3": 1
+      }
+    },
+    "examples": {
+      "1": {
+        "edits": [
+          [
+            265,
+            -265,
+            0,
+            4
+          ],
+          [
+            266,
+            -266,
+            0,
+            5
+          ],
+          [
+            266,
+            -265,
+            0,
+            5
+          ]
+        ],
+        "turns": "LLRLLLLLLLLLLRLLRL",
+        "visits": [
+          16
+        ]
+      },
+      "3": {
+        "edits": [],
+        "turns": "LLLLLLLRRLLLLLLLRL",
+        "visits": [
+          8,
+          12,
+          16
+        ]
+      }
+    }
+  },
+  "RLRLLL": {
+    "counts": {
+      "geometry": {
+        "1": 372,
+        "2": 312,
+        "3": 147,
+        "4": 48
+      },
+      "legal": {
+        "3": 1
+      },
+      "same_split": {
+        "3": 1
+      }
+    },
+    "examples": {
+      "3": {
+        "edits": [],
+        "turns": "RRRRLLLLRLLLLRLRRR",
+        "visits": [
+          1,
+          9,
+          13
+        ]
+      }
+    }
+  },
+  "detours_sha256": "0eabdb8ab17a9bfdff50ea62213b0fba73a8aa29039394aaab87b554eb1a42ea"
+}
