@@ -150,14 +150,15 @@ fn replay(mut w: impl Walker, n: usize, steps: usize, oracle: bool) -> (Count, u
 }
 
 fn main() {
-    let geometry = std::env::args().any(|a| a == "--geometry");
+    let paired = std::env::args().any(|a| a == "--paired");
+    let geometry = paired || std::env::args().any(|a| a == "--geometry");
     let mut csv = String::new();
     std::io::stdin().read_to_string(&mut csv).unwrap();
     let rows: Vec<_> = csv
         .lines()
-        .filter(|l| l.split(',').nth(6) == Some("24"))
+        .filter(|l| paired || l.split(',').nth(6) == Some("24"))
         .collect();
-    assert_eq!(rows.len(), 48);
+    assert_eq!(rows.len(), if paired { 104 } else { 48 });
     let out: Vec<_> = rows
         .par_iter()
         .map(|line| {
@@ -170,10 +171,14 @@ fn main() {
                 1 << 24,
                 false,
             );
-            assert_eq!(a.to_string(), v[3]);
-            assert_eq!(p.to_string(), v[9]);
-            assert_eq!(c.interior.to_string(), v[5]);
-            assert!(c.reached > 0);
+            if paired {
+                assert!(c.interior > 0);
+            } else {
+                assert_eq!(a.to_string(), v[3]);
+                assert_eq!(p.to_string(), v[9]);
+                assert_eq!(c.interior.to_string(), v[5]);
+                assert!(c.reached > 0);
+            }
             let mut row = format!(
                 "{},{a},{p},{},{},{},{}",
                 v[0], c.interior, c.deep, c.reached, c.pending
