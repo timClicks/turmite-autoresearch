@@ -15,7 +15,8 @@ preliminary_results: true
   <aside>
     <p class="eyebrow">New in Fieldnotes / PDFs &amp; FAQ</p>
     <div class="paper-shelf">
-      {% for paper in site.data.fieldnotes.papers %}
+      {% assign latest_papers = site.data.fieldnotes.papers | reverse %}
+      {% for paper in latest_papers limit:2 %}
       <a href="{{ '/fieldnotes/' | relative_url }}#{{ paper.slug }}">
         {% include cover.html slug=paper.slug %}
         <span class="eyebrow">Fieldnotes {{ paper.number }}</span>
@@ -142,6 +143,8 @@ preliminary_results: true
       <p>Erase one old mark 242 lattice steps from the sweeper’s entry point and its turn changes. The two paths meet again with the same heading, then separate. This is one selected replay on the prepared board.</p>
       <a class="evidence-link" href="{{ site.repository_url }}/blob/b7d0413234f7af52ed872b541cc9a2cc7c40b85d/experiments/active/2026-12-record-speed/results/single_mark.json">Single-cell replay</a>
       <a class="text-link" href="{{ '/experiments/2026-12-record-speed/' | relative_url }}">Compare the sweeper and the six-cell launch ↗</a>
+      <a class="text-link" href="{{ '/2026/12/18/nine-squares-west/' | relative_url }}">Nine squares west, every time ↗</a>
+      <a class="evidence-link" href="{{ '/fieldnotes/#speed-and-memory' | relative_url }}">Fieldnotes 06 · Speed and memory FAQ</a>
       <a class="evidence-link" href="{{ site.repository_url }}/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/active/2026-12-record-speed/PROOF.md">Period bound and sweeper memory proof</a>
       <a class="evidence-link" href="{{ site.repository_url }}/blob/4030fe6fb70da53cdcaaf002d6647bc09794555f/experiments/archive/2026-12-05-llrlrl-highway/FINITE-SEED.md">Position check and bounded-passage proof</a>
       <a class="text-link" href="{{ '/experiments/2026-12-05-llrlrl-highway/' | relative_url }}">Experiment and notebook ↗</a>

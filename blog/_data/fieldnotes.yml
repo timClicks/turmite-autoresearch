@@ -1,4 +1,4 @@
-revision: 5909a4cade2b45049607ee1e0f7b5f3956255421
+revision: bb06b33a70da7acc567d50ad57127f0f09feb94d
 papers:
   - number: "04"
     title: When the board invents a highway
@@ -8,6 +8,10 @@ papers:
     title: A highway after a billion steps
     slug: llrlrl-blank-start
     experiment: 2026-12-05-llrlrl-highway
+  - number: "06"
+    title: Escape without repetition
+    slug: speed-and-memory
+    experiment: 2026-12-record-speed
 earlier:
   - slug: growth-census
     title: Eight times the steps
@@ -61,3 +65,33 @@ questions:
     answer: No. The blank-grid cycle and the example that Gajardo, Lutfalla and Rao published online with 29 coloured cells have identical counts for each colour. Even the closest of 220 cyclic alignments differs at 95 reads. This comparison covers that one prepared example.
     evidence: experiments/archive/2026-12-05-llrlrl-highway/results/compare.txt
     label: Cyclic comparison
+  - paper: "06"
+    id: positive-speed
+    question: Can a finite seed produce positive speed without a repeating highway?
+    answer: No, according to our proof for review. Start one deterministic ant on a blank plane with finitely many coloured squares. If its distance from the start exceeds a fixed positive fraction of elapsed time at arbitrarily late steps, its moves and colour reads eventually repeat with a nonzero shift. A fast run of any finite length alone cannot establish that condition.
+    evidence: experiments/active/2026-12-record-speed/PROOF.md
+    label: Record argument and assumptions
+  - paper: "06"
+    id: programmed-switches
+    question: How can a line of switches give LLRLRL an irregular speed?
+    answer: Two extra coloured cells can turn an 880-step trip into a 952-step trip with the same displacement and heading. Placing switches along the route in advance can even prevent the average velocity from converging. That construction needs infinitely many planted switches. With finitely many of these switches the ant eventually resumes its period-220 highway.
+    evidence: experiments/archive/2026-12-05-llrlrl-highway/SCATTERING.md
+    label: Switch placement and timing
+  - paper: "06"
+    id: zero-speed-escape
+    question: Can an ant travel arbitrarily far with zero limiting speed?
+    answer: Yes. On one prepared finite board the RLRLLL ant advances nine columns west and three rows north in 3,034 steps. Each subsequent advance takes 216 steps longer than the last. Distance grows while distance divided by time tends to zero. Whether LLRLRL can escape this way from any finite seed remains open.
+    evidence: experiments/active/2026-12-record-speed/PROOF.md#5-a-finite-ant-really-can-do-it-at-zero-speed
+    label: Prepared seed and arrival times
+  - paper: "06"
+    id: live-writes
+    question: How much of the trail does the ant still use?
+    answer: Count the nonzero marks the ant has written and will read again. In the prepared RLRLLL example that count grows on the scale of the square root of elapsed time, even between landmarks. It counts physical marks. A finite replay can confirm a return but leaves later possible returns unresolved.
+    evidence: experiments/active/2026-12-record-speed/PROOF.md#8-how-memory-varies-within-a-sweep
+    label: Derivation for each row
+  - paper: "06"
+    id: proof-status
+    question: Which parts have been machine checked?
+    answer: Lean checks the underlying RLRLLL sweep and selected facts about its timing, position and rows. The general speed arguments and the deductions about memory are hand proofs. Independent AI research agents challenged them and prompted revisions. Human peer review is outstanding.
+    evidence: experiments/active/2026-12-record-speed/REFEREES.md
+    label: Referee findings and revisions

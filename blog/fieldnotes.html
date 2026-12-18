@@ -1,8 +1,8 @@
 ---
 layout: default
 permalink: /fieldnotes/
-title: Langton’s ant highways FAQ | Board size and the LLRLRL proof
-description: "Why did 26 of 54 apparent highways fail a larger-board check? How does LLRLRL repeat forever after 1,076,356,750 updates? Read the evidence and both Fieldnotes."
+title: Langton’s ant highways FAQ | Board size, speed and memory
+description: "How do we know a highway lasts forever? Explore the board audit, the LLRLRL proof and a six-colour ant that escapes at zero limiting speed."
 ---
 {% assign notes = site.data.fieldnotes %}
 {% assign archive = site.repository_url | append: '/blob/' | append: notes.revision %}
@@ -10,10 +10,11 @@ description: "Why did 26 of 54 apparent highways fail a larger-board check? How 
 <article class="page prose fieldnotes">
   <p class="eyebrow">Fieldnotes / Generalised Langton’s ants / FAQ</p>
   <h1>When does an ant’s highway last forever?</h1>
-  <p class="dek">Give an ant four more steps and a convincing highway can fall apart. For one six-colour ant, a single block of 220 steps holds the key to proving it will never turn back.</p>
+  <p class="dek">Four extra steps can expose a false highway. One block of 220 steps can prove a real one. A different ant keeps escaping without ever settling into a cycle.</p>
   <nav aria-label="Jump to a Fieldnote">
     <a href="#board-size-highways">04 / Testing the board edge</a>
     <a href="#llrlrl-blank-start">05 / Proving the LLRLRL cycle</a>
+    <a href="#speed-and-memory">06 / Escaping at zero speed</a>
   </nav>
   {% for paper in notes.papers %}
   <section id="{{ paper.slug }}">
@@ -27,6 +28,9 @@ description: "Why did 26 of 54 apparent highways fail a larger-board check? How 
       <a href="{{ archive }}/research-outputs/working-papers/{{ paper.slug }}/CITATION.bib">BibTeX</a></p>
     </div>
     </header>
+    {% if paper.slug == "speed-and-memory" %}
+    <p><a href="{{ '/2026/12/18/nine-squares-west/' | relative_url }}">See which marks the ant reads again in the illustrated field report ↗</a></p>
+    {% endif %}
     {% for item in notes.questions %}
     {% unless item.paper == paper.number %}{% continue %}{% endunless %}
     <h3 id="{{ item.id }}"><a href="#{{ item.id }}">{{ item.question | escape }}</a></h3>
