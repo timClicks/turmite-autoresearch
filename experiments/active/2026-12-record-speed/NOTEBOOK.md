@@ -134,3 +134,12 @@ and can any ant do so with sublinear excursion radius in target index?
 No assertion of sharpness in the plane or machine verification of the
 new arguments. No Lean rebuild, no large simulations or new classification
 claims from a finite horizon.
+
+2026-12-18 20:15 NZDT · 0199dbc858b57dc9b84aeda060002a484edc408d · intent.
+Listed entries and reviewed predicates. rg -il
+'LLRLRL|RLRLLL|tilted|crossing|retrieval|record.time' notes/pruning-index/entries
+matched NR-20261218-record-time, NR-20261218-positive-speed-retrieval,
+NR-20261218-bounded-passage-delays and NR-20261205-excursion-linear-scale.
+Skip excluded constructions and the unrelated duration panel. Run finite
+half-plane erasures on the three named controls only. This directly probes
+the separation argument, distinct from counts of live writes at time cuts.

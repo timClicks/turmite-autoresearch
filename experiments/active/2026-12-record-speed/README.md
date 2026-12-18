@@ -139,3 +139,36 @@ passage radius by target j? The proof leaves these open. The general
 one-head counter in §4 illustrates the strip time scale. Its transitions
 are outside the ant model. The separate speed signature above remains
 active. See NR-20261218-record-time for quantitative exclusions.
+
+## Re-entry erasures · registration
+
+2026-12-18 20:15 NZDT · 0199dbc858b57dc9b84aeda060002a484edc408d · intent.
+Listed entries and reviewed predicates. rg -il
+'LLRLRL|RLRLLL|tilted|crossing|retrieval|record.time' notes/pruning-index/entries
+matched NR-20261218-record-time, NR-20261218-positive-speed-retrieval,
+NR-20261218-bounded-passage-delays and NR-20261205-excursion-linear-scale.
+Skip excluded constructions and the unrelated duration panel. Run finite
+half-plane erasures on the three named controls only. This directly probes
+the separation argument, distinct from counts of live writes at time cuts.
+
+Use h = u + s y, u = x for the column walker and six-cell LLRLRL,
+u = −x for ideal RLRLLL. Use s = 0, ±1/4 and h ≥ m for m = 32,
+64, 128, 256. Control through completing 384 columns, ants through
+65536 and 524288 updates respectively, no RNG. Count entries K before
+the horizon. Within each episode measure the greatest Manhattan distance
+from entry to a site first read in this episode with nonzero colour,
+default zero. R is the maximum over observed episodes, R2 over the first
+two. Cuts beyond initial support ensure these marks were written during
+earlier episodes. Include the last episode only through the observed reads.
+
+Gate the column machine against explicit column paths and writes. For
+each positive R replay the earliest maximising episode with all prior
+marks beyond R erased (must match through exit or horizon), then beyond
+R−1 (must disagree on a read). Record whether the latter changes motion.
+Stop on oracle failure. Predictions on each listed level unless specified:
+
+* Column control vertical K=2, R=R2=m+1. Both tilts yield K>2 and
+  R2≤10 at m=256. No prediction that either rational tilt is generic.
+* Pure LLRLRL R≤32 throughout. Ideal RLRLLL vertical R>50 at m=256
+  and larger there than at m=32. Compare tilted cuts descriptively.
+  A failed bound rejects only that finite prediction.
