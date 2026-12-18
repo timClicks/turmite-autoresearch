@@ -76,5 +76,5 @@ of a finite start that escapes sublinearly.
 give the short argument. The [prepared seed and derivations](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/active/2026-12-record-speed/PROOF.md)
 and [referee record](https://github.com/timClicks/turmite-autoresearch/blob/8985b5e416229f401492283c2b1c7d4b02ab658d/experiments/active/2026-12-record-speed/REFEREES.md)
 separate the Lean checks from the hand proofs awaiting human review.
-Both [figures](https://github.com/timClicks/turmite-autoresearch/blob/bb06b33a70da7acc567d50ad57127f0f09feb94d/research-outputs/working-papers/speed-and-memory/README.md) use exact formulas for this seed. [The experiment]({{ '/experiments/2026-12-record-speed/' | relative_url }})
+Both [figures](https://github.com/timClicks/turmite-autoresearch/blob/f7424c27cc72ff149f6a711d0ed35e416ebd9bfa/research-outputs/working-papers/speed-and-memory/README.md) use exact formulas for this seed. [The experiment]({{ '/experiments/2026-12-record-speed/' | relative_url }})
 also shows what a finite trace can establish.
