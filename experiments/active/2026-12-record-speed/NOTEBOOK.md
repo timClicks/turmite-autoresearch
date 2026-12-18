@@ -287,3 +287,11 @@ the return loops and the simultaneous approach directly. As a control
 at the observed reunion set only the copy's S colour to original + k
 modulo six, k=0..5. Predict opposite turns for 1,3,4,5 only.
 These artificial restarts need not occur on the unmodified runs.
+
+2026-12-18 20:44 NZDT · 885af12b · observation. I overlooked the
+absolute times when reading the gaps. The one-more-step conjecture
+already fails for RLRLLL in reunion.json (190469 to pose 190474 leaves
+four moves after departure) and holds for LLRLRL (29260 to pose 29262).
+Count this as a retrospective check. Keep the edit and phase tests
+unchanged. The shared .venv had a Linux layout, so I used the existing
+Windows target/record-env and target/record-cache for frozen uv.
