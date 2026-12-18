@@ -1,0 +1,134 @@
+start_utc 2026-12-07T20:00:01Z
+head 9a9a2ec77b4d9619fc16ba8de0ec2f33b4eed5ae
+cmd uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_n8.py experiments/active/2026-12-highway-exact-footprint/scratch/tdumps experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_n8.json
+18892a7d8a8713e0bb9da7f06e7cc0889f019948f9f2aeb975aff7c15adf44e3  experiments/active/2026-12-highway-exact-footprint/scripts/run_n8.sh
+c038d64cb7546d6a97d0e00bad0ff2572ab4a6e3dde1d7f8a13a7a8e8117bb74  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_n8.py
+de2b098127e17a99089f874db581a3877c1381e272494879a870c2ec5e2ee0aa  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a2.py
+278dc2eaad208ef3a6a2ddb24c4738e5f4edba42d5e71a95cd0c2fd09c322cfd  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a1.py
+b7fd133e0ed03270068c3e9d0f2831d87cd126979b44d7bc483bbafd07924d6d  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7  experiments/archive/2026-10-highway-decider/scripts/decide.py
+d8eff1e3c6a121441f6a64b46062673ca2ad4fa45f395a31e9160c3c9423ccb2  experiments/archive/2026-10-highway-decider/results/decide_all.csv
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885  experiments/active/2026-12-highway-exact-footprint/scratch/tdumps/dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e  experiments/active/2026-12-highway-exact-footprint/scratch/tdumps/dump_38965020.txt
+Python 3.12.15
+{
+ "seed": 20261208,
+ "per_n": 6,
+ "margin": 40,
+ "pools": {
+  "8": 16,
+  "9": 24,
+  "10": 54,
+  "11": 98,
+  "12": 197
+ },
+ "selected": [
+  "RLLLLRLLLR",
+  "RLRLLRLLRR",
+  "RLRLRLRLRLRL",
+  "RLRLRLRLRRLL",
+  "RLRLRLRR",
+  "RLRLRLRRR",
+  "RLRRRLRLL",
+  "RRLLLRLR",
+  "RRLRLLRRRR",
+  "RRLRRLLLLLRL",
+  "RRLRRLLRL",
+  "RRLRRLLRR",
+  "RRLRRLLRRL",
+  "RRLRRLLRRLR",
+  "RRLRRLLRRLRR",
+  "RRLRRLRL",
+  "RRLRRLRLR",
+  "RRLRRLRR",
+  "RRRLLLRRLRRL",
+  "RRRLLLRRRLR",
+  "RRRLLRLR",
+  "RRRLLRRRLRR",
+  "RRRLRLLLLR",
+  "RRRLRRRL",
+  "RRRLRRRLLRRR",
+  "RRRLRRRLR",
+  "RRRLRRRLRLR",
+  "RRRLRRRLRRL",
+  "RRRRRLLRLR",
+  "RRRRRLRLRLR"
+ ],
+ "skipped": [],
+ "rules_tested_by_n": {
+  "8": 6,
+  "9": 6,
+  "10": 6,
+  "11": 6,
+  "12": 6
+ },
+ "uninformative_n": [],
+ "boards": 1923,
+ "boards_S": 1860,
+ "boards_T": 63,
+ "classes": {
+  "both_ok": 64,
+  "colour_refused_position_ok": 54,
+  "both_refused": 1805,
+  "position_refused_colour_ok": 0
+ },
+ "N1_zero_disagreements": true,
+ "n_disagreements": 0,
+ "N2_reference_boards_certified": true,
+ "n_n2_fail": 0,
+ "N3_K3_reproduced_and_agrees": true,
+ "N4_coverage_S": true,
+ "N4_no_colour_ok_position_refused": true,
+ "max_H_ext": 78876,
+ "T": {
+  "run": true,
+  "dump_sha_ok": true,
+  "plan_closes": true,
+  "drift": [
+   1,
+   -1
+  ],
+  "colours_read": 12,
+  "R_built": true,
+  "K3": {
+   "method_b": {
+    "ok_colour": false,
+    "ok_position": true,
+    "first_colour": [
+     1982,
+     16,
+     94,
+     [
+      -66,
+      -198
+     ],
+     1,
+     0
+    ],
+    "first_position": null
+   },
+   "brute": {
+    "ok_colour": false,
+    "ok_position": true,
+    "first_colour": [
+     1982,
+     16,
+     94,
+     [
+      -66,
+      -198
+     ],
+     1,
+     0
+    ],
+    "first_position": null
+   }
+  }
+ },
+ "seconds": 29.5,
+ "verdict": "pass"
+}
+by_stratum_n {"S10": {"rules": 6, "boards": 372, "disagreements": 0, "both_ok": 13, "colour_refused_position_ok": 4, "both_refused": 355, "position_refused_colour_ok": 0}, "S12": {"rules": 6, "boards": 372, "disagreements": 0, "both_ok": 12, "colour_refused_position_ok": 23, "both_refused": 337, "position_refused_colour_ok": 0}, "S8": {"rules": 6, "boards": 372, "disagreements": 0, "both_ok": 13, "colour_refused_position_ok": 6, "both_refused": 353, "position_refused_colour_ok": 0}, "S9": {"rules": 6, "boards": 372, "disagreements": 0, "both_ok": 12, "colour_refused_position_ok": 11, "both_refused": 349, "position_refused_colour_ok": 0}, "S11": {"rules": 6, "boards": 372, "disagreements": 0, "both_ok": 12, "colour_refused_position_ok": 9, "both_refused": 351, "position_refused_colour_ok": 0}, "T12": {"rules": 1, "boards": 63, "disagreements": 0, "both_ok": 2, "colour_refused_position_ok": 1, "both_refused": 60, "position_refused_colour_ok": 0}}
+exit_status 0
+end_utc 2026-12-07T20:00:31Z

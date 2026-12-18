@@ -1,0 +1,125 @@
+start_utc 2026-12-06T04:28:35Z
+head 086cd4c6660c62eb867887dad709cc93ad80734b
+cmd uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a1.py experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_a1.json
+278dc2eaad208ef3a6a2ddb24c4738e5f4edba42d5e71a95cd0c2fd09c322cfd  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a1.py
+b7fd133e0ed03270068c3e9d0f2831d87cd126979b44d7bc483bbafd07924d6d  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+d8eff1e3c6a121441f6a64b46062673ca2ad4fa45f395a31e9160c3c9423ccb2  experiments/archive/2026-10-highway-decider/results/decide_all.csv
+Python 3.12.15
+{
+ "seed": 20261206,
+ "rules": 18,
+ "rules_tested": 18,
+ "skipped": [],
+ "boards": 1116,
+ "classes": {
+  "both_ok": 39,
+  "colour_refused_position_ok": 32,
+  "both_refused": 1045,
+  "position_refused_colour_ok": 0
+ },
+ "P1_zero_disagreements": true,
+ "n_disagreements": 0,
+ "P2_reference_boards_certified": true,
+ "n_p2_fail": 0,
+ "P3_coverage": true,
+ "max_horizon": 6912,
+ "by_rule": {
+  "RLRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 7,
+   "R_built": true
+  },
+  "RLRLRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 11,
+   "R_built": true
+  },
+  "RLRRLLR": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 1,
+   "R_built": true
+  },
+  "RRLLLRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRLLLRR": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRLLRLR": {
+   "boards": 62,
+   "colour_refused_position_ok": 1,
+   "R_built": true
+  },
+  "RRLR": {
+   "boards": 62,
+   "colour_refused_position_ok": 1,
+   "R_built": true
+  },
+  "RRLRRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 7,
+   "R_built": true
+  },
+  "RRLRRLL": {
+   "boards": 62,
+   "colour_refused_position_ok": 3,
+   "R_built": true
+  },
+  "RRLRRLR": {
+   "boards": 62,
+   "colour_refused_position_ok": 1,
+   "R_built": true
+  },
+  "RRRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRRLLL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRRLLLR": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRRRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRRRLLL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRRRRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  },
+  "RRRRRRL": {
+   "boards": 62,
+   "colour_refused_position_ok": 0,
+   "R_built": true
+  }
+ }
+}
+
+real	0m25.494s
+user	0m25.386s
+sys	0m0.104s
+exit_status 0
+end_utc 2026-12-06T04:29:00Z

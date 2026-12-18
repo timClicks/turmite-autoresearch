@@ -1,0 +1,10 @@
+# POST HOC. rule RRLLRRLLLRLR, K=3 board (t=38953574) against the K=100 plan; frame of the dump (y down)
+# phase i, epoch k, cell, initial colour, prior visits N, read colour, declared colour, turn(read), turn(declared)
+94 16 -66,-198 1 0 1 0 R R
+94 21 -61,-203 1 0 1 0 R R
+94 23 -59,-205 1 0 1 0 R R
+94 24 -58,-206 1 0 1 0 R R
+94 32 -50,-214 1 0 1 0 R R
+94 33 -49,-215 1 0 1 0 R R
+# mismatching reads: 6; turn mismatches: 0
+# distinct initially non-zero cells on the footprint (K=3 board): 40; non-zero cells on the board: 140390

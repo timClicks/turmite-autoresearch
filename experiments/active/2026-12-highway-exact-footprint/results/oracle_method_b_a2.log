@@ -1,0 +1,27 @@
+start_utc 2026-12-06T20:02:33Z
+head 79aba8fddf00ad8a1265dbeabeb4a50e68c740d6
+cmd uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a2.py experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_a1.json experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_a2.json
+de2b098127e17a99089f874db581a3877c1381e272494879a870c2ec5e2ee0aa  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a2.py
+278dc2eaad208ef3a6a2ddb24c4738e5f4edba42d5e71a95cd0c2fd09c322cfd  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a1.py
+b7fd133e0ed03270068c3e9d0f2831d87cd126979b44d7bc483bbafd07924d6d  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+c4e5bdcd85c792c065bde46c3938b0c0809991f050a8070d5b53dda5cbdd6380  experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_a1.json
+d8eff1e3c6a121441f6a64b46062673ca2ad4fa45f395a31e9160c3c9423ccb2  experiments/archive/2026-10-highway-decider/results/decide_all.csv
+Python 3.12.15
+{
+ "seed": 20261206,
+ "margin": 40,
+ "boards": 1116,
+ "a1_rows": 1116,
+ "H0_boards_reproduce_a1": true,
+ "n_h0_fail": 0,
+ "H1_zero_disagreements": true,
+ "n_h1_fail": 0,
+ "H2_horizon_not_shorter": true,
+ "n_h2_fail": 0,
+ "max_H_ext": 21504,
+ "max_H_a1": 6912,
+ "min_ratio_H_ext_over_H_a1": 3.1052631578947367
+}
+exit_status 0 seconds 2
+end_utc 2026-12-06T20:02:35Z

@@ -1,0 +1,12 @@
+start_utc 2026-12-03T20:00:28Z
+head 2c8fb8b1daeff62b1225ffa15a76f682302f81c4
+build_exit 0
+ke_witness ok=True
+A1_launch ok=True
+A2_tail ok=True
+A3_initial ok=True
+A4_decider ok=True
+A5_exact182 ok=True
+anchor_pass True
+exit_status 0
+end_utc 2026-12-03T20:00:28Z

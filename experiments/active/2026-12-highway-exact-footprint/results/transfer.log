@@ -1,0 +1,12 @@
+start_utc 2026-12-03T20:02:37Z
+head 3fef639485c95fe96083b815da5c75d6ae2d8ba6
+build_exit 0
+dumper_exit 0 seconds 0
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885  dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e  dump_38965020.txt
+T0 {'K3': {'ok': False, 'clause': 'd', 'detail': 'strip cell (-49, -215) = 1', 'oracle': True, 'W': [-89, -82, -187, -181]}, 'K100': {'ok': True, 'clause': None, 'oracle': True, 'W': [8, 15, -284, -278]}, 'ok': True}
+T1 {'plan_closes': True, 'drift': [1, -1], 'method_b_colour': True, 'method_b_position': True, 'first': None, 'evals': 322, 'decider': True, 'ok': True}
+T2 {'pose3': [-89, -181, 2], 'expected_pose': [-89, -181, 2], 'pose_ok': True, 'own_first_period_equals_plan': True, 'method_b_colour': False, 'method_b_position': True, 'first_colour': (1982, 16, 94, (-66, -198), 1, 0), 'first_position': None, 'evals': 332, 'strip_cell': [-49, -215], 'strip_cell_colour': 1, 'strip_cell_footprint_hits': [(33, 94)], 'verdict': 'witness: true obstruction', 'prediction_held': False}
+T_oracle {'pose_equal': True, 'cells_equal': True, 'ok': True}
+exit_status 0
+end_utc 2026-12-03T20:02:38Z

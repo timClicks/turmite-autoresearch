@@ -1,0 +1,11 @@
+start_utc 2026-12-08T19:51:30Z
+head d679fe9dcf5a485c979e18389f9cc66b2ee8bf84
+62b55d6680dea555321c1f2a70129b202b449215b68ab6736f5f9cb03d5c0c87  posthoc_n8_failure_timing.py
+5267a36cca5e5117fc8b1ea99c187d48f2b14540422c16e68997e27f2ff58dde  oracle_method_b_n8.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  hwy.py
+1ae44ae9414a92f8e6bb5d107a252049ebc8f0fe60b2e4841e3bd68f6f87f7e5  oracle_method_b_n8.json
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885  dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e  dump_38965020.txt
+git status --porcelain: ?? experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing.log;
+exit_status 0
+end_utc 2026-12-08T19:52:00Z
