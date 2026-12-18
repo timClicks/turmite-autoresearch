@@ -52,3 +52,14 @@ c1_ant simulator and verify its inputs and poses. No RNG for ant starts.
   classify unknown tails. The census archive already supplies the
   growing sweeper (Q8) and warns of board-induced false positives
   (Q19). No long open-ended candidate search is needed.
+
+### 2026-12-18 19:55 +1300 · 3b52751c · decision
+
+Concurrent work appeared during the investigation. Repeated the index
+listing and same search (rg -il with the original expression) at
+3b52751c9906abc38d11d535c0364a33133ce375. Same hits plus
+NR-20261218-positive-speed-retrieval. Its [tilted-cut proof](../../archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+agrees with the record argument in the plane. The review's two-entry
+example has unbounded transverse offsets, outside the strip bound.
+Skip positive-speed searches. Keep P1/P2 unchanged as finite controls
+and examine the stronger rate bound separately.

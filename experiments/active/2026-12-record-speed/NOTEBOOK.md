@@ -61,3 +61,20 @@ slow counter contrast and autonomous west-record observer for the ideal
 sweeper. Registered P1/P2 on the same two rules and synthetic controls.
 No new sweep or change of scope. Use the sparse archive and verify the
 phase-zero seed literally. No asymptotic classification from finite data.
+
+### 2026-12-18 19:55 +1300 · 3b52751c · decision
+
+Concurrent work appeared during the investigation. Repeated the index
+listing and same search (rg -il with the original expression) at
+3b52751c9906abc38d11d535c0364a33133ce375. Same hits plus
+NR-20261218-positive-speed-retrieval. Its [tilted-cut proof](../../archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+agrees with the record argument in the plane. The review's two-entry
+example has unbounded transverse offsets, outside the strip bound.
+Skip positive-speed searches. Keep P1/P2 unchanged as finite controls
+and examine the stronger rate bound separately.
+
+### 2026-12-18 19:57 +1300 · 3b52751c · observation
+
+PROPTEST_RNG_SEED=20261218 RAYON_NUM_THREADS=4 cargo test --release --locked -j 4
+passed (local log target/record-speed-release.log). Added the trace code
+and direct scan oracle. No trace outputs yet.
