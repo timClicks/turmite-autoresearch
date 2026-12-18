@@ -100,3 +100,32 @@ the heading. From the repository root, run
 uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/erasures.py
 uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/single_mark.py
 ```
+
+## 18 December, after tracking the next turn
+
+I pointed to the right square to find a disagreement and the wrong
+one to explain the next split. Neither pair reached the square behind
+it before turning apart. Even when I restored its original colour in
+the copy at the reunion, both splits happened on schedule.
+
+The LLRLRL pair made two more moves together. On the second, they
+read different colours, 3 and 5, and both turned left. On the third,
+they read 2 and 5. This time the original turned right and the copy
+turned left. The RLRLLL pair made seven moves together before reading
+0 and 3 and parting in the same way.
+
+Where did those particular colours come from? Between the initial
+split and the reunion, **each copy had visited its eventual split
+square three times. Neither original had touched it.** That put the
+copies half a cycle ahead on those squares. Restoring just that
+square at the reunion kept each pair together through the move that
+had separated them. We didn't test how long that repair lasts.
+
+I hadn't predicted the three visits. With just two selected detours,
+I still don't know why both reunions took 17 steps. But now we can
+follow a difference all the way from a detour to a later turn.
+
+The [replay code]({{ site.repository_url }}/blob/685890a8638083845b9509fcf036f9e8ecc91df6/{{ page.experiment }}/scripts/reunion.py)
+and [step records]({{ site.repository_url }}/blob/685890a8638083845b9509fcf036f9e8ecc91df6/{{ page.experiment }}/results/reunion.json)
+use the same two interventions as above. Run
+`uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/reunion.py`.

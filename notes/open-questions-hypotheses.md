@@ -748,3 +748,11 @@ periods after onset, with no bound on transient length.
 The same review gives limiting extrema for live count and radius in
 the ideal RLRLLL sweeper (§8). These are deductions from the archived
 cycle and tile certificates.
+
+### 18 December · What split the reunited pairs?
+
+[Both replays](https://github.com/timClicks/turmite-autoresearch/blob/685890a8638083845b9509fcf036f9e8ecc91df6/experiments/active/2026-12-record-speed/results/reunion.json)
+reject the rear-square explanation. Three extra visits by the copy
+changed the colour at another site. Why three visits in both selected
+detours? No generality inferred. Reproduce with
+`uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/reunion.py`.

@@ -246,3 +246,8 @@ turned right, copy left. Rear repair left those splits unchanged. Repair
 at the split site prevented each through the tested move. The copy had
 three visits there during the detour against zero for the original in
 both cases. Exploratory common feature. Repeated script matched bytes.
+
+2026-12-18 20:37 NZDT · 685890a8 · decision. Retain both failed predictions
+and scope NR-20261218-rear-square to these interventions. Fresh notebook
+run preserved all earlier outputs. PROPTEST_RNG_SEED=20261023 cargo test
+--release --locked -j 3 and Jekyll build and link checks passed.

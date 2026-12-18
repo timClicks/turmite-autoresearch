@@ -278,3 +278,15 @@ every shared departure through the first opposite turns within the
 original +4096 window. Restore just the rear square in the altered board
 at reunion. Predict this prevents that split through the same update
 in both cases. Check by also restoring just the actual split site.
+
+**Both predictions failed twice.** Run
+`uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/reunion.py`
+(CPython 3.12.11, Windows, registration and code 11629489). The
+[replays](results/reunion.json) at 685890a8 show that restoring the
+rear colour leaves the next split unchanged in each case. LLRLRL
+shared two more moves, then read 2 vs 5 at (264,−266). RLRLLL shared
+seven, then read 0 vs 3 at (−272,137). In each pair the original turned
+right and the copy left. Restoring that site's original colour at
+reunion kept each pair together through that turn. Three extra visits
+in each copy during the detour explain the colour differences. One
+selected event per rule, no between-start SD or long-run recovery test.
