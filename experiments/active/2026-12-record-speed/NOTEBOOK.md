@@ -78,3 +78,29 @@ and examine the stronger rate bound separately.
 PROPTEST_RNG_SEED=20261218 RAYON_NUM_THREADS=4 cargo test --release --locked -j 4
 passed (local log target/record-speed-release.log). Added the trace code
 and direct scan oracle. No trace outputs yet.
+
+### 2026-12-18 19:57 +1300 · e24c7adc · observation
+
+Ran `uv run --frozen experiments/active/2026-12-record-speed/scripts/controls.py`
+on CPython 3.12.11. All 67 synthetic cases and pose/table gates passed.
+results/controls.json has 0 vs 730 mismatches and 0 vs 8 waiting seed
+cells (P1), all 24 triple poses, minimum witnessed radius 56 vs pure max
+15 and 751 increases with longer follow-up (P2). A high unresolved count
+persists even on the pure highway. A live-write total alone would mislead.
+
+### 2026-12-18 19:58 +1300 · e24c7adc · interpretation
+
+Post hoc proof lead from the large minimum count. Compare two successive
+Lean bulk rows under shift by three. The five forced visit counts sum to
+12, exhausting the clock away from O(1) exceptions. With no pending mark,
+the two old columns must be finished and the two new ones untouched.
+That would give an odd partial row count, impossible away from the head.
+Try to turn the finite observation into an all-cuts theorem without a fit.
+
+### 2026-12-18 19:58 +1300 · e24c7adc · observation
+
+The parity argument closes. On m−O(1) common bulk rows the minimum
+counts 1,4,4,2,1 exhaust the affine clock up to O(1). An empty row of
+pending writes would have 3 or 7 departures so far. Window overlap
+also bounds future reads to 16 cycles ahead. Added §7 post hoc.
+No new measurements or extrapolation from P2.

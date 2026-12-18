@@ -238,3 +238,71 @@ sites. Even linear range in the plane need not give linear distance.
 A rotor head with uniform rotors outside a finite patch also satisfies
 the theorem, whereas a general random rotor background is outside it.
 No priority claim.
+
+## 7. The sweeper carries a square-root number of live writes at every cut
+
+Post hoc deduction, 18 December 2026. This section uses the archived
+cycle theorem, independently of the finite-window values. A live write
+at cut t is a nonzero departure at a < t whose **next** read b exists
+and satisfies b ≥ t. No initially planted cell counts until rewritten.
+For the ideal seed of §5, at **every sufficiently late** t, each of
+
+* number of live writes,
+* greatest Manhattan distance to one,
+* largest b−a among them
+
+is Θ(√t). In fact a follow-up of O(√t) steps suffices to see them all.
+
+**Row budget.** Work in cycle i starting at bulk height m = 2+2i.
+Keep rows in the common bulk of cycles i−1 through i+2. There are
+m−O(1) such rows because the three top lengths are fixed, the origin
+shifts at most two rows per cycle, and the height changes by two.
+All phases have the same [bulk row](../../archive/2026-10-rlrlll-macro-transition/lean/Data.lean)
+indexed from −3. The following columns are relative to cycle i.
+
+| x | −2 | −1 | 0 | 1 | 2 |
+|---|---:|---:|---:|---:|---:|
+| Start | 0 | 0 | 0 | 1 | 4 |
+| End (next bulk, index x+3) | 1 | 4 | 4 | 3 | 5 |
+| Minimum departures | 1 | 4 | 4 | 2 | 1 |
+
+Each departure increments mod six. Each such row therefore needs at
+least twelve steps. The entire cycle costs 12m+O(1), so all but O(1)
+of these rows have exactly the indicated counts and no other departures
+in this cycle. This is a counting argument, with no assumption about
+the order of the visits.
+
+**A parity obstruction to clearing a row.** At a cut in the cycle,
+omit the rows of the starting and current head. In any other row the
+number of departures so far in this cycle is even. Every completed
+visit to a row enters vertically, takes exactly one horizontal step,
+then leaves vertically. This uses the quarter-turn rule.
+
+Suppose an exact-count row like this has no live write.
+
+* The cells at 1 and 2 must have finished all three departures.
+  Their initial colours here were written in cycle i−1 (offsets −2
+  and −1 went from zero to 1 and 4). They stay nonzero throughout
+  this cycle. Any remaining read would witness a live write.
+* The cells at −2 and −1 cannot have started. Once touched they stay
+  nonzero through cycle end, and must be read in cycle i+1, since
+  offsets 1 and 2 change again by the table.
+* Column zero has either zero or four departures so far. Any intermediate
+  count leaves a nonzero colour waiting for its next read.
+
+This gives three or seven departures, both odd. Thus each of m−O(1)
+different rows has a live write. Every witness just used is read by
+the end of the next cycle. The most distant is at least
+(m−O(1)−1)/2 rows away, and a return spanning that distance r from
+the cut has b−a ≥ 2r by unit speed.
+
+**Upper bounds and censoring.** The horizontal windows [−3,47] shift
+three west per cycle. Two cycles sharing a read site differ by at most
+16 indices. For a live link at a cut in i both endpoints thus occur
+in cycles i−16 through i+16. Together those cycles cost O(m) updates.
+This bounds the number of departures, distances, gaps and necessary
+follow-up. Since t = 12i²+O(i) throughout cycle i, the claims follow.
+The number of overlapping pairs at a cut is consequently Θ(t).
+This counts actual nonzero symbols needed to reproduce the reads by
+erasure alone. It gives no lower bound on the number of independent
+bits or the size of a compressed description of the sweeper.

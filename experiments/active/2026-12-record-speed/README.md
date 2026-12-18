@@ -63,3 +63,79 @@ agrees with the record argument in the plane. The review's two-entry
 example has unbounded transverse offsets, outside the strip bound.
 Skip positive-speed searches. Keep P1/P2 unchanged as finite controls
 and examine the stronger rate bound separately.
+
+## Results and reproduction
+
+[Proof](PROOF.md) §§1–3 give the record argument and strip bound. For
+a non-highway the time to advance N new levels beyond a blank half-space
+is Ω(N log* N), or Ω(N log N) in a fixed strip. Thus every finite-seed
+ant has a velocity. If nonzero it comes from a translating highway.
+Sections 4–5 separate that statement from unbounded sublinear motion.
+The prepared RLRLLL seed gives an autonomous example with increasing
+delays. Section 7 gives a post hoc proof of Θ(√t) live writes, radius
+and largest return span at every late cut on that example.
+
+Registration f8bdbfd8fddafdab4fa4a110cf079e6ad24b11b7.
+Code e24c7adcd3b0b8f62156ada5eb3d0c07f41929bd. From repository root,
+Windows CPython 3.12.11, locked uv environment. A separate project
+environment under target/ was used due to local permissions.
+
+```text
+uv sync --frozen
+uv run --frozen experiments/_lib/lawmod.py LLRLRL RLRLLL --family F2
+uv run --frozen experiments/active/2026-12-record-speed/scripts/controls.py
+```
+
+The last command writes [controls.json](results/controls.json) if absent,
+otherwise requires byte equality. It records SHA-256 of LF-normalised
+inputs including the archived simulator and literal seed rows. The only
+RNG is Python Random(20261218) for 64 synthetic walks. No new walker.
+The instrument [memory.py](scripts/memory.py) accepts any list of
+(position, written symbol) pairs starting at time zero. Supply the
+initial nonzero positions to cuts(). The five lazy heaps for signed
+coordinate extrema and return spans take O(H log H) time and O(H) space.
+The run is small enough for full regeneration with no checkpoints.
+
+| One deterministic start per row | Cut window, end excluded | Live count | Radius | Span | Pair-cuts |
+|---|---|---:|---:|---:|---:|
+| LLRLRL pure | 23000–24000 | 25–42 | 6–15 | 252–252 | 484395 |
+| LLRLRL program | 23000–24000 | 25–60 | 6–19 | 252–480 | 648492 |
+| RLRLLL ideal | 32768–65536 | 243–610 | 56–150 | 3036–5804 | 2680038875 |
+
+Pair-cuts sum count choose two across the window. Unequal lengths
+preclude direct comparison of totals. All 67 synthetic cases passed
+the oracle at both horizons. Archived poses and the literal Lean seed
+agreed. P1 held, with 0 and 730 lag mismatches out of 1000 respectively,
+0 and 8 pending initial colours at slot entry and no half-horizon
+disagreements. P2 held at all 24 joins including the start. Longer
+follow-up raised the sweeper radius at 751 cuts and count and span each
+at 5446. No between-seed SD exists for individual fixtures. Cuts are
+dependent. No fitting, statistical classification or falsification
+harness run. The infinite conclusions use proofs. The archived Lean
+result applies to the ideal board, and was read, not rebuilt here.
+
+### Censoring
+
+links() gives every nonzero write its first subsequent read or None.
+At cut t, unresolved counts only departures before t with no read by
+H−1. Their spans exceed H−1−a if ever completed. For the infinite
+self-written live count, the observed count is a lower bound and adding
+unresolved gives an upper bound. For the radius one can additionally
+take the maximum distance to any such censored site as a worst case.
+No finite upper span follows in general. Seed discoveries through H−1
+are counted separately until and including their first read. For the
+full retained board include these initial sites and allow any still
+unread at H in the upper bound. A completed nonzero read certifies a
+symbol dependency for the colour trace, even when its turn equals
+the blank turn. None of these lower bounds can certify absence of
+later returns. The pure highway alone leaves 7470 unresolved writes
+at H. A short extension giving identical answers is no general cure.
+
+### Remaining questions
+
+Can LLRLRL itself escape sublinearly without repeating? Can any L/R
+rule carry a growing counter in a fixed strip, or with o(j) maximum
+passage radius by target j? The proof leaves these open. The general
+one-head counter in §4 illustrates the strip time scale. Its transitions
+are outside the ant model. The separate speed signature above remains
+active. See NR-20261218-record-time for quantitative exclusions.

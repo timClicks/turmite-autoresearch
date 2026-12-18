@@ -1,0 +1,254 @@
+{
+  "program": {
+    "H": 65536,
+    "complete_links": 50625,
+    "count": {
+      "max": 60,
+      "min": 25,
+      "raised_vs_half": 0,
+      "total": 35695
+    },
+    "half_disagreements": 0,
+    "initial_support": 14,
+    "lag220_mismatches": 730,
+    "overlap_pair_cuts": 648492,
+    "radius": {
+      "max": 19,
+      "min": 6,
+      "raised_vs_half": 0,
+      "total": 10694
+    },
+    "seed_at_entry": 8,
+    "span": {
+      "max": 480,
+      "min": 252,
+      "raised_vs_half": 0,
+      "total": 363360
+    },
+    "unread_seed_at_H": 0,
+    "unresolved_writes_at_H": 7458,
+    "window": [
+      23000,
+      24000
+    ]
+  },
+  "pure": {
+    "H": 65536,
+    "complete_links": 50624,
+    "count": {
+      "max": 42,
+      "min": 25,
+      "raised_vs_half": 0,
+      "total": 31344
+    },
+    "half_disagreements": 0,
+    "initial_support": 6,
+    "lag220_mismatches": 0,
+    "overlap_pair_cuts": 484395,
+    "radius": {
+      "max": 15,
+      "min": 6,
+      "raised_vs_half": 0,
+      "total": 9584
+    },
+    "seed_at_entry": 0,
+    "span": {
+      "max": 252,
+      "min": 252,
+      "raised_vs_half": 0,
+      "total": 252000
+    },
+    "unread_seed_at_H": 0,
+    "unresolved_writes_at_H": 7470,
+    "window": [
+      23000,
+      24000
+    ]
+  },
+  "sha256_lf": {
+    "experiments/active/2026-12-record-speed/scripts/controls.py": "18bbdbad300a69674e8c5c51376cd9d1301fa085fa769f2f75c2ec60f106ad2d",
+    "experiments/active/2026-12-record-speed/scripts/memory.py": "59d62d6b10ec8cbaada5a6ecb794e9525420f5196eb785a81e77cab316a86230",
+    "experiments/archive/2026-10-rlrlll-macro-transition/lean/Data.lean": "f49cad05297d4d6384fc4f014ec45ee8b272e2806fb431a472be9186e8cdd468",
+    "experiments/archive/2026-10-rlrlll-macro-transition/lean/L4Data.lean": "9394c41017a2a70aaff84a3535ba153ebeb4ebb0443770372b76c60cf72c46a5",
+    "experiments/archive/2026-10-rlrlll-macro-transition/results/canonical_k0.txt": "e6aba0ba81fa46c4ecf8e416ec32c7c9a8c854eae142c9cac1773a50ad1a8dc5",
+    "experiments/archive/2026-10-rlrlll-macro-transition/scripts/c1_ant.py": "b5b284a6fb4070e7f15096e41a73e240c82856e1d81514f901e2883bcd22e11a"
+  },
+  "sweeper": {
+    "H": 131072,
+    "complete_links": 99656,
+    "count": {
+      "max": 610,
+      "min": 243,
+      "raised_vs_half": 5446,
+      "total": 12974786
+    },
+    "initial_support": 1600,
+    "match": true,
+    "overlap_pair_cuts": 2680038875,
+    "radius": {
+      "max": 150,
+      "min": 56,
+      "raised_vs_half": 751,
+      "total": 3303342
+    },
+    "span": {
+      "max": 5804,
+      "min": 3036,
+      "raised_vs_half": 5446,
+      "total": 170994808
+    },
+    "triple_joins": [
+      [
+        0,
+        0,
+        6,
+        3
+      ],
+      [
+        3034,
+        -9,
+        3,
+        3
+      ],
+      [
+        6284,
+        -18,
+        0,
+        3
+      ],
+      [
+        9750,
+        -27,
+        -3,
+        3
+      ],
+      [
+        13432,
+        -36,
+        -6,
+        3
+      ],
+      [
+        17330,
+        -45,
+        -9,
+        3
+      ],
+      [
+        21444,
+        -54,
+        -12,
+        3
+      ],
+      [
+        25774,
+        -63,
+        -15,
+        3
+      ],
+      [
+        30320,
+        -72,
+        -18,
+        3
+      ],
+      [
+        35082,
+        -81,
+        -21,
+        3
+      ],
+      [
+        40060,
+        -90,
+        -24,
+        3
+      ],
+      [
+        45254,
+        -99,
+        -27,
+        3
+      ],
+      [
+        50664,
+        -108,
+        -30,
+        3
+      ],
+      [
+        56290,
+        -117,
+        -33,
+        3
+      ],
+      [
+        62132,
+        -126,
+        -36,
+        3
+      ],
+      [
+        68190,
+        -135,
+        -39,
+        3
+      ],
+      [
+        74464,
+        -144,
+        -42,
+        3
+      ],
+      [
+        80954,
+        -153,
+        -45,
+        3
+      ],
+      [
+        87660,
+        -162,
+        -48,
+        3
+      ],
+      [
+        94582,
+        -171,
+        -51,
+        3
+      ],
+      [
+        101720,
+        -180,
+        -54,
+        3
+      ],
+      [
+        109074,
+        -189,
+        -57,
+        3
+      ],
+      [
+        116644,
+        -198,
+        -60,
+        3
+      ],
+      [
+        124430,
+        -207,
+        -63,
+        3
+      ]
+    ],
+    "unread_seed_at_H": 1433,
+    "unresolved_writes_at_H": 26586,
+    "window": [
+      32768,
+      65536
+    ]
+  },
+  "synthetic_passed": 67
+}
