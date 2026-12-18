@@ -37,7 +37,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .brand, nav, .eyebrow, .section-heading, .entry-date, .tags, .byline, .site-footer, .back-link, .provenance, .post-nav, .text-link { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .brand { text-decoration: none; font-size: 19px; font-weight: 700; white-space: nowrap; }
 .mark { display: inline-grid; place-items: center; background: var(--ink); color: var(--paper); width: 31px; height: 31px; margin-right: 8px; }
-nav { display: flex; gap: 24px; font-size: 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; }
+.site-header { flex-wrap: wrap; }
+.fieldnotes section { border-top: 1px solid var(--ink); margin-top: 3em; padding-top: 1em; }
+.fieldnotes section h2 { margin-top: .4em; }
+.fieldnotes h3 a { color: inherit; text-decoration: none; }
+.fieldnotes h3 a:hover { text-decoration: underline; }
+.fieldnotes :target { scroll-margin-top: 2rem; }
+.fieldnotes h3:target { color: var(--accent); }
 nav a { text-decoration: none; }
 nav [aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
 .intro { position: relative; padding: 78px 0 65px; overflow: hidden; }

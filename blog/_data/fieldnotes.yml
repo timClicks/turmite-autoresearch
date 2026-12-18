@@ -1,0 +1,53 @@
+revision: 5909a4cade2b45049607ee1e0f7b5f3956255421
+papers:
+  - number: "04"
+    title: When the board invents a highway
+    slug: board-size-highways
+    experiment: 2026-10-late-highway-board-check
+  - number: "05"
+    title: A highway after a billion steps
+    slug: llrlrl-blank-start
+    experiment: 2026-12-05-llrlrl-highway
+questions:
+  - paper: "04"
+    id: highway-definition
+    question: What is a highway in Langton’s ant?
+    answer: A highway is a repeating sequence of moves that carries the ant a fixed, nonzero distance in the same direction each cycle. The number of steps in a cycle is its period. An ant that returns to the same square after every cycle has zero drift.
+    evidence: experiments/archive/2026-10-late-highway-board-check/README.md
+    label: Detection method
+  - paper: "04"
+    id: board-edge
+    question: How can a small board make an ant look periodic?
+    answer: The board can end the simulation just before the pattern breaks. On a blank board 1,024 cells wide, RLRRRRL appeared to move four cells south every 16 steps until it escaped at step 4,145,548. On a wider board, just four steps later, its last 16 steps took it only two cells south.
+    evidence: research-outputs/working-papers/board-size-highways/verify-filler.mjs
+    label: Replay the four extra steps
+  - paper: "04"
+    id: highway-count
+    question: How many apparent highways survived a larger board?
+    answer: In the audit of 54 late highway candidates, 28 matched across two board sizes. Of the other 26, 25 ants filled their boards and one followed a straight stretch that the edge cut short. A match extends the observation. It cannot establish permanent repetition, and this sample gives no general error rate.
+    evidence: experiments/archive/2026-10-late-highway-board-check/results/classify.txt
+    label: All 54 verdicts
+  - paper: "05"
+    id: llrlrl-period
+    question: Does LLRLRL form a highway on a blank grid?
+    answer: Yes. Starting on an all-zero grid facing north, the six-colour ant LLRLRL enters a permanent cycle of colour reads after 1,076,356,750 updates. Its least period is 220 steps. Each cycle moves the ant two cells west and two cells north and restores its heading.
+    evidence: experiments/archive/2026-12-05-llrlrl-highway/results/blank-start.txt
+    label: Blank-grid replay
+  - paper: "05"
+    id: llrlrl-onset
+    question: Why are there two start times for the LLRLRL highway?
+    answer: The LLRLRL path repeats with a shift after 1,076,356,698 updates. The colours the ant reads start repeating 52 steps later, after 1,076,356,750 updates. At the last mismatch the ant reads colour 1 in one cycle and 0 in the next. Both letters are L, so the ant turns left either way.
+    evidence: experiments/archive/2026-12-05-llrlrl-highway/results/blank-start.txt
+    label: Last unequal reads
+  - paper: "05"
+    id: permanent-repetition
+    question: How can a finite calculation prove that LLRLRL repeats forever?
+    answer: One 220-step block visits 63 distinct cells. The verifier checks that the heading returns and that every cell a future block will read has the required colour after translation. It checks 54,198 cells inside the simulated grid. Beyond the grid the compared cells are blank. The same reads force the same turns and writes, restoring the condition for the next block by induction.
+    evidence: experiments/archive/2026-12-05-llrlrl-highway/scripts/verify_blank.c
+    label: C verifier
+  - paper: "05"
+    id: prepared-grid
+    question: Is the blank-grid LLRLRL highway the same as the prepared example?
+    answer: No. The blank-grid cycle and the example that Gajardo, Lutfalla and Rao published online with 29 coloured cells have identical counts for each colour. Even the closest of 220 cyclic alignments differs at 95 reads. This comparison covers that one prepared example.
+    evidence: experiments/archive/2026-12-05-llrlrl-highway/results/compare.txt
+    label: Cyclic comparison

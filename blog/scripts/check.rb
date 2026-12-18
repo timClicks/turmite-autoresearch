@@ -1,5 +1,6 @@
 # Check local targets after a build, including a project-site base path.
 require "cgi"
+require "json"
 require "pathname"
 require "uri"
 
@@ -32,6 +33,21 @@ root.glob("**/*.html").sort.each do |file|
     end
     target = target.join("index.html") if target.directory?
     errors << "#{file.relative_path_from(root)}: missing target: #{raw}" unless target.file?
+  end
+end
+# Every machine-readable answer must also have a visible, linkable source.
+faq = root.join("fieldnotes/index.html").read
+schema = JSON.parse(faq[/<script type="application\/ld\+json">(.*?)<\/script>/m, 1])
+questions = schema.fetch("mainEntity")
+errors << "Fieldnotes FAQ missing questions" if questions.empty? || questions.size != faq.scan(/<h3 id=/).size
+questions.each do |question|
+  id = URI(question.fetch("url")).fragment
+  answer = question.fetch("acceptedAnswer")
+  block = faq[/<h3 id="#{Regexp.escape(id)}">(.*?)(?=<h3|<\/section>)/m, 1]
+  visible = CGI.unescapeHTML(block.to_s)
+  unless visible.include?(question.fetch("name")) && visible.include?(answer.fetch("text")) &&
+         visible.include?(%Q(href="#{answer.fetch("citation")}"))
+    errors << "Fieldnotes FAQ mismatch at #{id}"
   end
 end
 # Redirect pages (jekyll-redirect-from) carry absolute URLs, which the loop above skips as external.

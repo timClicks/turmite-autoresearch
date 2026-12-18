@@ -7,6 +7,11 @@ layout: default
     <p class="eyebrow">Field notes / Experiment guide</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="dek">{{ page.description | escape }}</p>
+    {% for paper in site.data.fieldnotes.papers %}
+      {% if page.slug == paper.experiment %}
+        <a class="text-link" href="{{ '/fieldnotes/' | relative_url }}#{{ paper.slug }}">Fieldnotes {{ paper.number }} · {{ paper.title }} (FAQ and PDF)</a>
+      {% endif %}
+    {% endfor %}
     <nav class="experiment-nav" aria-label="Experiment sections">
       <a href="#reader-overview">Question</a>
       {% if page.has_figures %}<a href="#visual-evidence">Figures</a>{% endif %}
