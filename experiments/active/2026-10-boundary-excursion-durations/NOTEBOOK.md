@@ -351,3 +351,6 @@ The doubled retry and all eight overlap checks passed. RLLLRLLLLL@2026121814 end
 
 ### 2026-12-18 17:05:05 +13:00 · 12e90cd8 · intent
 Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il 'RLLLRLLLLL|RLLRLLLLLL|two-visit|six-visit|square-ring|filler|visit histogram' notes/pruning-index/entries matched NR-20261025-crawler-window-single-letter (mutants), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds), NR-20261028-wall-vs-memory-bounded-random-fresh-compact (other walkers). Run direct counts. Check whether aggregate growth hides a broad mixture of visits. Record the first large change in new sites per block for the late start as a descriptive bracket.
+
+### 2026-12-18 17:06:11 +13:00 · 843eb3e2 · observation
+The visit property generator initially supplied invalid one-letter rules. Retained the regression, restricted the generator to valid lengths 2–10 and passed with PROPTEST_RNG_SEED=20261019. No ant measurement with the visit instrument before this check. The 223 longer depth runs all completed. Other-minus-LL gap 0.112159–0.183588, 20 positive others, five or six negative LL. Gap without LLLLL 0.135959.
