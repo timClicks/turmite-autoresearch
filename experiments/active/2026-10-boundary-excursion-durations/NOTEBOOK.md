@@ -348,3 +348,6 @@ Octave-24 depth replay gate passed on all 224. The growth runner flagged RLLRLLL
 
 ### 2026-12-18 17:04:34 +13:00 · 7a587d4e · surprise
 The doubled retry and all eight overlap checks passed. RLLLRLLLLL@2026121814 ends at 536574023 sites, each new octave near half a site per move. The seven-comparison prediction failed. RLLRLLLLLL@2026121811 jumped from 155438 at 2^25 to 2713752 at 2^26 and finished at 170484013 with a late rate near 1/6. The archived square-ring note lists RLLRLL among unexamined tables. Test actual local visit counts before interpreting averages.
+
+### 2026-12-18 17:05:05 +13:00 · 12e90cd8 · intent
+Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il 'RLLLRLLLLL|RLLRLLLLLL|two-visit|six-visit|square-ring|filler|visit histogram' notes/pruning-index/entries matched NR-20261025-crawler-window-single-letter (mutants), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds), NR-20261028-wall-vs-memory-bounded-random-fresh-compact (other walkers). Run direct counts. Check whether aggregate growth hides a broad mixture of visits. Record the first large change in new sites per block for the late start as a descriptive bracket.

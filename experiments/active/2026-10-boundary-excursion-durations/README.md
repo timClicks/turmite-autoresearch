@@ -1170,3 +1170,9 @@ Get-FileHash "$env:CARGO_TARGET_DIR/release/probe.exe","$env:CARGO_TARGET_DIR/re
 node experiments/active/2026-10-boundary-excursion-durations/scripts/long.mjs area target/q36-long-7a587d4e/release/probe.exe > experiments/active/2026-10-boundary-excursion-durations/results/area30.log 2>&1; Get-Content experiments/active/2026-10-boundary-excursion-durations/results/area30.log -Tail 10; exit $LASTEXITCODE
 node experiments/active/2026-10-boundary-excursion-durations/scripts/long_summary.mjs area
 ```
+
+### Local visit registration · 2026-12-18 17:05:05 +13:00 · 12e90cd8
+
+Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il 'RLLLRLLLLL|RLLRLLLLLL|two-visit|six-visit|square-ring|filler|visit histogram' notes/pruning-index/entries matched NR-20261025-crawler-window-single-letter (mutants), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds), NR-20261028-wall-vs-memory-bounded-random-fresh-compact (other walkers). Run direct counts.
+
+Selected after the area analysis. On RLLLRLLLLL@2026121814 and RLLRLLLLLL@2026121811, replay the same boards (32768 and 16384), north and radius-2 patch to 2^30. Predict respectively over 99% of visited sites have exactly two and six departures at the end, counting the final arrival as visited and excluding patch colours from counts. Require an independent reference check on tiny cases and exact probe area matches at octaves 24–30. Descriptively locate the first aligned 2^20-step block after 2^25 with new-site fraction above 0.10 for the latter. This brackets a high-growth block, not exact onset.
