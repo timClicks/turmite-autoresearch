@@ -94,3 +94,12 @@ as follows.
 No equivalent planar implication was found in the sources checked.
 Priority remains unestablished. In particular, a result under different
 terminology in automata theory could have been missed.
+
+## 18 December 2026 · Second adversarial pass
+
+The [revised proof](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+uses a finite first-read tree to cover all missing-mark placements.
+The subsequence argument remains available [at the reviewed revision](https://github.com/timClicks/turmite-autoresearch/blob/0199dbc858b57dc9b84aeda060002a484edc408d/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md).
+The [joint report](../../active/2026-12-record-speed/REFEREES.md)
+explains the scope of both proofs, why the column example still matters,
+and the uniform fast-trace consequence.

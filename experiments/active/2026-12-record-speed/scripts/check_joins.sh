@@ -17,5 +17,5 @@ if grep -E 'sorryAx|Lean.ofReduceBool|error:|declaration uses .sorry.' archive.l
     exit 1
 fi
 for name in triple_pose cycle_prefix row_witness row_tables; do
-    grep -Fq "'Sweeper.$name' depends on axioms:" joins.log
+    grep -Eq "^'Sweeper[.]$name' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" joins.log
 done

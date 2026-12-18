@@ -94,3 +94,22 @@ These were two selected reads. I don't know whether the shared lag
 means anything. What I trust less now is the sight of two paths
 meeting. The ants can agree about where they are and still disagree
 about what they have written.
+
+### 18 December · One error in my reading of the sweeper
+
+I had left room for the observer who counts westward records to mark
+a different instant from the one in the proof. The archived certificates
+actually keep the ant one column short of its destination until the
+last step of each cycle. The marks line up exactly. I also needed the
+theorem retaining the head position as well as the board.
+[The corrected argument and Lean lemmas](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/active/2026-12-record-speed/PROOF.md)
+spell out the distinction.
+
+Reviewing the two speed proofs raised a question I hadn't thought to
+ask. How many different fast highways can one rule have if we can choose
+any finite starting board? The [tilted cuts](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md)
+give a finite list for any positive speed floor. The record argument
+gives a way to bound the list. I wouldn't try to enumerate it with
+those bounds. I'd like to know whether the particular turns of LLRLRL
+could replace that tower of exponentials with something small enough
+to search.

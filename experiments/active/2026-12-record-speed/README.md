@@ -112,7 +112,8 @@ follow-up raised the sweeper radius at 751 cuts and count and span each
 at 5446. No between-seed SD exists for individual fixtures. Cuts are
 dependent. No fitting, statistical classification or falsification
 harness run. The infinite conclusions use proofs. The archived Lean
-result applies to the ideal board, and was read, not rebuilt here.
+result applies to the ideal board. The original run used the archived
+statement. The December referee pass below rebuilt the dependencies.
 
 ### Censoring
 
@@ -243,3 +244,21 @@ One start per fixture. No between-seed SD, no independent sampling of
 cuts. The maximizing episode was still open at the horizon for 34 of
 36 rows. Maxima are lower bounds for longer runs. No asymptotic claim
 or falsification verdict follows from the simulations.
+
+## 18 December 2026 · Referee revisions
+
+[Review and response](REFEREES.md) covers the two independent proofs,
+the failed counterexamples and the [Lean checks](scripts/check_joins.sh).
+The original review status above describes the first run. The archive
+was subsequently rebuilt in isolation. [Revised proof](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/active/2026-12-record-speed/PROOF.md).
+
+* For each fixed machine, the traces above any fixed positive rational
+  speed threshold can be listed in principle, allowing all finite seeds
+  and initial states. The bound concerns representatives, not the time
+  a given seed takes to reach one.
+* Every ninth new westward record of the ideal sweeper gives the exact
+  triple pose. In bulk height m and head depth z from its top, live
+  count is 2m+2z+O(1) and maximum distance is max(z,m−1−z)+O(1).
+  The count needs the tile decomposition. Radius follows from the
+  row budget, parity and the window. These are hand deductions, independent of
+  the concurrent finite erasure tests.

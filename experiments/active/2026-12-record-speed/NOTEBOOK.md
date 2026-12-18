@@ -199,3 +199,15 @@ The first RecordJoins check accepted the triple pose and row arithmetic
 but failed on hi.le in the prefix proof. Replaced by Nat.le_of_lt hi,
 then all three passed. Added an explicit phase table check for the
 fresh reproducible build. No archive data replaced.
+
+### 2026-12-18 20:28 +1300 · a0a2fb72 · observation
+
+PROPTEST_RNG_SEED=20261218 RAYON_NUM_THREADS=3 cargo test --release
+--locked -j 3 passed. The first scripted Lean run accepted all lemmas,
+but my audit script exited 1 because row_tables used no axioms and its
+message did not match the expected list format. Fixed the checker to
+accept the axiom-free case and whitelist the core axioms on the other
+three. Repeated LEAN_NUM_THREADS=3 bash experiments/active/2026-12-record-speed/scripts/check_joins.sh
+in Ubuntu WSL with Lean 4.35.0. Fresh build and audit passed. No new
+empirical classifications, pruning decisions or changes to the two
+existing speed signatures. Both exclusions stand.

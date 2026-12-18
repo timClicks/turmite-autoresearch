@@ -735,3 +735,16 @@ at +4096. Does a perturbed sweeper regain its cycle up to a time shift?
 One selected event each. Reproduce with `uv run --frozen --offline`
 on [erasures.py](../experiments/active/2026-12-record-speed/scripts/erasures.py) then
 [single_mark.py](../experiments/active/2026-12-record-speed/scripts/single_mark.py).
+
+### 18 December 2026 · Fast traces across seeds
+
+[Revised record proof](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/active/2026-12-record-speed/PROOF.md) and
+[tilted proof](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md).
+For a fixed ant, only finitely many primitive cyclic traces can occur
+from finite seeds above any fixed positive speed. The effective bound
+from records is enormous. Can the maximum period at speed at least ε
+be bounded by a polynomial in 1/ε for LLRLRL? This question concerns
+periods after onset, with no bound on transient length.
+The same review gives limiting extrema for live count and radius in
+the ideal RLRLLL sweeper (§8). These are deductions from the archived
+cycle and tile certificates.
