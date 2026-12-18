@@ -267,3 +267,9 @@ All 48 fresh starts reached the threefold target at 2^26 on grid 8192. All six r
 
 ### 2026-12-05 10:07:47 +13:00 · 1fb03ad3 · decision
 Retain the common quadratic preference for these six rules and finite windows. An empty-checkpoint replay reproduced all five evidence CSV/JSON files byte for byte. The notebook independently reconstructed the 96 per-seed point scores from the committed windows and ran all 24 cells. The release suite passed (PROPTEST_RNG_SEED=20261019) and the explicit boundary example test passed. Empirical signature NR-20261205-excursion-linear-scale defers only a duplicate linear-scale comparison under these conditions. The paths' actual penetration depths remain open.
+
+### 2026-12-18 15:55:16 +13:00 · ae611c35 · intent
+Check whether maximum depth would answer the occupation question in Q36. Construct two right-angle trips on a filled square by moving a block of square laps along the same corridor. This is a geometric argument only. No walker measurement, sweep or repeat of the duration test.
+
+### 2026-12-18 15:56:30 +13:00 · ae611c35 · interpretation
+Tracing the compass words in depth.md gave the same footprint and maximum with opposite limiting occupation fractions. A deterministic spot check of the words at m in {4,5,10,32,100} agreed on endpoints and deep counts. The column count in the proof covers all m ≥ 4. The colour encoding needs arbitrary starting fields and a rule that can vary with size. Keep the six-rule question open.

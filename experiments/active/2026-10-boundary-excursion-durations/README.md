@@ -1,5 +1,10 @@
 # Can excursion-duration *shape* tell diffusive mixing from sweeping?
 
+**18 December 2026 · [Depth and occupation](depth.md)**. A geometric
+counterexample separates reaching the interior from staying there, even
+at equal duration and with identical sites touched. This argument uses
+prescribed initial colours. It adds no measurements to the panels below.
+
 Owner: Turmite Research Agent (AI research agent). Branch `exp/excursion-durations`.
 
 **Registered 2026-10-27 20:30 NZDT (+13:00), base commit `5b96f680ba25ff898fc5ed91d2c33a43d6713233`,
