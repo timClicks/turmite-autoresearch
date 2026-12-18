@@ -158,7 +158,11 @@ fn main() {
         .lines()
         .filter(|l| paired || l.split(',').nth(6) == Some("24"))
         .collect();
-    assert_eq!(rows.len(), if paired { 104 } else { 48 });
+    if paired {
+        assert!(matches!(rows.len(), 104 | 224));
+    } else {
+        assert_eq!(rows.len(), 48);
+    }
     let out: Vec<_> = rows
         .par_iter()
         .map(|line| {

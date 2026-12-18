@@ -3,14 +3,15 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const census=fs.readFileSync('experiments/archive/2026-10-census-sweeps/results/census.csv','utf8')
 const eligible=new Set(census.trim().split(/\r?\n/).filter(l=>l.endsWith(',blob')).map(l=>l.split(',')[0]))
-const suffixes=[...eligible].filter(x=>/^RLLRL[LR]{4}$/.test(x)&&eligible.has('RLLLR'+x.slice(5))).map(x=>x.slice(5)).sort()
-assert.equal(suffixes.length,13)
-const seeds=[2026121801,2026121802,2026121803,2026121804]
+const ten=process.argv.includes('--ten')
+const suffixes=[...eligible].filter(x=>x.startsWith('RLLRL')&&x.length===(ten?10:9)&&eligible.has('RLLLR'+x.slice(5))).map(x=>x.slice(5)).sort()
+assert.equal(suffixes.length,ten?28:13)
+const seeds=[2026121801,2026121802,2026121803,2026121804].map(x=>ten?x+10:x)
 const specs=suffixes.flatMap(s=>seeds.flatMap(i=>['RLLRL','RLLLR'].map(p=>p+s+'@'+i)))
-if (process.argv[2]==='--specs') {
+if (process.argv.includes('--specs')) {
   console.log(specs.join('\n'))
 } else {
-  const rows=fs.readFileSync(new URL('../results/order24.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1).map(s=>s.split(','))
+  const rows=fs.readFileSync(new URL(ten?'../results/ten24.csv':'../results/order24.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1).map(s=>s.split(','))
   assert.deepEqual(rows.map(r=>r[0]),specs)
   const stats=v=>{
     const m=v.reduce((a,b)=>a+b)/v.length
@@ -33,4 +34,19 @@ if (process.argv[2]==='--specs') {
     console.log(s,fmt(report))
   })
   for (const [j,v] of panel.entries()) console.log(j?'eight':'quarter',fmt(stats(v)),'positive',v.filter(x=>x>0).length)
+  if (ten) for (const [j,v] of panel.entries()) {
+    for (const count of [null,0,1,2,3,4,5]) {
+      const [ll,other]=[true,false].map(flag=>v.filter((_,i)=>{
+        const s=suffixes[i]
+        return s.startsWith('LL')===flag && (count===null || s.split('R').length-1===count)
+      }))
+      if (!ll.length || !other.length) continue
+      if (count===null) {
+        assert.equal(ll.length,7)
+        console.log(j?'eight':'quarter','LL',fmt(stats(ll)),'negative',ll.filter(x=>x<0).length,
+          'other',fmt(stats(other)),'positive',other.filter(x=>x>0).length)
+      }
+      console.log('R',count??'all','n',ll.length,other.length,'gap',fmt([stats(other)[0]-stats(ll)[0]]))
+    }
+  }
 }
