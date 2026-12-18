@@ -1,0 +1,189 @@
+{
+  "LLRLRL": {
+    "first_split_if_rear_restored": 29264,
+    "rear": [
+      263,
+      -266
+    ],
+    "rear_colours": [
+      5,
+      4
+    ],
+    "reunion": [
+      263,
+      -265,
+      2
+    ],
+    "shared": [
+      {
+        "reads": [
+          1,
+          1
+        ],
+        "site": [
+          263,
+          -265
+        ],
+        "turns": "LL",
+        "update": 29262
+      },
+      {
+        "reads": [
+          3,
+          5
+        ],
+        "site": [
+          264,
+          -265
+        ],
+        "turns": "LL",
+        "update": 29263
+      },
+      {
+        "reads": [
+          2,
+          5
+        ],
+        "site": [
+          264,
+          -266
+        ],
+        "turns": "RL",
+        "update": 29264
+      }
+    ],
+    "split_on_rear": false,
+    "split_site_visits_before_reunion": [
+      [],
+      [
+        29252,
+        29256,
+        29260
+      ]
+    ]
+  },
+  "RLRLLL": {
+    "first_split_if_rear_restored": 190481,
+    "rear": [
+      -274,
+      137
+    ],
+    "rear_colours": [
+      4,
+      1
+    ],
+    "reunion": [
+      -273,
+      137,
+      1
+    ],
+    "shared": [
+      {
+        "reads": [
+          2,
+          2
+        ],
+        "site": [
+          -273,
+          137
+        ],
+        "turns": "RR",
+        "update": 190474
+      },
+      {
+        "reads": [
+          1,
+          1
+        ],
+        "site": [
+          -273,
+          138
+        ],
+        "turns": "LL",
+        "update": 190475
+      },
+      {
+        "reads": [
+          0,
+          0
+        ],
+        "site": [
+          -272,
+          138
+        ],
+        "turns": "RR",
+        "update": 190476
+      },
+      {
+        "reads": [
+          0,
+          0
+        ],
+        "site": [
+          -272,
+          139
+        ],
+        "turns": "RR",
+        "update": 190477
+      },
+      {
+        "reads": [
+          0,
+          0
+        ],
+        "site": [
+          -273,
+          139
+        ],
+        "turns": "RR",
+        "update": 190478
+      },
+      {
+        "reads": [
+          2,
+          2
+        ],
+        "site": [
+          -273,
+          138
+        ],
+        "turns": "RR",
+        "update": 190479
+      },
+      {
+        "reads": [
+          1,
+          1
+        ],
+        "site": [
+          -272,
+          138
+        ],
+        "turns": "LL",
+        "update": 190480
+      },
+      {
+        "reads": [
+          0,
+          3
+        ],
+        "site": [
+          -272,
+          137
+        ],
+        "turns": "RL",
+        "update": 190481
+      }
+    ],
+    "split_on_rear": false,
+    "split_site_visits_before_reunion": [
+      [],
+      [
+        190457,
+        190465,
+        190469
+      ]
+    ]
+  },
+  "input_sha256": "31ff98f5d4e8d7fd3eee98409f112d6af2b3b8a44f99cea5b860ee5fc80f3d31"
+}

@@ -239,3 +239,10 @@ every shared departure through the first opposite turns within the
 original +4096 window. Restore just the rear square in the altered board
 at reunion. Predict this prevents that split through the same update
 in both cases. Check by also restoring just the actual split site.
+
+2026-12-18 20:35 NZDT · 11629489 · observation. Both predictions failed
+on both pairs. After 2 and 7 shared moves respectively the original
+turned right, copy left. Rear repair left those splits unchanged. Repair
+at the split site prevented each through the tested move. The copy had
+three visits there during the detour against zero for the original in
+both cases. Exploratory common feature. Repeated script matched bytes.
