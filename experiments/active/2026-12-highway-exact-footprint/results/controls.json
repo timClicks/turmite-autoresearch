@@ -1,0 +1,222 @@
+{
+ "t_star": 286,
+ "pose": [
+  7,
+  -3,
+  1
+ ],
+ "W": [
+  6,
+  11,
+  -11,
+  -3
+ ],
+ "H_replay_periods": 10,
+ "C0_reference_certified": {
+  "decider": {
+   "ok": true,
+   "clause": "",
+   "detail": "",
+   "W": [
+    6,
+    11,
+    -11,
+    -3
+   ],
+   "oracle": true
+  },
+  "method_b": true
+ },
+ "C3_candidates": 4,
+ "C0": {
+  "edit": null,
+  "footprint_hits": [],
+  "decider": {
+   "ok": true,
+   "clause": "",
+   "detail": "",
+   "W": [
+    6,
+    11,
+    -11,
+    -3
+   ],
+   "oracle": true
+  },
+  "method_a": {
+   "ok": true,
+   "witness": null
+  },
+  "method_b": {
+   "ok_colour": true,
+   "ok_position": true,
+   "first": null,
+   "evals": 170
+  },
+  "a_b_agree": true,
+  "ok": true
+ },
+ "C1": {
+  "edit": [
+   -93,
+   97
+  ],
+  "footprint_hits": [],
+  "decider": {
+   "ok": true,
+   "clause": "",
+   "detail": "",
+   "W": [
+    6,
+    11,
+    -11,
+    -3
+   ],
+   "oracle": true
+  },
+  "method_a": {
+   "ok": true,
+   "witness": null
+  },
+  "method_b": {
+   "ok_colour": true,
+   "ok_position": true,
+   "first": null,
+   "evals": 170
+  },
+  "a_b_agree": true,
+  "oracle": {
+   "replay_updates": 3120,
+   "first_diff": null,
+   "identical_within_H": true
+  },
+  "ok": true
+ },
+ "C2": {
+  "edit": [
+   107,
+   -103
+  ],
+  "footprint_hits": [
+   [
+    50,
+    0
+   ],
+   [
+    50,
+    20
+   ],
+   [
+    49,
+    32
+   ],
+   [
+    49,
+    36
+   ],
+   [
+    49,
+    40
+   ]
+  ],
+  "decider": {
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (107, -103) = 1",
+   "W": [
+    6,
+    11,
+    -11,
+    -3
+   ],
+   "oracle": true
+  },
+  "method_a": {
+   "ok": false,
+   "witness": [
+    5128,
+    49,
+    32,
+    [
+     107,
+     -103
+    ]
+   ]
+  },
+  "method_b": {
+   "ok_colour": false,
+   "ok_position": false,
+   "first": [
+    5128,
+    49,
+    32,
+    [
+     107,
+     -103
+    ],
+    1,
+    0
+   ],
+   "evals": 180
+  },
+  "a_b_agree": true,
+  "oracle": {
+   "replay_updates": 5336,
+   "first_diff": [
+    5128,
+    [
+     107,
+     -103,
+     3,
+     0
+    ],
+    [
+     107,
+     -103,
+     3,
+     1
+    ]
+   ],
+   "identical_within_H": true
+  },
+  "ok": true
+ },
+ "C3": {
+  "edit": [
+   46,
+   -51
+  ],
+  "footprint_hits": [],
+  "decider": {
+   "ok": false,
+   "clause": "d",
+   "detail": "strip cell (46, -51) = 1",
+   "W": [
+    6,
+    11,
+    -11,
+    -3
+   ],
+   "oracle": true
+  },
+  "method_a": {
+   "ok": true,
+   "witness": null
+  },
+  "method_b": {
+   "ok_colour": true,
+   "ok_position": true,
+   "first": null,
+   "evals": 170
+  },
+  "a_b_agree": true,
+  "oracle": {
+   "replay_updates": 3120,
+   "first_diff": null,
+   "identical_within_H": true
+  },
+  "ok": true
+ },
+ "controls_pass": true,
+ "improvement_shown_C3": true
+}

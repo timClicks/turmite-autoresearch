@@ -1,0 +1,12 @@
+Second cell (204, -218): first read 23580, restored at 23597; 465 slow-word reads.
+Slot displacement (10, -10); durations 1100 and 1196; 38 comparisons each.
+12 mixed slots (18 coloured cells): 36397 updates, then 100 pure periods.
+Unguarded stride (8, -8): one mismatched colour pair; replay diverges at 24065.
+Second cell (202, -216): first read 23336, restored at 23353; 221 slow-word reads.
+Slot displacement (8, -8); durations 880 and 952; 38 comparisons each.
+12 mixed slots (18 coloured cells): 33613 updates, then 100 pure periods.
+Unguarded stride (6, -6): one mismatched colour pair; replay diverges at 23821.
+Second cell (402, -416): first read 47736, restored at 47753; 24621 slow-word reads.
+Slot displacement (208, -208); durations 22880 and 25352; 38 comparisons each.
+12 mixed slots (18 coloured cells): 312013 updates, then 100 pure periods.
+Unguarded stride (206, -206): one mismatched colour pair; replay diverges at 48221.

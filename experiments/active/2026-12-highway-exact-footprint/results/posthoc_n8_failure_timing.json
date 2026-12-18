@@ -1,0 +1,29 @@
+{
+ "boards": 1923,
+ "both_refused_by": {
+  "S|debris|colour_earlier|other_cell": 124,
+  "S|debris|colour_earlier|same_cell": 842,
+  "S|debris|same_update|same_cell": 779,
+  "T|debris|colour_earlier|other_cell": 5,
+  "T|debris|colour_earlier|same_cell": 31,
+  "T|debris|same_update|same_cell": 24
+ },
+ "both_refused_total": 1805,
+ "colour_earlier_gap_updates": {
+  "S": {
+   "max": 1307,
+   "median": 20,
+   "min": 1,
+   "n": 966
+  },
+  "T": {
+   "max": 196,
+   "median": 68,
+   "min": 4,
+   "n": 36
+  }
+ },
+ "n8_rerun_status": 0,
+ "rows_identical_to_committed": true,
+ "same_update_total": 803
+}

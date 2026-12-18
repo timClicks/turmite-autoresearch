@@ -1,0 +1,8 @@
+Unshifted: 220 -> 244 at 23115, then 244 -> 220 at 47753 (phase 106).
+First reads of the added cells: 22826, 47736.
+Outgoing sweep comparisons: 47, 36.
+Incoming enlarged-sweep comparisons: 41, 45.
+Delays (1, 0): contacts 23046, 47956; restored at 47973.
+Delays (0, 1): contacts 22826, 47980; restored at 47997.
+Delays (20, 30): contacts 27226, 59456; restored at 59473.
+Delays (100, 100): contacts 44826, 94136; restored at 94153.

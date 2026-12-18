@@ -1,0 +1,6 @@
+Prepared seed: 29 coloured cells, drift (-2, -2), word=4513502052005311043105441135202512252000311142000311143055402200031114202200031114200235454032313342445225212022024123303452303341320003111452024543515430054014014200031114315540220003111420013112133320003111444252240545
+Matching rotations of blank word: []
+Fewest colour mismatches: 95/220
+Fewest turn mismatches: 46/220
+Colour counts: prepared=[('0', 50), ('1', 43), ('2', 38), ('3', 32), ('4', 32), ('5', 25)]; blank=[('0', 50), ('1', 43), ('2', 38), ('3', 32), ('4', 32), ('5', 25)]
+The prepared and blank starts reach distinct cyclic read words.

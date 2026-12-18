@@ -1,7 +1,7 @@
 # Active work and open items
 
-Living index, last updated 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
-`ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The sequence below governs new work;
+Living index, last updated 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+`ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The current phase decision below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
 `notes/open-questions-hypotheses.md`; this file only tracks what is unfinished.
@@ -16,29 +16,92 @@ Matching interior area widened the gap between the six rules. Moving one R later
 
 ## Pointer (2026-12-05): eight-start time-weighted excursion test complete
 
-All six rules met the preregistered quadratic criterion, including the two previously lacking width support. Every fresh start reached the threefold target at the common horizon. The remaining question is spatial: how deeply do the excursions carrying most interior time penetrate? [Per-start evidence and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).
+All six rules met the preregistered quadratic criterion, including the two previously lacking width support. Every fresh start reached the threefold target at the common horizon. The December series used the 12 previously reserved starts on December 4 before the eight-start follow-up. Treat those 12 as observed when reading earlier plans below. [Per-start evidence and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).
 
-### Earlier decisions (2026-10-28), stage 1 and Revisions 1–2
+## Current focus
 
-`experiments/active/2026-10-boundary-excursion-durations/` (stage-1 registration `9bfa496`; Revision 1 registration `9c2aeea`; Revision 2 registration `900f25f`, each before its measurement).
+Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md),
+[27 November](summary-2026-11-27.md), [4 December](summary-2026-12-04.md), [11 December](summary-2026-12-11.md). These are dated snapshots.
+
+- **Where work stands (2026-12-18):** the exact-highway-persistence pilot (next phase below) is registered, run and
+  stopped as registered on [#46](https://github.com/timClicks/turmite-autoresearch/pull/46). **Gates:** the anchor passed (Ke's port reproduced) and controls C0-C3 passed
+  (C3 beats the strip checker). The archival transfer case `RRLLRRLLLRLR` **failed** its registered T2 prediction: the
+  motion is certified position-only from K = 3, while the colour word is refused. The automated reviews
+  left the verdicts unchanged. They corrected the gain to **35 periods** (the old
+  checker first accepts at K = 38, per-K scan). They added registered Method B oracle checks (A1, A2, N8; 0
+  disagreements with brute force on 1,116 and 1,923 boards). The first oracle design failed its coverage prediction.
+  They also established that, for a plan reading all 12 colours, the position-only path is oracle-checked on **one
+  board** (the transfer case). Separately, [#48](https://github.com/timClicks/turmite-autoresearch/pull/48) (merged 12-06;
+  exploratory, not registered) certified the blank-start `LLRLRL` period-220 highway and a sharp six-cell half-plane
+  port (`experiments/archive/2026-12-05-llrlrl-highway/`). It does not complete or change the pilot's transfer case.
+- **Next concrete step:** [#49](https://github.com/timClicks/turmite-autoresearch/pull/49) adds Liam Welsh's
+  two external onset regression fixtures to #46. They do not change the registered transfer verdict. If wanted,
+  register *one* follow-up:
+  1. A census-wide count of strip-refused highways that the position-only test certifies at the same K, against those
+     that need a colour-exact distinction. Compare against a per-K scan, not the archived K grid, and stratify by
+     colours read.
+  2. A colour-exact certificate with a phase-dependent finite exception list.
+
+  Nothing is registered yet. Do not run the census, open reserved inputs or run a confirmation without a new
+  registration.
+- **Publication and design queue:** The [board-size note #45](https://github.com/timClicks/turmite-autoresearch/pull/45)
+  and [blank-start update #51](https://github.com/timClicks/turmite-autoresearch/pull/51) are working notes, not submitted
+  or peer-reviewed papers. [#31](https://github.com/timClicks/turmite-autoresearch/pull/31) is an unrun Q33 proposal;
+  design items 3 and 6 remain open. Do not run G0, the pilot, or confirmation before a separate amendment. Earlier: #39 and #42 were merged on 2026-12-04 after Tim's own review (confirmed in his Grok Bot chat on
+  2026-12-05; not recorded on GitHub). Treating the #42 merge as accepting its A1 override is an inference, not yet
+  recorded in #42's NOTEBOOK.
+- **Excursion pilot (previous phase), merged in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5
+  is **uninformative** (1 AREA-FILLING, 3 UNREAD); no confirmation ran under that protocol. The independent December quartile series subsequently used the 12 reserved starts. Review rounds R20-R24 changed no result.
+  R24: completion-window attribution is not occupancy, so any Rev6 first needs window endpoints and competing models
+  calibrated under that observation process. No Rev6 has been registered.
+- **Process fix (new registrations):** distinguish drafting, commit and first
+  execution times. For example, say “drafted before, committed after; not run
+  on data before registration” when that is what happened. Record
+  `sha256sum "$0"` and `git status --porcelain` (including untracked files
+  under the experiment folder) in `provenance.txt`. Have check scripts record UTC start time, `git rev-parse HEAD`, and exit status in committed logs; write the session-start entry before the first command.
+
+## Pointer (2026-10-29; Rev5 added 2026-11-25): excursion-duration collapse stage 1 + Revisions 1–5
+`experiments/active/2026-10-boundary-excursion-durations/` (stage-1 registration `9bfa496`; Revision 1 registration `9c2aeea`; Revision 2 registration `900f25f`; Revision 3 registration `3d87d8b`, instrument `a8a93b1`; Revision 4 registration `e066256`; Revision 5 (excluded ant pilot) registration `78f7f9e`, each before its measurement).
 Implements P-C / Q32 from `notes/cube-root-routes-2026-10-26.md` on PR #18 (reference by branch/PR; do not mint colliding Q numbers here).
 Stage-1: **revise** (RW D calibrator never grows L). Revision 1 reflecting cup: L grows but compactness (A/P²) fails and Score prefers S (frontier trapping); C1' **inadequate**; confirmation **not run**; cup-as-D design **retired** (`NR-20261027-reflecting-cup-d-calibrator`). MF L-control still passes; rotor inconclusive. Revision 2: Eden-style and IDLA both pass compactness but the frozen number-weighted Score does not prefer D (Eden S, IDLA inconclusive); gate **fail**, confirmation **not run**; both retired as D calibrators for this Score (`NR-20261028-excursion-score-compact-d-calibrators`). Instrument limitation, not an ant result. Paused: any next step needs a newly registered observable (e.g. tail-restricted collapse) calibrated on these walkers before ant data.
+Revision 3 (2026-10-29, results `9e3621d`): time-weighted survival Score_tw. Synthetic laws classified correctly in 20/20 replicates (old Score called a D-by-construction law S in 20/20); Eden D, IDLA D, mean-field S; **C1E-tw, C1I-tw, C2-tw PASS**. Calibrated for an excluded pilot; **pilot not run, confirmation not run**, reserved seeds untouched. Caveat (post hoc): the rotor also reads D (cliff near τ ≈ A/5), so Score_tw cannot separate diffusion from area-filling sweeps. **Next:** register the excluded ant pilot under Score_tw, scoped to "L vs area-scale", or first register a depth–duration or τ/A readout on the same walkers.
+Revision 4 (2026-10-29, results `20afc60`/`4ad402e`): depth–duration exponent β (slope of log τ on log max depth). Registered correction: depth separates area-filling from line-like, **not** diffusion from sweeps. G0, G1 (20/20 all laws), Eden 1.99 area, IDLA 2.00 area (6 windows, ~1% of time), `bal` 0.41 line: **all gates PASS**; rotor area, mean-field line (teleports; failed prediction); rotor revisit slope highest, so the revisit hint is retired. **No ant data.** **Next:** register an excluded ant pilot (stage-1 rules, new seeds) read with Score_tw + β as area-filling / line-like / disagree, no diffusion claim; a diffusion-vs-sweep readout (τ/A collapse, τ spread at fixed d) needs its own synthetic gate.
+Revision 5 (2026-11-25, registration `78f7f9e`, amendment A1 `b1a0713`, results `2a5966a`, PR #42): excluded ant pilot (stage-1 rules, seeds @2026112501..04). P0 PASS after A1; 1 AREA-FILLING (RLLRL), 3 UNREAD, so **uninformative**. The filters bind (n_eff ≈ 10–35 against a floor of 30; the post hoc median longest completed duration divided by window width is 7–17%, not a measure of in-window occupancy). Review fixes applied 2026-11-26. **Confirmation not run**, reserved seeds untouched. **Next (noted, not registered):** a heavy-tailed gate or a variance-robust statistic before any new ant readout (README "Review fixes (2026-11-26)").
 
 ## Pointer (2026-10-28): leak titration follow-ups
 
 `experiments/active/2026-10-leak-titration/` ran (registration `5d70ec59`, results `8b2a72b2`): shape unresolved, gates pass. Open items,
 none registered for running; each needs its own dated registration first (questions in `notes/open-questions-hypotheses.md`):
 - Q41 Stage C: fresh-run length distribution vs EF (probe addition + oracle test), collapse on run length / territory radius.
-- Q42: arm L on non-highway rules from the Stage 3b cohort (replaces the 3-rule P4); window drift needs more rules and a longer horizon.
+- Q42: the leak-handedness cohort (#38) found a wide per-rule spread and an unresolved cohort median. The held-out minority-turn test (#39) failed P1–P3 under its frozen rules. The per-rule spread persists; the reversed direction and other predictors are not excluded. Window drift still needs a separate design.
 - Q40: Stage B fine grid only if a later result gives M >= 0.34 or a sharp reading.
-- Housekeeping owed by that experiment: `notebook.ipynb` (AGENTS.md; not yet written), blog post/draft and `blog/index.html` and `blog/atlas.json` entry
-  (file under a topic or `unfiled`), `experiments/README.md` index line if one is kept there.
 
-## Next phase: boundary access, regime validation, closure
+## Next phase: exact highway persistence
+
+**Priority decision, 2026-12-04 NZDT.** Start with [one bounded follow-up to
+Hao Ke's four-cell port](highway-persistence-priority-2026-12-04.md). First
+reproduce the classic two-colour launch and establish a certified reference
+tail. Then ask whether checking the cells the highway will actually read can
+certify an unchanged tail past an edit that the existing rectangle-strip test
+cannot certify. Record a first-hit witness for a deliberately obstructed tail.
+Stop at the reference port, controls and one archived rule; no new census or broad scattering
+search. This is planning, not registration or a new result.
+Pilot registered and run 2026-12-04 (PR #46; registration `55f37e5`): anchor and controls C0-C3 pass (C3 shows a gain
+over the strip checker); the one archival case `RRLLRRLLLRLR` failed its registered prediction (the blocking cell is read,
+turn-neutrally: motion certified from K = 3, colour word not). Stopped as registered; any census-wide use needs a new
+registration. `experiments/active/2026-12-highway-exact-footprint/`.
+
+**Ant Escape is a separate, deferred track.** Revisit after the contest and
+public release of attributable grids. No solver, search or entry work now.
+The current PR review queue and the frozen statuses of prior studies remain
+independent of this priority change. Do not open reserved starts or run a
+confirmation to finish a review.
+
+## Fallback sequence: boundary access, regime validation, closure
 
 **Central question:** what makes boundary access settle into the scaling needed
 for cube-root growth, and when does it fail? Start with square-grid ants.
-One substantial new experiment at a time. Planning allocation: 70% boundary-access
+If this programme resumes, keep it to one substantial new experiment at a time. Prior planning allocation: 70% boundary-access
 research, 20% regime validation, 10% consolidation and bounded closure. These are
 priorities, not a preregistered protocol or new scientific results.
 
@@ -231,7 +294,7 @@ for its exact conditions and record the decision in its README and NOTEBOOK.
   footprint-implies-family test failed (other integer-cost crawler families exist). Open: corner lemma, the reversed family `R^(k+1) L R^k`,
   why 40% of the right-turn rules never find the ring (Q27, Q29). Use the `Pi(k)` predicate (`experiments/archive/2026-10-square-ring-fillers/scripts/ring.py`)
   to exclude ring rules from transport cohorts rather than a steps-per-cell threshold. `experiments/archive/2026-10-square-ring-fillers/`.
-- **Late-highway counts corrected (final 2026-10-22):** 25 of the 54 reported late highways are board fillers (`R^k L R R...`, escape at ~(k+1)·2^31 on the 32768 board, x4 per board doubling) and `RLLLRLRRR` is a ray truncated by the board; the other 28 all reproduce on a 65536 board (B2 held, 26/26 rechecks). Genuine yields: 16/807 = 1.98% in (1e9,1e10] (was 4.7%), 12/732 = 1.64% in (1e10,1e11] (was 2.2%). With (1e8,1e9] at 1.4%, the per-decade rate is consistent with flat ~2%: the "thinning tail" is withdrawn. Open: apply the board-independence check to the 1e8/1e9 census; a fourth decade on the 702 survivors (Q19); whether the 702 include bounded rules (RLLLLLR is 42x42 at 1e11). `experiments/archive/2026-10-late-highway-board-check/`, `notes/frontier-2026-10-13-results.md` (Correction 2026-10-21).
+- **Late-highway counts corrected (final 2026-10-22):** 25 of the 54 reported late highways are board fillers (`R^k L R R...`, escape at ~(k+1)·2^31 on the 32768 board, x4 per board doubling) and `RLLLRLRRR` is a ray truncated by the board; the other 28 all reproduce on a 65536 board (B2 held, 26/26 rechecks). Genuine yields: 16/807 = 1.98% in (1e9,1e10] (was 4.7%), 12/732 = 1.64% in (1e10,1e11] (was 2.2%). With (1e8,1e9] at 1.4% (corrected 2026-11-09 to 11/854 = 1.29% after its own 65536-board check, `experiments/active/2026-11-late-highway-1e8-board-check/`; one ray emitter `RLLRRLRLR` removed), the per-decade rate is consistent with flat ~2%: the "thinning tail" is withdrawn. Open: a fourth decade on the 702 survivors (Q19); whether the 702 include bounded rules (RLLLLLR is 42x42 at 1e11). Update 2026-11-11 (`experiments/active/2026-11-survivor-slow-growers/`, PR #37, awaiting review): 143 of the 702 form a persistent slow class that no genuine late highway came from (P1, P2 held); a 2e11 re-run of 8 slow rules failed P3 (RLRLRRRR grew 8.6%), so the class is slow, not shown bounded. A bounded check by exact recurrence needs its own registration. Update 2026-11-12 (Amendment A1, registered `b1014be`, results `efeae5b`): over 1e7-1e11 a zero-offset power law is rejected for the 143 slow boxes and per-decade increments are constant on average, as side ~ a + b log10 t predicts (aggregate bootstrap p_pow < 0.0005, p_log 0.19; saturating or offset-power curves not excluded, review 2026-11-12 S1; unseen 1e7 box closer to the log backcast in 108 of 143, p ~ 7e-10); constants refuted for all 143; per rule 135 of 143 labels ambiguous; the P3 5% bound sat at the edge of what a log law gives (predicted 1.03-1.05). `experiments/archive/2026-10-late-highway-board-check/`, `notes/frontier-2026-10-13-results.md` (Correction 2026-10-21).
 - **Highway preconditions (done 2026-10-21):** the grid the future depends on (`D(tau)`, nonzero cells read again) collapses from 10^3-10^5 cells to the highway's own trail ~0.1 period before onset; the pre-onset seed is that trail plus a median 3 cells (406 independent events, transplant-verified 566/566; a sufficient set, not shown minimal), and ~0.25 period later the ant heads away from its territory (402/406). No seed is shared across unrelated rules (P4 held only within prefix families); P5 (seed excess predicts onset) failed. Post hoc: onset grows with highway size (self-overlap rho 0.45, speed -0.54), ~0.018 decades per cell. Open: knock-out of the "+3" cells; out-of-sample test on the 54 late highways. `experiments/archive/2026-10-highway-preconditions/`.
 - **Late-highway tail / unresolved rules** and why `RLRLLL` switches to a period-3 column sweeper (trigger unknown).
   `experiments/archive/2026-10-highways-unresolved-rules-1e10-1e11/`, `experiments/archive/2026-10-g1-ribbon-breakout/README.md`,

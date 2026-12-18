@@ -1,0 +1,36 @@
+start_utc 2026-12-07T19:55:54Z
+head 57959123d45283d7b6fcb8300496d4aa4f079f80
+rustc rustc 1.98.1 (48a229cea 2026-09-01)
+440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556  ke_witness_b3429c2.json
+R1_exit 0
+  R1 log: build_exit 0
+  R1 log: G1_exit 0
+  R1 log:   anchor_pass True ke_witness {'sha256': '440ef4aff3be11f8ecc315fc29fbf3e71ad96148a125c3e76237ede80f9b4556', 'sha_ok': True, 'embedded_equal': True} A1-A5 ok [True, True, True, True, True]
+  R1 log: G1_byte_identical_to_anchor.json yes
+  R1 log: G2_exit 1
+  R1 log:   anchor_pass False ke_witness {'sha256': '86fb90c413690f703408a23eca56ce585dc779050f064aa9999cacbe73b57913', 'sha_ok': False, 'embedded_equal': False} A1-A5 ok [True, True, True, True, True]
+  R1 log: G3_exit 1
+  R1 log:   anchor_pass False ke_witness {'sha256': None, 'sha_ok': False, 'embedded_equal': False, 'missing': 'experiments/active/2026-12-highway-exact-footprint/scratch/gate/does_not_exist.json'} A1-A5 ok [True, True, True, True, True]
+ffd253d1edfab166ea252f062138a85cc174ac6ac5e052cb013e028d6be9e5c9  highway_exact_footprint_trace
+R1 gate rerun: G1 pass, anchor_gated.json byte-identical to anchor.json, G1-G3 log lines identical to committed PASS
+R2_exit 2 (refusing: /tmp/hef-review3-target.LtG634 already holds highway_exact_footprint_trace; use a fresh CARGO_TARGET_DIR)
+R2 populated CARGO_TARGET_DIR refused (exit 2, nothing run) PASS
+R3_exit 1
+  anchor_pass False ke_witness {'sha256': '900055fbc5a9d7cdc51cbb64cae8f5b47fc0170959ae359450a166ba97c70095', 'sha_ok': False, 'embedded_equal': False}
+R3 failed gate recorded (exit 1, JSON written, sha_ok false) PASS
+R4_exit 1
+  anchor_pass False ke_witness {'sha256': None, 'sha_ok': False, 'embedded_equal': False, 'missing': '/tmp/hef-review3-wt.3qjxbk/does_not_exist.json'}
+R4 failed gate recorded (exit 1, JSON written, sha_ok false) PASS
+R5_exit 1
+  anchor_pass False ke_witness {'sha256': 'ea77b7cfcfab274ce3efbc553341269b1cfdb953bda76de710f831c9b74e1bce', 'sha_ok': False, 'embedded_equal': False}
+R5 failed gate recorded (exit 1, JSON written, sha_ok false) PASS
+R6_exit 0
+  R6 log: build_exit 0
+  R6 log: G1_exit 1
+  R6 log: G1_byte_identical_to_anchor.json no
+  R6 log: G1_failed results/anchor_gated.json not replaced
+  R6 build dir /tmp/hef-gate-target.0Akfom
+R6 default mktemp build; failing G1 leaves results/anchor_gated.json as committed PASS
+overall PASS
+exit 0
+end_utc 2026-12-07T19:56:36Z

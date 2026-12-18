@@ -1,0 +1,23 @@
+start_utc 2026-12-09T19:49:44Z
+head f505274c56ad8e585270cba16cbb1e06dc6cfd41
+invocation sh experiments/active/2026-12-highway-exact-footprint/scripts/run_posthoc_n8.sh 
+args tdumps_dir=experiments/active/2026-12-highway-exact-footprint/scratch/tdumps name=posthoc_n8_failure_timing_r5
+outputs json=experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.json log=experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.log n8_rerun_json=experiments/active/2026-12-highway-exact-footprint/scratch/posthoc_n8_failure_timing_r5.n8_rerun.json
+cmd uv run --frozen python experiments/active/2026-12-highway-exact-footprint/scripts/posthoc_n8_failure_timing.py experiments/active/2026-12-highway-exact-footprint/scratch/tdumps experiments/active/2026-12-highway-exact-footprint/scratch/posthoc_n8_failure_timing_r5.n8_rerun.json experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.json
+ad5f43835f127bca3ba7160ca012d50d6d7a961a6fdfe35bbaacdc07cbe3d148  experiments/active/2026-12-highway-exact-footprint/scripts/run_posthoc_n8.sh
+00e55e91ee2fd6aacac7506dc6b69ce9505f1d17e8221603a369f75ddebebaee  experiments/active/2026-12-highway-exact-footprint/scripts/posthoc_n8_failure_timing.py
+5267a36cca5e5117fc8b1ea99c187d48f2b14540422c16e68997e27f2ff58dde  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_n8.py
+de2b098127e17a99089f874db581a3877c1381e272494879a870c2ec5e2ee0aa  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a2.py
+278dc2eaad208ef3a6a2ddb24c4738e5f4edba42d5e71a95cd0c2fd09c322cfd  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b_a1.py
+b7fd133e0ed03270068c3e9d0f2831d87cd126979b44d7bc483bbafd07924d6d  experiments/active/2026-12-highway-exact-footprint/scripts/oracle_method_b.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1  experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+1ae44ae9414a92f8e6bb5d107a252049ebc8f0fe60b2e4841e3bd68f6f87f7e5  experiments/active/2026-12-highway-exact-footprint/results/oracle_method_b_n8.json
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885  experiments/active/2026-12-highway-exact-footprint/scratch/tdumps/dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e  experiments/active/2026-12-highway-exact-footprint/scratch/tdumps/dump_38965020.txt
+git status --porcelain (incl. untracked under experiments/active/2026-12-highway-exact-footprint):
+?? experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.log
+Python 3.12.15
+wall_seconds 32.5
+stdout experiments/active/2026-12-highway-exact-footprint/scratch/posthoc_n8_failure_timing_r5.stdout (N8 rerun summary, then the table also written to experiments/active/2026-12-highway-exact-footprint/results/posthoc_n8_failure_timing_r5.json)
+exit_status 0
+end_utc 2026-12-09T19:50:17Z

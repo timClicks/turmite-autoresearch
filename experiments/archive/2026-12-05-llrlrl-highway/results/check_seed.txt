@@ -1,0 +1,4 @@
+25 coloured cells, phase 30, starts north; footprint: 60
+28 coloured cells, phase 0, starts north; footprint: 63
+Minimum among all exact, zero-transient phases: 25 [30, 31, 169, 170, 171, 177, 178]
+Both seeds: 100 periods checked and persistence certified.

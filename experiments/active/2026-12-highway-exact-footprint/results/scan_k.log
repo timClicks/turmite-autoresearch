@@ -1,0 +1,140 @@
+start_utc 2026-12-06T01:24:15Z
+head 68b809574be1a81f99694254d6ef9d2f3abdb2b1
+rustc rustc 1.98.1 (48a229cea 2026-09-01)
+build_exit 0
+63f1a01f5e3f0b49438458d20af620e00d27fb58cea8cd3bb6b3153f8990c9f6  $CARGO_TARGET_DIR/release/examples/highway_decider_dump
+c979b606467267d8c95997d42ecafd213f4a3c942c691b7691465527841814ec  experiments/active/2026-12-highway-exact-footprint/scripts/scan_k.py
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7  experiments/archive/2026-10-highway-decider/scripts/decide.py
+git status --porcelain:
+?? experiments/active/2026-12-highway-exact-footprint/results/scan_k.log
+Using CPython 3.12.15
+Creating virtual environment at: .venv
+Downloading scipy (33.7MiB)
+Downloading pygments (1.2MiB)
+Downloading matplotlib (9.4MiB)
+Downloading pillow (6.6MiB)
+Downloading debugpy (3.8MiB)
+Downloading polars-runtime-32 (52.0MiB)
+Downloading scikit-learn (8.7MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading jedi (4.7MiB)
+Downloading fonttools (5.1MiB)
+Downloading numpy (16.0MiB)
+ Downloaded pygments
+ Downloaded kiwisolver
+ Downloaded debugpy
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded scikit-learn
+ Downloaded matplotlib
+ Downloaded jedi
+ Downloaded numpy
+ Downloaded scipy
+ Downloaded polars-runtime-32
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 54 packages in 801ms
+3 38953574 False d strip cell (-49, -215) = 1 True
+4 38953692 False d strip cell (-49, -215) = 1 True
+5 38953810 False d strip cell (-49, -215) = 1 True
+6 38953928 False d strip cell (-49, -215) = 1 True
+7 38954046 False d strip cell (-49, -215) = 1 True
+8 38954164 False d strip cell (-49, -215) = 1 True
+9 38954282 False d strip cell (-49, -215) = 1 True
+10 38954400 False d strip cell (-49, -215) = 1 True
+11 38954518 False d strip cell (-49, -215) = 1 True
+12 38954636 False d strip cell (-49, -215) = 1 True
+13 38954754 False d strip cell (-49, -215) = 1 True
+14 38954872 False d strip cell (-49, -215) = 1 True
+15 38954990 False d strip cell (-49, -215) = 1 True
+16 38955108 False d strip cell (-49, -215) = 1 True
+17 38955226 False d strip cell (-49, -215) = 1 True
+18 38955344 False d strip cell (-49, -215) = 1 True
+19 38955462 False b cell (-66, -198): after 2 vs shifted 1 True
+20 38955580 False b cell (-65, -199): after 1 vs shifted 2 True
+21 38955698 False d strip cell (-49, -215) = 1 True
+22 38955816 False d strip cell (-49, -215) = 1 True
+23 38955934 False d strip cell (-49, -215) = 1 True
+24 38956052 False b cell (-61, -203): after 2 vs shifted 1 True
+25 38956170 False b cell (-60, -204): after 1 vs shifted 2 True
+26 38956288 False b cell (-59, -205): after 2 vs shifted 1 True
+27 38956406 False c leading cell (-58, -206) = 1 True
+28 38956524 False b cell (-57, -207): after 1 vs shifted 2 True
+29 38956642 False d strip cell (-49, -215) = 1 True
+30 38956760 False d strip cell (-49, -215) = 1 True
+31 38956878 False d strip cell (-49, -215) = 1 True
+32 38956996 False d strip cell (-49, -215) = 1 True
+33 38957114 False d strip cell (-49, -215) = 1 True
+34 38957232 False d strip cell (-49, -215) = 1 True
+35 38957350 False b cell (-50, -214): after 2 vs shifted 1 True
+36 38957468 False c leading cell (-49, -215) = 1 True
+37 38957586 False b cell (-48, -216): after 1 vs shifted 2 True
+38 38957704 True None None True
+39 38957822 True None None True
+40 38957940 True None None True
+41 38958058 True None None True
+42 38958176 True None None True
+43 38958294 True None None True
+44 38958412 True None None True
+45 38958530 True None None True
+46 38958648 True None None True
+47 38958766 True None None True
+48 38958884 True None None True
+49 38959002 True None None True
+50 38959120 True None None True
+51 38959238 True None None True
+52 38959356 True None None True
+53 38959474 True None None True
+54 38959592 True None None True
+55 38959710 True None None True
+56 38959828 True None None True
+57 38959946 True None None True
+58 38960064 True None None True
+59 38960182 True None None True
+60 38960300 True None None True
+61 38960418 True None None True
+62 38960536 True None None True
+63 38960654 True None None True
+64 38960772 True None None True
+65 38960890 True None None True
+66 38961008 True None None True
+67 38961126 True None None True
+68 38961244 True None None True
+69 38961362 True None None True
+70 38961480 True None None True
+71 38961598 True None None True
+72 38961716 True None None True
+73 38961834 True None None True
+74 38961952 True None None True
+75 38962070 True None None True
+76 38962188 True None None True
+77 38962306 True None None True
+78 38962424 True None None True
+79 38962542 True None None True
+80 38962660 True None None True
+81 38962778 True None None True
+82 38962896 True None None True
+83 38963014 True None None True
+84 38963132 True None None True
+85 38963250 True None None True
+86 38963368 True None None True
+87 38963486 True None None True
+88 38963604 True None None True
+89 38963722 True None None True
+90 38963840 True None None True
+91 38963958 True None None True
+92 38964076 True None None True
+93 38964194 True None None True
+94 38964312 True None None True
+95 38964430 True None None True
+96 38964548 True None None True
+97 38964666 True None None True
+98 38964784 True None None True
+99 38964902 True None None True
+100 38965020 True None None True
+summary {'rule': 'RRLLRRLLLRLR', 'P': 118, 'onset': 38953220, 'first_accept_K': 38, 'accepts_every_K_from_first': True, 'all_oracle': True, 'gain_periods_vs_position_only_K3': 35}
+exit_status 0
+end_utc 2026-12-06T01:24:35Z
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885  dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e  dump_38965020.txt
