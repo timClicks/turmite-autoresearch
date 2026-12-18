@@ -282,3 +282,9 @@ Replay the registered starts for step depth, absent from the duration tables. En
 
 ### 2026-12-18 16:01:29 +13:00 · 9eb92c35 · observation
 All three preflight tests passed via cargo test --release --locked --offline --example boundary_excursion_depth. Both walkers agreed with empty-shell distance. Near and far traces and window cuts passed. Count the known endpoint flag for trip membership only. Also check interior exposure against rev4. Proceed.
+
+### 2026-12-18 16:02:47 +13:00 · 08aae0d7 · observation
+Fresh release build, four threads. All 48 endpoint and exposure checks passed. Mean conservative fractions span 0.8628–0.9771. The high value for RLLLLRRR could reflect available area at depth or prolonged trapping there. Check a single-thread replay and normalise the Windows CSV line endings for Git.
+
+### 2026-12-18 16:03:37 +13:00 · 08aae0d7 · observation
+node experiments/active/2026-10-boundary-excursion-durations/scripts/depth24.mjs target/q36-depth-08aae0d7/release/examples/boundary_excursion_depth.exe reproduced the entire CSV with one thread after line-ending normalisation. Manifest and all inequalities passed. Lower and upper means coincide to four decimals.

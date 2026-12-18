@@ -899,3 +899,25 @@ For each results/rev4_specs.txt start replay the radius-2 patch, grid 4096, head
 D counts deep steps and R counts window steps on trips ever deep, including pre-window hits. Resolve a trip still open at the stop if it has hit. Otherwise add its window overlap U only to the upper reach count. Predict that in each rule the eight-start mean of D/(R+U) exceeds 1/2. If mean D/R ≤ 1/2 the prediction fails for that rule, otherwise a straddling interval is unresolved. Require R positive. Report SD across starts and D/interior as context. Reused cohort, descriptive finite test only.
 
 Before ants require exact near/far synthetic counts from depth.md at m=8 (threshold 9), window and censoring checks, and independent direct distance checks on rotor and random walk seed 20261218 through 4096 moves. No inferred scaling exponent.
+
+### Depth results · 18 December 2026
+
+All six rule means cleared 1/2. Each pair of columns is the arithmetic mean and sample SD across the eight starts (2026120501–08), never a pooled time fraction. Lower and upper bounds agree to displayed precision. U peaks at 312 steps. D/interior also exceeds 0.8 on average in every rule, so conditioning on reach alone cannot explain the high shares. This does not imply uniform exploration. A narrow layer may contain little area, and deep loops still count.
+
+```text
+rule     lower  sd     upper  sd     D/int  sd
+RLLLLRLR 0.9365 0.0222 0.9365 0.0222 0.9278 0.0242
+RLLLRLRL 0.9079 0.0186 0.9079 0.0186 0.8933 0.0212
+RLLLRRLL 0.9596 0.0104 0.9596 0.0104 0.9545 0.0105
+RLLLLRRR 0.9771 0.0038 0.9771 0.0038 0.9758 0.0038
+RLLRLLL 0.8715 0.0075 0.8715 0.0075 0.8179 0.0102
+RLLRLLLL 0.8628 0.0126 0.8628 0.0126 0.8172 0.0164
+```
+
+Registration 9eb92c35, instrument 08aae0d75d99164703519de848214ebdb6d70cda. Input rev4_ants.csv at 1fb03ad3, octave 24 only. Exact Windows PowerShell production command from root (use a fresh target and unused output path for replay):
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-depth-08aae0d7'; $env:RAYON_NUM_THREADS='4'; $d='experiments/active/2026-10-boundary-excursion-durations/results'; cargo build --release --locked --offline --example boundary_excursion_depth; if ($LASTEXITCODE) {exit 1}; $exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"; Get-FileHash $exe | Format-List; $rows=Get-Content "$d/rev4_ants.csv" | & $exe; if ($LASTEXITCODE) {exit 1}; $rows | Set-Content -Encoding ascii -NoNewline:$false "$d/depth24.csv"; Get-Date -Format o
+```
+
+Rust 1.99.1, binary SHA256 2DFE102E7FF4728A6D6791ED7F4DA12780101B36C9B5809CFE23B038B2189D82. Before production, `cargo test --release --locked --offline --example boundary_excursion_depth` passed all three tests. The stop position can resolve a hit or return but contributes no time. Area, boundary count and interior exposure matched all archived rows. Run `node experiments/active/2026-10-boundary-excursion-durations/scripts/depth24.mjs` for the table. Appending the executable path verifies the single-thread replay against the committed CSV modulo CRLF. Both passed with Node 22.19.0.
