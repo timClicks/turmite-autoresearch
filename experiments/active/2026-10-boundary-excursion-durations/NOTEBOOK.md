@@ -524,3 +524,126 @@ the rest left to CI.
 
 ### 2026-12-03 UTC · 60091ce · interpretation
 R24 clarifies the window boundary of the archived Rev5 post hoc diagnostic. Completed durations are assigned in full to the completion window, not clipped to it; interior steps / window width is actual in-window off-boundary occupancy. The public descriptions now distinguish them. No data, scripts, registered readings, or experiment status changed. No simulation or confirmation run.
+
+### 2026-12-04 19:41 NZDT · 4288cfec · intent
+Register Revision 3 before synthetic or walker measurements. Compare exact duration-weighted quantiles on fresh seeds, splitting IDLA by launch site. Pruning index 4288cfec, search IDLA|Eden|time-weight|step-weight|excursion|ballistic and all membership predicates: NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators apply to the previous score. Skip those repeats, run the new calibration. Keep the reserved cohort sealed until all gates pass.
+
+### 2026-12-04 19:48 NZDT · 4d538a9d · observation
+Synthetic controls recovered 1 and 2, and called 1.5 unresolved. The hand-trace and five-walker smoke passed; rw:7 with the mutant panicked on the registered boundary-count comparison at k=9. The diagnostic says “window k=9” rather than naming the tuple member. Corrected only the driver check of that error text before running walker controls. The checkout drive filled during registration; the frozen commit d3e31262 and fresh release build are in a space-saving checkout on C:. The installed MSVC toolchain needed the Microsoft Windows SDK 10.0.26100.9457 x64 import libraries to link.
+
+### 2026-12-04 19:47 +13:00 · 0937f81d · decision
+The synthetic-observation heading above was rounded ahead of the host clock; Git order records registration, implementation and a successful synthetic gate before calibration. Four fresh seeds each gave quadratic calls on Eden and both IDLA launch classes, linear on mean-field. Robust boundary-IDLA scores for p=1,2 are 0.836 and 0.398 by point estimate; the censor bounds clear the gate. Open exactly the reserved list. At index revision 0937f81d, queried all six literal strings plus boundary excursion|time-weight and all index titles/membership. Only NR-20261028-excursion-score-compact-d-calibrators matched and it covers the old score on two calibrators. Run all 48; exclude the eight development starts and all other rules.
+
+### 2026-12-04 19:48 +13:00 · 8dca5334 · deviation
+Manifest assertion stopped the driver before any ant step. Re-read every row: two starts per rule, 12 total. Preserve those exact rows; retain the eight-start requirement and label any directional comparison descriptive. Commit this correction before unsealing. The original failed command is the confirmation command in the recipe with runner at 8dca5334.
+
+### 2026-12-04 19:50 +13:00 · 8ba8098d · observation
+All 12 starts reached the horizon; 108 in-band windows were emitted. The two-start diagnostics favour quadratic scaling in RLLLLRLR, RLLLRLRL, RLLRLLL and RLLRLLLL. RLLLLRRR and RLLLRRLL lack sufficient window or width support on at least one start. All six formal calls are insufficient under the frozen eight-start criterion. The result measures the sampled time budget. Diffusive motion and a growth mechanism both remain unestablished.
+
+### 2026-12-04 19:54 +13:00 · 1ed136be · decision
+A fresh-checkpoint replay of all synthetic, calibration and reserved data reproduced the five CSV/JSON evidence files byte for byte. The locked release suite, explicit example hand trace and complete 20-cell notebook passed. Keep the calibrated observable. Close this reserved cohort with six insufficient formal calls. New confirmation requires a separately registered sample; these twelve starts are now observed. No negative-result signature: missing starts establish no scientific exclusion.
+
+### 2026-12-05 09:59:16 +13:00 · 94e58355 · intent
+Freeze the 48 fresh pairs and support-only extension before sampling. Prior missing support often came from edge fragments; preserve the 10% cap and seek a threefold within-start span. Query all six rules and excursion|step-weight|time-weight|width span, all seven pruning predicates, at 94e58355. Only NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators matched; both cover a different score. Run all manifest pairs, exclude the twelve older starts and eight pilot starts. F: storage is tight, so the existing C: checkout hosts the fresh build.
+
+### 2026-12-05 10:01:01 +13:00 · 5fd12b80 · observation
+The exact hand trace, smoke and mutant passed, as did the planted mixtures. On fresh seeds 2026120551–54 the k=12..26 controls all passed their threefold width gates. Boundary-launched IDLA and Eden called quadratic, mean-field linear; centre IDLA also called quadratic. Commit the gate before unsealing the 48 registered ant starts.
+
+### 2026-12-05 10:02:22 +13:00 · 72888f03 · observation
+All 48 fresh starts reached the threefold target at 2^26 on grid 8192. All six rules called quadratic, with all eight individual point scores per rule in that direction. RLLLLRRR passed narrowly (upper quadratic / lower linear 0.742, margin 0.750), with the weakest start spanning 3.372. RLLLRRLL spanned at least 7.122. No escape or horizon extension. Save the evidence before interpretation and replay it from empty checkpoints.
+
+### 2026-12-05 10:07:47 +13:00 · 1fb03ad3 · decision
+Retain the common quadratic preference for these six rules and finite windows. An empty-checkpoint replay reproduced all five evidence CSV/JSON files byte for byte. The notebook independently reconstructed the 96 per-seed point scores from the committed windows and ran all 24 cells. The release suite passed (PROPTEST_RNG_SEED=20261019) and the explicit boundary example test passed. Empirical signature NR-20261205-excursion-linear-scale defers only a duplicate linear-scale comparison under these conditions. The paths' actual penetration depths remain open.
+
+### 2026-12-18 15:55:16 +13:00 · ae611c35 · intent
+Check whether maximum depth would answer the occupation question in Q36. Construct two right-angle trips on a filled square by moving a block of square laps along the same corridor. This is a geometric argument only. No walker measurement, sweep or repeat of the duration test.
+
+### 2026-12-18 15:56:30 +13:00 · ae611c35 · interpretation
+Tracing the compass words in depth.md gave the same footprint and maximum with opposite limiting occupation fractions. A deterministic spot check of the words at m in {4,5,10,32,100} agreed on endpoints and deep counts. The column count in the proof covers all m ≥ 4. The colour encoding needs arbitrary starting fields and a rule that can vary with size. Keep the six-rule question open.
+
+### 2026-12-18 15:58:05 +13:00 · e1383855 · decision
+Linked the construction from Q36 and the blog. The default release suite passed with PROPTEST_RNG_SEED=20261019 and `cargo test --release --locked --offline`. Parsed the notebook JSON after adding a Markdown cell. No code cells changed or ran. Bundler unavailable for site preview.
+
+### 2026-12-18 16:00:00 +13:00 · 5292c22d · intent
+Replay the registered starts for step depth, absent from the duration tables. Endpoint widths were inspected for instrument range only. Use octave 24 to stay within depth precision. Pruning at 5292c22da0f1f7711a4d3f196d6575098a076268. Reviewed all eight titles and predicates. Search with rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion' notes/pruning-index/entries found NR-20261205-excursion-linear-scale (same starts, different observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other controls), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds and boundary observable). Run occupation only. No duration refit.
+
+### 2026-12-18 16:01:29 +13:00 · 9eb92c35 · observation
+All three preflight tests passed via cargo test --release --locked --offline --example boundary_excursion_depth. Both walkers agreed with empty-shell distance. Near and far traces and window cuts passed. Count the known endpoint flag for trip membership only. Also check interior exposure against rev4. Proceed.
+
+### 2026-12-18 16:02:47 +13:00 · 08aae0d7 · observation
+Fresh release build, four threads. All 48 endpoint and exposure checks passed. Mean conservative fractions span 0.8628–0.9771. The high value for RLLLLRRR could reflect available area at depth or prolonged trapping there. Check a single-thread replay and normalise the Windows CSV line endings for Git.
+
+### 2026-12-18 16:03:37 +13:00 · 08aae0d7 · observation
+node experiments/active/2026-10-boundary-excursion-durations/scripts/depth24.mjs target/q36-depth-08aae0d7/release/examples/boundary_excursion_depth.exe reproduced the entire CSV with one thread after line-ending normalisation. Manifest and all inequalities passed. Lower and upper means coincide to four decimals.
+
+### 2026-12-18 16:05:16 +13:00 · 2cdde65e · decision
+All six registered lower means passed. Keep the inference at one threshold and one window. The next comparison should account for the available interior area. The notebook's new Markdown table matched the Node summary exactly. Python 3.12 unavailable offline and uv sync --frozen stalled and was interrupted, so the existing code cells were not rerun. No change to Python dependencies.
+
+### 2026-12-18 16:41:45 +13:00 · 432a93ab · intent
+Test whether the observed spread shrinks after matching available area at each interior instant. Pruning at 432a93abb4c6db4f4564c3467a2eebb8cd2128a8. Reviewed eight records. rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion|uniform|geometry' notes/pruning-index/entries matched NR-20261205-excursion-linear-scale (same panel, different objective), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261025-kappa-exposure-classes-exposed-edge (other seeds and boundary class). Run the geometry comparison at both thresholds. No refit or exclusion.
+
+### 2026-12-18 16:42:59 +13:00 · 2c266c68 · observation
+cargo test --release --locked --offline --example boundary_excursion_depth passed five tests. After each control insertion the full histogram matched independent shell enumeration. The filled square, repaired hole and unequal-time checks passed. Proceed with the registered panel.
+
+### 2026-12-18 16:44:07 +13:00 · a6b17b4b · surprise
+All archived counts matched. Geometry increased the quarter-width range from 0.15861 to 0.20210, contradicting the predicted halving. At eight cells all mean excesses are positive, but two are smaller than one between-start SD. Post hoc, the near-zero pair share RLLR. The other four begin RLLL. Selection and other differences could account for this split.
+
+### 2026-12-18 16:44:58 +13:00 · a6b17b4b · decision
+Independent one-thread replay matched after CRLF normalisation. The six rules were reserved together for duration work. The two RLLR cases also have exactly two Rs, while the others have at least three. Do not infer a prefix effect. Record the failed spread prediction.
+
+### 2026-12-18 16:45:56 +13:00 · 27c6f49f · intent
+Pruning at 27c6f49f100f232cbcc13a565ba6255b8fd64fd0. Rechecked all eight records with rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior' notes/pruning-index/entries. Matches NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators (control walkers), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261025-kappa-exposure-classes-exposed-edge (other starts and observable), NR-20261205-excursion-linear-scale (different panel and score). Run matched pairs, no duplicate. Counted eligible census pairs only. node -e "const fs=require('fs'),s=new Set(fs.readFileSync('experiments/archive/2026-10-census-sweeps/results/census.csv','utf8').trim().split(/\r?\n/).filter(l=>l.endsWith(',blob')).map(l=>l.split(',')[0])); const pairs=[...s].filter(x=>x.startsWith('RLLRL')&&x.length===9&&s.has('RLLLR'+x.slice(5))).sort(); console.log(pairs.length,pairs.slice(0,20))" gives 13 length-nine pairs. Use all of them. This tests a discovery-panel pattern on different rules.
+
+### 2026-12-18 16:46:54 +13:00 · e7c2e58f · observation
+All five release example tests passed again. The paired entry point shares the geometry replay but accepts a census-derived manifest instead of rev4 rows.
+
+### 2026-12-18 16:48:03 +13:00 · 64ab8441 · surprise
+All 104 runs completed. Both sign counts are 9/13, missing 10. Quarter mean 0.07427 exceeds the magnitude threshold. Exploratory only, all four negative differences have suffixes starting LL and all other signs are positive, at both thresholds. The four weak signs include two near zero. The full seeded default release suite passed after the library change.
+
+### 2026-12-18 16:48:31 +13:00 · dcfee5a4 · intent
+At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run. Census eligibility only, 28 pairs. Independent starts to check whether the LL sign pattern carries over. Stop after this panel regardless of outcome.
+
+### 2026-12-18 16:49:13 +13:00 · 1f8c6842 · observation
+All five controls passed. The --ten --specs manifest has 224 lines. Only the accepted row count changed in the Rust driver.
+
+### 2026-12-18 16:50:24 +13:00 · fc999aed · deviation
+The length-ten run aborted on h > 65. No CSV written or sign decisions inspected. Original decision inconclusive. At fc999aed15b8562399fe6227dd5ffdb1f7a576ae repeated the nine-entry suffix check adding |clamp. Same six matches (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread). No predicate covers the changed instrument. Reopen this inconclusive run only. Register a higher-range instrument on exactly the same inputs, with no exclusions.
+
+### 2026-12-18 16:51:14 +13:00 · 24f2d5ca · observation
+Six release example tests passed, including every histogram tail up through depth 75 on a 151-by-151 square. Require the archived raw nine-letter panel to match before retrying.
+
+### 2026-12-18 16:52:28 +13:00 · 1c461999 · observation
+The wider instrument reproduced all order24.csv rows exactly after line ending normalisation. This automatic gate passed before launching the same 224 ten-letter starts.
+
+### 2026-12-18 16:54:40 +13:00 · 1c461999 · surprise
+The range repair completed all 224. Six negative LL, 19 positive others, gap 0.18174. The RLLLRLLLLL@2026121814 endpoint has area 8324940, no D or D8. The earlier square-ring note mentions two-visit RLL builders. The census labels this rule blob on its own conditions. Neither observation identifies the trajectory. Check the effect of the outlying matched seed and whole pair without altering the primary result.
+
+### 2026-12-18 16:54:59 +13:00 · 1c461999 · observation
+Post hoc sensitivity via node experiments/active/2026-10-boundary-excursion-durations/scripts/order24.mjs --ten. The other three seed contrasts on LLLLL are all negative. Removing only that paired seed reduces the gap to 0.15472, removing all LLLLL to 0.13315. Keep all starts for the decision. No classification claim or further panel.
+
+### 2026-12-18 16:56:56 +13:00 · a01f0ea5 · decision
+Stop the registered panels. The default suite passed with PROPTEST_RNG_SEED=20261019 cargo test --release --locked --offline -j 3. All three Node summaries matched the README after moving the length-ten sections into chronological order without editing predictions. The 27-cell notebook parsed. Only Markdown was added, existing Python cells and Jekyll preview were not run. The odd start warrants a separate path study. No classification inferred.
+
+### 2026-12-18 16:59:44 +13:00 · aef8a913 · intent
+User asked about longer trajectories. At aef8a913239b256daf8edbb9a5cc59cc3bd844cd reviewed all ten index records. rg -il 'RLLLRLLLLL|RLLR|RLLL|depth|geometry|occupation|builder|two-visit|suffix|swap' notes/pruning-index/entries returned NR-20261025-kappa-exposure-classes-exposed-edge (different seeds/observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrids), NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread (other cohorts) and NR-20261218-nine-letter-swap (length nine only). Run both longer horizons. No duplicate or reopening. Available 8 CPUs and about 44 GB free RAM. Separate area persistence from the cost of tracking a growing depth threshold. No existing evidence overwritten.
+
+### 2026-12-18 17:00:36 +13:00 · b602788c · observation
+All six release example controls passed after adding --extend for octave 26. The existing probe handles the larger area run independently. Check all early counts before interpreting growth.
+
+### 2026-12-18 17:03:30 +13:00 · 7a587d4e · observation
+Octave-24 depth replay gate passed on all 224. The growth runner flagged RLLRLLLLLL@2026121811 escaping the 8192 grid after producing 20 windows. Automatic 16384 retry in progress. The summary attempted before output existed gave ENOENT. No later counts read before the eight-start check.
+
+### 2026-12-18 17:04:34 +13:00 · 7a587d4e · surprise
+The doubled retry and all eight overlap checks passed. RLLLRLLLLL@2026121814 ends at 536574023 sites, each new octave near half a site per move. The seven-comparison prediction failed. RLLRLLLLLL@2026121811 jumped from 155438 at 2^25 to 2713752 at 2^26 and finished at 170484013 with a late rate near 1/6. The archived square-ring note lists RLLRLL among unexamined tables. Test actual local visit counts before interpreting averages.
+
+### 2026-12-18 17:05:05 +13:00 · 12e90cd8 · intent
+Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il 'RLLLRLLLLL|RLLRLLLLLL|two-visit|six-visit|square-ring|filler|visit histogram' notes/pruning-index/entries matched NR-20261025-crawler-window-single-letter (mutants), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds), NR-20261028-wall-vs-memory-bounded-random-fresh-compact (other walkers). Run direct counts. Check whether aggregate growth hides a broad mixture of visits. Record the first large change in new sites per block for the late start as a descriptive bracket.
+
+### 2026-12-18 17:06:11 +13:00 · 843eb3e2 · observation
+The visit property generator initially supplied invalid one-letter rules. Retained the regression, restricted the generator to valid lengths 2–10 and passed with PROPTEST_RNG_SEED=20261019. No ant measurement with the visit instrument before this check. The 223 longer depth runs all completed. Other-minus-LL gap 0.112159–0.183588, 20 positive others, five or six negative LL. Gap without LLLLL 0.135959.
+
+### 2026-12-18 17:08:41 +13:00 · 65f22d19 · observation
+All 14 area checks against probe passed. Exact departure fractions 536097501/536574023 and 169602692/170484013 both passed 99%. First flagged block for RLLRLLLLLL@2026121811 starts at 52428800. Both Node summaries matched the README, SVG parsed with eight series and the seeded default release suite passed.
+
+### 2026-12-18 17:10:15 +13:00 · 92090bcd · decision
+The earlier stop missed a major change. Preserve the finite counterexample as NR-20261218-seven-slow-comparisons. Leave onset and edge mechanics open. The 28-cell notebook parsed after a Markdown addition. Python cells and Jekyll preview were not run. The release suite passed with PROPTEST_RNG_SEED=20261019 cargo test --release --locked --offline -j 3. No additional depth imputation or extension.

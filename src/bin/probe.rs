@@ -59,6 +59,13 @@ fn main() {
                 let p: Vec<&str> = spec.split(':').collect();
                 let w = turmite::walkers::FreshSetWalker::new(&p[0].parse::<Rule>().unwrap(), p[1], p[2].parse().unwrap());
                 probe_walker(w, size, 8, max_log2)
+            } else if let Some(spec) = r.strip_prefix("lk:") {
+                // lk:RULE:B:EF:SEED (leak-titration: fresh turn B in {R, L}, a fair random R/L with probability EF)
+                let p: Vec<&str> = spec.split(':').collect();
+                let base = turmite::walkers::FreshTurnAnt::parse_turn(p[1]);
+                assert!(base != 2, "lk: base turn must be R or L");
+                let w = turmite::walkers::LeakWalker::new(&p[0].parse::<Rule>().unwrap(), base, p[2].parse().unwrap(), p[3].parse().unwrap());
+                probe_walker(w, size, 8, max_log2)
             } else if let Some(seed) = r.strip_prefix("rw:") {
                 probe_walker(RandomWalk { state: seed.parse().unwrap() }, size, 8, max_log2)
             } else if let Some((rule, seed)) = r.split_once('@') {

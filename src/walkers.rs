@@ -486,6 +486,57 @@ impl Walker for FreshSetWalker {
     }
 }
 
+/// Ant whose fixed fresh-ground turn leaks (leak-titration experiment,
+/// `experiments/active/2026-10-leak-titration-hy-grid/`): on a never-departed cell the turn is a fair
+/// random R/L with probability `ef`, else the base turn (1 = R, 3 = L); elsewhere it is the ant.
+/// One SplitMix64 draw per step, used exactly as `HybridWalker` uses it, so base R is
+/// `HybridWalker::new(rule, seed, 0.0, ef)` step for step, `ef = 0` is `FreshTurnAnt` with the
+/// base turn, and at `ef = 1` both bases are F1.
+pub struct LeakWalker {
+    turn: Vec<u8>,
+    next: Vec<u8>,
+    base: u8,
+    state: u64,
+    ef32: u64,
+}
+
+impl LeakWalker {
+    pub fn new(rule: &Rule, base: u8, ef: f64, seed: u64) -> LeakWalker {
+        let n = rule.len();
+        assert!(n < DEPARTED as usize);
+        assert!(base == 1 || base == 3, "base turn must be R or L");
+        assert!((0.0..=1.0).contains(&ef));
+        LeakWalker {
+            turn: rule.0.iter().map(|t| t.delta()).collect(),
+            next: (0..n).map(|i| ((i + 1) % n) as u8).collect(),
+            base,
+            state: seed,
+            ef32: noise_threshold32(ef),
+        }
+    }
+}
+
+impl Walker for LeakWalker {
+    const RANDOM_INIT: bool = false;
+    fn initial_cell(&self, _: i64, _: i64) -> u8 {
+        0
+    }
+    #[inline(always)]
+    fn step(&mut self, cell: &mut u8, heading: &mut u8) {
+        let r = splitmix_next(&mut self.state);
+        let c = (*cell & !DEPARTED) as usize;
+        let turn = if *cell & DEPARTED != 0 {
+            self.turn[c]
+        } else if (r & 0xFFFF_FFFF) < self.ef32 {
+            if (r >> 32) < 1 << 31 { 1 } else { 3 }
+        } else {
+            self.base
+        };
+        *heading = (*heading + turn) & 3;
+        *cell = self.next[c] | DEPARTED;
+    }
+}
+
 /// Multi-state turmite (`ext::Turmite`) as a probe/shape walker: same table semantics as
 /// `ext::SqSim` (write colour, quarter-turn clockwise, next state), blank board, heading north.
 pub struct TurmiteWalker {

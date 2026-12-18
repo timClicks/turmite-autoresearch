@@ -27,6 +27,7 @@
         {"ref": "2026-10-a3-background-cone-control"},
         {"ref": "2026-10-b3-long-rules", "why": "Registered extension: sampled rules much longer than the census keep the width exponent near a third."},
         {"ref": "2026-10-wall-vs-memory", "why": "Registered interventions: removing the forced turn on fresh ground makes every tested ant porous; forced L, reversal and random bounded turns keep growth compact unless the ant crystallises, while unbounded random turns go porous (registered readings unresolved)."},
+        {"ref": "2026-10-leak-titration-hy-grid", "why": "Registered dose curve: when the fresh-ground turn leaks at random, small leaks heal, large leaks stay porous, and the boundary sharpens while moving towards more tolerance; a threshold is not established."},
         {"ref": "2026-10-leak-titration", "why": "Registered dose curve for fresh-ground randomness: compactness is lost over a range of leak through an intermediate band, with no sharp threshold visible on the registered grid; the shape reading is unresolved and the handedness prediction failed."},
         {"ref": "2026-11-leak-handedness-cohort", "why": "Registered cohort test of whether a forced-L base tolerates more leak than forced R: no cohort-wide lag can be resolved because the effect is large rule by rule with a sign that varies, and the forced-L highway collapse appears in 3 of 9 escaping rules, not most."},
         {"ref":"2026-11-leak-minority-turn","why":"The registered minority-turn predictor did not replicate on 81 held-out rules, although the rule-by-rule handedness effect persisted."}
@@ -59,7 +60,7 @@
         {"text": "Does a larger cap on fresh runs delay compact growth until the territory outgrows it, and why does the bounded regime grow slightly faster than the ant?", "source": "notes/open-questions-hypotheses.md"},
         {"text": "Is the length of the ant's runs of fresh steps what the fresh-ground leak tunes, so that the dose curves collapse on that length over the territory radius (Stage C of the leak titration, not registered)?", "source": "notes/open-questions-hypotheses.md"},
         {
-          "text": "Eden-style growth and internal DLA are compact yet the number-weighted collapse score still misses their diffusion; can a separately registered tail-restricted or step-weighted statistic see it before any ant reading?",
+          "text": "How deeply do the time-carrying excursions penetrate on the six rules with a quadratic duration preference?",
           "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"
         },
         {"text":"The registered minority-turn predictor failed. What in the dynamics, if anything, predicts the sign of the large rule-specific handedness effect?","source":"experiments/active/2026-11-leak-minority-turn/README.md"}],
@@ -69,9 +70,10 @@
         {"ref": "2026-10-memory-walkers", "change": "Memory alone is shown not to be enough."},
         {"ref": "2026-10-kappa-first-passage", "change": "The renewal identity is confirmed as an identity and its prediction fails."},
         {"ref": "2026-10-wall-vs-memory", "change": "Follow-ups locate the fresh-ground effect in the bound on fresh runs, not in handedness or randomness."},
+        {"ref": "2026-10-leak-titration-hy-grid", "change": "A leaking wall heals: the tipping point moves towards more tolerance as territories grow."},
         {
           "ref": "2026-10-boundary-excursion-durations",
-          "change": "Revision 2: Eden-style growth and internal DLA pass compactness, yet the collapse score misses diffusion; confirmation stays reserved."
+          "change": "Counting trips missed diffusion on compact walkers. Step-weighted quartiles favoured quadratic scaling across six rules."
         },
         {"ref": "2026-11-leak-handedness-cohort", "change": "A cohort test finds the base turn's handedness matters rule by rule, in both directions, so the fresh-run bound is not the whole story."},
         {"ref":"2026-11-leak-minority-turn","change":"The minority-turn predictor failed on new rules. The per-rule effect stands unexplained."}]
@@ -127,6 +129,7 @@
         {"text": "Why does the interior return time track the territory's size, and why does the typical ant sit below every walker's own reference?", "source": "notes/ACTIVE.md"},
         {"text": "Exposure classes are counts of unvisited neighbours, not shapes; does a shape-resolved classifier change where the deficit lives?", "source": "experiments/archive/2026-10-exposure-classifier-check/README.md"},
         {"text": "Proposal, not registered: are long excursions from the edge diffusive or sweeps? Both give a mean that tracks size; only the shape of the duration law can tell.", "source": "notes/cube-root-routes-2026-10-26.md"},
+        {"text": "Can excursion depth distinguish diffusive paths from other processes that share a quadratic time scale?", "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"},
         {"text": "Score_tw and the depth exponent both pass calibration, but both read the rotor like diffusion, and the rotor revisits cells more than Eden does: what readout (a tau/A collapse, or the spread of tau at fixed depth) separates diffusion from area-filling sweeps?", "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"},
         {"text": "In the excluded ant pilot, three of four rules fell below the effective-sample floor: is the excursion population heavy-tailed or bimodal, does the effective sample grow with window length, and what variance-robust statistic can read it?", "source": "experiments/active/2026-10-boundary-excursion-durations/README.md"}
       ],
@@ -139,7 +142,7 @@
         {"ref": "2026-10-exposure-classifier-check", "change": "The exposure classes are checked exact; their corner and flat-edge wording is shown to be a loose reading."},
         {
           "ref": "2026-10-boundary-excursion-durations",
-          "change": "Time weighting and a depth readout calibrate on walkers: they separate area-filling from line-like excursions, not diffusion from sweeps."
+          "change": "Time weighting and depth distinguish line-like from area-filling excursions. A quadratic scale still allows systematic sweeps."
         }]
     },
     {

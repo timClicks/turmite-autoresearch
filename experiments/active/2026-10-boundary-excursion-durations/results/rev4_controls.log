@@ -1,0 +1,16 @@
+5 specs, max_log2 14, grid 512, check true
+(no --hist path; hist rows = 199)
+eden:2026120552 k 26 span 14.617 windows 12
+eden:2026120551 k 26 span 18.155 windows 13
+eden:2026120554 k 26 span 18.565 windows 13
+eden:2026120553 k 26 span 15.69 windows 12
+idla:2026120552 k 26 span 5.938 windows 11
+idla:2026120551 k 26 span 6.738 windows 12
+idla:2026120553 k 26 span 5.322 windows 11
+idla:2026120554 k 26 span 5.541 windows 11
+mf:2026120551 k 26 span 22.544 windows 15
+mf:2026120552 k 26 span 23.913 windows 15
+mf:2026120553 k 26 span 22.719 windows 15
+mf:2026120554 k 26 span 23.411 windows 15
+first {'eden': '2', 'idla/boundary': '2', 'idla/centre': '2', 'mf': '1'}
+last {'eden': '2', 'idla/boundary': '2', 'idla/centre': '2', 'mf': '1'}

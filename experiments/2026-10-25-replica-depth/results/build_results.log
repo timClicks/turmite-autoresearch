@@ -1,0 +1,28 @@
+{"timestamp": "2026-10-25T19:34:08+13:00", "revision": "878b7ac6c5916510a2e68865efd6709280d3cada", "argv": ["/home/tim/.venvs/turmite/bin/python3", "/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scripts/build_results.py"], "stdin": null}
+{
+  "departures": 8252,
+  "rules": 36,
+  "families": 12,
+  "specs": 72,
+  "all_live_ok": true,
+  "missing_strata": [],
+  "hist_departures": 792650,
+  "hist_departures_T_ge_cap": 10,
+  "cap_note": "bucket>=21 means T>=2^20, not exact overflow count; missing time not bounded",
+  "time_share_order": [
+    "h<4",
+    "4<=h<=L/2",
+    "L/2<h<=L",
+    "L<h<=2L",
+    "h>2L",
+    "h>=512",
+    "censored"
+  ],
+  "cap": 1048576,
+  "K": 16,
+  "gap": 64,
+  "reps": 8,
+  "full_legacy_cmp": true
+}
+
+exit_code=0 elapsed_seconds=9.392

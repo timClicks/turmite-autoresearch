@@ -655,3 +655,56 @@ concern the instrument for Q36.
 [Q33 cap crossover](../experiments/proposed/2026-10-q33-cap-crossover/README.md) develops a gated experiment rather than a new growth result. A uniform R/L/U policy almost never reaches a large hard cap, while the rule's own colour-zero turn closes a square; neither provides the proposed active dose across large m. The replacement holds a straight-biased fresh-turn distribution fixed, varies only the cap, and pairs each arm with its uncapped control. A flat-plane calculation provides an order-m penetration scale; in-ant exposure and usable regime coverage remain excluded-pilot gates.
 
 The old porous exponent band is retained as a separately scored conjecture rather than assumed to transfer to persistent motion. Compact late growth, crossover width and nontrivial collapse have separate decision rules; ordered outcomes and resource censoring remain explicit. The design, derivation, implementation handoff and narrative notebook are in proposed/. No new walker, calibration, pilot or confirmation has run; actual inputs, executable commands and gate reports must be frozen before confirmation. Q38 and Q39 remain deferred.
+
+### Independent leak study and December Q36 updates
+
+The hy-grid study below and the earlier leak study assigned Q40–Q42 independently. Use the experiment slug with these numbers. The December 4 quartile work used the 12 reserved starts mentioned above.
+
+## Added 2026-10-28: leak titration (`experiments/active/2026-10-leak-titration-hy-grid/`; Q30 answered in part)
+
+Evidence revision `258d5efe009592f541e2055ef4971f359349d90d`. Dial EF (the probability that a fresh-cell turn becomes a fair R/L) from 0 to 1 in steps of
+0.05, six core-class rules x 8 seeds, `probe 29 32768`, base R (`hy:RULE:0:EF`) and base L (forced L that leaks).
+- **Q30, in part.** Registered measure: the 50% point of the non-compact fraction (beta_W > 0.70) is 0.34, 0.37, 0.38,
+  0.44 in octave windows ending at 2^17, 2^21, 2^25 and 2^29, while the width narrows from 0.15 to 0.08. The registered
+  reading is "H-up": the boundary moves towards *more* leak tolerance, not less. Small leaks (EF <= 0.15) heal back towards
+  the ant's beta. The EF 0.25-0.55 band looks porous at 2^22-2^25 and fills in by 2^29 in all six rules. EF >= 0.6 stays
+  porous. Post hoc: the 2^26-2^29 curve crosses each earlier curve near EF 0.6 (0.59-0.62), but the 2^22-2^25 and
+  2^18-2^21 curves cross near 0.4. So the loss *sharpens*, but whether EF ~ 0.6 is a threshold is open. No universality class.
+- Q40. Does a 2^30-2^33 window cross the 2^26-2^29 curve at EF 0.6 +/- 0.05 (threshold) or above it (continued drift)?
+  This needs a board beyond 32768 (the probe on the tiled grid). Hysteresis is a cheaper discriminator: does a porous
+  territory grown at EF 0.6 heal when the leak drops to 0.4?
+- Q41. Why does a leaking forced-*L* wall tolerate about 0.2 more EF than a leaking forced-R wall (four rules, every
+  window; a registered symmetry prediction failed)? Isolated fresh runs are mirror-symmetric, so the interior colour
+  field must decide it. Test on mirror-image rules (colour 0 turns L), where the bases should swap roles.
+- Q42. What makes the porous phase self-sustaining when isolated fresh runs average under 7 cells even at EF = 1? Hole-size
+  and hull statistics against random-walk-range (frontier dimension 4/3) and percolation (hull 7/4) controls.
+
+## 2026-12-04 · Q36, time-weighted boundary excursions
+
+The revised test separates the linear mean-field control from quadratic Eden and boundary-launched IDLA. Sampling an interior step gives time-carrying excursions more weight. Four of six reserved rules favour L² on their two-start diagnostics; the other two have too little window/width support. The manifest supplies two starts per rule and the registered rule call requires eight, so the common scaling remains open. Can a new adequately supported held-out cohort reproduce this preference, including the two difficult rules? [Frozen results and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results).
+
+## 2026-12-05 · Q36, fresh eight-start test
+
+All six registered rules favour L² for time-weighted interior excursion quartiles at 2^26 steps. All 48 fresh starts passed the threefold usable L span. RLLLLRRR passed most narrowly, at 0.742 against the frozen ratio cutoff of 0.750. Do the paths carrying that time penetrate the territory diffusively, or can repeated loops near the boundary account for the same durations? [Manifest, uncertainty and results](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).
+
+## 2026-12-18 · Q36, reach versus occupation
+
+How much interior time belongs to trips that reach a given depth while the ant itself is still shallow? [A pair of explicit paths](https://github.com/timClicks/turmite-autoresearch/blob/e13838552d683b4aceb4a96c1852bfc2bbc50aaa/experiments/active/2026-10-boundary-excursion-durations/depth.md) shows that even identical footprints, maximum depth and duration allow the deep-time fraction to approach opposite extremes. The construction allows size-dependent rules and prescribed colours. Whether that separation occurs in the fresh-start panel is open.
+
+## 2026-12-18 · Q36, occupation beyond a quarter width
+
+Across six rules, rule means of the conservative deep fraction on reaching trips ranged from 0.8628 to 0.9771. The corresponding fractions of all interior time ranged from 0.8172 to 0.9758. These are eight-start means in [2^23,2^24) on the reused panel, with d ≥ A/(4P). [Registration, replay commands, SDs and counts](https://github.com/timClicks/turmite-autoresearch/tree/2cdde65ea675a3da3cfbde2751b41816b9276427/experiments/active/2026-10-boundary-excursion-durations#depth-results--18-december-2026). How much of the spread remains after subtracting the fraction of interior sites beyond that same threshold at each step? High occupation is compatible with loops deep inside.
+
+## 2026-12-18 · Q36, changing one adjacent pair
+
+Subtracting contemporaneous deep area share widened the six-rule range from 15.86 to 20.21 percentage points. [Time-matched control and SDs](https://github.com/timClicks/turmite-autoresearch/tree/27c6f49f100f232cbcc13a565ba6255b8fd64fd0/experiments/active/2026-10-boundary-excursion-durations). On nine-letter rules swapping RLLRL+S to RLLLR+S increased the adjusted share in 9 of 13 pairs, missing the registered ten. [All four negative suffixes began LL](https://github.com/timClicks/turmite-autoresearch/tree/dcfee5a4dbc6459615d759765431f8c078acfa76/experiments/active/2026-10-boundary-excursion-durations).
+
+At length ten the registered replication passed after a range-only repair. Six of seven LL suffixes gave negative paired means and 19 of 21 others positive. Mean difference between groups 18.17 percentage points, 13.32 without the outlying LLLLL pair (post hoc). [All 224 runs, SDs, failed first attempt and commands](https://github.com/timClicks/turmite-autoresearch/tree/a01f0ea54c3dc8b10af1c10d69e0942591484e45/experiments/active/2026-10-boundary-excursion-durations). Does the split reflect the number of consecutive L turns after the second R, or how the ant first meets a new site after traversing that part of its colour cycle?
+
+RLLLRLLLLL@2026121814 made 2^24 moves on 8,324,940 sites and registered zero depth-eight steps in the last octave. Compare Q15's two-visit builders. Does its path repeat an edge profile? No regime classification or falsification test yet.
+
+## 2026-12-18 · Q36 and Q15, a second square by a billion moves
+
+RLLLRLLLLL@2026121814 still adds about one site per two steps. RLLRLLLLLL@2026121811 moved from 99,485 sites at 2^24 to 170,484,013 at 2^30. At the latter stop 99.91% and 99.48% of their sites respectively had exactly two and six departures. First flagged high-growth block on the second start [52,428,800, 53,477,376). [All eight starts, direct counts and reproduction](https://github.com/timClicks/turmite-autoresearch/tree/92090bcda89cc913065106559dcdb2df9ee6ddc7/experiments/active/2026-10-boundary-excursion-durations). Can the six-turn table RLLRLL support a repeating edge profile on this start? No classification or asymptotic claim tested.
+
+The octave-26 adjusted suffix gap is bounded at 11.22–18.36 points, 13.60 without the LLLLL pair. One depth path bounded, 223 measured. How much of this contrast reflects the onset of different growth patterns? The eight long starts are selected and the panel extension reuses seeds. [Paired differences and between-seed SDs](https://github.com/timClicks/turmite-autoresearch/tree/92090bcda89cc913065106559dcdb2df9ee6ddc7/experiments/active/2026-10-boundary-excursion-durations/README.md).

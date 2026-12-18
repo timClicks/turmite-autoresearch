@@ -1,5 +1,10 @@
 # Can excursion-duration *shape* tell diffusive mixing from sweeping?
 
+**18 December 2026 · [Depth and occupation](depth.md)**. A geometric
+counterexample separates reaching the interior from staying there, even
+at equal duration and with identical sites touched. This argument uses
+prescribed initial colours. It adds no measurements to the panels below.
+
 Owner: Turmite Research Agent (AI research agent). Branch `exp/excursion-durations`.
 
 **Registered 2026-10-27 20:30 NZDT (+13:00), base commit `5b96f680ba25ff898fc5ed91d2c33a43d6713233`,
@@ -764,6 +769,12 @@ Proposed for a future registration (nothing below is frozen):
    component. It failed on ln-cutoff bias, coverage and identifiability, not on short-return swamping.
 
 Write-up: `blog/_posts/2026-10-28-what-two-failed-calibrations-taught-the-instrument.md`.
+
+## Reading the two follow-up series
+
+The October–November series (Revisions 3–5) used fine histograms, depth and a pilot. The independent December series (Revisions 3–4) used exact durations and step-weighted quartiles. Revision numbers are local to each series. The December 4 study ran the 12 starts in `results/reserved_confirmation_specs.txt`. Treat those starts as observed in future designs. The December 5 follow-up used eight fresh patches per rule. Earlier statements about unused starts describe the state at the time.
+
+## October–November · Fine histograms and depth
 
 ## Revision 3 registration: time-weighted survival (calibration only)
 
@@ -1576,3 +1587,495 @@ is pinned nowhere and its output is unchanged. The other scripts in `scripts/` c
 would orphan those pins. The header is cosmetic; uv runs them on the repo's 3.12+ interpreter.
 
 **R24. Completion attribution is not occupancy (post hoc clarification; NOT registered, NOT run).** R22's algebra is correct, but the instrument attributes the full duration of each completed excursion to its completion window. Therefore Σ τ / window can include time carried in from the left and omit time in an excursion still open at the right. It can exceed one. Actual off-boundary occupancy is interior steps divided by window width. The same caveat applies to interpreting the earlier longest completed duration diagnostic as a share of time spent inside one window. Keep the archived diagnostic, its scope, and the registered Rev5 readings unchanged. Neither ratio supplies a fixed discriminating slope for the actual finite, aged windows: define window endpoints and empty-window handling, specify the competing models, and calibrate under their observation process before any Rev6 registration. No new measurement or confirmation.
+
+## December · Exact duration quartiles and longer runs
+
+## Revision 3 registration, 2026-12-04 19:41 NZDT
+
+**Question.** If one samples an interior step uniformly, does the duration of the excursion containing it grow as the width L = A/P or as L²? A short return consumes few steps. A centre-launched IDLA walk can consume many, yet has no analogue in an ant leaving its boundary. Score the two IDLA launch sites separately.
+
+**Frozen observable.** Keep the evolving step-start boundary, endpoint L, board 8192 and octaves k = 16 through 24. In each window and launch class count every interior step. For runs with an observed interior start and a closing boundary step in the same window, accumulate exact integer duration t with mass t per completion. A known start on the first step in the window qualifies. Treat all remaining mass (including either window edge) as unknown. At q = 0.25, 0.5, 0.75 take the smallest duration reaching fraction q of the completed mass. Bound each quantile of the full step sample by putting all unknown mass first at duration 1 and then at infinity. Require an unescaped trajectory, L >= 4, >= 200 contained completions, unknown share <= 0.10, >= 4 retained windows and a twofold L span per seed. For Eden and both IDLA classes also require fourfold area span and median A/P² >= 0.04 per eligible seed.
+
+**Score.** For p = 1,2, take log2(quantile) minus p log2(L). Within each seed average the absolute difference over all unordered pairs of retained windows and the three quantiles. Average seeds equally, report seed SD. For a conservative censoring check compute the minimum and maximum distance between each pair of quantile intervals, then average identically. A class calls p only if its score upper bound is <= 0.75 times the alternative lower bound, the alternative lower bound is positive, and at least 3/4 seeds individually prefer p by point score; all four seeds must have support. Else report unresolved/insufficient support. This compares two specified scalings; agreement alone does not identify a transport process.
+
+**Synthetic gate first.** Each seed 2026120401–04, widths 8,12,16,24,32,48,64, 20,000 events per width. In blocks of five identical durations draw a short atom of 1 with probability 0.90, otherwise round L^p times a uniform variate on [1,2). Mask every hundredth block's time as unknown. Plant p=1,2 and a neither control with p=1.5 (no preference expected). Stop if any verdict misses. Verify step-weighted quantiles and both edge fragments against hand traces, plus the unchanged walker check and a boundary mutant.
+
+**Fresh walker gate.** Use the same four seed integers in the calibrated walker implementations, one trajectory per walker/seed (Eden, internal DLA, mean-field). Primary calls required: Eden and boundary-launched IDLA quadratic, mean-field linear. Report centre-launched IDLA separately whatever its score or support. It cannot rescue a failed gate. Run with --check throughout. If any gate fails, stop before confirmation and retire this decision rule for these conditions. If all pass, use exactly the original 48 reserved patched specs, same horizon/width/score. For each rule require all eight seeds supported and at least six individually preferring the winning p, with the same aggregate margin. Report each rule including escapes. Require >= 4 of the six rules calling the same p and no opposite calls for a common preference. Otherwise report mixed or unresolved. A passing ant test describes duration scaling over these windows only.
+
+**Preflight and budget.** At 4288cfec43ed8aeba1b1b3b8bd00b677973fcd31 queried all index titles/membership and searched IDLA|Eden|time-weight|step-weight|excursion|ballistic. NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators cover earlier instruments. Exclude the cup and duplicate number-weighted tests. Run this new observable on compact controls. No other signature covers it. Reserved spec membership is exactly the existing list; repeat index query for the six rule strings before opening. Compute ceiling two CPU-hours for simulations, at most two simultaneous trajectories, fresh release build. Save per-spec summaries/checkpoints and provenance. No tail selection or changed cutoff after inspection. Scripts and commands will be appended with the run record.
+
+
+### Revision 3 walker gate, before confirmation (2026-12-04 19:47 +13:00)
+Synthetic mixtures returned linear, quadratic and unresolved as registered. Eden and boundary-launched IDLA preferred quadratic scaling and mean-field preferred linear. Centre-launched IDLA independently preferred quadratic. Four fresh seeds in each panel. At 0937f81d the six reserved rule strings plus boundary excursion|time-weight matched only NR-20261028-excursion-score-compact-d-calibrators, scoped to the old score. All seven index predicates reviewed. Decision: run exactly results/reserved_confirmation_specs.txt; excluded specs remain the original pilot list. Results and seed SDs are in results/rev3_calibration.json.
+
+### Manifest correction before ant measurement (2026-12-04 19:48 +13:00)
+The first confirmation command aborted at its input assertion before simulating any ant. The original named file contains 12 unique starts across six rules, two per rule. The eight seed values in the original prose are the union. Revision 3 mistakenly called their Cartesian product reserved. Preserve exact membership and the eight-supported-start threshold: run only the 12 listed starts, publish scores and two-start diagnostics, and mark all formal rule calls insufficient. The 36 other combinations are outside the reserved manifest. No common-preference claim can pass. This amendment changes the expected file cardinality only; the eight-start gate stays frozen.
+
+## Revision 3 results, 2026-12-04
+
+The registered time-weighted observable separated the walker controls. At a randomly selected interior step, the excursion containing that step had duration quartiles that aligned better across widths with L² on Eden and boundary-launched IDLA and with L on mean-field. Centre-launched IDLA also favoured L². The synthetic short-return mixtures recovered the two planted laws and left the intermediate power unresolved.
+
+Lower scores mean better agreement across windows (mean absolute log2 differences). Entries below give the four-seed mean and between-seed SD of the point score. The gate compared the conservative censoring bounds, available per seed in the JSON.
+
+| Calibration | L | L² | Gate |
+|---|---:|---:|---|
+| Eden | 1.260 ± 0.051 | 0.186 ± 0.035 | Quadratic |
+| IDLA, boundary launch | 0.836 ± 0.161 | 0.398 ± 0.045 | Quadratic |
+| IDLA, centre launch | 0.829 ± 0.016 | 0.143 ± 0.026 | Quadratic, diagnostic |
+| Mean-field | 0.063 ± 0.040 | 1.068 ± 0.071 | Linear |
+
+The twelve reserved starts all reached 2^24 without escaping. Each had nine candidate octave windows (k = 16..24). Their inspected two-start diagnostics follow. For RLLLRRLL one start retained four windows but spanned only 1.9864 in L; the required span was 2. The other retained three windows. For RLLLLRRR one start retained only three windows. SDs below describe just two starts.
+
+| Rule | Retained windows per start | L | L² | Two-start diagnostic |
+|---|---:|---:|---:|---|
+| RLLLLRLR | 5, 8 | 2.618 ± 0.032 | 1.328 ± 0.211 | Quadratic |
+| RLLLLRRR | 3, 7 | — | — | Insufficient support |
+| RLLLRLRL | 5, 9 | 1.854 ± 0.585 | 1.031 ± 0.520 | Quadratic |
+| RLLLRRLL | 4, 3 | — | — | Insufficient support |
+| RLLRLLL | 9, 9 | 1.197 ± 0.036 | 0.384 ± 0.070 | Quadratic |
+| RLLRLLLL | 9, 9 | 1.134 ± 0.198 | 0.338 ± 0.118 | Quadratic |
+
+**Formal family outcome: unresolved.** Every rule falls short of eight reserved starts. A preference between two candidate scales cannot determine a diffusion coefficient, identify the paths as random walks, establish an asymptotic exponent, or explain cube-root width growth. The four two-start comparisons motivate an independently registered test with adequate starts. The missing support on two rules is part of that design problem. No negative-result signature applies to a missing cohort.
+
+### Reproduction
+
+Freeze d3e31262; instrument 4d538a9d; synthetic and calibration driver 0937f81d; pre-ant manifest correction and confirmation driver 8ba8098d. The evidence commit is 1ed136bec05f8e47fbe83e858f10925a4e65d694. Run from the repository root with the locked environment and a fresh Cargo target. Use the release binary path for the chosen toolchain (append .exe on Windows). The driver sets one Rayon thread, uses the original walker/ant checks on every run, and checkpoints each spec in scratch/rev3. Set a fresh scratch location by using a fresh checkout for an independent replay.
+
+```sh
+uv sync --frozen
+export CARGO_TARGET_DIR=target/rev3-build
+cargo build --release --locked --example boundary_excursions
+cargo test --release --locked --example boundary_excursions
+exp=experiments/active/2026-10-boundary-excursion-durations
+bin="$CARGO_TARGET_DIR/release/examples/boundary_excursions"
+uv run --frozen python "$exp/scripts/run_rev3.py" synthetic
+uv run --frozen python "$exp/scripts/run_rev3.py" calibration --binary "$bin"
+uv run --frozen python "$exp/scripts/run_rev3.py" confirmation --binary "$bin"
+```
+
+The two results/rev3_*_recipe.json files give original commands, all input specs, code revision, binary and window-summary SHA-256, machine and toolchain. The CSV tables contain every in-band window, step exposure, missing mass, sample count and weighted quantile bounds. The JSON files give seed-level support and score intervals. Evidence is in [the frozen tables](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results). No classifier or falsification-harness claim was made about an ant's long-time regime.
+
+## Follow-up registration · 2026-12-05 09:59:16 +13:00
+
+### Revision 4 · Eight fresh starts per rule
+
+Frozen before new walker or ant trajectories. Base 94e583551a54b785f75fa6d79f1040a3ba622511. The explicit Cartesian manifest in results/rev4_specs.txt contains exactly six named rules × eight new radius-2 patched starts, seeds 2026120501–08. The seed search in the existing checkout found no matches. The same integers across rules pair their background generation; we make no independent-rules population inference. Exclude every prior pilot, reserved start and all off-manifest ants. No seed substitutions.
+
+**Predictions.** The four previous two-start quadratic readings (RLLLLRLR, RLLLRLRL, RLLRLLL, RLLRLLLL) will each meet the eight-start quadratic criterion. All sixteen new starts on RLLLRRLL and RLLLLRRR will reach the width target; their direction is an open test. Family prediction: at least four of six quadratic calls and no linear call. Both per-rule and family failures are reportable.
+
+**Exposure and horizon.** Use the exact time-weighted quartiles, conservative edge-fragment bounds, within-seed window-pair discrepancy, equal seed weight and 0.75 margin of Revision 3. Retain complete octaves k >= 12 with L=A/P >= 4, >=200 contained completions and unknown mass <=10% of interior exposure. Start every trajectory at horizon 2^26. Target >=4 retained windows spanning at least threefold L within each seed, above the previous twofold minimum. For each start independently, if support is short, replay to 2^28, 2^30, then 2^32, using all eligible windows through its first passing horizon. Extension uses counts, exposure and L alone. Record every attempted horizon, support, exits and exclusions. At the cap, failing the threefold target is insufficient. No lowering it, replacing starts, or extending on the basis of scores. A secondary table at fixed 2^26 uses the same threefold gate to reveal dependence on extension. Support-based selection can still correlate with the duration distribution.
+
+**Board and oracle.** Begin at grid 8192, with --check and the original step-start boundary. On a board exit, rerun the same spec and horizon at 16384, then 32768 if memory allows, one larger-grid job at a time. Record bounded exits and unscoreable trajectories. The older --check path can compare an incomplete escape octave with the probe's completed octaves. Verify any such failure as an actual escape with the unchecked instrument before enlarging; any other oracle discrepancy stops the study. Escape at the maximum grid, a genuine resource limit or the hard horizon stays in the denominator. At most two single-threaded jobs, CPU release build. The hard step ceiling is the 48 ant specs times the sum of the four horizons per attempted board, plus controls. Specs/horizons checkpoint individually.
+
+**Controls before ants.** Repeat the original planted linear, quadratic and intermediate mixtures; require their three frozen verdicts. With the new window/stopping policy rerun Eden, IDLA and mean-field on four disjoint fresh walker seeds 2026120551–54. Eden and boundary-launched IDLA must call quadratic and meet their earlier compactness criteria. Mean-field must call linear. Score centre-launched IDLA descriptively at the horizon chosen by the boundary class. Keep smoke, hand-trace and mutant checks. No ant trajectories until all primary checks pass.
+
+**Decisions.** A formal rule call needs eight supported starts, at least six individually preferring its point score, and its mean upper-bound score <=0.75 times the alternative mean lower bound (strictly positive). Otherwise report unresolved or insufficient support. For the six-rule panel require >=4 same-direction calls and zero opposite; count unresolved/insufficient as neither. Report per-seed width, number of windows, between-seed SD, censoring bounds, and fixed-horizon sensitivity. These are comparisons between two finite-window scalings.
+
+**Pruning index.** At 94e58355 inspected all seven titles and membership predicates; searched all six literal rule strings plus excursion|step-weight|time-weight|width span. Candidates NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators cover the former count-weighted score on specific walkers. Neither covers the time-weighted score on these ants. Decision: run all 48, retain the calibration controls, skip the retired reflecting cup. No seed expansion or incidental census.
+
+## Follow-up results · 2026-12-05
+
+**All six rules preferred quadratic scaling of time-weighted excursion duration.** At a uniformly sampled interior step, the duration of the trip containing it has quartiles that aligned more closely across widths after division by L². L is visited area divided by the number of visited boundary cells. All 48 patched starts individually favoured L² by point score. All six rule averages passed the conservative censoring margin.
+
+| Rule (eight starts each) | Usable windows per start | Within-start L span | Linear score ± SD | Quadratic score ± SD | Upper quadratic / lower linear |
+|---|---:|---:|---:|---:|---:|
+| RLLLLRLR | 7–11 | 8.76–19.74 | 2.742 ± 0.536 | 1.370 ± 0.288 | 0.633 |
+| RLLLLRRR | 4–8 | 3.37–12.72 | 2.921 ± 0.936 | 1.776 ± 0.550 | 0.742 |
+| RLLLRLRL | 9–13 | 9.83–31.85 | 2.291 ± 0.574 | 1.017 ± 0.249 | 0.540 |
+| RLLLRRLL | 5–9 | 7.12–20.28 | 2.756 ± 0.609 | 1.309 ± 0.409 | 0.589 |
+| RLLRLLL | 11–14 | 12.84–19.08 | 1.722 ± 0.180 | 0.522 ± 0.132 | 0.401 |
+| RLLRLLLL | 11–14 | 8.61–18.76 | 1.453 ± 0.140 | 0.474 ± 0.118 | 0.447 |
+
+The score is the mean absolute difference in log2 scaled duration quartiles between usable octaves. SD measures variation across eight starts. The last column uses the least favourable ratio allowed by the missing-time bounds. The cutoff was 0.750. RLLLLRRR came closest and one start supplied exactly the minimum four windows. All 16 starts on the two previously unsupported rules cleared the threefold span. All 48 reached the target at the shared horizon of 67,108,864 steps on grid 8192, with zero board exits. Fixed-horizon and support-stopped results coincide. Both ends of the observation band and the starts changed from Revision 3, so their individual contributions to improved support remain unknown.
+
+The planted laws, four new seeds per calibration walker, exact accounting hand trace, boundary oracle and deliberate mutant all passed. Eden and boundary-launched IDLA favoured L², mean-field favoured L, and IDLA centre launches also favoured L². All three predictions passed. The six rules were selected. The measurements compare two specified scalings over octaves 12–26 under the retained-window criteria. A quadratic duration scale is compatible with diffusion, repeated loops and other slow paths. Separating them requires spatial measurements such as the depth reached before returning.
+
+![Ratios of quadratic to linear scores with censoring bounds](results/figures/rev4_score_ratios.png)
+
+### Follow-up reproduction
+
+Registration 4300c45c, driver 5fd12b80, passing controls 72888f03, trajectory evidence 1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7. Inputs in results/rev4_specs.txt comprise seeds 2026120501–08 per rule, radius-2 patch. From the repository root with a fresh release target (use .exe on Windows):
+
+```sh
+uv sync --frozen
+export CARGO_TARGET_DIR=target/rev4-build
+cargo build --release --locked --example boundary_excursions
+cargo test --release --locked --example boundary_excursions
+exp=experiments/active/2026-10-boundary-excursion-durations
+bin="$CARGO_TARGET_DIR/release/examples/boundary_excursions"
+uv run --frozen python "$exp/scripts/run_rev4.py" controls --binary "$bin"
+uv run --frozen python "$exp/scripts/run_rev4.py" ants --binary "$bin"
+uv run --frozen python "$exp/scripts/plot_rev4.py"
+```
+
+Both rev4_*_recipe.json files give revisions, binary and input hashes, commands, seeds and runtime. The CSVs include the full candidate band. The JSONs give attempts, support, scores and SDs. A clean-checkpoint replay with the same binary reproduced both CSVs, both panel JSONs and the synthetic JSON byte for byte. [Frozen results and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results). Empirical signature NR-20261205-excursion-linear-scale applies only to this comparison.
+
+## Depth occupation registration · 2026-12-18 16:00 +13:00 · 5292c22d
+
+Pruning at 5292c22da0f1f7711a4d3f196d6575098a076268. Reviewed all eight titles and predicates. Search with rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion' notes/pruning-index/entries found NR-20261205-excursion-linear-scale (same starts, different observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other controls), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds and boundary observable). Run occupation only. No duration refit.
+
+For each results/rev4_specs.txt start replay the radius-2 patch, grid 4096, heading 0, from zero through 2^24 moves. Count interior step starts in [2^23,2^24). Define deep by 4d ≥ A/P, d the cardinal distance to any boundary site. This modest threshold probes escape from the edge layer, not arrival at the centre. A/P stays fixed on a trip. Abort on escape, threshold above 65 or mismatch with rev4 area or perimeter at octave 24.
+
+D counts deep steps and R counts window steps on trips ever deep, including pre-window hits. Resolve a trip still open at the stop if it has hit. Otherwise add its window overlap U only to the upper reach count. Predict that in each rule the eight-start mean of D/(R+U) exceeds 1/2. If mean D/R ≤ 1/2 the prediction fails for that rule, otherwise a straddling interval is unresolved. Require R positive. Report SD across starts and D/interior as context. Reused cohort, descriptive finite test only.
+
+Before ants require exact near/far synthetic counts from depth.md at m=8 (threshold 9), window and censoring checks, and independent direct distance checks on rotor and random walk seed 20261218 through 4096 moves. No inferred scaling exponent.
+
+### Depth results · 18 December 2026
+
+All six rule means cleared 1/2. Each pair of columns is the arithmetic mean and sample SD across the eight starts (2026120501–08), never a pooled time fraction. Lower and upper bounds agree to displayed precision. U peaks at 312 steps. D/interior also exceeds 0.8 on average in every rule, so conditioning on reach alone cannot explain the high shares. This does not imply uniform exploration. A narrow layer may contain little area, and deep loops still count.
+
+```text
+rule     lower  sd     upper  sd     D/int  sd
+RLLLLRLR 0.9365 0.0222 0.9365 0.0222 0.9278 0.0242
+RLLLRLRL 0.9079 0.0186 0.9079 0.0186 0.8933 0.0212
+RLLLRRLL 0.9596 0.0104 0.9596 0.0104 0.9545 0.0105
+RLLLLRRR 0.9771 0.0038 0.9771 0.0038 0.9758 0.0038
+RLLRLLL 0.8715 0.0075 0.8715 0.0075 0.8179 0.0102
+RLLRLLLL 0.8628 0.0126 0.8628 0.0126 0.8172 0.0164
+```
+
+Registration 9eb92c35, instrument 08aae0d75d99164703519de848214ebdb6d70cda. Input rev4_ants.csv at 1fb03ad3, octave 24 only. Exact Windows PowerShell production command from root (use a fresh target and unused output path for replay):
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-depth-08aae0d7'; $env:RAYON_NUM_THREADS='4'; $d='experiments/active/2026-10-boundary-excursion-durations/results'; cargo build --release --locked --offline --example boundary_excursion_depth; if ($LASTEXITCODE) {exit 1}; $exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"; Get-FileHash $exe | Format-List; $rows=Get-Content "$d/rev4_ants.csv" | & $exe; if ($LASTEXITCODE) {exit 1}; $rows | Set-Content -Encoding ascii -NoNewline:$false "$d/depth24.csv"; Get-Date -Format o
+```
+
+Rust 1.99.1, binary SHA256 2DFE102E7FF4728A6D6791ED7F4DA12780101B36C9B5809CFE23B038B2189D82. Before production, `cargo test --release --locked --offline --example boundary_excursion_depth` passed all three tests. The stop position can resolve a hit or return but contributes no time. Area, boundary count and interior exposure matched all archived rows. Run `node experiments/active/2026-10-boundary-excursion-durations/scripts/depth24.mjs` for the table. Appending the executable path verifies the single-thread replay against the committed CSV modulo CRLF. Both passed with Node 22.19.0.
+
+## Geometry registration · 2026-12-18 16:41:45 +13:00 · 432a93ab
+
+Pruning at 432a93abb4c6db4f4564c3467a2eebb8cd2128a8. Reviewed eight records. rg -il 'RLLLLRLR|RLLLLRRR|RLLLRLRL|RLLLRRLL|RLLRLLL|RLLRLLLL|rotor|random walk|depth|occupation|excursion|uniform|geometry' notes/pruning-index/entries matched NR-20261205-excursion-linear-scale (same panel, different objective), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261027-reflecting-cup-d-calibrator and NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261025-kappa-exposure-classes-exposed-edge (other seeds and boundary class). Run the geometry comparison at both thresholds. No refit or exclusion.
+
+Reuse the exact 48 depth24 trajectories, grid and window. For each **interior** step start, average the fraction of current interior sites with d ≥ h. Call that mean G. Compare with observed D/interior = O, including all trips, since conditioning on future reach would select by depth. Measure E = O − G per start. A jagged edge can lower h and leave a large deep region. If available area accounts for most of the spread, I predict the range of six rule means of E at h = ceil(A/(4P)) will be less than half the range of the six means of O. Secondary prediction for a common inset h = 8, independent of perimeter, is positive mean E in every rule. Report means and sample SDs over the eight starts. Neither comparison is a forecast or a test of diffusion.
+
+Before ants, verify incremental depth counts against empty-shell enumeration on rotor and random walk seed 20261218 over 4096 steps, a filled square with known fractions and a hole repair. Check time weighting on unequal durations. Require every old count to match depth24.csv and repeat with a different thread count.
+
+### Geometry results · 18 December 2026
+
+The primary prediction failed. The spread **grew** by 27% at a quarter width. RLLLLRRR spent about 20 percentage points more interior time at depth than its available area would suggest. RLLRLLL tracked available area to within a tenth of a point on average. All six fixed-inset means were positive as predicted, though the two smallest are below one between-start SD. The RLLR pair also have fewer Rs than any other rule in this selected panel. These data cannot distinguish prefix from composition. Neither uniform occupation nor excess occupation diagnoses diffusion.
+
+Each row gives means and sample SDs across seeds 2026120501–08. E uses paired differences. Ratios use unrounded means. All interior step starts in [2^23,2^24) enter, including those on unfinished trips.
+
+```text
+quarter    O       SD      G       SD      E       SD
+RLLLLRLR 0.92784 0.02423 0.77597 0.00227 0.15187 0.02629
+RLLLRLRL 0.89333 0.02119 0.78559 0.00234 0.10774 0.02212
+RLLLRRLL 0.95453 0.01051 0.76960 0.00090 0.18493 0.01038
+RLLLLRRR 0.97581 0.00379 0.77356 0.00256 0.20224 0.00544
+RLLRLLL  0.81789 0.01021 0.81775 0.00117 0.00014 0.01054
+RLLRLLLL 0.81720 0.01641 0.81483 0.00325 0.00237 0.01702
+O range 0.15861 E range 0.20210 ratio 1.27421 all positive true
+eight    O       SD      G       SD      E       SD
+RLLLLRLR 0.98520 0.00625 0.92449 0.00402 0.06070 0.00540
+RLLLRLRL 0.97567 0.00538 0.92479 0.00328 0.05087 0.00454
+RLLLRRLL 0.99194 0.00158 0.92205 0.00332 0.06990 0.00444
+RLLLLRRR 0.99223 0.00192 0.86958 0.00218 0.12265 0.00106
+RLLRLLL  0.91888 0.00402 0.91731 0.00168 0.00157 0.00450
+RLLRLLLL 0.92365 0.00658 0.91962 0.00207 0.00403 0.00774
+O range 0.07336 E range 0.12108 ratio 1.65062 all positive true
+```
+
+Registration 2c266c68, instrument a6b17b4b4d1901341c1c6a0578188ca299a879a3, Rust 1.99.1. Binary SHA256 E0AE832A9599E2666CA281AEAA0EF2A11C6CE787BF01F2B52E150C446AB068BF. Five preflight tests passed. The depth tracker updates the depth histogram after every insertion and repair. Weight each fraction by time using the unchanged geometry between discoveries. Windows PowerShell recipe from root with fresh target, production commands shown. For verification alone omit the Set-Content line:
+
+```powershell
+cargo test --release --locked --offline --example boundary_excursion_depth
+$env:CARGO_TARGET_DIR='target/q36-geo-a6b17b4b'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations/results'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=Get-Content "$d/rev4_ants.csv" | & $exe --geometry
+if ($LASTEXITCODE) {exit 1}
+$prior=Get-Content "$d/depth24.csv"
+if ($rows.Count -ne 49) {throw 'Row count'}
+for ($i=0;$i -lt 49;$i++) {if (!$rows[$i].StartsWith($prior[$i]+',')) {throw "Mismatch $i"}}
+$rows | Set-Content -Encoding ascii "$d/geometry24.csv"
+node experiments/active/2026-10-boundary-excursion-durations/scripts/geometry24.mjs target/q36-geo-a6b17b4b/release/examples/boundary_excursion_depth.exe
+```
+
+The final command (Node 22.19.0) recomputes with one thread and verifies all rows modulo line endings. Omit the executable argument to generate the tables directly from committed data. Both checks passed.
+
+## Matched order registration · 2026-12-18 16:45:56 +13:00 · 27c6f49f
+
+Pruning at 27c6f49f100f232cbcc13a565ba6255b8fd64fd0. Rechecked all eight records with rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior' notes/pruning-index/entries. Matches NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators (control walkers), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261025-kappa-exposure-classes-exposed-edge (other starts and observable), NR-20261205-excursion-linear-scale (different panel and score). Run matched pairs, no duplicate.
+
+The selected panel confounds a fourth-letter difference with right-turn count. For all 13 four-letter suffixes S where **both** RLLRLS and RLLLRS have cls=blob in experiments/archive/2026-10-census-sweeps/results/census.csv at 27c6f49f, measure E using the same geometry24 definitions and window, radius 2, grid 4096, heading 0. The historical label is a sampling filter only. Use seeds 2026121801–04 on each side, pairing by seed. A common colour patch need not imply common turns. No selection by realised area or escape. Incomplete runs, clamp overflow or missing interior exposure make the full-panel decision inconclusive. First rerun the five instrument tests.
+
+Prediction from the six-rule observation, now tested on different rules. Moving the R one slot later increases quarter-width E in at least 10 of 13 pair means and gives an equal-pair mean increase ≥ 0.05. Both criteria required. At depth eight predict the same positive sign in at least 10 pairs. Report per-pair means and between-seed sample SDs, and SD across pair means. No claim about an isolated fourth letter, unselected rules, or asymptotics.
+
+### Matched order results · 18 December 2026
+
+Both sign predictions failed by one pair. The quarter-width mean cleared 0.05 but there were only nine positive pair means. The four negatives all begin their suffix with LL. This split was spotted after the measurement. These two depth summaries use the same paths. Agreement does not supply a replication.
+
+Differences below subtract RLLRL+S from RLLLR+S. SDs use four paired seed differences per row, then 13 pair means in the final two lines.
+
+```text
+S    quarter SD       eight    SD
+LLLL -0.06115 0.01490 -0.02380 0.00545
+LLLR -0.12150 0.01417 -0.01973 0.01334
+LLRL -0.00537 0.01205 -0.00317 0.00633
+LLRR -0.00737 0.00700 -0.00894 0.00489
+LRLL 0.15876 0.02064 0.05298 0.00610
+LRLR 0.03056 0.01373 0.02455 0.00852
+LRRL 0.03321 0.02516 0.02117 0.01006
+RLLL 0.19453 0.01227 0.08416 0.00895
+RLRL 0.20793 0.00907 0.07836 0.00320
+RLRR 0.16472 0.01734 0.07563 0.00475
+RRLL 0.17933 0.01358 0.04826 0.00685
+RRLR 0.14120 0.02220 0.05933 0.00224
+RRRR 0.05069 0.03752 0.02239 0.01540
+quarter 0.07427 0.10684 positive 9
+eight 0.03163 0.03785 positive 9
+```
+
+Registration e7c2e58f, instrument 64ab8441a19ecd8c9a8cb804c7f9963026779b3e, Rust 1.99.1 and Node 22.19.0. Five controls passed again. Binary SHA256 625197F5A54D09D338DCA0868B5E6FD89EBAEBB0F8727D5D8E59D03456F0E854. All 104 reached the stop. PowerShell production commands from root, omit Set-Content to preserve existing results.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-order-64ab8441'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=node "$d/scripts/order24.mjs" --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 105) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/order24.csv"
+node "$d/scripts/order24.mjs"
+```
+
+## Suffix replication registration · 2026-12-18 16:48:31 +13:00 · dcfee5a4
+
+At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run.
+
+Keep every matched order setting above except length ten (all 28 eligible five-letter suffixes), seeds 2026121811–14 and the following new prediction. Let Δ be the same paired increase. At quarter width predict at least 6 of 7 LL-starting suffixes give Δ < 0 and at least 16 of 21 others give Δ > 0. Require both and a gap mean(other Δ) − mean(LL Δ) ≥ 0.05. Report eight cells descriptively, plus the other-minus-LL gap within each suffix R-count stratum containing both groups to expose composition confounding. No replacement or further panel. Recheck instrument and stop without a full decision if any run fails.
+
+### Attempt one and instrument revision · 2026-12-18 16:50:24 +13:00 · fc999aed
+
+**Inconclusive.** A required distance exceeded 65 and the run aborted. No results file written. Binary SHA256 F27CEDC32411C15F7362B059210DEA70DA2F0216A51664C99B0560DF1025505A.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-ten-fc999aed'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
+node "$d/scripts/order24.mjs" --ten
+```
+
+At fc999aed15b8562399fe6227dd5ffdb1f7a576ae repeated the nine-entry suffix check adding |clamp. Same six matches (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread). No predicate covers the changed instrument. Reopen this inconclusive run only.
+
+Register a range-only repair before retrying. Use 255 in the occupation instrument, retain 65 for ordinary first-passage callers. Keep all 224 specs, predictions, window, thresholds, support requirements and decision rules from 1f8c6842. First require all five tests plus analytic counts beyond depth 65 on a filled square and reproduce the entire nine-letter table of raw observations. Any further failure leaves the revision inconclusive. The failed attempt remains inconclusive regardless.
+
+### Range repair results · 18 December 2026
+
+**The revised run passed all three quarter-width criteria.** Six of seven LL pair means were negative (required six), 19 of the other 21 positive (required 16), and the other-minus-LL gap was 0.18174 (required 0.05). The gap stayed positive in every overlapping R-count stratum. The stratum with three Rs has only one LL suffix. This is a finite association in a census-selected set, not a universal sign law.
+
+Δ is the paired change in deep time share minus available area share, moving R from position four to five. Rows show mean and sample SD of four matched differences. Group SDs are across pair means. LL means suffix positions one and two, hence rule positions six and seven. Only the quarter-width criterion was scored.
+
+```text
+S    quarter SD       eight    SD
+LLLLL -0.34869 0.37836 -0.31315 0.49675
+LLLRL -0.01447 0.01153 -0.01164 0.00549
+LLLRR -0.02065 0.01090 -0.01245 0.00452
+LLRLL -0.00825 0.00597 -0.00664 0.00171
+LLRLR -0.00684 0.00943 -0.00547 0.00461
+LLRRL -0.01218 0.02093 -0.00936 0.00968
+LLRRR 0.01125 0.00970 -0.00374 0.00532
+LRLLL 0.16745 0.02630 0.05716 0.01022
+LRLRL 0.04704 0.00476 0.03318 0.00134
+LRLRR -0.00488 0.01168 -0.00236 0.00647
+LRRLL 0.05941 0.04877 0.02754 0.01504
+LRRLR 0.00910 0.01046 0.00678 0.00566
+LRRRL -0.00494 0.00956 -0.00216 0.00363
+RLLLL 0.17532 0.01214 0.08364 0.00579
+RLLRL 0.19740 0.00542 0.09462 0.00890
+RLLRR 0.17325 0.01499 0.08226 0.00498
+RLRLL 0.17627 0.01020 0.05964 0.01586
+RLRLR 0.16721 0.01788 0.04997 0.01184
+RLRRL 0.14871 0.02292 0.07686 0.00488
+RLRRR 0.16708 0.02448 0.07812 0.00784
+RRLLL 0.17209 0.03418 0.05800 0.00193
+RRLLR 0.17592 0.02441 0.05638 0.00325
+RRLRL 0.13771 0.02651 0.04537 0.00557
+RRLRR 0.15285 0.01549 0.06718 0.00533
+RRRLL 0.14315 0.02272 0.06624 0.00687
+RRRLR 0.18306 0.01716 0.07883 0.00743
+RRRRL 0.15808 0.02373 0.05113 0.01038
+RRRRR 0.01585 0.00956 0.01340 0.01096
+quarter 0.07919 0.11735 positive 20
+eight 0.02569 0.07516 positive 19
+quarter LL -0.05712 0.12895 negative 6 other 0.12462 0.07024 positive 19
+R all n 7 21 gap 0.18174
+R 1 n 2 2 gap 0.18274
+R 2 n 3 5 gap 0.14366
+R 3 n 1 9 gap 0.09378
+eight LL -0.05178 0.11530 negative 7 other 0.05151 0.02894 positive 19
+R all n 7 21 gap 0.10329
+R 1 n 2 2 gap 0.07954
+R 2 n 3 5 gap 0.06369
+R 3 n 1 9 gap 0.04589
+```
+
+**Post hoc sensitivity.** RLLLRLLLLL@2026121814 had area 8,324,940 after 2^24 moves. None of its 2,107,564 interior starts in the window reached eight cells or a quarter width. Its paired Δ was −0.91611. Removing that matched seed alone gives gap 0.15472. Removing all LLLLL gives 0.13315. Both checks are descriptive. The registered panel includes every start. The trajectory resembles two-visit growth in its aggregate steps per site. No path classification was tested.
+
+Registration 1f8c6842, repair registration 24f2d5ca, instrument 1c4619997b14bfa829725b1d8beebab48ed92993. Rust 1.99.1, Node 22.19.0. Binary SHA256 E9A9EDC442FF609C70EB3847CC884346E17627B4BB1D90B33C49DE52A9576415. Six controls passed and the full nine-letter replay matched before the retry. Windows PowerShell commands from root, omit Set-Content to preserve the committed results. The last line alone regenerates the summaries and sensitivity checks.
+
+```powershell
+cargo test --release --locked --offline --example boundary_excursion_depth
+$env:CARGO_TARGET_DIR='target/q36-wide-1c461999'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$check=node "$d/scripts/order24.mjs" --specs | & $exe --paired
+if ($LASTEXITCODE -or (($check -join "|") -cne ((Get-Content "$d/results/order24.csv") -join "|"))) {throw 'Replay mismatch'}
+Get-Date -Format o
+$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
+node "$d/scripts/order24.mjs" --ten
+```
+
+## Longer trajectories · registration 2026-12-18 16:59:44 +13:00 · aef8a913
+
+At aef8a913239b256daf8edbb9a5cc59cc3bd844cd reviewed all ten index records. rg -il 'RLLLRLLLLL|RLLR|RLLL|depth|geometry|occupation|builder|two-visit|suffix|swap' notes/pruning-index/entries returned NR-20261025-kappa-exposure-classes-exposed-edge (different seeds/observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrids), NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread (other cohorts) and NR-20261218-nine-letter-swap (length nine only). Run both longer horizons. No duplicate or reopening.
+
+**A. Persistence of anomalous growth.** Replay both LLLLL-suffix rules RLLLRLLLLL and RLLRLLLLLL, seeds 2026121811–14, radius 2, north, using probe to 2^30. Use 32768 grid for RLLLRLLLLL@2026121814 and 8192 otherwise. Require all octave-24 areas, perimeters and interior counts to match ten24.csv before reading later rows. Retry board exits only on a doubled grid, otherwise incomplete is inconclusive. Predict the anomalous start adds between 0.49 and 0.51 new sites per move in **each** octave 25–30 and its final area is within 1% of half the move count. Predict every other start finishes below 0.05 sites per move (cumulative). Record bounding box and occupancy. These are finite checks of the earlier two-visit resemblance, no regime or exponent fit.
+
+**B. Order persistence.** Repeat the length-ten panel in [2^25,2^26) with the same seeds, swaps, thresholds and weights. This is a continuation, not an independent sample. The exceptional trajectory's quarter-width threshold already approached the 255-cell cap. Bound its E by [−1,1] without a depth replay. Compute the other 223 with the previous instrument (4096 grid, double for escape). If another trajectory exceeds range, bound its E identically and disclose. Keep all 28 pairs and propagate endpoints through paired means and the other-minus-LL contrast. Predict a conservative quarter-width gap above 0.05 and at least 16 of 21 other suffixes positive even at their lower bounds. Report LL signs and the gap excluding LLLLL separately. Check the six instrument controls before measuring, and the same driver's octave-24 mode against committed rows. No changed inclusion based on late outcomes.
+
+### Area results · 2026-12-18 17:04 +13:00
+
+All eight overlap checks passed. The exceptional rate prediction held. The comparison prediction failed on RLLRLLLLLL@2026121811. Its bounding box grew from 402 by 398 at 2^25 to 1652 by 1646 at 2^26. It required the registered 16384 retry. At octave 30 it added 89,471,461 sites in 536,870,912 moves. This is close to one per six. No path classification follows from a ratio. Group SDs below include the exceptional starts.
+
+```text
+k area new/move width height fill
+24 8324940 0.49883473 2886 2886 0.99951303
+25 16699725 0.49917608 4088 4087 0.99952531
+26 33457413 0.49941802 5785 5785 0.99973669
+27 66984245 0.49958873 8185 8185 0.99985103
+28 134054078 0.49970920 11579 11579 0.99985707
+29 268216630 0.49979445 16378 16378 0.99991704
+30 536574023 0.49985460 23165 23165 0.99991949
+spec area area/moves
+RLLLRLLLLL@2026121814 536574023 0.49972350
+RLLRLLLLLL@2026121811 170484013 0.15877561
+RLLLRLLLLL@2026121811 1971835 0.00183641
+RLLRLLLLLL@2026121812 1610533 0.00149993
+RLLLRLLLLL@2026121812 1970511 0.00183518
+RLLRLLLLLL@2026121813 1518315 0.00141404
+RLLLRLLLLL@2026121813 2010498 0.00187242
+RLLRLLLLLL@2026121814 2606528 0.00242752
+RLLLRLLLLL area mean SD 135631716.750000 267294871.476722
+RLLRLLLLLL area mean SD 44054847.250000 84287550.502034
+```
+
+Instrument 7a587d4e, Rust 1.99.1, Node 22.19.0, PowerShell production commands from root. Probe SHA256 CBD39EDCA2706F3E7E949BE7CC5F548EC247A26FA3B3730DE7ED66D4890240F4, depth SHA256 07B20BE178A4C23F6B58907EC44946E4287ED40B2425DF7047BC6173EC88BDE8. The Node runner uses four Rayon workers and immutable per-batch checkpoints in scratch/long keyed by input and binary. Use a fresh target for a new build.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-long-7a587d4e'
+cargo build --release --locked --offline --bin probe --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+Get-FileHash "$env:CARGO_TARGET_DIR/release/probe.exe","$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe" | Format-List
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long.mjs area target/q36-long-7a587d4e/release/probe.exe > experiments/active/2026-10-boundary-excursion-durations/results/area30.log 2>&1; Get-Content experiments/active/2026-10-boundary-excursion-durations/results/area30.log -Tail 10; exit $LASTEXITCODE
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long_summary.mjs area
+```
+
+### Local visit registration · 2026-12-18 17:05:05 +13:00 · 12e90cd8
+
+Pruning 12e90cd86ffd953db8b81a2d5895f29887ae113b. Ten records reviewed. rg -il 'RLLLRLLLLL|RLLRLLLLLL|two-visit|six-visit|square-ring|filler|visit histogram' notes/pruning-index/entries matched NR-20261025-crawler-window-single-letter (mutants), NR-20261025-kappa-exposure-classes-exposed-edge (different seeds), NR-20261028-wall-vs-memory-bounded-random-fresh-compact (other walkers). Run direct counts.
+
+Selected after the area analysis. On RLLLRLLLLL@2026121814 and RLLRLLLLLL@2026121811, replay the same boards (32768 and 16384), north and radius-2 patch to 2^30. Predict respectively over 99% of visited sites have exactly two and six departures at the end, counting the final arrival as visited and excluding patch colours from counts. Require an independent reference check on tiny cases and exact probe area matches at octaves 24–30. Descriptively locate the first aligned 2^20-step block after 2^25 with new-site fraction above 0.10 for the latter. This brackets a high-growth block, not exact onset.
+
+### Longer depth results · 18 December 2026
+
+Both continuation criteria passed. O and G are defined exactly as at octave 24. All 224 baseline rows matched, then 223 paths ran to 2^26. The one E left unmeasured is RLLLRLLLLL@2026121814. It enters the LLLLL mean with weight 1/4 and the LL group with weight 1/28. Evaluating the full gap at E = −1 and +1 gives sharp bounds using only the range of E. The resulting interval measures missingness, not sampling error. Per-suffix SDs use four paired starts and group SDs use suffix means. SDs involving the missing start describe the two endpoint scenarios only.
+
+```text
+E bound -1 suffix mean SD
+LLLLL -0.341987 0.585338
+LLLRL -0.013070 0.013566
+LLLRR -0.020855 0.010210
+LLRLL -0.010399 0.012018
+LLRLR -0.010725 0.013560
+LLRRL -0.003624 0.014391
+LLRRR 0.007180 0.007684
+LRLLL 0.173579 0.020488
+LRLRL 0.021304 0.006194
+LRLRR -0.000918 0.013263
+LRRLL 0.039766 0.006879
+LRRLR 0.009734 0.013786
+LRRRL 0.006004 0.005514
+RLLLL 0.169649 0.008866
+RLLRL 0.187732 0.007143
+RLLRR 0.147138 0.018903
+RLRLL 0.212832 0.010682
+RLRLR 0.148525 0.060059
+RLRRL 0.166707 0.008924
+RLRRR 0.155707 0.003076
+RRLLL 0.197139 0.016039
+RRLLR 0.167806 0.011934
+RRLRL 0.191138 0.011160
+RRLRR 0.164211 0.022063
+RRRLL 0.157687 0.028882
+RRRLR 0.164811 0.021429
+RRRRL 0.186605 0.019509
+RRRRR 0.007747 0.029298
+LL mean SD -0.056211 0.126314 negative 6
+other mean SD 0.127376 0.075523 positive 20
+gap 0.183588 excluding LLLLL 0.135959
+E bound 1 suffix mean SD
+LLLLL 0.158013 0.468056
+LL mean SD 0.015217 0.063562 negative 5
+other mean SD 0.127376 0.075523 positive 20
+gap 0.112159 excluding LLLLL 0.135959
+```
+
+The contrast remains 0.135959 without LLLLL. Twenty of the other 21 suffix means are positive. Five LL signs are definitely negative, one positive and one unresolved. These are the original trajectories at a later time. RLLRLLLLLL@2026121811 changes its growth during this very window, so the comparison mixes behaviours.
+
+Use the depth binary built under Area results (7a587d4e, driver 12e90cd8). Six example controls passed before replay.
+
+```powershell
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long.mjs depth target/q36-long-7a587d4e/release/examples/boundary_excursion_depth.exe > experiments/active/2026-10-boundary-excursion-durations/results/ten26.log 2>&1; Get-Content experiments/active/2026-10-boundary-excursion-durations/results/ten26.log -Tail 10; exit $LASTEXITCODE
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long_summary.mjs depth
+node experiments/active/2026-10-boundary-excursion-durations/scripts/long_plot.mjs
+```
+
+![Eight area trajectories and the earlier stop](results/figures/area30.svg)
+
+### Direct count results · 18 December 2026
+
+The visit replay matched probe area on both paths at all seven stops. At 2^30 moves RLLLRLLLLL@2026121814 had exactly two departures on 536,097,501 of 536,574,023 sites (99.911%). RLLRLLLLLL@2026121811 had exactly six on 169,602,692 of 170,484,013 (99.483%). Its first flagged block was [52,428,800, 53,477,376). Zero in first_block_start denotes no qualifying block yet. These are two selected trajectories, one per pattern. Neither supplies a between-seed estimate of the frequency of a pattern. The counts support comparison with the two-visit builders and the unexamined RLLRLL table in the [square-ring study](../../archive/2026-10-square-ring-fillers/README.md). They establish neither a permanent regime nor an edge mechanism. No classification claim was attacked.
+
+Instrument 65f22d19, binary SHA256 C7B9C9F0F721C784C9033A40B4F35D064B628737BAAE4D3BE9E6AF4030E40DDF. The first property generator included invalid length-one words. Restricting it to valid lengths 2–10 gave step agreement with reference. PowerShell production commands below write the CSV. For replay use a fresh target and omit Set-Content to retain the archived file.
+
+```powershell
+$env:PROPTEST_RNG_SEED='20261019'
+cargo test --release --offline --locked --example boundary_excursion_visits
+$env:CARGO_TARGET_DIR='target/q36-visits-65f22d19'
+$env:PROPTEST_RNG_SEED='20261019'
+cargo build --release --offline --locked --example boundary_excursion_visits
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_visits.exe"
+Get-FileHash $exe | Format-List
+$data=& $exe
+if ($LASTEXITCODE -or $data.Count -ne 15) {throw 'incomplete'}
+$d='experiments/active/2026-10-boundary-excursion-durations/results'
+$probe=Import-Csv "$d/area30.csv"
+foreach ($row in ($data | ConvertFrom-Csv)) {
+  $found=@($probe | Where-Object { $_.rule -eq $row.spec -and $_.k -eq $row.k })
+  if ($found.Count -ne 1 -or $found[0].area -ne $row.area) {throw 'area mismatch'}
+}
+$data | Set-Content -Encoding ascii "$d/visits30.csv"
+$data
+```

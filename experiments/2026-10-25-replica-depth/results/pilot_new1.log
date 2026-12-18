@@ -1,0 +1,5 @@
+{"timestamp": "2026-10-25T19:29:54+13:00", "revision": "0a32dcef3c1e8dac67b104aa6b81cfba154664bc", "argv": ["/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/build_v1/release/examples/replica_depth_sampler", "/mnt/f/Code/turmite/experiments/2026-10-25-replica-depth/scratch/pilot_new1", "1024", "256", "4", "64", "8", "0,1,2,4,8,16,32,64,128,256", "128,256", "0a32dcef3c1e8dac67b104aa6b81cfba154664bc", "1"], "stdin": "RL@301\nrw:301\n"}
+done RL@301 in 0.0s
+done rw:301 in 0.0s
+
+exit_code=0 elapsed_seconds=0.042

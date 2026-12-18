@@ -1,0 +1,36 @@
+"""Build and execute a colleague-facing notebook from committed small results only."""
+import subprocess
+import nbformat as nbf
+from nbclient import NotebookClient
+from common import ROOT,EXP,RES
+from run import note
+
+def main():
+    names=["calibration.json","validation.json","sufficient_stats.json","per_rule.json","analysis.json","disc_batches.json"]
+    for name in names:
+        p=RES/name
+        saved=subprocess.check_output(["git","show",f"HEAD:{p.relative_to(ROOT).as_posix()}"],cwd=ROOT)
+        assert saved==p.read_bytes(),f"Commit {name} before notebook execution"
+    nb=nbf.v4.new_notebook()
+    nb.metadata.kernelspec={"display_name":"Python 3","language":"python","name":"python3"}
+    md=nbf.v4.new_markdown_cell;code=nbf.v4.new_code_cell
+    nb.cells=[
+        md("# Replica depth and a same-territory random walk\n\nStage 1, development cohort only. Does the shuffle change conditional amplitude or slope? Does an ant return sooner than a simple random walk from the identical departure cell? Read the README registration and append-only corrections before interpreting the estimates."),
+        md("## Confounds first\n\n- First-K/gap sampling is deterministic. Poststratification assumes exchangeability; its intervals cannot repair selection bias.\n- Overflow baseline episodes were never sampled; their missing time is unbounded.\n- Means are restricted at 2²⁰ steps. Depth fits use complete cases and conditional geometric means.\n- Conditioning on each replica's depth is descriptive, not a fixed-depth causal effect.\n- Only 12 previously inspected families, finite depth ranges, and two existing seeds. No confirmation or predictor test is reported."),
+        code("from pathlib import Path\nimport hashlib, json, subprocess\nimport numpy as np\nimport polars as pl\nfrom IPython.display import display\nnp.random.seed(2026102502)\nR=Path('results')\nnames="+repr(names)+"\ninputs={n:hashlib.sha256((R/n).read_bytes()).hexdigest() for n in names}\nprint('Notebook source revision:',subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())\ndisplay(pl.DataFrame({'input':list(inputs),'sha256':list(inputs.values())}))\na=json.loads((R/'analysis.json').read_text())\ns=json.loads((R/'sufficient_stats.json').read_text())\ncal=json.loads((R/'calibration.json').read_text())\nv=json.loads((R/'validation.json').read_text())\np=a['blocks']['primary_pooled']"),
+        md("## Instrument and calibration\n\nThe companion sampler preserves departure selection, uncapped BFS and original radius-index RNG draws. Interior distinct cells include the terminal interior landing on a capped excursion and exclude the boundary exit. The new columns are in a sidecar. Full cohort comparison checks all old dep/hist bytes and selected replica bytes; pilot output is independent of thread count. Calibration is synthetic and preceded cohort access."),
+        code("print('Release suite:',v['full_release_suite'],'thread cmp:',v['thread_cmp'])\nprint('Full cohort legacy cmp:',s['diagnostics']['full_legacy_cmp'])\ndisplay(pl.DataFrame([{'planted_nu':float(k),**x} for k,x in cal['planted'].items()]))\nprint('Disc calibration:',cal['disc'])\nprint('Deliberate time-drift diagnostic:',cal['drift_diagnostic'])\nprint('Calibration passed:',cal['pass'])"),
+        md("## Registered conditional comparison\n\nBin means of log₂ T are fitted against log₂(h/16) on common supported bins. Amplitude-only support requires the entire Δν interval inside [−0.2,0.2] and amplitude-ratio upper bound ≤0.8. A slope interval wholly outside that margin supports exponent change; otherwise unresolved. Family resampling keeps conditions paired."),
+        code("rows=[]\nfor c,z in p['contrasts'].items():\n rows.append({'condition':c,'base_nu':z['point']['base_nu'],'replica_nu':z['point']['other_nu'],'delta_nu':z['point']['delta_nu'],'delta_CI':str(z['ci']['delta_nu']),'c16_ratio':z['point']['c_ratio'],'ratio_CI':str(z['ci']['c_ratio']),'verdict':z['conditional_verdict']})\ndisplay(pl.DataFrame(rows))"),
+        code("import matplotlib.pyplot as plt\nfig,ax=plt.subplots(1,2,figsize=(9,3.4))\nfor c,d in p['diagnostics'].items():\n b=np.asarray(d['bins']); ok=b[:,3]>=30\n ax[0].plot(b[ok,1]/b[ok,0]+4,b[ok,2]/b[ok,0],marker='o',label=c)\n ax[1].plot(range(5),d['time_shares'][:5],marker='o',label=c)\nax[0].set(xlabel='weighted mean log₂ depth',ylabel='weighted mean log₂ time')\nax[1].set_xticks(range(5),['<4','4–L/2','L/2–L','L–2L','>2L'],rotation=25)\nax[1].set(ylabel='observed restricted-time share')\nax[0].legend(fontsize=8);fig.tight_layout();plt.show()"),
+        md("## Mean-time and depth-reach comparisons\n\nThe SRW comparison holds the territory and departure cell fixed. The disc comparison does not: its theta gap can reflect geometry or entry distribution. Restricted mean-time ratios do not identify uncapped means in the presence of censoring or unsampled overflow."),
+        code("print('Ant / SRW restricted mean:',p['ant_srw_mean_ratio'],p['ant_srw_mean_ratio_ci'],p['mean_verdict'])\nprint('Ant theta:',p['theta']['base'],p['theta_ci']['base'])\nprint('Ant minus disc theta:',p['ant_disc_theta_gap'],p['ant_disc_theta_gap_ci'])\nprint('Ant minus matched SRW theta:',p['ant_srw_theta_gap'],p['ant_srw_theta_gap_ci'])\nprint('Diagnostics:',s['diagnostics'])\ndisplay(pl.DataFrame([{'condition':c,'cap_weight_share':d['censored_weight_share'],'shares':str(d['time_shares'])} for c,d in p['diagnostics'].items()]))"),
+        md("## Sensitivity, feature support and next decision\n\nPer-rule early-band features require three bins with five distinct departures each. Missing fits stay missing. A pooled descriptive result alone is not a predictive explanation. Stage 2 requires a separate frozen predictor, fresh seeds and whole unused families, judged against geometry-conditional persistence. This notebook does not run it."),
+        code("display(pl.DataFrame([{'analysis':k,'verdict':b['contrasts']['r0']['conditional_verdict'],'delta':b['contrasts']['r0']['point']['delta_nu'],'CI':str(b['contrasts']['r0']['ci']['delta_nu'])} for k,b in a['blocks'].items()]))\nprint('Sensitivity changed verdict:',a['sensitivity_verdict_changed'])\nprint('Stage 2 gate:',a['stage2'])"),
+        md("## Reproduction\n\nFrom repository root in the locked uv environment, run scripts/run.py validate, scripts/run.py calibrate, scripts/run.py cohort, scripts/build_results.py, scripts/analyze.py, then commit the small results and run scripts/build_notebook.py. Existing outputs are never silently overwritten. Exact argv, source revision, binary/input hashes and clocks are in the result logs/JSON. See the README for run ordering, thresholds and any corrections. Distinct-site measurements are recorded but their compact-versus-diffusive interpretation belongs to a separately registered Stage 3.")
+    ]
+    NotebookClient(nb,timeout=180,kernel_name="python3",resources={"metadata":{"path":str(EXP)}}).execute()
+    nbf.write(nb,EXP/"notebook.ipynb")
+    note("observation","Built and executed notebook.ipynb from committed small results only; all cells completed in a clean kernel. Input hashes and source revision printed in its provenance cell.")
+
+if __name__=="__main__":main()

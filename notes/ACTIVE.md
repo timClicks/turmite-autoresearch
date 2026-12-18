@@ -6,6 +6,18 @@ the retained backlog is context, not a list of simultaneous commitments. Remove 
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
 `notes/open-questions-hypotheses.md`; this file only tracks what is unfinished.
 
+## 2026-12-18 · Q15 and Q36, late six-visit growth
+
+The [billion-move extension](https://github.com/timClicks/turmite-autoresearch/tree/92090bcda89cc913065106559dcdb2df9ee6ddc7/experiments/active/2026-10-boundary-excursion-durations) found a second unusual start. RLLRLLLLLL@2026121811 first crossed the block growth threshold in [52,428,800, 53,477,376). Does the local edge repeat under RLLRLL? The matched suffix contrast persisted at 2^26, but may mix different growth patterns.
+
+## 2026-12-18 · Q36, occupation and turn order
+
+Matching interior area widened the gap between the six rules. Moving one R later in the word had opposite average effects depending on the next letters. The [length-ten comparison](https://github.com/timClicks/turmite-autoresearch/tree/a01f0ea54c3dc8b10af1c10d69e0942591484e45/experiments/active/2026-10-boundary-excursion-durations) includes a patched RLLLRLLLLL start averaging close to two moves per site. Its spatial pattern and the origin of the suffix dependence remain open.
+
+## Pointer (2026-12-05): eight-start time-weighted excursion test complete
+
+All six rules met the preregistered quadratic criterion, including the two previously lacking width support. Every fresh start reached the threefold target at the common horizon. The December series used the 12 previously reserved starts on December 4 before the eight-start follow-up. Treat those 12 as observed when reading earlier plans below. [Per-start evidence and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).
+
 ## Current focus
 
 Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md),
@@ -39,7 +51,7 @@ Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11
   2026-12-05; not recorded on GitHub). Treating the #42 merge as accepting its A1 override is an inference, not yet
   recorded in #42's NOTEBOOK.
 - **Excursion pilot (previous phase), merged in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5
-  is **uninformative** (1 AREA-FILLING, 3 UNREAD); no confirmation run, reserved rules and seeds untouched. Review rounds R20-R24 changed no result.
+  is **uninformative** (1 AREA-FILLING, 3 UNREAD); no confirmation ran under that protocol. The independent December quartile series subsequently used the 12 reserved starts. Review rounds R20-R24 changed no result.
   R24: completion-window attribution is not occupancy, so any Rev6 first needs window endpoints and competing models
   calibrated under that observation process. No Rev6 has been registered.
 - **Process fix (new registrations):** distinguish drafting, commit and first
@@ -118,6 +130,15 @@ priorities, not a preregistered protocol or new scientific results.
    failed calibration; detailed contexts rarely repeated; richer states did not
    independently predict mean returns. Stop or revise an inadequate design
    rather than adding features or trajectories without a discrimination argument.
+   **Replica-depth follow-up complete (2026-10-26, development cohort only):**
+   `experiments/2026-10-25-replica-depth/`, analysis `2161c096f5896526e0fa30a06ceedfd40fe57485`.
+   Conditional amplitude/exponent test unresolved; r0 amplitude ratio 1.094 [0.954,1.169]. Fit covers
+   only 73% of ant and 55% of r0 time. Weighted sampled ant/SRW restricted-mean ratio 2.23 [1.51,2.97];
+   theta is lower than matched SRW by 0.444 [0.184,0.545]. Selection/overflow prevent population claims.
+   **Stage 2 gate closed; no predictor or rotor stage started.** Next recommendation, not registered:
+   separate depth-reach probabilities from conditional arithmetic times over the full range, addressing
+   sampling and overflow first. Prior `2026-10-24-excursion-transit/` now has append-only corrections
+   for actual cap/K, deterministic weighting and unbounded censoring bias. No predictive explanation yet.
 4. **Run one confirmation study only if the gates pass.** Register the protocol,
    seeds, windows, compute budget and stopping criteria in its experiment README;
    maintain its lab and shareable notebooks. Report transitions, escapes, caps and

@@ -55,11 +55,11 @@ impl DepthField {
         self.depth[idx]
     }
 
-    fn recompute(&self, c: usize) -> u8 {
+    fn recompute<const LIMIT: u8>(&self, c: usize) -> u8 {
         if self.region.on_boundary(c) {
             return 0;
         }
-        let mut m = CLAMP;
+        let mut m = LIMIT;
         for d in self.nbr {
             let j = (c as isize + d) as usize;
             debug_assert!(self.region.visited(j));
@@ -69,8 +69,19 @@ impl DepthField {
     }
 
     pub fn visit(&mut self, idx: usize, x: i64, y: i64) {
+        self.visit_observing::<CLAMP>(idx, x, y, |_, _| {});
+    }
+
+    /// Report the insertion (None) and each subsequent depth repair.
+    /// Allows a caller to maintain a histogram without rescanning the territory.
+    /// Use the same LIMIT for every insertion into a field. The standard
+    /// first-passage instrument and its checkpoints require CLAMP.
+    pub fn visit_observing<const LIMIT: u8>(
+        &mut self, idx: usize, x: i64, y: i64, mut change: impl FnMut(Option<u8>, u8),
+    ) {
         self.region.visit(idx, x, y);
-        self.depth[idx] = self.recompute(idx);
+        self.depth[idx] = self.recompute::<LIMIT>(idx);
+        change(None, self.depth[idx]);
         for d in self.nbr {
             let j = (idx as isize + d) as usize;
             if self.region.visited(j) {
@@ -78,7 +89,7 @@ impl DepthField {
             }
         }
         while let Some(c) = self.work.pop_front() {
-            let new = self.recompute(c);
+            let new = self.recompute::<LIMIT>(c);
             let old = self.depth[c];
             if new == old {
                 continue;
@@ -89,6 +100,7 @@ impl DepthField {
                 self.raised += 1;
             }
             self.depth[c] = new;
+            change(Some(old), new);
             for d in self.nbr {
                 let j = (c as isize + d) as usize;
                 if self.region.visited(j) {

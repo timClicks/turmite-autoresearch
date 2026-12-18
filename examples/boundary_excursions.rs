@@ -1,4 +1,4 @@
-//! boundary_excursions MAX_LOG2 [GRID] [--check] [--hist PATH] [--fhist PATH] [--dhist PATH] < specs.txt > windows.csv
+//! boundary_excursions MAX_LOG2 [GRID] [--check] [--hist PATH] [--fhist PATH] [--dhist PATH] [--exact PATH] < specs.txt > windows.csv
 //!
 //! Interior excursion durations for the stage-1 collapse test
 //! (experiments/active/2026-10-boundary-excursion-durations).
@@ -42,12 +42,14 @@
 //! `--depth-mutant` measures Chebyshev (L-inf) rings instead of L1; `--check`
 //! must panic. New spec bal:SEED (straight-line control walker, see `Ballistic`).
 use rayon::prelude::*;
+use std::collections::BTreeMap;
 use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use turmite::probe::probe_walker;
 use turmite::walkers::{PatchedAnt, RandomWalk, Rotor, Walker, splitmix_next};
 use turmite::{DIRS, Rule};
 
+static EXACT: AtomicBool = AtomicBool::new(false);
 static MUTANT: AtomicBool = AtomicBool::new(false);
 /// Rev3 C0 mutant: mis-file completed taus into the neighbouring fine bin (f ^ 1).
 static FINE_MUTANT: AtomicBool = AtomicBool::new(false);
@@ -132,8 +134,28 @@ impl Region {
     }
 }
 
+/// Within-window exposure, with centre launches distinguished from boundary returns.
+#[derive(Clone, Debug, Default)]
+struct ExactWindow {
+    steps: [u64; 2],
+    counts: BTreeMap<(usize, u64), u64>,
+}
+
+impl ExactWindow {
+    fn observe(&mut self, interior: bool, centre: bool, prior_len: u64, elapsed: u64) {
+        let class = usize::from(centre);
+        if interior {
+            self.steps[class] += 1;
+        } else if prior_len > 0 && prior_len <= elapsed {
+            // The start and the closing boundary flag both lie in this window.
+            *self.counts.entry((class, prior_len)).or_default() += 1;
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 struct Win {
+    exact: Option<ExactWindow>,
     k: u32, // window-end exponent label (probe: k=1 for (1,2], …); stored as end_log2
     area: u64,
     perimeter: u64,
@@ -626,6 +648,8 @@ fn run<M: Mover>(mut mv: M, mut colour: Vec<u8>, size: usize, max_log2: u32) -> 
     // Excursion state carries across windows.
     let mut in_exc = false;
     let mut exc_len: u64 = 0;
+    let mut centre = false;
+    let exact = EXACT.load(Ordering::Relaxed);
     let mut exc_drop = false;
     let check = CHECK.load(Ordering::Relaxed);
     let cu = c as usize;
@@ -639,7 +663,9 @@ fn run<M: Mover>(mut mv: M, mut colour: Vec<u8>, size: usize, max_log2: u32) -> 
 
     for k in 0..max_log2 {
         let t_end = 1u64 << (k + 1);
+        let window_start = t;
         let mut w = Win {
+            exact: exact.then(ExactWindow::default),
             k: k + 1, // probe-style end-exponent label
             area: 0,
             perimeter: 0,
@@ -669,6 +695,12 @@ fn run<M: Mover>(mut mv: M, mut colour: Vec<u8>, size: usize, max_log2: u32) -> 
         while t < t_end {
             let at = mv.start_cell(idx, &region);
             let on_b = region.on_boundary(at);
+            if let Some(hist) = &mut w.exact {
+                if !on_b && !in_exc {
+                    centre = mv.restarted();
+                }
+                hist.observe(!on_b, centre, exc_len, t - window_start);
+            }
             if on_b {
                 w.boundary_steps += 1;
             } else {
@@ -1197,11 +1229,27 @@ fn check_fine_bins() {
     assert_eq!(next, 1u64 << MAX_BIN);
 }
 
+#[test]
+fn exact_window_excludes_both_edge_fragments() {
+    // Enter during a boundary-launched run of length two. Then a complete
+    // centre launch, a complete boundary launch, and an open centre launch.
+    let mut h = ExactWindow::default();
+    for (i, (interior, centre, prior)) in [
+        (true, false, 2), (false, false, 3),
+        (true, true, 0), (true, true, 1), (false, true, 2),
+        (true, false, 0), (false, false, 1), (true, true, 0),
+    ].into_iter().enumerate() {
+        h.observe(interior, centre, prior, i as u64);
+    }
+    assert_eq!(h.steps, [2, 3]);
+    assert_eq!(h.counts, BTreeMap::from([((0, 1), 1), ((1, 2), 1)]));
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let max_log2: u32 = a
         .get(1)
-        .expect("usage: boundary_excursions MAX_LOG2 [GRID] [--check] [--hist PATH] [--fhist PATH] [--dhist PATH]")
+        .expect("usage: boundary_excursions MAX_LOG2 [GRID] [--check] [--hist PATH] [--fhist PATH] [--dhist PATH] [--exact PATH]")
         .parse()
         .unwrap();
     let size: usize = a
@@ -1225,6 +1273,8 @@ fn main() {
         // C0: invert the boundary predicate so probe totals must disagree.
         MUTANT.store(true, Ordering::Relaxed);
     }
+    let exact_path = a.iter().position(|s| s == "--exact").map(|i| &a[i + 1]);
+    EXACT.store(exact_path.is_some(), Ordering::Relaxed);
     let hist_path = a
         .iter()
         .position(|s| s == "--hist")
@@ -1252,14 +1302,28 @@ fn main() {
         "{} specs, max_log2 {max_log2}, grid {size}, check {check}",
         specs.len()
     );
-    let blocks: Vec<(String, String, String, String)> = specs
+    let blocks: Vec<_> = specs
         .par_iter()
         .map(|s| {
             let started = std::time::Instant::now();
             let out = run_spec(s, size, max_log2, check);
             eprintln!("spec {s} done in {:.1}s", started.elapsed().as_secs_f64());
             let (w, h, f) = format_block(s, &out);
-            (w, h, f, format_dhist(s, &out))
+            let mut exact = Vec::new();
+            if exact_path.is_some() {
+                for w in &out.wins {
+                    let h = w.exact.as_ref().unwrap();
+                    assert_eq!(h.steps.iter().sum::<u64>(), w.interior_steps);
+                    for (class, steps) in h.steps.iter().enumerate() {
+                        // Duration zero stores the full exposure (including both edges).
+                        writeln!(exact, "{s},{},{class},0,{steps}", w.k).unwrap();
+                    }
+                    for ((class, tau), count) in &h.counts {
+                        writeln!(exact, "{s},{},{class},{tau},{count}", w.k).unwrap();
+                    }
+                }
+            }
+            ((w, h, f, format_dhist(s, &out)), exact)
         })
         .collect();
 
@@ -1272,7 +1336,15 @@ fn main() {
     let mut hist_buf = String::from("spec,k,log2_tau,count\n");
     let mut fhist_buf = String::from("spec,k,fine,lo,hi,count,sum_tau\n");
     let mut dhist_buf = String::from("spec,k,axis,bin,lo,hi,count,sum_tau,sum_d,sum_distinct\n");
-    for (w, h, fh, dh) in &blocks {
+    if let Some(path) = exact_path {
+        let mut f = std::io::BufWriter::new(std::fs::File::create(path).unwrap());
+        writeln!(f, "spec,k,centre,tau,count_or_exposure").unwrap();
+        for (_, chunk) in &blocks {
+            f.write_all(chunk).unwrap();
+        }
+        f.flush().unwrap();
+    }
+    for ((w, h, fh, dh), _) in &blocks {
         out.write_all(w.as_bytes()).unwrap();
         hist_buf.push_str(h);
         fhist_buf.push_str(fh);

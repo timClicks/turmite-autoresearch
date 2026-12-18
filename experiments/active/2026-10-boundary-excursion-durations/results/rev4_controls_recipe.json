@@ -1,0 +1,50 @@
+{
+  "code": "5fd12b809972200f2f95a6cb9388e2b051d4a109",
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "experiments/active/2026-10-boundary-excursion-durations/scripts/run_rev4.py",
+    "controls",
+    "--binary",
+    "target\\rev4-build\\release\\examples\\boundary_excursions.exe"
+  ],
+  "driver_flags": [
+    "K",
+    "GRID",
+    "--check",
+    "--exact",
+    "scratch histogram"
+  ],
+  "inputs": [
+    "eden:2026120551",
+    "eden:2026120552",
+    "eden:2026120553",
+    "eden:2026120554",
+    "idla:2026120551",
+    "idla:2026120552",
+    "idla:2026120553",
+    "idla:2026120554",
+    "mf:2026120551",
+    "mf:2026120552",
+    "mf:2026120553",
+    "mf:2026120554"
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.11 (main, Oct  7 2025, 15:33:03) [MSC v.1944 64 bit (AMD64)]",
+  "rayon_threads": 1,
+  "registration": "4300c45ca52717fb7b065caa4481a41baf672f8e",
+  "result_hashes": {
+    ".csv": "6a3d4fdaaca86a18c7dbda2652e7ab370172f2ccd551c8f6a8901b882a56fe77",
+    ".json": "2d86d19a56972ee546109ffdf680de663881d91ee028115ca870dd0a5567f12c"
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "source_and_binary_sha256": {
+    "boundary_excursions.exe": "ea6c4c032e26224b0db334c2d82f78369b6eee8651d33acb772ac5bb935c7fd8",
+    "rev4_specs.txt": "92e7dc4da7711cfcd2118a0b5a3b79f003874d7b02a31e5e62716d46891e45db",
+    "run_rev4.py": "08d1d2f3d7715fe9210ab82f6c9001e41058a7cd3846c88bca8e4f087110ead0",
+    "time_weighted.py": "6a2d8004e4f4fcdfdd3d596f010bcac68bb732e2b508fba64151c1bf4a26055b"
+  },
+  "workers": 2
+}
