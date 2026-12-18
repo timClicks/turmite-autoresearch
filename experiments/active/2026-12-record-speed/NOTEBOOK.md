@@ -154,3 +154,20 @@ The two ant traces changed motion immediately on their first differing read.
 Repeated the same index search at ef6482da, same four IDs and predicates
 as 5427d018. Keep the two ant controls for a finite single-site follow-up,
 skip construction searches. No other specifications.
+
+### 2026-12-18 20:17 +1300 · ef6482da · intent
+
+Referee pass on 0199dbc8, separate from the ongoing erasure work. Asked
+three independent AI agents to seek counterexamples to the two speed
+proofs and the ideal sweeper theorem, one per argument. Scope is deduction
+and checking the Lean dependencies. No simulations, fits or new sweep.
+Preserve the versions reviewed by pinning them. Work in a fresh directory
+under scratch for the kernel check. Inspect the exact first-arrival timing
+and whether the row budget can give a sharp radius envelope.
+
+2026-12-18 20:18 NZDT · 4251ef9e · observation. Independent complex
+rotation and visit counts matched through times 33341 and 194553.
+Single erasures reproduced the first altered move. Both pairs matched
+pose again after 17 more updates, yet both differed at +4096. Seven
+and eight equal poses respectively. The equal lag was unpredicted.
+The same pose need not imply the same local board or future.

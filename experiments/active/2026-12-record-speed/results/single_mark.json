@@ -1,0 +1,59 @@
+{
+  "LLRLRL": {
+    "altered": [
+      205,
+      -218,
+      1
+    ],
+    "changed_update": 29244,
+    "colour": 2,
+    "end": 33341,
+    "entry": [
+      256,
+      -269,
+      1
+    ],
+    "entry_time": 29215,
+    "first_match": 17,
+    "last_write": 29152,
+    "mark": [
+      264,
+      -264
+    ],
+    "normal": [
+      301,
+      -304,
+      3
+    ],
+    "pose_matches": 7
+  },
+  "RLRLLL": {
+    "altered": [
+      -274,
+      141,
+      2
+    ],
+    "changed_update": 190456,
+    "colour": 1,
+    "end": 194553,
+    "entry": [
+      -256,
+      -90,
+      3
+    ],
+    "entry_time": 187900,
+    "first_match": 17,
+    "last_write": 187328,
+    "mark": [
+      -272,
+      136
+    ],
+    "normal": [
+      -272,
+      -87,
+      0
+    ],
+    "pose_matches": 8
+  },
+  "erasures_sha256": "0b224160ebca5fa1c45ae91e5184bc98a0ebeefe4b350e0b1eb8ff7b94f10f2d"
+}
