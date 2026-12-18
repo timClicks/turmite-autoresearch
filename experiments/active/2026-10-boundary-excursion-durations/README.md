@@ -976,3 +976,11 @@ node experiments/active/2026-10-boundary-excursion-durations/scripts/geometry24.
 ```
 
 The final command (Node 22.19.0) recomputes with one thread and verifies all rows modulo line endings. Omit the executable argument to generate the tables directly from committed data. Both checks passed.
+
+## Matched order registration · 2026-12-18 16:45:56 +13:00 · 27c6f49f
+
+Pruning at 27c6f49f100f232cbcc13a565ba6255b8fd64fd0. Rechecked all eight records with rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior' notes/pruning-index/entries. Matches NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators (control walkers), NR-20261026-wall-vs-memory-no-wall-porous (hybrid), NR-20261025-kappa-exposure-classes-exposed-edge (other starts and observable), NR-20261205-excursion-linear-scale (different panel and score). Run matched pairs, no duplicate.
+
+The selected panel confounds a fourth-letter difference with right-turn count. For all 13 four-letter suffixes S where **both** RLLRLS and RLLLRS have cls=blob in experiments/archive/2026-10-census-sweeps/results/census.csv at 27c6f49f, measure E using the same geometry24 definitions and window, radius 2, grid 4096, heading 0. The historical label is a sampling filter only. Use seeds 2026121801–04 on each side, pairing by seed. A common colour patch need not imply common turns. No selection by realised area or escape. Incomplete runs, clamp overflow or missing interior exposure make the full-panel decision inconclusive. First rerun the five instrument tests.
+
+Prediction from the six-rule observation, now tested on different rules. Moving the R one slot later increases quarter-width E in at least 10 of 13 pair means and gives an equal-pair mean increase ≥ 0.05. Both criteria required. At depth eight predict the same positive sign in at least 10 pairs. Report per-pair means and between-seed sample SDs, and SD across pair means. No claim about an isolated fourth letter, unselected rules, or asymptotics.
