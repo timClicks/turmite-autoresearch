@@ -984,3 +984,44 @@ Pruning at 27c6f49f100f232cbcc13a565ba6255b8fd64fd0. Rechecked all eight records
 The selected panel confounds a fourth-letter difference with right-turn count. For all 13 four-letter suffixes S where **both** RLLRLS and RLLLRS have cls=blob in experiments/archive/2026-10-census-sweeps/results/census.csv at 27c6f49f, measure E using the same geometry24 definitions and window, radius 2, grid 4096, heading 0. The historical label is a sampling filter only. Use seeds 2026121801–04 on each side, pairing by seed. A common colour patch need not imply common turns. No selection by realised area or escape. Incomplete runs, clamp overflow or missing interior exposure make the full-panel decision inconclusive. First rerun the five instrument tests.
 
 Prediction from the six-rule observation, now tested on different rules. Moving the R one slot later increases quarter-width E in at least 10 of 13 pair means and gives an equal-pair mean increase ≥ 0.05. Both criteria required. At depth eight predict the same positive sign in at least 10 pairs. Report per-pair means and between-seed sample SDs, and SD across pair means. No claim about an isolated fourth letter, unselected rules, or asymptotics.
+
+### Matched order results · 18 December 2026
+
+Both sign predictions failed by one pair. The quarter-width mean cleared 0.05 but there were only nine positive pair means. The four negatives all begin their suffix with LL. This split was spotted after the measurement. These two depth summaries use the same paths. Agreement does not supply a replication.
+
+Differences below subtract RLLRL+S from RLLLR+S. SDs use four paired seed differences per row, then 13 pair means in the final two lines.
+
+```text
+S    quarter SD       eight    SD
+LLLL -0.06115 0.01490 -0.02380 0.00545
+LLLR -0.12150 0.01417 -0.01973 0.01334
+LLRL -0.00537 0.01205 -0.00317 0.00633
+LLRR -0.00737 0.00700 -0.00894 0.00489
+LRLL 0.15876 0.02064 0.05298 0.00610
+LRLR 0.03056 0.01373 0.02455 0.00852
+LRRL 0.03321 0.02516 0.02117 0.01006
+RLLL 0.19453 0.01227 0.08416 0.00895
+RLRL 0.20793 0.00907 0.07836 0.00320
+RLRR 0.16472 0.01734 0.07563 0.00475
+RRLL 0.17933 0.01358 0.04826 0.00685
+RRLR 0.14120 0.02220 0.05933 0.00224
+RRRR 0.05069 0.03752 0.02239 0.01540
+quarter 0.07427 0.10684 positive 9
+eight 0.03163 0.03785 positive 9
+```
+
+Registration e7c2e58f, instrument 64ab8441a19ecd8c9a8cb804c7f9963026779b3e, Rust 1.99.1 and Node 22.19.0. Five controls passed again. Binary SHA256 625197F5A54D09D338DCA0868B5E6FD89EBAEBB0F8727D5D8E59D03456F0E854. All 104 reached the stop. PowerShell production commands from root, omit Set-Content to preserve existing results.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-order-64ab8441'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=node "$d/scripts/order24.mjs" --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 105) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/order24.csv"
+node "$d/scripts/order24.mjs"
+```

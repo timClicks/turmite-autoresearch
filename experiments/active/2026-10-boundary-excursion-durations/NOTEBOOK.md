@@ -309,3 +309,6 @@ Pruning at 27c6f49f100f232cbcc13a565ba6255b8fd64fd0. Rechecked all eight records
 
 ### 2026-12-18 16:46:54 +13:00 · e7c2e58f · observation
 All five release example tests passed again. The paired entry point shares the geometry replay but accepts a census-derived manifest instead of rev4 rows.
+
+### 2026-12-18 16:48:03 +13:00 · 64ab8441 · surprise
+All 104 runs completed. Both sign counts are 9/13, missing 10. Quarter mean 0.07427 exceeds the magnitude threshold. Exploratory only, all four negative differences have suffixes starting LL and all other signs are positive, at both thresholds. The four weak signs include two near zero. The full seeded default release suite passed after the library change.
