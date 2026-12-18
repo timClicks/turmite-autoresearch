@@ -288,3 +288,6 @@ Fresh release build, four threads. All 48 endpoint and exposure checks passed. M
 
 ### 2026-12-18 16:03:37 +13:00 · 08aae0d7 · observation
 node experiments/active/2026-10-boundary-excursion-durations/scripts/depth24.mjs target/q36-depth-08aae0d7/release/examples/boundary_excursion_depth.exe reproduced the entire CSV with one thread after line-ending normalisation. Manifest and all inequalities passed. Lower and upper means coincide to four decimals.
+
+### 2026-12-18 16:05:16 +13:00 · 2cdde65e · decision
+All six registered lower means passed. Keep the inference at one threshold and one window. The next comparison should account for the available interior area. The notebook's new Markdown table matched the Node summary exactly. Python 3.12 unavailable offline and uv sync --frozen stalled and was interrupted, so the existing code cells were not rerun. No change to Python dependencies.

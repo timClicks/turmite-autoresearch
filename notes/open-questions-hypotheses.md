@@ -633,3 +633,7 @@ All six registered rules favour L² for time-weighted interior excursion quartil
 ## 2026-12-18 · Q36, reach versus occupation
 
 How much interior time belongs to trips that reach a given depth while the ant itself is still shallow? [A pair of explicit paths](https://github.com/timClicks/turmite-autoresearch/blob/e13838552d683b4aceb4a96c1852bfc2bbc50aaa/experiments/active/2026-10-boundary-excursion-durations/depth.md) shows that even identical footprints, maximum depth and duration allow the deep-time fraction to approach opposite extremes. The construction allows size-dependent rules and prescribed colours. Whether that separation occurs in the fresh-start panel is open.
+
+## 2026-12-18 · Q36, occupation beyond a quarter width
+
+Across six rules, rule means of the conservative deep fraction on reaching trips ranged from 0.8628 to 0.9771. The corresponding fractions of all interior time ranged from 0.8172 to 0.9758. These are eight-start means in [2^23,2^24) on the reused panel, with d ≥ A/(4P). [Registration, replay commands, SDs and counts](https://github.com/timClicks/turmite-autoresearch/tree/2cdde65ea675a3da3cfbde2751b41816b9276427/experiments/active/2026-10-boundary-excursion-durations#depth-results--18-december-2026). How much of the spread remains after subtracting the fraction of interior sites beyond that same threshold at each step? High occupation is compatible with loops deep inside.
