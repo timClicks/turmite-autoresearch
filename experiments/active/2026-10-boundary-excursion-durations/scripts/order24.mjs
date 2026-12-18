@@ -49,4 +49,18 @@ if (process.argv.includes('--specs')) {
       console.log('R',count??'all','n',ll.length,other.length,'gap',fmt([stats(other)[0]-stats(ll)[0]]))
     }
   }
+  // Exploratory sensitivity only. The registered comparisons above retain every start.
+  if (ten) {
+    const excess=r=>r[4]/r[3]-r[7]
+    const i=suffixes.indexOf('LLLLL')
+    assert.equal(rows[8*i+7][0],'RLLLRLLLLL@2026121814')
+    const delta=seeds.map((_,k)=>excess(rows[8*i+2*k+1])-excess(rows[8*i+2*k]))
+    const other=panel[0].filter((_,j)=>!suffixes[j].startsWith('LL'))
+    const rest=panel[0].filter((_,j)=>j!==i && suffixes[j].startsWith('LL'))
+    console.log('LLLLL paired deltas',fmt(delta))
+    for(const ll of [[...rest,stats(delta.slice(0,3))[0]],rest]) {
+      console.log('LL pairs',ll.length,'negative',ll.filter(x=>x<0).length,
+        'gap',fmt([stats(other)[0]-stats(ll)[0]]))
+    }
+  }
 }

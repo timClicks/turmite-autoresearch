@@ -324,3 +324,12 @@ The length-ten run aborted on h > 65. No CSV written or sign decisions inspected
 
 ### 2026-12-18 16:51:14 +13:00 · 24f2d5ca · observation
 Six release example tests passed, including every histogram tail up through depth 75 on a 151-by-151 square. Require the archived raw nine-letter panel to match before retrying.
+
+### 2026-12-18 16:52:28 +13:00 · 1c461999 · observation
+The wider instrument reproduced all order24.csv rows exactly after line ending normalisation. This automatic gate passed before launching the same 224 ten-letter starts.
+
+### 2026-12-18 16:54:40 +13:00 · 1c461999 · surprise
+The range repair completed all 224. Six negative LL, 19 positive others, gap 0.18174. The RLLLRLLLLL@2026121814 endpoint has area 8324940, no D or D8. The earlier square-ring note mentions two-visit RLL builders. The census labels this rule blob on its own conditions. Neither observation identifies the trajectory. Check the effect of the outlying matched seed and whole pair without altering the primary result.
+
+### 2026-12-18 16:54:59 +13:00 · 1c461999 · observation
+Post hoc sensitivity via node experiments/active/2026-10-boundary-excursion-durations/scripts/order24.mjs --ten. The other three seed contrasts on LLLLL are all negative. Removing only that paired seed reduces the gap to 0.15472, removing all LLLLL to 0.13315. Keep all starts for the decision. No classification claim or further panel.
