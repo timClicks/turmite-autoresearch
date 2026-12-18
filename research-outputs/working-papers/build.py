@@ -65,7 +65,9 @@ def main():
             for p in sorted(args.font_path.glob('Lato*.ttf')):
                 font_hashes[p.name] = sha(p)
         key = f'technical-notes/{slug}' if is_note else slug
-        records[key] = {'command': command, 'inputs_sha256': inputs,
+        # Keep the single-issue recipe usable from any clean checkout.
+        recipe = [arg.replace(str(ROOT), '.', 1) for arg in command] if args.paper else command
+        records[key] = {'command': recipe, 'inputs_sha256': inputs,
                          'lato_fonts_sha256': font_hashes,
                          'pdf_sha256': sha(folder/'main.pdf'),
                          'diagnostics': run.stderr}

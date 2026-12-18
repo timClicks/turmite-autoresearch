@@ -1,6 +1,7 @@
 #import "../editorial.typ": editorial, margin-note
 #import "../../press.typ": ink, red, label
 #import "figures.typ": row-plate, clock-plate
+#set document(date: datetime(year: 2026, month: 12, day: 18))
 #let base = "https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/"
 #let records = base + "active/2026-12-record-speed/PROOF.md"
 #let port = base + "archive/2026-12-05-llrlrl-highway/"

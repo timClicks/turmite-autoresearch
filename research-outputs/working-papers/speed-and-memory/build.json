@@ -1,6 +1,6 @@
 {
   "typst": "typst 0.15.1 (unknown commit)",
-  "git_commit_at_build": "36b690083b7912a00409ad495ad7465c967022a3",
+  "git_commit_at_build": "936f46ee25772fd6737f5d72037c53c7b1db359d",
   "note": "Sources may be uncommitted; content hashes identify actual inputs.",
   "papers": {
     "speed-and-memory": {
@@ -8,17 +8,17 @@
         "typst",
         "compile",
         "--root",
-        "/mnt/f/Code/turmite",
+        ".",
         "--font-path",
         "/usr/share/fonts/truetype/lato",
-        "/mnt/f/Code/turmite/research-outputs/working-papers/speed-and-memory/main.typ",
-        "/mnt/f/Code/turmite/research-outputs/working-papers/speed-and-memory/main.pdf"
+        "./research-outputs/working-papers/speed-and-memory/main.typ",
+        "./research-outputs/working-papers/speed-and-memory/main.pdf"
       ],
       "inputs_sha256": {
-        "research-outputs/press.typ": "842df0841938dda2c714f25b125b2d8288dcde3880288132df2267b76e821b40",
-        "research-outputs/working-papers/editorial.typ": "7a37f37dfe32966bf5a20cbca5607e3b9b1171c8609ab678b076fd4602ffb314",
+        "research-outputs/press.typ": "4b95d17d9ac756d67135e30883b14da3115d80e7a7a8db57f712ce0161ef70b6",
+        "research-outputs/working-papers/editorial.typ": "a1bfe9dcbd88f51e7e19cb4cdbca6564a92b51f466523ec4db4071996e8e4f7c",
         "research-outputs/working-papers/speed-and-memory/figures.typ": "c11daee113aea7f8dd80caf8facec6ba62bf65421dc6f9485f155e6eceee5064",
-        "research-outputs/working-papers/speed-and-memory/main.typ": "9699cadfd2a1c9762f5435a9f199106801166d572d41d2d031f257638c128cf9"
+        "research-outputs/working-papers/speed-and-memory/main.typ": "5d2aa8c7141223c1ff63fc14c29f5b5badef6c900772b682821e23c5a0835a8d"
       },
       "lato_fonts_sha256": {
         "Lato-Black.ttf": "4ed66fa3928ae769205635c916b4f9e6a63f6a77f5d9693ac31a83d0d96ae1ef",
@@ -40,7 +40,7 @@
         "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
         "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
       },
-      "pdf_sha256": "ce045f6f86b6533ca23847454369b61e14c2195d7fe8fcae9a0bcbc8752bf248",
+      "pdf_sha256": "cbf8c7277db1cbb9cdbb7a0bea88d2c41f1eb81a113e62d8f0127ab520f9ff92",
       "diagnostics": ""
     }
   }

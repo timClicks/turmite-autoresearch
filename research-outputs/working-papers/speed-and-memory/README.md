@@ -14,4 +14,4 @@ typst compile --root . --font-path /usr/share/fonts/truetype/lato research-outpu
 pdftoppm -singlefile -scale-to-x 384 -scale-to-y -1 -png research-outputs/working-papers/speed-and-memory/main.pdf blog/assets/covers/speed-and-memory
 ```
 
-The print and web editions use the same drawing functions. The issue manifest records the exact source, fonts and published PDF hashes. Typst may change PDF creation metadata on a rebuild.
+The print and web editions use the same drawing functions. The issue manifest records the exact source, fonts and published PDF hashes. Use the LF line endings from Git for the shared templates. The source fixes the PDF date to the issue date. Two builds with these inputs produced byte-identical PDFs.
