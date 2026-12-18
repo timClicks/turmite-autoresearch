@@ -833,6 +833,12 @@ uv run --frozen python "$exp/scripts/run_rev3.py" calibration --binary "$bin"
 uv run --frozen python "$exp/scripts/run_rev3.py" confirmation --binary "$bin"
 ```
 
+## Suffix replication registration · 2026-12-18 16:48:31 +13:00 · dcfee5a4
+
+At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run.
+
+Keep every matched order setting above except length ten (all 28 eligible five-letter suffixes), seeds 2026121811–14 and the following new prediction. Let Δ be the same paired increase. At quarter width predict at least 6 of 7 LL-starting suffixes give Δ < 0 and at least 16 of 21 others give Δ > 0. Require both and a gap mean(other Δ) − mean(LL Δ) ≥ 0.05. Report eight cells descriptively, plus the other-minus-LL gap within each suffix R-count stratum containing both groups to expose composition confounding. No replacement or further panel. Recheck instrument and stop without a full decision if any run fails.
+
 The two results/rev3_*_recipe.json files give original commands, all input specs, code revision, binary and window-summary SHA-256, machine and toolchain. The CSV tables contain every in-band window, step exposure, missing mass, sample count and weighted quantile bounds. The JSON files give seed-level support and score intervals. Evidence is in [the frozen tables](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results). No classifier or falsification-harness claim was made about an ant's long-time regime.
 
 ## Follow-up registration · 2026-12-05 09:59:16 +13:00

@@ -312,3 +312,6 @@ All five release example tests passed again. The paired entry point shares the g
 
 ### 2026-12-18 16:48:03 +13:00 · 64ab8441 · surprise
 All 104 runs completed. Both sign counts are 9/13, missing 10. Quarter mean 0.07427 exceeds the magnitude threshold. Exploratory only, all four negative differences have suffixes starting LL and all other signs are positive, at both thresholds. The four weak signs include two near zero. The full seeded default release suite passed after the library change.
+
+### 2026-12-18 16:48:31 +13:00 · dcfee5a4 · intent
+At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run. Census eligibility only, 28 pairs. Independent starts to check whether the LL sign pattern carries over. Stop after this panel regardless of outcome.
