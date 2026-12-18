@@ -195,3 +195,51 @@ Compare poses at equal times, no phase alignment. Count re-encounters of
 the same pose in that window descriptively. Independently check all
 unmodified steps to the end of this window. No inference about eventual
 recovery.
+
+### Erasure results · 18 December 2026
+
+From the root with locked CPython 3.12.11 on Windows, one CPU, no RNG.
+The two commands check exact bytes if the outputs exist. Outputs carry
+LF source hashes or the hash of the radial input. Registration 5427d018,
+radial code ef6482da, follow-up registration and radial output 0ef2a956,
+single-site code 4251ef9e, both data files at b7d04132.
+
+```text
+uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/erasures.py
+uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/single_mark.py
+```
+
+The [column example](../../archive/2026-12-05-llrlrl-highway/FORWARD-SPEED-REVIEW.md)
+matched the closed-form oracle at every update through 384 columns
+(149761 steps). On all [36 lines](results/erasures.json) the earliest
+maximising episode replayed exactly at R. Reducing the radius by one
+changed a read and then a move, sometimes on the same update. R is
+minimal for this colour trace under radial erasure because the first
+visit to each site reads its entry-time colour. For a smaller radius
+that omits a required mark, identical reads up to that visit would
+force the head to the same site and a different read.
+
+| Vertical cut level | 32 | 64 | 128 | 256 |
+|---|---:|---:|---:|---:|
+| LLRLRL R | 13 | 13 | 13 | 13 |
+| RLRLLL R | 92 | 118 | 160 | 242 |
+| Column R | 33 | 65 | 129 | 257 |
+
+At 256 the column walk entered 2, 88 and 53 times for s = 0, −¼ and
++¼ respectively. Tilting can hide the long read if only the first two
+entries are examined. All registered inequalities held. The largest
+LLRLRL radius across all slopes was 13. RLRLLL's 242 is measured from
+the entry point, not projected retreat from a record.
+
+For [single erasures](results/single_mark.json) at entry 29215 and
+187900, LLRLRL read the erased (264,−264) at update 29244 and RLRLLL
+read (−272,136) at 190456. Both changed direction immediately. Baseline
+pose and read checks against visit counts and complex rotations passed.
+Both differed in pose at +4096 as predicted, despite 7 and 8 pose
+matches respectively in [1,4096] after the altered move. First match
++17 in both was exploratory. No claim of permanent damage or recovery.
+
+One start per fixture. No between-seed SD, no independent sampling of
+cuts. The maximizing episode was still open at the horizon for 34 of
+36 rows. Maxima are lower bounds for longer runs. No asymptotic claim
+or falsification verdict follows from the simulations.

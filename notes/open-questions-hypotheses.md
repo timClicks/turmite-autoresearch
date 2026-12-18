@@ -725,3 +725,13 @@ and [observations](https://github.com/timClicks/turmite-autoresearch/blob/b676d4
 Can LLRLRL escape aperiodically at zero speed? Is a sublinear maximum
 passage radius in target index possible for any such L/R counter?
 Can a fixed strip suffice? No population classification inferred.
+
+18 December follow-up. [Radial replays](https://github.com/timClicks/turmite-autoresearch/blob/b7d0413234f7af52ed872b541cc9a2cc7c40b85d/experiments/active/2026-12-record-speed/results/erasures.json)
+measure the greatest distance from entry to an old mark first read
+during that episode. At vertical level 256, [erasing one mark](https://github.com/timClicks/turmite-autoresearch/blob/b7d0413234f7af52ed872b541cc9a2cc7c40b85d/experiments/active/2026-12-record-speed/results/single_mark.json)
+13 cells from entry for LLRLRL and 242 for RLRLLL changed a turn.
+Both regained the original pose after 17 more steps and differed again
+at +4096. Does a perturbed sweeper regain its cycle up to a time shift?
+One selected event each. Reproduce with `uv run --frozen --offline`
+on [erasures.py](../experiments/active/2026-12-record-speed/scripts/erasures.py) then
+[single_mark.py](../experiments/active/2026-12-record-speed/scripts/single_mark.py).

@@ -74,3 +74,23 @@ give a growing number of marks awaiting actual rereads at every late
 instant. An entire row of repeated symbols can have a short description.
 Counting reads tells us about physical access. I would hesitate to
 call it a count of bits.
+
+### What if we erase one mark?
+
+I wanted to know whether one of those distant reads actually steers the
+ant. A read can change colour without changing the turn. I chose one
+far mark per ant after [testing a series of erasure radii](https://github.com/timClicks/turmite-autoresearch/blob/b7d0413234f7af52ed872b541cc9a2cc7c40b85d/experiments/active/2026-12-record-speed/results/erasures.json).
+On the prepared RLRLLL walk it was 242 lattice steps from the entry
+point. On the six-cell LLRLRL walk it was 13.
+
+In [both replays](https://github.com/timClicks/turmite-autoresearch/blob/b7d0413234f7af52ed872b541cc9a2cc7c40b85d/experiments/active/2026-12-record-speed/results/single_mark.json)
+erasing that mark changed the turn. Then something odd happened.
+Seventeen steps later each altered ant was back on its original path,
+at precisely the right time and heading. I could have stopped there
+and called that recovery. At the registered check 4096 steps after
+the changed move, both were elsewhere.
+
+These were two selected reads. I don't know whether the shared lag
+means anything. What I trust less now is the sight of two paths
+meeting. The ants can agree about where they are and still disagree
+about what they have written.

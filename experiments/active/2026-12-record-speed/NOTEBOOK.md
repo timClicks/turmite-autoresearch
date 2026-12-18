@@ -171,3 +171,11 @@ Single erasures reproduced the first altered move. Both pairs matched
 pose again after 17 more updates, yet both differed at +4096. Seven
 and eight equal poses respectively. The equal lag was unpredicted.
 The same pose need not imply the same local board or future.
+
+2026-12-18 20:21 NZDT · b7d04132 · decision. Both scripts reproduced
+exact JSON bytes. PROPTEST_RNG_SEED=20261023 cargo test --release
+--locked -j 3 passed. Notebook validated and fresh nbclient execution
+matched all outputs including the plot. Initial Windows proactor
+shutdown returned an invalid handle after matching outputs. Setting
+asyncio.WindowsSelectorEventLoopPolicy before nbclient resolved it.
+Keep the pose matches descriptive and longer-term recovery open.
