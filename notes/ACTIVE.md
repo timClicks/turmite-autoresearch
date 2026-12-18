@@ -6,6 +6,10 @@ the retained backlog is context, not a list of simultaneous commitments. Remove 
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
 `notes/open-questions-hypotheses.md`; this file only tracks what is unfinished.
 
+## 2026-12-18 · Q36, occupation and turn order
+
+Matching interior area widened the gap between the six rules. Moving one R later in the word had opposite average effects depending on the next letters. The [length-ten comparison](https://github.com/timClicks/turmite-autoresearch/tree/a01f0ea54c3dc8b10af1c10d69e0942591484e45/experiments/active/2026-10-boundary-excursion-durations) includes a patched RLLLRLLLLL start averaging close to two moves per site. Its spatial pattern and the origin of the suffix dependence remain open.
+
 ## Pointer (2026-12-05): eight-start time-weighted excursion test complete
 
 All six rules met the preregistered quadratic criterion, including the two previously lacking width support. Every fresh start reached the threefold target at the common horizon. The remaining question is spatial: how deeply do the excursions carrying most interior time penetrate? [Per-start evidence and recipes](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).

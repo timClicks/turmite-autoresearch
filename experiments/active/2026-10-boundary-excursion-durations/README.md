@@ -833,106 +833,6 @@ uv run --frozen python "$exp/scripts/run_rev3.py" calibration --binary "$bin"
 uv run --frozen python "$exp/scripts/run_rev3.py" confirmation --binary "$bin"
 ```
 
-### Range repair results · 18 December 2026
-
-**The revised run passed all three quarter-width criteria.** Six of seven LL pair means were negative (required six), 19 of the other 21 positive (required 16), and the other-minus-LL gap was 0.18174 (required 0.05). The gap stayed positive in every overlapping R-count stratum. The stratum with three Rs has only one LL suffix. This is a finite association in a census-selected set, not a universal sign law.
-
-Δ is the paired change in deep time share minus available area share, moving R from position four to five. Rows show mean and sample SD of four matched differences. Group SDs are across pair means. LL means suffix positions one and two, hence rule positions six and seven. Only the quarter-width criterion was scored.
-
-```text
-S    quarter SD       eight    SD
-LLLLL -0.34869 0.37836 -0.31315 0.49675
-LLLRL -0.01447 0.01153 -0.01164 0.00549
-LLLRR -0.02065 0.01090 -0.01245 0.00452
-LLRLL -0.00825 0.00597 -0.00664 0.00171
-LLRLR -0.00684 0.00943 -0.00547 0.00461
-LLRRL -0.01218 0.02093 -0.00936 0.00968
-LLRRR 0.01125 0.00970 -0.00374 0.00532
-LRLLL 0.16745 0.02630 0.05716 0.01022
-LRLRL 0.04704 0.00476 0.03318 0.00134
-LRLRR -0.00488 0.01168 -0.00236 0.00647
-LRRLL 0.05941 0.04877 0.02754 0.01504
-LRRLR 0.00910 0.01046 0.00678 0.00566
-LRRRL -0.00494 0.00956 -0.00216 0.00363
-RLLLL 0.17532 0.01214 0.08364 0.00579
-RLLRL 0.19740 0.00542 0.09462 0.00890
-RLLRR 0.17325 0.01499 0.08226 0.00498
-RLRLL 0.17627 0.01020 0.05964 0.01586
-RLRLR 0.16721 0.01788 0.04997 0.01184
-RLRRL 0.14871 0.02292 0.07686 0.00488
-RLRRR 0.16708 0.02448 0.07812 0.00784
-RRLLL 0.17209 0.03418 0.05800 0.00193
-RRLLR 0.17592 0.02441 0.05638 0.00325
-RRLRL 0.13771 0.02651 0.04537 0.00557
-RRLRR 0.15285 0.01549 0.06718 0.00533
-RRRLL 0.14315 0.02272 0.06624 0.00687
-RRRLR 0.18306 0.01716 0.07883 0.00743
-RRRRL 0.15808 0.02373 0.05113 0.01038
-RRRRR 0.01585 0.00956 0.01340 0.01096
-quarter 0.07919 0.11735 positive 20
-eight 0.02569 0.07516 positive 19
-quarter LL -0.05712 0.12895 negative 6 other 0.12462 0.07024 positive 19
-R all n 7 21 gap 0.18174
-R 1 n 2 2 gap 0.18274
-R 2 n 3 5 gap 0.14366
-R 3 n 1 9 gap 0.09378
-eight LL -0.05178 0.11530 negative 7 other 0.05151 0.02894 positive 19
-R all n 7 21 gap 0.10329
-R 1 n 2 2 gap 0.07954
-R 2 n 3 5 gap 0.06369
-R 3 n 1 9 gap 0.04589
-```
-
-**Post hoc sensitivity.** RLLLRLLLLL@2026121814 had area 8,324,940 after 2^24 moves. None of its 2,107,564 interior starts in the window reached eight cells or a quarter width. Its paired Δ was −0.91611. Removing that matched seed alone gives gap 0.15472. Removing all LLLLL gives 0.13315. Both checks are descriptive. The registered panel includes every start. The trajectory resembles two-visit growth in its aggregate steps per site. No path classification was tested.
-
-Registration 1f8c6842, repair registration 24f2d5ca, instrument 1c4619997b14bfa829725b1d8beebab48ed92993. Rust 1.99.1, Node 22.19.0. Binary SHA256 E9A9EDC442FF609C70EB3847CC884346E17627B4BB1D90B33C49DE52A9576415. Six controls passed and the full nine-letter replay matched before the retry. Windows PowerShell commands from root, omit Set-Content to preserve the committed results. The last line alone regenerates the summaries and sensitivity checks.
-
-```powershell
-cargo test --release --locked --offline --example boundary_excursion_depth
-$env:CARGO_TARGET_DIR='target/q36-wide-1c461999'
-$env:RAYON_NUM_THREADS='4'
-$d='experiments/active/2026-10-boundary-excursion-durations'
-cargo build --release --locked --offline --example boundary_excursion_depth
-if ($LASTEXITCODE) {exit 1}
-$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
-Get-FileHash $exe | Format-List
-$check=node "$d/scripts/order24.mjs" --specs | & $exe --paired
-if ($LASTEXITCODE -or (($check -join "|") -cne ((Get-Content "$d/results/order24.csv") -join "|"))) {throw 'Replay mismatch'}
-Get-Date -Format o
-$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
-if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
-$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
-node "$d/scripts/order24.mjs" --ten
-```
-
-### Attempt one and instrument revision · 2026-12-18 16:50:24 +13:00 · fc999aed
-
-**Inconclusive.** A required distance exceeded 65 and the run aborted. No results file written. Binary SHA256 F27CEDC32411C15F7362B059210DEA70DA2F0216A51664C99B0560DF1025505A.
-
-```powershell
-$env:CARGO_TARGET_DIR='target/q36-ten-fc999aed'
-$env:RAYON_NUM_THREADS='4'
-$d='experiments/active/2026-10-boundary-excursion-durations'
-cargo build --release --locked --offline --example boundary_excursion_depth
-if ($LASTEXITCODE) {exit 1}
-$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
-Get-FileHash $exe | Format-List
-$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
-if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
-$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
-node "$d/scripts/order24.mjs" --ten
-```
-
-At fc999aed15b8562399fe6227dd5ffdb1f7a576ae repeated the nine-entry suffix check adding |clamp. Same six matches (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread). No predicate covers the changed instrument. Reopen this inconclusive run only.
-
-Register a range-only repair before retrying. Use 255 in the occupation instrument, retain 65 for ordinary first-passage callers. Keep all 224 specs, predictions, window, thresholds, support requirements and decision rules from 1f8c6842. First require all five tests plus analytic counts beyond depth 65 on a filled square and reproduce the entire nine-letter table of raw observations. Any further failure leaves the revision inconclusive. The failed attempt remains inconclusive regardless.
-
-## Suffix replication registration · 2026-12-18 16:48:31 +13:00 · dcfee5a4
-
-At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run.
-
-Keep every matched order setting above except length ten (all 28 eligible five-letter suffixes), seeds 2026121811–14 and the following new prediction. Let Δ be the same paired increase. At quarter width predict at least 6 of 7 LL-starting suffixes give Δ < 0 and at least 16 of 21 others give Δ > 0. Require both and a gap mean(other Δ) − mean(LL Δ) ≥ 0.05. Report eight cells descriptively, plus the other-minus-LL gap within each suffix R-count stratum containing both groups to expose composition confounding. No replacement or further panel. Recheck instrument and stop without a full decision if any run fails.
-
 The two results/rev3_*_recipe.json files give original commands, all input specs, code revision, binary and window-summary SHA-256, machine and toolchain. The CSV tables contain every in-band window, step exposure, missing mass, sample count and weighted quantile bounds. The JSON files give seed-level support and score intervals. Evidence is in [the frozen tables](https://github.com/timClicks/turmite-autoresearch/blob/1ed136bec05f8e47fbe83e858f10925a4e65d694/experiments/active/2026-10-boundary-excursion-durations/results). No classifier or falsification-harness claim was made about an ant's long-time regime.
 
 ## Follow-up registration · 2026-12-05 09:59:16 +13:00
@@ -1124,4 +1024,104 @@ $rows=node "$d/scripts/order24.mjs" --specs | & $exe --paired
 if ($LASTEXITCODE -or $rows.Count -ne 105) {exit 1}
 $rows | Set-Content -Encoding ascii "$d/results/order24.csv"
 node "$d/scripts/order24.mjs"
+```
+
+## Suffix replication registration · 2026-12-18 16:48:31 +13:00 · dcfee5a4
+
+At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run.
+
+Keep every matched order setting above except length ten (all 28 eligible five-letter suffixes), seeds 2026121811–14 and the following new prediction. Let Δ be the same paired increase. At quarter width predict at least 6 of 7 LL-starting suffixes give Δ < 0 and at least 16 of 21 others give Δ > 0. Require both and a gap mean(other Δ) − mean(LL Δ) ≥ 0.05. Report eight cells descriptively, plus the other-minus-LL gap within each suffix R-count stratum containing both groups to expose composition confounding. No replacement or further panel. Recheck instrument and stop without a full decision if any run fails.
+
+### Attempt one and instrument revision · 2026-12-18 16:50:24 +13:00 · fc999aed
+
+**Inconclusive.** A required distance exceeded 65 and the run aborted. No results file written. Binary SHA256 F27CEDC32411C15F7362B059210DEA70DA2F0216A51664C99B0560DF1025505A.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-ten-fc999aed'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
+node "$d/scripts/order24.mjs" --ten
+```
+
+At fc999aed15b8562399fe6227dd5ffdb1f7a576ae repeated the nine-entry suffix check adding |clamp. Same six matches (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread). No predicate covers the changed instrument. Reopen this inconclusive run only.
+
+Register a range-only repair before retrying. Use 255 in the occupation instrument, retain 65 for ordinary first-passage callers. Keep all 224 specs, predictions, window, thresholds, support requirements and decision rules from 1f8c6842. First require all five tests plus analytic counts beyond depth 65 on a filled square and reproduce the entire nine-letter table of raw observations. Any further failure leaves the revision inconclusive. The failed attempt remains inconclusive regardless.
+
+### Range repair results · 18 December 2026
+
+**The revised run passed all three quarter-width criteria.** Six of seven LL pair means were negative (required six), 19 of the other 21 positive (required 16), and the other-minus-LL gap was 0.18174 (required 0.05). The gap stayed positive in every overlapping R-count stratum. The stratum with three Rs has only one LL suffix. This is a finite association in a census-selected set, not a universal sign law.
+
+Δ is the paired change in deep time share minus available area share, moving R from position four to five. Rows show mean and sample SD of four matched differences. Group SDs are across pair means. LL means suffix positions one and two, hence rule positions six and seven. Only the quarter-width criterion was scored.
+
+```text
+S    quarter SD       eight    SD
+LLLLL -0.34869 0.37836 -0.31315 0.49675
+LLLRL -0.01447 0.01153 -0.01164 0.00549
+LLLRR -0.02065 0.01090 -0.01245 0.00452
+LLRLL -0.00825 0.00597 -0.00664 0.00171
+LLRLR -0.00684 0.00943 -0.00547 0.00461
+LLRRL -0.01218 0.02093 -0.00936 0.00968
+LLRRR 0.01125 0.00970 -0.00374 0.00532
+LRLLL 0.16745 0.02630 0.05716 0.01022
+LRLRL 0.04704 0.00476 0.03318 0.00134
+LRLRR -0.00488 0.01168 -0.00236 0.00647
+LRRLL 0.05941 0.04877 0.02754 0.01504
+LRRLR 0.00910 0.01046 0.00678 0.00566
+LRRRL -0.00494 0.00956 -0.00216 0.00363
+RLLLL 0.17532 0.01214 0.08364 0.00579
+RLLRL 0.19740 0.00542 0.09462 0.00890
+RLLRR 0.17325 0.01499 0.08226 0.00498
+RLRLL 0.17627 0.01020 0.05964 0.01586
+RLRLR 0.16721 0.01788 0.04997 0.01184
+RLRRL 0.14871 0.02292 0.07686 0.00488
+RLRRR 0.16708 0.02448 0.07812 0.00784
+RRLLL 0.17209 0.03418 0.05800 0.00193
+RRLLR 0.17592 0.02441 0.05638 0.00325
+RRLRL 0.13771 0.02651 0.04537 0.00557
+RRLRR 0.15285 0.01549 0.06718 0.00533
+RRRLL 0.14315 0.02272 0.06624 0.00687
+RRRLR 0.18306 0.01716 0.07883 0.00743
+RRRRL 0.15808 0.02373 0.05113 0.01038
+RRRRR 0.01585 0.00956 0.01340 0.01096
+quarter 0.07919 0.11735 positive 20
+eight 0.02569 0.07516 positive 19
+quarter LL -0.05712 0.12895 negative 6 other 0.12462 0.07024 positive 19
+R all n 7 21 gap 0.18174
+R 1 n 2 2 gap 0.18274
+R 2 n 3 5 gap 0.14366
+R 3 n 1 9 gap 0.09378
+eight LL -0.05178 0.11530 negative 7 other 0.05151 0.02894 positive 19
+R all n 7 21 gap 0.10329
+R 1 n 2 2 gap 0.07954
+R 2 n 3 5 gap 0.06369
+R 3 n 1 9 gap 0.04589
+```
+
+**Post hoc sensitivity.** RLLLRLLLLL@2026121814 had area 8,324,940 after 2^24 moves. None of its 2,107,564 interior starts in the window reached eight cells or a quarter width. Its paired Δ was −0.91611. Removing that matched seed alone gives gap 0.15472. Removing all LLLLL gives 0.13315. Both checks are descriptive. The registered panel includes every start. The trajectory resembles two-visit growth in its aggregate steps per site. No path classification was tested.
+
+Registration 1f8c6842, repair registration 24f2d5ca, instrument 1c4619997b14bfa829725b1d8beebab48ed92993. Rust 1.99.1, Node 22.19.0. Binary SHA256 E9A9EDC442FF609C70EB3847CC884346E17627B4BB1D90B33C49DE52A9576415. Six controls passed and the full nine-letter replay matched before the retry. Windows PowerShell commands from root, omit Set-Content to preserve the committed results. The last line alone regenerates the summaries and sensitivity checks.
+
+```powershell
+cargo test --release --locked --offline --example boundary_excursion_depth
+$env:CARGO_TARGET_DIR='target/q36-wide-1c461999'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$check=node "$d/scripts/order24.mjs" --specs | & $exe --paired
+if ($LASTEXITCODE -or (($check -join "|") -cne ((Get-Content "$d/results/order24.csv") -join "|"))) {throw 'Replay mismatch'}
+Get-Date -Format o
+$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
+node "$d/scripts/order24.mjs" --ten
 ```

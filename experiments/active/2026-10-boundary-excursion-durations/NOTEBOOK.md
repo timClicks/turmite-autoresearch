@@ -333,3 +333,6 @@ The range repair completed all 224. Six negative LL, 19 positive others, gap 0.1
 
 ### 2026-12-18 16:54:59 +13:00 · 1c461999 · observation
 Post hoc sensitivity via node experiments/active/2026-10-boundary-excursion-durations/scripts/order24.mjs --ten. The other three seed contrasts on LLLLL are all negative. Removing only that paired seed reduces the gap to 0.15472, removing all LLLLL to 0.13315. Keep all starts for the decision. No classification claim or further panel.
+
+### 2026-12-18 16:56:56 +13:00 · a01f0ea5 · decision
+Stop the registered panels. The default suite passed with PROPTEST_RNG_SEED=20261019 cargo test --release --locked --offline -j 3. All three Node summaries matched the README after moving the length-ten sections into chronological order without editing predictions. The 27-cell notebook parsed. Only Markdown was added, existing Python cells and Jekyll preview were not run. The odd start warrants a separate path study. No classification inferred.

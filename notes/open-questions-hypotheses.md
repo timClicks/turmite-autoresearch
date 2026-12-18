@@ -637,3 +637,11 @@ How much interior time belongs to trips that reach a given depth while the ant i
 ## 2026-12-18 · Q36, occupation beyond a quarter width
 
 Across six rules, rule means of the conservative deep fraction on reaching trips ranged from 0.8628 to 0.9771. The corresponding fractions of all interior time ranged from 0.8172 to 0.9758. These are eight-start means in [2^23,2^24) on the reused panel, with d ≥ A/(4P). [Registration, replay commands, SDs and counts](https://github.com/timClicks/turmite-autoresearch/tree/2cdde65ea675a3da3cfbde2751b41816b9276427/experiments/active/2026-10-boundary-excursion-durations#depth-results--18-december-2026). How much of the spread remains after subtracting the fraction of interior sites beyond that same threshold at each step? High occupation is compatible with loops deep inside.
+
+## 2026-12-18 · Q36, changing one adjacent pair
+
+Subtracting contemporaneous deep area share widened the six-rule range from 15.86 to 20.21 percentage points. [Time-matched control and SDs](https://github.com/timClicks/turmite-autoresearch/tree/27c6f49f100f232cbcc13a565ba6255b8fd64fd0/experiments/active/2026-10-boundary-excursion-durations). On nine-letter rules swapping RLLRL+S to RLLLR+S increased the adjusted share in 9 of 13 pairs, missing the registered ten. [All four negative suffixes began LL](https://github.com/timClicks/turmite-autoresearch/tree/dcfee5a4dbc6459615d759765431f8c078acfa76/experiments/active/2026-10-boundary-excursion-durations).
+
+At length ten the registered replication passed after a range-only repair. Six of seven LL suffixes gave negative paired means and 19 of 21 others positive. Mean difference between groups 18.17 percentage points, 13.32 without the outlying LLLLL pair (post hoc). [All 224 runs, SDs, failed first attempt and commands](https://github.com/timClicks/turmite-autoresearch/tree/a01f0ea54c3dc8b10af1c10d69e0942591484e45/experiments/active/2026-10-boundary-excursion-durations). Does the split reflect the number of consecutive L turns after the second R, or how the ant first meets a new site after traversing that part of its colour cycle?
+
+RLLLRLLLLL@2026121814 made 2^24 moves on 8,324,940 sites and registered zero depth-eight steps in the last octave. Compare Q15's two-visit builders. Does its path repeat an edge profile? No regime classification or falsification test yet.
