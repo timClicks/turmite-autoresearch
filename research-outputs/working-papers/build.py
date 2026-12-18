@@ -1,4 +1,4 @@
-"""Compile the three editorial drafts; record actual inputs without rerunning science."""
+"""Compile Fieldnotes working papers and technical notes from committed assets."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -15,12 +15,14 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument('--font-path', type=Path, default=Path('/mnt/c/Windows/Fonts'))
+    parser.add_argument('--font-path', type=Path, default=Path('/usr/share/fonts/truetype/lato'))
     args = parser.parse_args()
     version = subprocess.check_output(['typst', '--version'], text=True).strip()
     records = {}
-    for slug in SLUGS:
-        folder = HERE / slug
+    notes = HERE.parent / 'technical-notes'
+    for folder in [*(HERE / slug for slug in SLUGS), *sorted(p.parent for p in notes.glob('*/main.typ'))]:
+        slug = folder.name
+        is_note = folder.parent == notes
         command = ['typst', 'compile', '--root', str(ROOT)]
         if args.font_path.is_dir():
             command += ['--font-path', str(args.font_path)]
@@ -30,11 +32,21 @@ def main():
         if run.returncode:
             raise RuntimeError(f'{slug}: compilation failed: {run.stderr}')
         source = (folder/'main.typ').read_text(encoding='utf-8-sig')
-        paths = {folder/'main.typ', HERE/'editorial.typ', HERE/'provenance/synthesis-source.typ.txt'}
+        paths = {folder/'main.typ', HERE.parent/'press.typ'}
+        if is_note:
+            paths.add(notes/'series.typ')
+        else:
+            paths.update([HERE/'editorial.typ', HERE/'plates.py', HERE/'provenance/synthesis-source.typ.txt'])
+        if slug == 'growth-census':
+            paths.add(HERE/'cover.py')
+        if slug == 'edge-occupation':
+            evidence = ROOT/'experiments/archive/2026-10-kappa-uniform-baseline/results'
+            paths.update([evidence/'analysis.txt', evidence/'census_spread.txt'])
         if slug == 'boundary-transport':
+            paths.add(HERE/'control.typ')
             paths.add(ROOT/'experiments/archive/2026-10-kappa-prefix-family-holdout/README.md')
             paths.add(ROOT/'experiments/archive/2026-10-kappa-prefix-family-holdout/results/holdout.json')
-        for value in re.findall(r'(?:json|image|bibliography)\("([^"]+)"', source):
+        for value in re.findall(r'(?:json|image|bibliography|csv)\("([^"]+)"', source):
             paths.add((folder/value).resolve())
         # The hero path is relative to Typst's project root.
         for value in re.findall(r'hero: "([^"]+)"', source):
@@ -42,17 +54,20 @@ def main():
         inputs = {str(p.relative_to(ROOT)): sha(p) for p in sorted(paths)}
         font_hashes = {}
         if args.font_path.is_dir():
-            for p in sorted(args.font_path.glob('georg*.ttf')):
+            for p in sorted(args.font_path.glob('Lato*.ttf')):
                 font_hashes[p.name] = sha(p)
-        records[slug] = {'command': command, 'inputs_sha256': inputs,
-                         'georgia_fonts_sha256': font_hashes,
+        key = f'technical-notes/{slug}' if is_note else slug
+        records[key] = {'command': command, 'inputs_sha256': inputs,
+                         'lato_fonts_sha256': font_hashes,
                          'pdf_sha256': sha(folder/'main.pdf'),
                          'diagnostics': run.stderr}
+        print(f'{key}: compiled', flush=True)
+        if is_note:
+            continue
         provenance = json.loads((folder/'provenance.json').read_text())
         provenance['draft_sha256'] = sha(folder/'main.typ')
         provenance['additional_qualification'] = ('The transport draft also references the 2026-10-20 family hold-out README and ACTIVE.md; no new result was computed.')
         (folder/'provenance.json').write_text(json.dumps(provenance, indent=2)+'\n')
-        print(f'{slug}: compiled', flush=True)
     manifest = {'typst': version, 'git_commit_at_build': subprocess.check_output(
         ['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip(),
         'note': 'Sources may be uncommitted; content hashes identify actual inputs.', 'papers': records}

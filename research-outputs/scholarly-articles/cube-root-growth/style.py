@@ -9,11 +9,17 @@ Cell states (colour 0 .. n-1 of a rule) use CELL, a separate qualitative set wit
 means "rotor" and black always means "edge / ant". Colour 0 is light grey when visited; never-visited ground is white.
 Conventions: rule names in monospace; full-width figures 6.5 in wide; 8 pt text, 6.5 pt for notes/legends; no top/right
 spines; legends unframed; log axes in base 2 for t, base 10 for sizes."""
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from cycler import cycler
+
+OUT = Path(__file__).resolve().parent / "fig"
+# An alternate edition can supply its own output directory and print settings.
+PRINT_STYLE = {}
+FORMAT_PLATE = None
 
 W = 6.5            # full text width, inches
 W_HALF = 3.2
@@ -54,6 +60,7 @@ def apply():
         "legend.labelcolor": "linecolor", "legend.handlelength": 1.3,
         "legend.borderaxespad": .3, "savefig.facecolor": "white",
     })
+    plt.rcParams.update(PRINT_STYLE)
 
 
 def end_labels(ax, lines, fontsize=6.5, gap=.075):
@@ -90,8 +97,9 @@ def end_labels(ax, lines, fontsize=6.5, gap=.075):
 
 def save(fig, path):
     """Keep vector output and a matching inspection image; omit volatile dates."""
-    from pathlib import Path
     path = Path(path)
+    if FORMAT_PLATE is not None:
+        FORMAT_PLATE(fig, path.stem)
     for ax in fig.axes:
         ax.minorticks_off()
     fig.savefig(path, bbox_inches="tight", pad_inches=.05,

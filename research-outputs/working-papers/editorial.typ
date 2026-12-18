@@ -1,70 +1,81 @@
-// Shared editorial design; scientific content stays in each manuscript.
-#let editorial(title: "", short: "", issue: "01", accent: rgb("#24584d"), deck: [], abstract: [], takeaway: [], hero: "", body) = {
+#import "../press.typ": *
+#let margin-note(title, body) = place(left, dx: -36mm, block(width: 30mm, inset: (top: 4pt), stroke: (top: hair))[
+  #set text(size: 8.6pt, fill: grey)
+  #set par(leading: .47em, spacing: 4pt)
+  #text(fill: red, weight: 800, title)
+
+  #body
+])
+#let editorial(title: "", headline: [], short: "", issue: "", deck: [], abstract: [], hero: "", legend: [], body) = {
   set document(title: title, author: "T.S. McNamara")
-  set page(paper: "a4", margin: (left: 27mm, right: 25mm, top: 23mm, bottom: 23mm),
-    header: context if counter(page).get().first() > 1 [
-      #set text(font: "Lato", size: 8pt, fill: accent)
-      #grid(columns: (1fr, auto), [FIELDNOTES / DISCRETE DYNAMICS], [#short])
-      #v(3pt)#line(length: 100%, stroke: 0.4pt + accent)
+  set text(font: face, size: 10.8pt, fill: ink, lang: "en", region: "GB")
+  set par(justify: false, leading: .53em, spacing: .79em)
+  set page(paper: "a4", margin: (left: 53mm, right: 17mm, top: 25mm, bottom: 23mm),
+    header-ascent: 28%, header: context if counter(page).get().first() > 1 [
+      #set par(spacing: 0pt, leading: 0pt)
+      #grid(columns: (1fr, auto), [ #text(fill: red, label(issue))#h(3mm)#label[FIELDNOTES]], label(short))
+      #v(2mm, weak: true)
+      #line(length: 100%, stroke: .65pt + ink)
     ],
-    footer: context [#set text(font: "Lato", size: 8pt, fill: rgb("#6b706d"))
-      #grid(columns: (1fr, auto), [RESEARCH DRAFT · 20 OCTOBER 2026 / #issue], [#counter(page).display("01")])])
-  set text(font: ("Georgia", "Libertinus Serif"), size: 10.6pt, fill: rgb("#202623"))
-  set par(justify: true, leading: 0.8em, spacing: 1.05em)
+    footer: context if counter(page).get().first() > 1 [
+      #place(left, dx: -36mm, text(size: 11pt, weight: "bold", counter(page).display("01")))
+      #grid(columns: (1fr, auto), text(size: 8pt, title), text(size: 8pt)[T.S. McNamara])
+    ])
   set heading(numbering: "1.1")
-  show heading.where(level: 1): it => block(above: 22pt, below: 11pt)[
-    #set text(font: "Lato", size: 19pt, weight: "bold", fill: accent)
-    #it]
-  show heading.where(level: 2): it => block(above: 16pt, below: 8pt)[
-    #set text(font: "Lato", size: 12pt, weight: "bold")
-    #it]
-  show heading.where(level: 3): set text(font: "Lato", size: 10.5pt, weight: "bold", fill: accent)
+  show heading.where(level: 1): it => block(above: 19pt, below: 16pt, sticky: true)[
+    #set text(size: 23pt, weight: 900, tracking: -.65pt)
+    #set par(leading: .3em)
+    #if it.numbering != none {place(left, dx: -36mm, text(fill: red, context counter(heading).display("01")))}
+    #it.body]
+  show heading.where(level: 2): it => block(above: 14pt, below: 7pt, sticky: true)[
+    #set text(size: 14pt, weight: 800, tracking: -.2pt)
+    #set par(leading: .36em)
+    #place(left, dx: -36mm, text(fill: red, context counter(heading).display("1.1")))
+    #it.body]
+  show heading.where(level: 3): it => block(above: 11pt, below: 5pt, sticky: true)[
+    #text(weight: "bold", fill: red, it.body)]
   set math.equation(numbering: "(1)")
-  set figure(gap: 9pt)
-  show figure: it => block(width: 100%, breakable: false, above: 16pt, below: 16pt)[#it]
-  show figure.caption: it => block(above: 3pt)[
-    #line(length: 16mm, stroke: 1pt + accent)#v(4pt)
-    #set text(font: "Lato", size: 8.7pt, fill: rgb("#4d5751"))
-    #set par(justify: false, leading: 0.6em, spacing: 5pt)
-    #it]
-  set table(stroke: 0.35pt + rgb("#d4dbd5"), inset: 6pt)
-  set table.cell(breakable: false)
-  show table: set text(font: "Lato", size: 8.5pt)
-  show raw: set text(font: "DejaVu Sans Mono", size: 0.83em)
+  set figure(gap: 7pt)
+  show figure: set block(above: 14pt, below: 14pt)
+  show figure.caption: it => align(left, block(width: 100%, stroke: (top: .5pt + ink), inset: (top: 6pt))[
+    #set text(size: 9.2pt)
+    #set par(leading: .46em)
+    #place(left, dx: -36mm, text(weight: "bold", fill: red)[#it.supplement #it.counter.display(it.numbering)])
+    #it.body])
+  set table(stroke: (x, y) => (bottom: if y == 0 { .8pt + ink } else { .35pt + luma(170) }), inset: 4pt)
+  show table: set text(size: 9pt)
+  show raw: set text(font: "DejaVu Sans Mono", size: .88em)
   set list(spacing: 5pt)
   set enum(spacing: 5pt)
-  [#set par(justify: false)
-    #grid(columns: (1fr, auto), align: (left, right), [#text(font: "Lato", size: 9pt, weight: "bold", fill: accent, tracking: 1.5pt)[FIELDNOTES / DISCRETE DYNAMICS]], [#text(font: "Lato", size: 30pt, weight: "light", fill: accent)[#issue]])
-    #v(14mm)
-    #text(size: 43pt, weight: "regular")[#title]
-    #v(6mm)
-    #text(font: "Lato", size: 13pt, fill: rgb("#56625c"))[#deck]
-    #v(7mm)
-    #text(font: "Lato", size: 9pt)[T.S. McNamara / Accelerant Ltd, Wellington]
-    #v(6mm)
-    #line(length: 22mm, stroke: 2pt + accent)
-    #v(5mm)
-    #image(hero, width: 100%, height: 65mm, fit: "contain")
-    #v(4mm)
-    #text(font: "Lato", size: 8pt, fill: accent)[WORKING PAPER · EXISTING EVIDENCE, NEW EDITORIAL STRUCTURE]
-  ]
+  set page(margin: (x: 17mm, top: 15mm, bottom: 16mm))
+  grid(columns: (36mm, 1fr, auto), align: bottom,
+    display(17pt, [Fieldnotes]), label[DISCRETE DYNAMICS], label[DECEMBER 2026])
+  v(1mm)
+  line(length: 100%, stroke: 1.15pt + ink)
+  v(4mm)
+  grid(columns: (1fr, auto), [
+    #set par(leading: .245em)
+    #display(if issue == "01" { 57pt } else { 48pt }, headline)
+  ], text(fill: red, display(49pt, issue)))
+  v(9mm)
+  grid(columns: (36mm, 1fr), text(fill: red, label[WORKING PAPER]), [
+    #set par(leading: .38em)
+    #text(size: 14pt, weight: 500, tracking: -.13pt, deck)])
+  v(1fr)
+  image(hero, width: 100%)
+  v(3mm)
+  grid(columns: (36mm, 1fr), label[ON THE COVER], [
+    #set par(leading: .42em)
+    #text(size: 9pt, legend)])
+  v(1fr)
+  line(length: 100%, stroke: .8pt + ink)
+  grid(columns: (36mm, 1fr), [
+    #text(size: 9pt)[*T.S. McNamara* \ Accelerant Ltd \ Wellington]
+  ], [
+    #set text(size: 11.6pt)
+    #set par(leading: .45em)
+    #abstract])
   pagebreak()
-  [#set par(justify: false)
-    #text(font: "Lato", size: 9pt, weight: "bold", fill: accent, tracking: 1pt)[THE QUESTION & THE EVIDENCE]
-    #v(5mm)
-    #text(size: 13.5pt)[#abstract]
-    #v(7mm)
-    #block(width: 100%, inset: 13pt, fill: accent.lighten(93%), stroke: (left: 2pt + accent))[
-      #set text(font: "Lato", size: 10pt)
-      *What this paper establishes*
-
-#takeaway
-    ]
-    #v(5mm)
-    #text(font: "Lato", size: 8.5pt, fill: rgb("#657068"))[This draft reorganizes existing measurements. It reports no new simulations or fitted results. Companion papers share methods and some datasets; their evidence is not independent replication.]
-  ]
-  v(5mm)
+  set page(margin: (left: 53mm, right: 17mm, top: 25mm, bottom: 23mm))
   body
 }
-
-

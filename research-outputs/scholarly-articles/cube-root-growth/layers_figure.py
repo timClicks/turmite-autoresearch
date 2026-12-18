@@ -19,7 +19,7 @@ import style as st
 
 ROOT = Path(__file__).resolve().parents[3]
 R = ROOT / "experiments/archive/2026-10-layers-colours/results"
-OUT = Path(__file__).resolve().parent / "fig"
+OUT = st.OUT
 NL = 6
 
 

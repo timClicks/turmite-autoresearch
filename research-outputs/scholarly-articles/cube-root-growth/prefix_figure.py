@@ -16,7 +16,7 @@ import style as st
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "experiments/archive/2026-10-kappa-rule-space/results/prefix_audit_predictions.csv"
-OUT = Path(__file__).resolve().parent / "fig"
+OUT = st.OUT
 
 
 def r2(y, p):

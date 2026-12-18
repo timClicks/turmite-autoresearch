@@ -13,7 +13,7 @@
     "seed_uncertainty.json": "4668c75657db7ecc5486ca16658c9fd5868346adb66e6edb822c117f875cf24f",
     "tail_budget.json": "202d8a5ea4ca44c797837b49c7d49952d50bc190e17fa57955da440ed59a1b47"
   },
-  "draft_sha256": "b6f29cbffddf691e4b0980d9b871adf09fb4e4cd71e66e67d28207e7d4565328",
+  "draft_sha256": "9b4c3e3f7d8777b6418876874b0bc6c5154ff461862f709b8dba4bdf4e38841e",
   "externalized_references": [
     "tab:calib",
     "tab:memory"
