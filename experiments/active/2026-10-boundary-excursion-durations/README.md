@@ -929,3 +929,50 @@ Pruning at 432a93abb4c6db4f4564c3467a2eebb8cd2128a8. Reviewed eight records. rg 
 Reuse the exact 48 depth24 trajectories, grid and window. For each **interior** step start, average the fraction of current interior sites with d ≥ h. Call that mean G. Compare with observed D/interior = O, including all trips, since conditioning on future reach would select by depth. Measure E = O − G per start. A jagged edge can lower h and leave a large deep region. If available area accounts for most of the spread, I predict the range of six rule means of E at h = ceil(A/(4P)) will be less than half the range of the six means of O. Secondary prediction for a common inset h = 8, independent of perimeter, is positive mean E in every rule. Report means and sample SDs over the eight starts. Neither comparison is a forecast or a test of diffusion.
 
 Before ants, verify incremental depth counts against empty-shell enumeration on rotor and random walk seed 20261218 over 4096 steps, a filled square with known fractions and a hole repair. Check time weighting on unequal durations. Require every old count to match depth24.csv and repeat with a different thread count.
+
+### Geometry results · 18 December 2026
+
+The primary prediction failed. The spread **grew** by 27% at a quarter width. RLLLLRRR spent about 20 percentage points more interior time at depth than its available area would suggest. RLLRLLL tracked available area to within a tenth of a point on average. All six fixed-inset means were positive as predicted, though the two smallest are below one between-start SD. The RLLR pair also have fewer Rs than any other rule in this selected panel. These data cannot distinguish prefix from composition. Neither uniform occupation nor excess occupation diagnoses diffusion.
+
+Each row gives means and sample SDs across seeds 2026120501–08. E uses paired differences. Ratios use unrounded means. All interior step starts in [2^23,2^24) enter, including those on unfinished trips.
+
+```text
+quarter    O       SD      G       SD      E       SD
+RLLLLRLR 0.92784 0.02423 0.77597 0.00227 0.15187 0.02629
+RLLLRLRL 0.89333 0.02119 0.78559 0.00234 0.10774 0.02212
+RLLLRRLL 0.95453 0.01051 0.76960 0.00090 0.18493 0.01038
+RLLLLRRR 0.97581 0.00379 0.77356 0.00256 0.20224 0.00544
+RLLRLLL  0.81789 0.01021 0.81775 0.00117 0.00014 0.01054
+RLLRLLLL 0.81720 0.01641 0.81483 0.00325 0.00237 0.01702
+O range 0.15861 E range 0.20210 ratio 1.27421 all positive true
+eight    O       SD      G       SD      E       SD
+RLLLLRLR 0.98520 0.00625 0.92449 0.00402 0.06070 0.00540
+RLLLRLRL 0.97567 0.00538 0.92479 0.00328 0.05087 0.00454
+RLLLRRLL 0.99194 0.00158 0.92205 0.00332 0.06990 0.00444
+RLLLLRRR 0.99223 0.00192 0.86958 0.00218 0.12265 0.00106
+RLLRLLL  0.91888 0.00402 0.91731 0.00168 0.00157 0.00450
+RLLRLLLL 0.92365 0.00658 0.91962 0.00207 0.00403 0.00774
+O range 0.07336 E range 0.12108 ratio 1.65062 all positive true
+```
+
+Registration 2c266c68, instrument a6b17b4b4d1901341c1c6a0578188ca299a879a3, Rust 1.99.1. Binary SHA256 E0AE832A9599E2666CA281AEAA0EF2A11C6CE787BF01F2B52E150C446AB068BF. Five preflight tests passed. The depth tracker updates the depth histogram after every insertion and repair. Weight each fraction by time using the unchanged geometry between discoveries. Windows PowerShell recipe from root with fresh target, production commands shown. For verification alone omit the Set-Content line:
+
+```powershell
+cargo test --release --locked --offline --example boundary_excursion_depth
+$env:CARGO_TARGET_DIR='target/q36-geo-a6b17b4b'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations/results'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=Get-Content "$d/rev4_ants.csv" | & $exe --geometry
+if ($LASTEXITCODE) {exit 1}
+$prior=Get-Content "$d/depth24.csv"
+if ($rows.Count -ne 49) {throw 'Row count'}
+for ($i=0;$i -lt 49;$i++) {if (!$rows[$i].StartsWith($prior[$i]+',')) {throw "Mismatch $i"}}
+$rows | Set-Content -Encoding ascii "$d/geometry24.csv"
+node experiments/active/2026-10-boundary-excursion-durations/scripts/geometry24.mjs target/q36-geo-a6b17b4b/release/examples/boundary_excursion_depth.exe
+```
+
+The final command (Node 22.19.0) recomputes with one thread and verifies all rows modulo line endings. Omit the executable argument to generate the tables directly from committed data. Both checks passed.

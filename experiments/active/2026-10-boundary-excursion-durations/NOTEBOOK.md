@@ -297,3 +297,9 @@ Test whether the observed spread shrinks after matching available area at each i
 
 ### 2026-12-18 16:42:59 +13:00 · 2c266c68 · observation
 cargo test --release --locked --offline --example boundary_excursion_depth passed five tests. After each control insertion the full histogram matched independent shell enumeration. The filled square, repaired hole and unequal-time checks passed. Proceed with the registered panel.
+
+### 2026-12-18 16:44:07 +13:00 · a6b17b4b · surprise
+All archived counts matched. Geometry increased the quarter-width range from 0.15861 to 0.20210, contradicting the predicted halving. At eight cells all mean excesses are positive, but two are smaller than one between-start SD. Post hoc, the near-zero pair share RLLR. The other four begin RLLL. Selection and other differences could account for this split.
+
+### 2026-12-18 16:44:58 +13:00 · a6b17b4b · decision
+Independent one-thread replay matched after CRLF normalisation. The six rules were reserved together for duration work. The two RLLR cases also have exactly two Rs, while the others have at least three. Do not infer a prefix effect. Record the failed spread prediction.
