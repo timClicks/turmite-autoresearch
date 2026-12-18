@@ -88,3 +88,12 @@ radius suffices by convexity at a join, even without a time cap. Aperiodic
 motion requires distant nonzero sites awaiting rereads at every late cut.
 These are deductions. The future-dependent radius cannot be certified small
 from a truncated replay. No unbounded-detour seed was tested.
+
+2026-12-18 18:16 NZDT · 4030fe6f · decision. All five verify_*.py outputs
+matched their receipts line by line using uv run --offline --frozen
+(CPython 3.12.11, no inline dependencies, script lock warning). Notebook
+validated and both code outputs matched in a fresh nbclient kernel. Repeated
+PROPTEST_RNG_SEED=20261023 cargo test --release --locked -j 3, the example
+test and full ordered-seed replay per README. All passed. Added the bounded
+case to the draft and NR-20261218-bounded-passage-delays. Keep unbounded
+detours open. No new classification, broad search or publication.

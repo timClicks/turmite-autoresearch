@@ -133,3 +133,18 @@ reference ant reproduced [all six exit rows](../experiments/archive/2026-12-05-l
 The [slot certificates](../experiments/archive/2026-12-05-llrlrl-highway/results/verify_slots.txt)
 also imply velocities (8,−8)/(880+72ρ) for an infinite program of density ρ.
 Finite programs have the ordinary limiting velocity. No change to the registered transfer.
+
+## 2026-12-18 · finite seeds and bounded passages
+
+The [finite-seed proof](../experiments/archive/2026-12-05-llrlrl-highway/FINITE-SEED.md)
+at 4030fe6fb70da53cdcaaf002d6647bc09794555f establishes two limits.
+The compact position trace with its prefix requires 6 + 2w initially
+coloured cells for w delays. Run
+`uv run --offline --frozen experiments/archive/2026-12-05-llrlrl-highway/scripts/verify_slot_cost.py`
+for [the four local constraints](../experiments/archive/2026-12-05-llrlrl-highway/results/verify_slot_cost.txt).
+Even redesigned bounded passages between fixed-stride targets force an
+eventual highway from any finite seed. See
+[NR-20261218-bounded-passage-delays](pruning-index/entries/NR-20261218-bounded-passage-delays.md).
+The remaining question is whether LLRLRL can use unbounded detours to
+carry timing information from distant nonzero writes and return to the
+successive targets. A finite prefix cannot settle this.

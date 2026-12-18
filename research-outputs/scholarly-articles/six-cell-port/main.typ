@@ -22,7 +22,7 @@
 #text(29pt, weight: "bold")[Six cells to launch a highway] \
 #text(15pt, fill: teal)[Minimal seeds and programmable delays for the LLRLRL ant]
 #v(8pt)
-*Abstract.* How many coloured cells does it take to send an ant permanently into an otherwise blank half-plane? For the six-colour rule LLRLRL the sharp answer is six. An exhaustive computation bounds the first exit time with five cells by 7,922 updates, and a seed attains the bound. With six, a finite certificate proves perpetual translation after 735 updates. Two more cells can delay a passage by 72 updates while restoring the same endpoint, heading, highway phase and colours needed for the next passage. The choices compose in any finite order. Allowing infinite initial support gives an interval of limiting velocities.
+*Abstract.* How many coloured cells does it take to send an ant permanently into an otherwise blank half-plane? For the six-colour rule LLRLRL the sharp answer is six. An exhaustive computation bounds the first exit time with five cells by 7,922 updates, and a seed attains the bound. With six, a finite certificate proves perpetual translation after 735 updates. Two more cells can delay a passage by 72 updates while restoring the same endpoint, heading, highway phase and colours needed for the next passage. The choices compose in any finite order and cost two cells per delay even for position alone. Bounded passages from finite seeds force eventual periodicity. Allowing infinite initial support gives an interval of limiting velocities.
 
 = 1. The boundary problem
 
@@ -126,11 +126,37 @@ For an infinite binary sequence place the same pairs for all its ones. The ray e
 $ v(rho) = D / (880+72rho), quad 0 <= rho <= 1. $
 The displacement and elapsed time within any unfinished slot are bounded by 952, so the same limit holds between joins. Every density occurs by taking $w_N=floor(N rho)$. Conversely, if the density fails to converge then the join velocities have distinct subsequential limits. Alternating constant blocks of lengths $2^(2^j)$ suffice. These sequences encode choices in the initial colouring. Every finite program above eventually returns to the ordinary speed.
 
+== What does one delay cost?
+
+Even when only the positions are prescribed, the minimum support for the entire prefix and the $N$ slots of Theorem 2 is *exactly* $6+2w$. At least six initially coloured cells must already have been read before slot entry. Otherwise erasing unread cells would contradict Theorem 1. Each slow slot then requires two further sites untouched by the prefix and all earlier slots, by the ray exclusions above.
+
+The positions determine turns. Relative to the slot start the first two departures from the translated $A$ occur at offsets 205 and 209, turning left then right [5]. A blank cell would turn left twice. The first departure from the translated $B$ at 715 turns right, impossible from zero. Theorem 2 attains the bound. Thus even a periodic sequence with infinitely many slow slots cannot follow these precise paths from a finite seed.
+
+#pagebreak()
+= 6. Can the ant write its own switches?
+
+Allow the ant to change the path between joins, even to write ahead. A more general obstruction remains.
+
+#claim[*Theorem 3.* For a nontrivial generalised ant with finite initial support, suppose successive joins lie at $p_j=p_0+j D$, $D != 0$. If every passage stays within a fixed distance $b$ of its starting join, the ant eventually follows a translating highway.]
+
+*Proof.* At a join erase every nonzero cell the ant will never read again. The entire future is preserved. A first differing read would have to occur at an erased site, which the original path never visits. This argument uses the actual infinite future.
+
+At sufficiently late joins the finite support present at the first join lies outside all future passage balls. Each retained site at join $n$ was therefore written in a passage $i<n$ and will be read in a passage $j>=n$. It is within $b$ of both $p_i$ and $p_j$. By convexity it is within $b$ of $p_n$.
+
+Centre the retained board on the ant. Only finitely many colourings of this ball and four headings are possible. Two joins have identical retained states. Their futures agree up to the nonzero translation between them, proving the claim. $square$
+
+Any uniform duration bound, including 952, supplies such a radius. A fixed finite-state observer of the resulting periodic moves and reads also eventually repeats. Thus an autonomous schedule of bounded passages cannot be aperiodic. Selecting convenient revisits after the fact can introduce choices external to the ant.
+
+== What an exception would require
+
+The erasure argument applies at arbitrary times. If the retained radius were bounded infinitely often, two centred states would repeat. A zero shift would trap the ant, impossible by [2, §2]. Thus on any non-highway the radius tends to infinity. Across every sufficiently late time there must be a distant nonzero site awaiting a reread. Unbounded detours are necessary for aperiodic timing. Whether a finite LLRLRL seed can sustain such detours while still advancing through these targets remains open here.
+
 #v(3pt)
 #small[
 *References and computational evidence* \
 [1] H. Ke. #link("https://doi.org/10.5281/zenodo.23675974")[Four-Cell Ports and Composable Highway Scattering for Langton’s Ant]. Preprint, 2026. \
 [2] A. Gajardo, V. Lutfalla and M. Rao. #link("https://arxiv.org/abs/2409.10124")[Ants on the highway]. Preprint, 2024, §§2–3. \
 [3] Turmite project. #link(base+"blob/"+rev+"/research-outputs/working-papers/llrlrl-blank-start/paper.md")[Companion blank-start note]. See also the archived word in [4]. \
-[4] Turmite project. #link(archive)[LLRLRL archive] at #raw(rev.slice(0,12)) and companion Rust replay #raw("ae38478ca420"). The archive includes inputs, code and output for each finite certificate. AI-assisted draft and verification. Human review pending.
+[4] Turmite project. #link(archive)[LLRLRL archive] at #raw(rev.slice(0,12)) and companion Rust replay #raw("ae38478ca420"). The archive includes inputs, code and output for each finite certificate. AI-assisted draft and verification. Human review pending. \
+[5] #link("https://github.com/timClicks/turmite-autoresearch/tree/4030fe6fb70da53cdcaaf002d6647bc09794555f/experiments/archive/2026-12-05-llrlrl-highway/FINITE-SEED.md")[Position check and finite-seed argument], companion archive revision #raw("4030fe6fb70d").
 ]

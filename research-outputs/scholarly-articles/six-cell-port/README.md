@@ -1,6 +1,6 @@
 # Six cells to launch a highway
 
-[Five-page review draft](main.pdf) · [Typst source](main.typ) · [experiment](../../../experiments/archive/2026-12-05-llrlrl-highway/README.md)
+[Six-page review draft](main.pdf) · [Typst source](main.typ) · [experiment](../../../experiments/archive/2026-12-05-llrlrl-highway/README.md)
 
 Read after the [blank-start note](../../working-papers/llrlrl-blank-start/paper.md).
 This draft is unpublished. No authorship or release date has been assigned.
@@ -18,8 +18,13 @@ proofs can be checked without rerunning the billion-step trajectory.
    inspect the failed unguarded case. The short template sees only 221 reads
    of the intermediate word. Its indefinite continuation with only A added
    follows from verify_scattering.py.
-4. Check the last corollary as a deduction for infinite support. The density
+4. Check the velocity corollary as a deduction for infinite support. The density
    can fail to converge only in a program with infinitely many ones.
+
+5. Read [the finite-seed argument](../../../experiments/archive/2026-12-05-llrlrl-highway/FINITE-SEED.md)
+   at 4030fe6fb70da53cdcaaf002d6647bc09794555f. Distinguish a prescribed
+   position trace from freely redesigned passages. Recheck the convexity
+   step and the assumption that an observer has only finite internal state.
 
 ## Reproduce from repository root
 
@@ -33,7 +38,7 @@ first-read argument. Independent human review is still needed.
 cargo test --release --locked --example llrlrl_highway_replay
 cargo run --release --locked --example llrlrl_highway_replay
 exp=experiments/archive/2026-12-05-llrlrl-highway
-for name in verify_port verify_transient_port verify_scattering verify_slots; do
+for name in verify_port verify_transient_port verify_scattering verify_slots verify_slot_cost; do
   uv run --frozen "$exp/scripts/$name.py" > "target/$name.txt" || exit 1
   diff --strip-trailing-cr "$exp/results/$name.txt" "target/$name.txt" || exit 1
 done

@@ -87,3 +87,6 @@ and compare stdout with [the receipt](results/verify_slot_cost.txt).
 The dependency-free script uses CPython 3.12.11 with assertions enabled.
 The four rows are deterministic finite checks, with no sampling uncertainty.
 Slot composition and the prefix bound use the existing checkers above.
+
+[NR-20261218-bounded-passage-delays](../../../notes/pruning-index/entries/NR-20261218-bounded-passage-delays.md)
+records the precise exclusion for aperiodic schedules.
