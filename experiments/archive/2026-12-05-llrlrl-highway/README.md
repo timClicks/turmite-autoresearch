@@ -72,3 +72,18 @@ zero would, but I expect a second departure from A in the slot turning right.
 Check both via consecutive positions, ignoring the recorded colours. If A
 does not force a nonzero cell, retain only the weaker bound. The separate
 finite-memory proof for bounded passages uses no trajectory measurements.
+
+### Outcome
+
+[Proof and scope](FINITE-SEED.md). The exact position path through the
+prefix and w slow slots among N costs precisely 6 + 2w initially coloured
+cells. Every finite-seed design with uniformly bounded passage radius and
+fixed nonzero stride is eventually a highway. Aperiodic externally selected
+join labels need not be an output of the ant. Unbounded detours remain open.
+
+From the repository root at the commit introducing verify_slot_cost.py,
+run `uv run --offline --frozen experiments/archive/2026-12-05-llrlrl-highway/scripts/verify_slot_cost.py`
+and compare stdout with [the receipt](results/verify_slot_cost.txt).
+The dependency-free script uses CPython 3.12.11 with assertions enabled.
+The four rows are deterministic finite checks, with no sampling uncertainty.
+Slot composition and the prefix bound use the existing checkers above.

@@ -75,3 +75,16 @@ zero would, but I expect a second departure from A in the slot turning right.
 Check both via consecutive positions, ignoring the recorded colours. If A
 does not force a nonzero cell, retain only the weaker bound. The separate
 finite-memory proof for bounded passages uses no trajectory measurements.
+
+2026-12-18 18:11:49 NZDT · e2cc8e2b · observation. The position-only test
+passed. Pure LLR at both sites forces zero. Slow LRLR forces 1 at A,
+and R permits 2 or 4 at B. Consecutive positions give these constraints
+without relying on the simulation's reported colours. Combine with the
+prefix exit bound to count six more cells. No assertion of unique colours.
+
+2026-12-18 18:13 NZDT · e2cc8e2b · interpretation. Repeated the registered
+check with exact local colour sets asserted, same output. A bounded passage
+radius suffices by convexity at a join, even without a time cap. Aperiodic
+motion requires distant nonzero sites awaiting rereads at every late cut.
+These are deductions. The future-dependent radius cannot be certified small
+from a truncated replay. No unbounded-detour seed was tested.
