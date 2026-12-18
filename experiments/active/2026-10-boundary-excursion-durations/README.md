@@ -833,6 +833,28 @@ uv run --frozen python "$exp/scripts/run_rev3.py" calibration --binary "$bin"
 uv run --frozen python "$exp/scripts/run_rev3.py" confirmation --binary "$bin"
 ```
 
+### Attempt one and instrument revision · 2026-12-18 16:50:24 +13:00 · fc999aed
+
+**Inconclusive.** A required distance exceeded 65 and the run aborted. No results file written. Binary SHA256 F27CEDC32411C15F7362B059210DEA70DA2F0216A51664C99B0560DF1025505A.
+
+```powershell
+$env:CARGO_TARGET_DIR='target/q36-ten-fc999aed'
+$env:RAYON_NUM_THREADS='4'
+$d='experiments/active/2026-10-boundary-excursion-durations'
+cargo build --release --locked --offline --example boundary_excursion_depth
+if ($LASTEXITCODE) {exit 1}
+$exe="$env:CARGO_TARGET_DIR/release/examples/boundary_excursion_depth.exe"
+Get-FileHash $exe | Format-List
+$rows=node "$d/scripts/order24.mjs" --ten --specs | & $exe --paired
+if ($LASTEXITCODE -or $rows.Count -ne 225) {exit 1}
+$rows | Set-Content -Encoding ascii "$d/results/ten24.csv"
+node "$d/scripts/order24.mjs" --ten
+```
+
+At fc999aed15b8562399fe6227dd5ffdb1f7a576ae repeated the nine-entry suffix check adding |clamp. Same six matches (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread). No predicate covers the changed instrument. Reopen this inconclusive run only.
+
+Register a range-only repair before retrying. Use 255 in the occupation instrument, retain 65 for ordinary first-passage callers. Keep all 224 specs, predictions, window, thresholds, support requirements and decision rules from 1f8c6842. First require all five tests plus analytic counts beyond depth 65 on a filled square and reproduce the entire nine-letter table of raw observations. Any further failure leaves the revision inconclusive. The failed attempt remains inconclusive regardless.
+
 ## Suffix replication registration · 2026-12-18 16:48:31 +13:00 · dcfee5a4
 
 At dcfee5a4dbc6459615d759765431f8c078acfa76 the nine-record index search rg -il 'RLLR|RLLL|composition|prefix|occupation|depth|geometry|uniform|interior|suffix' notes/pruning-index/entries found the same five IDs as the matched order registration (NR-20261027-reflecting-cup-d-calibrator, NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261205-excursion-linear-scale) plus NR-20261218-interior-area-spread. Reviewed predicates. None covers order swaps at length ten. Run.
