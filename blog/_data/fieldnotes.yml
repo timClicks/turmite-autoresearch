@@ -8,6 +8,16 @@ papers:
     title: A highway after a billion steps
     slug: llrlrl-blank-start
     experiment: 2026-12-05-llrlrl-highway
+earlier:
+  - slug: growth-census
+    title: Eight times the steps
+    topic: Cube-root growth
+  - slug: boundary-transport
+    title: What does one new cell cost?
+    topic: Boundary transport
+  - slug: ant-rotor-boundaries
+    title: Where ants and rotors part ways
+    topic: Surface growth
 questions:
   - paper: "04"
     id: highway-definition

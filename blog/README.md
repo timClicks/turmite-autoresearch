@@ -44,6 +44,20 @@ not pass it through `relative_url` (that doubles the base path and fails
 Add corrections under a new dated heading; preserve the original prediction.
 Avoid numerical claims without a reproducible source.
 
+## Paper covers
+
+Keep the first-page previews in `blog/assets/covers/<paper-slug>.png`.
+When updating a PDF link, use the edition pinned in `_data/fieldnotes.yml`
+or the manuscript revision in `_data/preliminary_results.json`. With the
+matching PDF checked out, run Poppler from the repository root, for example
+
+```bash
+pdftoppm -singlefile -scale-to-x 384 -scale-to-y -1 -png research-outputs/working-papers/board-size-highways/main.pdf blog/assets/covers/board-size-highways
+```
+
+The shared `_includes/cover.html` reserves space for the A4 image. Supply
+`alt` for an image-only link and omit it when the link already includes the title.
+
 ## Local preview (WSL)
 
 Requires Ruby 3.3 and Bundler. Run in WSL from `/mnt/f/Code/turmite/blog`:

@@ -17,11 +17,16 @@ description: "Why did 26 of 54 apparent highways fail a larger-board check? How 
   </nav>
   {% for paper in notes.papers %}
   <section id="{{ paper.slug }}">
+    <header class="paper-heading">
+    <a href="{{ papers }}{{ paper.slug }}/main.pdf">{% capture cover_title %}Read {{ paper.title }} (PDF){% endcapture %}{% include cover.html slug=paper.slug alt=cover_title %}</a>
+    <div>
     <p class="eyebrow">Fieldnotes {{ paper.number }} / Working paper</p>
     <h2>{{ paper.title }}</h2>
     <p><a href="{{ papers }}{{ paper.slug }}/main.pdf">Read Fieldnotes {{ paper.number }} (PDF, 3 pages)</a> ·
       <a href="{{ '/experiments/' | append: paper.experiment | append: '/' | relative_url }}">Experiment record</a> ·
       <a href="{{ archive }}/research-outputs/working-papers/{{ paper.slug }}/CITATION.bib">BibTeX</a></p>
+    </div>
+    </header>
     {% for item in notes.questions %}
     {% unless item.paper == paper.number %}{% continue %}{% endunless %}
     <h3 id="{{ item.id }}"><a href="#{{ item.id }}">{{ item.question | escape }}</a></h3>
@@ -33,11 +38,15 @@ description: "Why did 26 of 54 apparent highways fail a larger-board check? How 
   <section>
     <p class="eyebrow">Earlier Fieldnotes / PDFs</p>
     <h2>How fast does an ant explore?</h2>
-    <ol>
-      <li><a href="{{ papers }}growth-census/main.pdf">Eight times the steps</a> · Cube-root growth</li>
-      <li><a href="{{ papers }}boundary-transport/main.pdf">What does one new cell cost?</a> · Boundary transport</li>
-      <li><a href="{{ papers }}ant-rotor-boundaries/main.pdf">Where ants and rotors part ways</a> · Surface growth</li>
-    </ol>
+    <div class="paper-shelf">
+      {% for paper in notes.earlier %}
+      <a href="{{ papers }}{{ paper.slug }}/main.pdf">
+        {% include cover.html slug=paper.slug %}
+        <span class="eyebrow">0{{ forloop.index }} / {{ paper.topic }}</span>
+        {{ paper.title }}
+      </a>
+      {% endfor %}
+    </div>
   </section>
 </article>
 <script type="application/ld+json">

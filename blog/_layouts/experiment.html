@@ -9,7 +9,10 @@ layout: default
     <p class="dek">{{ page.description | escape }}</p>
     {% for paper in site.data.fieldnotes.papers %}
       {% if page.slug == paper.experiment %}
-        <a class="text-link" href="{{ '/fieldnotes/' | relative_url }}#{{ paper.slug }}">Fieldnotes {{ paper.number }} · {{ paper.title }} (FAQ and PDF)</a>
+        <a class="paper-link" href="{{ '/fieldnotes/' | relative_url }}#{{ paper.slug }}">
+          {% include cover.html slug=paper.slug %}
+          <span><span class="eyebrow">Fieldnotes {{ paper.number }} / FAQ &amp; PDF</span>{{ paper.title }}</span>
+        </a>
       {% endif %}
     {% endfor %}
     <nav class="experiment-nav" aria-label="Experiment sections">
