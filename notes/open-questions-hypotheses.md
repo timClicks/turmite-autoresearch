@@ -629,3 +629,7 @@ The revised test separates the linear mean-field control from quadratic Eden and
 ## 2026-12-05 · Q36, fresh eight-start test
 
 All six registered rules favour L² for time-weighted interior excursion quartiles at 2^26 steps. All 48 fresh starts passed the threefold usable L span. RLLLLRRR passed most narrowly, at 0.742 against the frozen ratio cutoff of 0.750. Do the paths carrying that time penetrate the territory diffusively, or can repeated loops near the boundary account for the same durations? [Manifest, uncertainty and results](https://github.com/timClicks/turmite-autoresearch/blob/1fb03ad340be87a27a5c36ebcf2d9137f1b53cf7/experiments/active/2026-10-boundary-excursion-durations/results).
+
+## 2026-12-18 · Q36, reach versus occupation
+
+How much interior time belongs to trips that reach a given depth while the ant itself is still shallow? [A pair of explicit paths](https://github.com/timClicks/turmite-autoresearch/blob/e13838552d683b4aceb4a96c1852bfc2bbc50aaa/experiments/active/2026-10-boundary-excursion-durations/depth.md) shows that even identical footprints, maximum depth and duration allow the deep-time fraction to approach opposite extremes. The construction allows size-dependent rules and prescribed colours. Whether that separation occurs in the fresh-start panel is open.

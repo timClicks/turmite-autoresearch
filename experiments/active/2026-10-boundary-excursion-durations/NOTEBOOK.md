@@ -273,3 +273,6 @@ Check whether maximum depth would answer the occupation question in Q36. Constru
 
 ### 2026-12-18 15:56:30 +13:00 · ae611c35 · interpretation
 Tracing the compass words in depth.md gave the same footprint and maximum with opposite limiting occupation fractions. A deterministic spot check of the words at m in {4,5,10,32,100} agreed on endpoints and deep counts. The column count in the proof covers all m ≥ 4. The colour encoding needs arbitrary starting fields and a rule that can vary with size. Keep the six-rule question open.
+
+### 2026-12-18 15:58:05 +13:00 · e1383855 · decision
+Linked the construction from Q36 and the blog. The default release suite passed with PROPTEST_RNG_SEED=20261019 and `cargo test --release --locked --offline`. Parsed the notebook JSON after adding a Markdown cell. No code cells changed or ran. Bundler unavailable for site preview.
