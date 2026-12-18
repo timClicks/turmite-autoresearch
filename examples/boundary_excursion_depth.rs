@@ -153,7 +153,13 @@ fn replay(mut w: impl Walker, n: usize, steps: usize, oracle: bool) -> (Count, u
 }
 
 fn main() {
-    let paired = std::env::args().any(|a| a == "--paired");
+    let extend = std::env::args().any(|a| a == "--extend");
+    let paired = extend || std::env::args().any(|a| a == "--paired");
+    let size = if extend && std::env::args().any(|a| a == "--double") {
+        8192
+    } else {
+        4096
+    };
     let geometry = paired || std::env::args().any(|a| a == "--geometry");
     let mut csv = String::new();
     std::io::stdin().read_to_string(&mut csv).unwrap();
@@ -161,7 +167,9 @@ fn main() {
         .lines()
         .filter(|l| paired || l.split(',').nth(6) == Some("24"))
         .collect();
-    if paired {
+    if extend {
+        assert!(!rows.is_empty());
+    } else if paired {
         assert!(matches!(rows.len(), 104 | 224));
     } else {
         assert_eq!(rows.len(), 48);
@@ -174,8 +182,8 @@ fn main() {
             let rule: Rule = r.parse().unwrap();
             let (c, a, p) = replay(
                 PatchedAnt::new(&rule, s.parse().unwrap(), 2),
-                4096,
-                1 << 24,
+                size,
+                if extend { 1 << 26 } else { 1 << 24 },
                 false,
             );
             if paired {

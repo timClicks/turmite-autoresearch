@@ -339,3 +339,6 @@ Stop the registered panels. The default suite passed with PROPTEST_RNG_SEED=2026
 
 ### 2026-12-18 16:59:44 +13:00 · aef8a913 · intent
 User asked about longer trajectories. At aef8a913239b256daf8edbb9a5cc59cc3bd844cd reviewed all ten index records. rg -il 'RLLLRLLLLL|RLLR|RLLL|depth|geometry|occupation|builder|two-visit|suffix|swap' notes/pruning-index/entries returned NR-20261025-kappa-exposure-classes-exposed-edge (different seeds/observable), NR-20261026-wall-vs-memory-no-wall-porous (hybrids), NR-20261028-excursion-score-compact-d-calibrators (other walkers), NR-20261205-excursion-linear-scale, NR-20261218-interior-area-spread (other cohorts) and NR-20261218-nine-letter-swap (length nine only). Run both longer horizons. No duplicate or reopening. Available 8 CPUs and about 44 GB free RAM. Separate area persistence from the cost of tracking a growing depth threshold. No existing evidence overwritten.
+
+### 2026-12-18 17:00:36 +13:00 · b602788c · observation
+All six release example controls passed after adding --extend for octave 26. The existing probe handles the larger area run independently. Check all early counts before interpreting growth.
