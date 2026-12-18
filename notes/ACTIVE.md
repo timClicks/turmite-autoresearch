@@ -1,6 +1,6 @@
 # Active work and open items
 
-Living index, last updated 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+Living index, last updated 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
 `ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The current phase decision below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
@@ -9,16 +9,39 @@ done or dropped; record the outcome in the experiment's NOTEBOOK and the relevan
 ## Current focus
 
 Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md),
-[27 November](summary-2026-11-27.md). These are dated snapshots.
+[27 November](summary-2026-11-27.md), [4 December](summary-2026-12-04.md), [11 December](summary-2026-12-11.md). These are dated snapshots.
 
-- **Review queue:** #37 and #38 are on main. [#39](https://github.com/timClicks/turmite-autoresearch/pull/39) records the held-out failure of the minority-turn predictor, with its pruning scope and seed reliability checked. Q33 is still
-  unrun: #33 and #41 are on the proposal branch, and #31 still has design
-  items 3 and 6 open.
-- **Excursion pilot (previous phase), run 2026-11-25 and archived in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5 registered (`78f7f9e`) and ran
-  the excluded ant pilot under Score_tw + β. It is **uninformative** under the frozen statement: 1 AREA-FILLING (RLLRL), 3 UNREAD,
-  because the n_eff and depth-bin filters bind on 3 of 4 rules. P0c failed as registered; A1 overrode the stop rule after a smoke-board error and before pilot data. The excluded-pilot gate did not pass; no confirmation was run and reserve rules and seeds are untouched.
-  Review fixes applied 2026-11-26 (post hoc walker control, instrument `--check` escape fix, notebook, wording corrected: the "giant excursions / empty mid-depths" story is not ant-specific, IDLA shows it too).
-  The post hoc diagnostics are descriptive only; completion-based duration ratios are not window occupancy. See the experiment README for the remaining questions and archived checks. No Rev6 has been registered.
+- **Where work stands (2026-12-18):** the exact-highway-persistence pilot (next phase below) is registered, run and
+  stopped as registered on [#46](https://github.com/timClicks/turmite-autoresearch/pull/46). **Gates:** the anchor passed (Ke's port reproduced) and controls C0-C3 passed
+  (C3 beats the strip checker). The archival transfer case `RRLLRRLLLRLR` **failed** its registered T2 prediction: the
+  motion is certified position-only from K = 3, while the colour word is refused. The automated reviews
+  left the verdicts unchanged. They corrected the gain to **35 periods** (the old
+  checker first accepts at K = 38, per-K scan). They added registered Method B oracle checks (A1, A2, N8; 0
+  disagreements with brute force on 1,116 and 1,923 boards). The first oracle design failed its coverage prediction.
+  They also established that, for a plan reading all 12 colours, the position-only path is oracle-checked on **one
+  board** (the transfer case). Separately, [#48](https://github.com/timClicks/turmite-autoresearch/pull/48) (merged 12-06;
+  exploratory, not registered) certified the blank-start `LLRLRL` period-220 highway and a sharp six-cell half-plane
+  port (`experiments/archive/2026-12-05-llrlrl-highway/`). It does not complete or change the pilot's transfer case.
+- **Next concrete step:** [#49](https://github.com/timClicks/turmite-autoresearch/pull/49) adds Liam Welsh's
+  two external onset regression fixtures to #46. They do not change the registered transfer verdict. If wanted,
+  register *one* follow-up:
+  1. A census-wide count of strip-refused highways that the position-only test certifies at the same K, against those
+     that need a colour-exact distinction. Compare against a per-K scan, not the archived K grid, and stratify by
+     colours read.
+  2. A colour-exact certificate with a phase-dependent finite exception list.
+
+  Nothing is registered yet. Do not run the census, open reserved inputs or run a confirmation without a new
+  registration.
+- **Publication and design queue:** The [board-size note #45](https://github.com/timClicks/turmite-autoresearch/pull/45)
+  and [blank-start update #51](https://github.com/timClicks/turmite-autoresearch/pull/51) are working notes, not submitted
+  or peer-reviewed papers. [#31](https://github.com/timClicks/turmite-autoresearch/pull/31) is an unrun Q33 proposal;
+  design items 3 and 6 remain open. Do not run G0, the pilot, or confirmation before a separate amendment. Earlier: #39 and #42 were merged on 2026-12-04 after Tim's own review (confirmed in his Grok Bot chat on
+  2026-12-05; not recorded on GitHub). Treating the #42 merge as accepting its A1 override is an inference, not yet
+  recorded in #42's NOTEBOOK.
+- **Excursion pilot (previous phase), merged in [#42](https://github.com/timClicks/turmite-autoresearch/pull/42):** Rev5
+  is **uninformative** (1 AREA-FILLING, 3 UNREAD); no confirmation run, reserved rules and seeds untouched. Review rounds R20-R24 changed no result.
+  R24: completion-window attribution is not occupancy, so any Rev6 first needs window endpoints and competing models
+  calibrated under that observation process. No Rev6 has been registered.
 - **Process fix (new registrations):** distinguish drafting, commit and first
   execution times. For example, say “drafted before, committed after; not run
   on data before registration” when that is what happened. Record

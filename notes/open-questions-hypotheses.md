@@ -649,3 +649,9 @@ concern the instrument for Q36.
   **Correction 2026-12-02 (post hoc, from the fifth review of PR #42; not registered, not run; experiment README R22):** Darling's limit is for longest τ / Σ τ (completed off-boundary time), not longest τ / window;
   the two differ by Σ τ / window, which can drift with window length (n_eff, edge censoring). A Rev6 test should be stated on longest τ / Σ τ (flat if scale-free; ≲ A / Σ τ if cut-dominated), with Σ τ / window
   reported as a control; the window^(−1/3) figure for longest τ / window holds only if Σ τ / window is flat.
+
+## Added 2026-10-29: Q33 active-cap design (proposed, unrun)
+
+[Q33 cap crossover](../experiments/proposed/2026-10-q33-cap-crossover/README.md) develops a gated experiment rather than a new growth result. A uniform R/L/U policy almost never reaches a large hard cap, while the rule's own colour-zero turn closes a square; neither provides the proposed active dose across large m. The replacement holds a straight-biased fresh-turn distribution fixed, varies only the cap, and pairs each arm with its uncapped control. A flat-plane calculation provides an order-m penetration scale; in-ant exposure and usable regime coverage remain excluded-pilot gates.
+
+The old porous exponent band is retained as a separately scored conjecture rather than assumed to transfer to persistent motion. Compact late growth, crossover width and nontrivial collapse have separate decision rules; ordered outcomes and resource censoring remain explicit. The design, derivation, implementation handoff and narrative notebook are in proposed/. No new walker, calibration, pilot or confirmation has run; actual inputs, executable commands and gate reports must be frozen before confirmation. Q38 and Q39 remain deferred.
