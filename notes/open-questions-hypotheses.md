@@ -772,3 +772,30 @@ The [fixed-exit study](https://github.com/timClicks/turmite-autoresearch/tree/1b
 ### 25 December · Q36, how long does a square have to collect three writes?
 
 [Recipe and samples](https://github.com/timClicks/turmite-autoresearch/tree/1e1b982b068d654d06f9836eee230b774613cfe5/experiments/active/2026-12-fixed-exit), [history](https://github.com/timClicks/turmite-autoresearch/tree/1e1b982b068d654d06f9836eee230b774613cfe5/experiments/active/2026-12-fixed-exit/results/history.csv), [three-write split](https://github.com/timClicks/turmite-autoresearch/tree/1e1b982b068d654d06f9836eee230b774613cfe5/experiments/active/2026-12-fixed-exit/results/revisit.csv), [commands and SD](kappa-mechanisms-2026-10-15.md). On RLLLRRLRRRLR the depth 25–32 difference in right turns was already present when those cells entered at 25. On a fresh 16-start area panel, 95.7% of the mean entry difference came from how many cells had at least three departures at depths 1–24. Does the boundary move past cells faster, or does the ant revisit them less often at comparable exposure times? Compare the time from depth 1 to 25 with the waiting times to successive writes, retaining cells that cross before another write. Check whether the nearly constant R fraction above three masks strongly nonuniform phases. The phase-1 prediction failed and the comparator lacked group support. No inference about how an intervention would change natural growth.
+
+## 2026-12-25 · What changes after the Langton discussion
+
+[Discussion and primary sources](https://github.com/nasqret/langton/issues/1).
+External theorems below are attributed to their authors. No local Lean or
+falsification-harness replay, no new classification by a finite-horizon detector.
+
+* **Q19 and Q25.** [Miller's finite-start result](https://github.com/josh150/rrrll-finite-starts/tree/281f753996d91165139c4d9750fe4defdf0fe660)
+  makes RRRLL a useful check on our fits. Its [archived row](https://github.com/timClicks/turmite-autoresearch/blob/7ee107391a15b6ab7bdd7b28ebbfd3288c4457c0/experiments/active/2026-11-survivor-slow-growers/results/growth_fit.csv#L90)
+  could not discriminate log from power, yet its maximum box side grows as Θ(log T).
+  Every mixed word grows at least logarithmically. Can one control the cost of initially
+  off-phase sites in RRLLR, RLLRR, RRLLL and RLLLR? See the [box inequalities and
+  phase restriction](../experiments/active/2026-11-survivor-slow-growers/README.md#2026-12-25--what-is-now-known-about-rrrll).
+  Keep the registered hazard denominators unchanged.
+* **Occupation and Q21.** [slow-ants](https://github.com/rayhandestian/slow-ants/tree/362ea7e0e731ffb04584599e8aca2f2d5facdd85)
+  and [Miller](https://github.com/josh150/ant-ising-count/tree/dcdccef8b09bdbc9e38f1bd2661a79e35b5786ee)
+  give a precise alternative to inferring mixing from a home fraction. For RRRLL on an
+  even torus the steady visible law matches uniform sector counting iff the mark rate
+  is 1/4 in each eligible visible state. Does the infinite blank walk sample the same
+  face frequencies? The conserved face parity is additive mod two. Its existence
+  alone does not settle the non-additive question in Q21.
+* **Q23 and Q24.** [Cai's proof](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/b0007b39cd980a59b46b1d0194fa29df2045ddce/paper/main.tex)
+  suggests replacing a fixed translation by a fold between successive expanding circuits.
+  For RLLLRLRLLL or RLLLLRRL, can one preserve ordered visits across the seams and keep
+  every initial discrepancy outside all future reads? [Our finite replay and the
+  induction](../experiments/active/2026-12-highway-exact-footprint/README.md#why-the-spiral-keeps-working)
+  cover Cai's seeded RL only. The two census observations remain unproved.

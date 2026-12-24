@@ -480,7 +480,7 @@ interoperability or Cai's spiral. Run all fixed fixtures, exclude none. No rule 
 **Replay at `1ec3703` after registration `9d0234e`.** All five tests passed, including 9/9 published
 pose onsets and their late copies at T+105. Blank gives 9,976 for position and 9,977 for pose.
 The obstacle ten periods ahead fails the all-future test. The spiral prefix matches.
-Run the tests or check a single [format](fixtures/README.md) input from the repository root.
+Run the tests or check a single certificate from the [external fixtures](fixtures/README.md) from the repository root.
 
 ```sh
 uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/test_rl_certificate.py -v
@@ -500,7 +500,7 @@ This explains the one-move difference from `tests/onset.rs`.
 ### Cai fold regression · 2026-12-25 12:24 NZDT
 
 Added after checking the prefix. Before evaluating the fold locally, expect all 2,264 label
-sets in Cai §2 to pull back exactly, 1,600 distinct first-lap-pair reads (sites), 283 initial
+sets in Cai §2 to pull back exactly, 1,600 distinct sites in the first double lap, 283 initial
 discrepancies and 361 distinct forward images of them, none in the first read set. Expect
 turn seven of V and W1 to differ. All targets come from the paper. Use the same seed and
 first two double laps above. This checks the published arithmetic independently of the
@@ -512,3 +512,56 @@ NR-20261028-excursion-score-compact-d-calibrators, NR-20261218-bounded-passage-d
 NR-20261224-contour-traffic and NR-20261224-fixed-exit-disk. None covers a growing RL double lap
 (checks of additive laws, blob mutants, calibrators, uniformly bounded passages or boundary statistics).
 Run the single published seed, no exclusions.
+
+### Why the spiral keeps working
+
+[Peiyuan Cai's proof](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/b0007b39cd980a59b46b1d0194fa29df2045ddce/paper/main.tex)
+builds on [Benjamin Gundersen's counterexample](https://hexagonmath.org/2612.04270v1)
+and [offroad-ant's construction](https://github.com/gtjmpaamgdgtpdj/langton-ant-97/tree/f02fb32c62cf7a0e931552ffb3171c3bc4741d56).
+Twelve is an upper bound on the minimum number of black cells. The proof concerns this
+prepared start. The blank RL trajectory still has its certified highway.
+
+Reproduce the finite part at `dbeba6aba127eda3ae8f011931c47830fae15395` from the repository root.
+
+```sh
+uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/check_cai_fold.py
+```
+
+The checks passed on 2026-12-25. Each of 16 segments contains copies of a common
+32-turn word V followed by a fixed bridge. Double lap m adds m copies in each segment.
+The first starts at (33,4) facing east after 17,393 moves. V preserves heading and moves
+four units sideways. Thus the endpoints are affine in m and the first two laps determine
+the start of every proposed lap, (33+4m,4) facing east. The duration is 4536+512m.
+
+Here is the mathematical step between the computation and the conclusion, following §§2–3.
+
+1. Fold each coordinate outside the fixed intervals four cells inward.
+   Give each offset within a segment's V one label across copies, and each bridge step
+   its own label. For all 2,264 labels, the second set of sites equals the full inverse
+   image of the first. Each coordinate of a label ranges over an interval within one
+   residue class mod four (possibly a singleton). Under inverse folding the lower and
+   upper endpoints each keep moving by the same increment, since they stay on the same
+   side of their respective cut. These affine endpoints agree with the proposed ones
+   at m = 0 and 1, hence always. Within a repeated run the copy-index shift for visits
+   to one site is fixed by its displacement under folding and the run's start shift.
+   So order is preserved too.
+2. Let B0 and B1 be the boards entering the first two double laps. B1 differs from
+   the pullback of B0 at 283 sites. The union of **positive** forward iterates of these
+   sites under the fold has 361 elements, disjoint from the first 1,600 read sites.
+   A future read at a differing site would fold back into that intersection.
+3. On all sites still to be read, corresponding colours agree at entry. Each site
+   receives the same ordered turns as its folded partner, hence the same number of
+   flips. Agreement persists on the remaining future footprint. Induction gives
+   the proposed walk. For any putative eventual period P, take a sufficiently late
+   lap with at least P initial copies. The seventh turn of the first bridge differs
+   from the turn 32P moves earlier in V. This contradicts periodicity.
+
+The [upstream Lean theorem](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/b0007b39cd980a59b46b1d0194fa29df2045ddce/lean/Counterexample.lean)
+is external. The script checks the finite premises of the written argument. No local Lean replay
+or falsification-harness run. No claim about the prevalence of these starts.
+
+**Link to Q23 and Q24.** For n colours, equal entry phases and identical ordered visits still
+suffice, since both phases advance by the same count mod n. This is stronger than agreement
+of turns when several phases turn alike. A candidate fold for the two observed octagonal
+spirals would have to handle the diagonal runs, seams and all phases of the revolution clock.
+Neither a timing fit nor a high fraction of matching band cells establishes those conditions.

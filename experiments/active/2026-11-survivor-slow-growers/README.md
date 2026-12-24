@@ -298,3 +298,71 @@ Append-only; the registered A1 text, results and verdict above are unchanged. Re
 **Reviewer questions (not acted on; each needs owner approval and its own registration):** (1) whether to split the slow class (for example
 `RLLLLRR`, side 1320 to 2822, and jump-then-plateau rules such as `RLLLLRRRR`) before attributing any law to it; (2) a registered nested fit
 `y0 + C t^beta`, or the increment ratio `d_{k+1}/d_k = 10^beta` directly, from the committed sides, before any 1e12 run. (2) needs no new simulation.
+
+## 2026-12-25 · What is now known about RRRLL
+
+External evidence, added after the fits. The [discussion](https://github.com/nasqret/langton/issues/1#issuecomment-8047852109)
+points to Josh Miller's [finite-start proof](https://github.com/josh150/rrrll-finite-starts/tree/281f753996d91165139c4d9750fe4defdf0fe660).
+The [proof files](https://github.com/josh150/rrrll-finite-starts/blob/281f753996d91165139c4d9750fe4defdf0fe660/Growth.lean)
+and [verification record](https://github.com/josh150/rrrll-finite-starts/blob/281f753996d91165139c4d9750fe4defdf0fe660/verification/README.md)
+are upstream. We compared definitions and arguments. We did not rebuild Lean, run a new
+falsification trial or change the registered fits. The author reports no independent human review.
+
+The [archived RRRLL row](https://github.com/timClicks/turmite-autoresearch/blob/7ee107391a15b6ab7bdd7b28ebbfd3288c4457c0/experiments/active/2026-11-survivor-slow-growers/results/growth_fit.csv#L90)
+is labelled **ambiguous**. One deterministic blank, north-facing start gave sides
+35, 42, 49, 56, 64 at 10^7 through 10^11 moves, one per decade. See A1 above for
+the recipe and calibration. No between-seed uncertainty is estimable for this row.
+
+### From radius to the census box
+
+Write M∞ for the maximum coordinate distance from the starting site over times 0 through T.
+For the larger inclusive side S of the visited box, including both endpoints as in
+[`finish_extent`](../../../src/lean.rs), we have
+
+    M∞ + 1 ≤ S ≤ 2 M∞ + 1.
+
+The start and a farthest site force the lower inequality. Every visited site lies in
+the radius-M∞ square. The same comparison with Manhattan distance gives S ≥ 1 + M₁/2.
+These are statements about the unbounded walk, before any finite-board truncation.
+
+* **Every mixed word, every initial phase field.** In
+  [WordAnt](https://github.com/josh150/rrrll-finite-starts/blob/281f753996d91165139c4d9750fe4defdf0fe660/word/WordLower.lean),
+  let p and q be the two letter fractions and λ = √(1 + 2/(pq)).
+  For every c < 1/log λ, eventually M₁ ≥ c log T (natural log).
+  Thus all mixed census words have at least logarithmic box growth. A saturating curve
+  can approximate a finite window, but permanent saturation is excluded. The older
+  [unboundedness theorem](https://doi.org/10.1007/s11047-025-10018-9) already excluded
+  literal confinement. Constant-letter rules are outside both statements.
+* **RRRLL, finite deviations from phase zero.** Miller's `RRRLL.order` gives
+  M∞ = Θ(log T), hence S = Θ(log T). A permanent nonzero translation would force
+  linear growth. This excludes a late highway for this member of the slow group
+  and also excludes a cube-root asymptote. It gives neither the fitted slope nor
+  convergence of S/log T. Finite patches of arbitrary phases qualify. A globally
+  random background need not. Reflection gives LLLRR with the mirrored start.
+
+The [five rows](results/classes.csv) for the cyclic shifts, using our mirror convention,
+are RRRLL, RRLLR, RLLRR, RRLLL and RLLLR. Only the first gets this upper bound.
+A shift starts **every** site at another phase. In the
+[proof's layer estimate](https://github.com/josh150/rrrll-finite-starts/blob/281f753996d91165139c4d9750fe4defdf0fe660/PROOF.md)
+the error includes 147 times the number of distinct initially off-phase sites read.
+This is bounded for a finite patch. After a uniform phase shift it can grow with the
+whole visited set. All five have the same lower bound. Can the extra early left turns
+be bounded using only the sites on the current layer? This remains open here.
+
+### A different question about time near home
+
+The [slow-ants count](https://github.com/rayhandestian/slow-ants/tree/362ea7e0e731ffb04584599e8aca2f2d5facdd85)
+and [Miller's formalization](https://github.com/josh150/ant-ising-count/tree/dcdccef8b09bdbc9e38f1bd2661a79e35b5786ee)
+concern an ensemble. For RRRLL mark phase 4. Track the unit face behind and to the
+right of the incoming ant. A right turn stays at that face. A left turn changes face and
+toggles the shared corner's mark. Each accessible face therefore conserves the parity
+of its marked corners plus the indicator that it holds the ant.
+
+On an even-by-even torus, count all states in the blank parity sector with the prescribed
+arrival axes equally. The face distribution is proportional to the Ising two-point
+function with tanh K = 1/4. The starting face and the lattice site at the origin are
+different observables. For a stationary law, agreement of the **full visible distribution**
+(marks, site and heading) requires and suffices that the chance of adding a mark at an
+unmarked site is 1/4 conditional on each visible state of positive mass. Pooling visits
+can conceal failures. Neither counting nor logarithmic spread proves an infinite-plane
+time average for one blank orbit.

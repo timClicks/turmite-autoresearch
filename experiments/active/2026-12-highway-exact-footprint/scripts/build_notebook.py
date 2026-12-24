@@ -112,6 +112,11 @@ split = collections.Counter((r[1], s8["plans"][r[1]]["colours_read"]) for r in n
 print("S n = 12 colour-refused/position-certified boards by (rule, colours read):", dict(split))
 ph = json.loads((R / "posthoc_n8_failure_timing.json").read_text())
 print("post hoc timing:", {k: ph[k] for k in ["both_refused_total", "same_update_total", "colour_earlier_gap_updates"]})"""),
+md("""## 25 December 2026 · Shared RL certificates
+
+Two external regressions supplement the pilot. The [nine certificates](https://github.com/barislabs/langtons-ant-highway-certificates/blob/6fc0e69b4950975d86c39873eecfaa5653de3b6c/window/interop-24/samples.json) each give the first repeating pose. Positions already repeat one move earlier, as they do on blank. The checker also accepts later certificate times and recovers both onsets.
+
+[Peiyuan Cai's spiral](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/tree/b0007b39cd980a59b46b1d0194fa29df2045ddce) supplies a different test. A single translation cannot describe the growing laps. The finite fold calculation matched every label and found no discrepancy whose forward images reached the initial footprint. See the experiment README for the induction and pinned tests `test_rl_certificate.py` and `check_cai_fold.py`. These deterministic checks use published examples. They do not estimate prevalence or replay Lean."""),
 ]
 nb = nbf.v4.new_notebook()
 nb.cells = cells

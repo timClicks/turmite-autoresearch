@@ -147,3 +147,12 @@ registered classification and all measurements unchanged.
 Checked the five mirror-canonical rotations in classes.csv and the extent convention in
 src/lean.rs. All five rows are slow. Only RRRLL has the required background in the upper
 bound. The mixed-word lower bound reaches the whole cohort. No new simulation or refit.
+
+### 2026-12-25 12:25 (+1300) · dbeba6a · interpretation
+
+RRRLL has an ambiguous archived fit (growth_fit.csv line 90), yet the external upper and
+lower bounds settle its order. Finite-window ambiguity stands. The proof's error counts
+initially nonzero sites read, so the four uniform shifts remain outside its upper bound.
+The equal-state Ising identity concerns the face distribution in a parity sector. It does
+not identify a single trajectory's occupation frequencies. References and conventions
+are appended to the README. No census, curve fitting, Lean build or harness run.

@@ -645,3 +645,11 @@ NR-20261028-excursion-score-compact-d-calibrators, NR-20261218-bounded-passage-d
 NR-20261224-contour-traffic and NR-20261224-fixed-exit-disk. None covers a growing RL double lap
 (checks of additive laws, blob mutants, calibrators, uniformly bounded passages or boundary statistics).
 Run the single published seed, no exclusions.
+
+### 2026-12-25 12:25 (+1300) · dbeba6a · observation
+
+After registration 7d9e308, `uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/check_cai_fold.py`
+gave 2,264 labels, 1,600 sites, 283 differences and 361 positive images with no intersection.
+The seventh-turn and heading checks passed. The existing check_atlas_onsets.py also passed
+with (501869307, 501869308, 501869324) and (126542106, 126542107, 126542108).
+Same uv command with the script name replaced. No upstream Lean build.
