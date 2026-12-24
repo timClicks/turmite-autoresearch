@@ -182,11 +182,24 @@ fn sample(dir: &Path, r: &str, seed: u64) {
             | "precheck"
             | "factor"
             | "factorcheck"
+            | "fit"
+            | "joint"
+            | "jointcheck"
     );
     let mut tracker = Tracker::default();
     let mut forks = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "sham" | "tape" | "extend" | "pool" | "predict" | "precheck" | "factor" | "factorcheck"
+        "sham"
+            | "tape"
+            | "extend"
+            | "pool"
+            | "predict"
+            | "precheck"
+            | "factor"
+            | "factorcheck"
+            | "fit"
+            | "joint"
+            | "jointcheck"
     )
     .then(|| Forks::new(&path, seed));
     let mut random = RandomWalk {
@@ -267,6 +280,9 @@ fn main() {
         "sham" => 202612244501..=202612244502,
         "extend" => 202612244601..=202612244602,
         "precheck" => 202612244701..=202612244702,
+        "jointcheck" => 202612245201..=202612245202,
+        "fit" => 202612245201..=202612245216,
+        "joint" => 202612245301..=202612245316,
         "factorcheck" => 202612245101..=202612245102,
         "factor" => 202612245201..=202612245216,
         "predict" => 202612245101..=202612245116,
@@ -294,6 +310,9 @@ fn main() {
                     | "precheck"
                     | "factor"
                     | "factorcheck"
+                    | "fit"
+                    | "joint"
+                    | "jointcheck"
             ) || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
         })
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
@@ -576,6 +595,8 @@ struct Forks {
     extended: bool,
     forecast: bool,
     factor: bool,
+    stage: String,
+    counts: [usize; 4],
     fallback: u64,
     seeds: [u64; 34],
     pending: Option<(u64, [(u8, u64); 34])>,
@@ -595,7 +616,15 @@ impl Forks {
                     .unwrap()
                     .to_str()
                     .unwrap(),
-                "extend" | "pool" | "predict" | "precheck" | "factor" | "factorcheck"
+                "extend"
+                    | "pool"
+                    | "predict"
+                    | "precheck"
+                    | "factor"
+                    | "factorcheck"
+                    | "fit"
+                    | "joint"
+                    | "jointcheck"
             ),
             forecast: matches!(
                 path.parent()
@@ -604,8 +633,17 @@ impl Forks {
                     .unwrap()
                     .to_str()
                     .unwrap(),
-                "predict" | "precheck" | "factor" | "factorcheck"
+                "predict" | "precheck" | "factor" | "factorcheck" | "fit" | "joint" | "jointcheck"
             ),
+            stage: path
+                .parent()
+                .unwrap()
+                .file_name()
+                .unwrap()
+                .to_str()
+                .unwrap()
+                .to_owned(),
+            counts: [0; 4],
             factor: matches!(
                 path.parent()
                     .unwrap()
@@ -613,7 +651,7 @@ impl Forks {
                     .unwrap()
                     .to_str()
                     .unwrap(),
-                "factor" | "factorcheck"
+                "factor" | "factorcheck" | "fit" | "joint" | "jointcheck"
             ),
             fallback: 0,
             seeds: {
@@ -630,6 +668,16 @@ impl Forks {
                 streams
             },
             pending: None,
+        }
+    }
+    fn arms(&self) -> usize {
+        match self.stage.as_str() {
+            "fit" => 6,
+            "joint" | "jointcheck" => 22,
+            _ if self.factor => 34,
+            _ if self.forecast => 18,
+            _ if self.extended => 6,
+            _ => 4,
         }
     }
     fn launch(
@@ -661,27 +709,54 @@ impl Forks {
                 }
             }
         }
+        let joint = self.arms() == 22;
+        if joint || self.stage == "fit" {
+            for k in 0..2 {
+                let pool = &self.pools[1 + k];
+                self.counts[2 * k] = pool.len();
+                self.counts[2 * k + 1] = pool
+                    .iter()
+                    .filter(|&&j| rule.0[cells[j] as usize].delta() == 1)
+                    .count();
+            }
+            if self.stage == "jointcheck" {
+                let mut direct = [0; 4];
+                for &j in sites {
+                    let d = f.depth(j);
+                    if (25..=40).contains(&d) {
+                        let k = if d <= 32 { 0 } else { 2 };
+                        direct[k] += 1;
+                        direct[k + 1] +=
+                            usize::from(rule.0[cells[j] as usize] == turmite::rule::Turn::R);
+                    }
+                }
+                assert_eq!(direct, self.counts);
+            }
+        }
         let mut outcomes = [(0, 1 << 20); 34];
-        for (arm, outcome) in outcomes
-            .iter_mut()
-            .take(if self.factor {
-                34
-            } else if self.forecast {
-                18
-            } else if self.extended {
-                6
-            } else {
-                4
-            })
-            .enumerate()
-        {
+        for (arm, outcome) in outcomes.iter_mut().take(self.arms()).enumerate() {
             let mut used = [0usize; 88];
             let mut i = start;
             let mut h = if arm == 1 { heading ^ 2 } else { heading };
             for step in 1..=1 << 20 {
                 if self.scratch[i] == 255 {
                     let d = f.depth(i) as usize;
-                    let j = if (18..26).contains(&arm) {
+                    let j = if joint && matches!(arm,6..=9|14..=17) {
+                        if (arm < 10) == (d <= 40) {
+                            conditional_index(
+                                &mut self.seeds[arm],
+                                &self.pools[0],
+                                &self.pools[coarse(d)],
+                                true,
+                                rule,
+                                cells,
+                                &mut self.fallback,
+                            )
+                        } else {
+                            let pool = &self.pools[0];
+                            pool[pick(&mut self.seeds[arm], pool.len())]
+                        }
+                    } else if (18..26).contains(&arm) {
                         conditional_index(
                             &mut self.seeds[arm],
                             &self.pools[0],
@@ -741,20 +816,16 @@ impl Forks {
             assert_eq!(outcomes[0], (d, t - start))
         }
         write!(self.out, "{index},{d},{}", t - start).unwrap();
-        for (exit, time) in outcomes.iter().take(if self.factor {
-            34
-        } else if self.forecast {
-            18
-        } else if self.extended {
-            6
-        } else {
-            4
-        }) {
+        for (exit, time) in outcomes.iter().take(self.arms()) {
             write!(self.out, ",{exit},{time}").unwrap()
         }
         if self.factor {
             write!(self.out, ",{}", self.fallback).unwrap();
             self.fallback = 0;
+        }
+        if self.arms() == 22 || self.stage == "fit" {
+            let [a, b, c, d] = self.counts;
+            write!(self.out, ",{},{a},{b},{c},{d}", self.area).unwrap();
         }
         writeln!(self.out).unwrap();
     }
