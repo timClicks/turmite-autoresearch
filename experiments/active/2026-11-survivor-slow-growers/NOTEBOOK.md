@@ -135,3 +135,15 @@ are left for the owner; neither is registered.
 ### 2026-11-18 08:56 (+13:00) · 34c03ef · deviation
 Clock: the 2026-11-12 22:25 and 22:30 entries above were stamped ahead of their commit (34c03ef, 22:20:27) and out of order. Entries from here are
 stamped from `date` at write time.
+
+### 2026-12-25 12:21 (+1300) · de818dd · intent
+
+Compare the definitions in Josh Miller's finite-start proof and the Ising count with
+the existing census and growth fits. This is a literature update only. Keep the
+registered classification and all measurements unchanged.
+
+### 2026-12-25 12:21 (+1300) · de818dd · observation
+
+Checked the five mirror-canonical rotations in classes.csv and the extent convention in
+src/lean.rs. All five rows are slow. Only RRRLL has the required background in the upper
+bound. The mixed-word lower bound reaches the whole cohort. No new simulation or refit.

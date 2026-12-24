@@ -614,3 +614,15 @@ committed `results/posthoc_plan_heterogeneity_r7.json`; the scratch outputs were
 branch was exercised by running the script text with `$0=/nonexistent/x` from `/tmp`: exit 1 at the `DIR` line, no log
 written. Wrapper sha256 `dd4469d4…` → `b1f8baa3…`. No new registration, check, census or confirmation; no verdict or
 committed number changes; notebook not re-executed.
+
+### 2026-12-25 12:21 (+1300) · de818dd · intent
+
+Reconcile the position and pose clocks in the shared RL format, using the nine published
+certificates, blank and Cai's spiral as fixed regression cases. Answers known from the
+sources before drafting. No change to the pilot, transfer verdict or reserved data.
+
+Index at `de818dd1d193580089bdfe5ceeb354ad03c3d71e`. Listed the entries, checked membership and ran
+`rg -il 'interop|Cai|period.?104|spiral|footprint|RRRLL\b|ising model' notes/pruning-index/entries`.
+Only `NR-20261026-wall-vs-memory-no-wall-porous` matched (a longer word ending in RRRLL).
+Its 48 fresh-turn noise runs have a different model and objective. No match for certificate
+interoperability or Cai's spiral. Run all fixed fixtures, exclude none. No rule search or new fit.

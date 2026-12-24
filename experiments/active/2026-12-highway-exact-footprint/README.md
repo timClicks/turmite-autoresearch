@@ -453,3 +453,26 @@ cargo run --release --locked --example highway_exact_footprint_trace -- LLRLLLLR
 ```
 
 P308 uses the whole-word mirror of the atlas literal, whose east/north drift is (+2, −2). P2,788 uses the same literal as the atlas, whose east/north drift is (−8, −8).
+
+### Shared RL certificates · 2026-12-25 12:21 NZDT
+
+Regression plan written before local replay. The published answers were already visible.
+[Discussion](https://github.com/nasqret/langton/issues/1) and
+[format](https://github.com/oliverboersma/langtons-ant-4x4/blob/c09b942eca309b42155520e734fb7dbe9d6dfb76/certificates/FORMAT.md).
+Use Method B unchanged on deterministic, sparse, unbounded RL boards. No random seeds.
+
+* Expect all nine [Baris Ari examples](https://github.com/barislabs/langtons-ant-highway-certificates/blob/6fc0e69b4950975d86c39873eecfaa5653de3b6c/window/interop-24/samples.json)
+  to certify at their supplied T with first pose onset T, including the exception at 87,519.
+  Expect a later T to give the same onset. Reject a wrong shift and an obstacle on the future path.
+* Expect blank (north) to give first position 9,976 and first pose 9,977. Reject T = 9,976.
+* At [Peiyuan Cai's start](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/b0007b39cd980a59b46b1d0194fa29df2045ddce/seed.json)
+  expect (33,4) east in north-positive coordinates at 17,393 and the first two double laps of
+  [§2](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/blob/b0007b39cd980a59b46b1d0194fa29df2045ddce/paper/main.tex)
+  to end four cells farther east each, after 4,536 and 5,048 moves respectively.
+  Reject a 104-step highway claim there. Rejection at one time cannot prove aperiodicity.
+
+Index at `de818dd1d193580089bdfe5ceeb354ad03c3d71e`. Listed the entries, checked membership and ran
+`rg -il 'interop|Cai|period.?104|spiral|footprint|RRRLL\b|ising model' notes/pruning-index/entries`.
+Only `NR-20261026-wall-vs-memory-no-wall-porous` matched (a longer word ending in RRRLL).
+Its 48 fresh-turn noise runs have a different model and objective. No match for certificate
+interoperability or Cai's spiral. Run all fixed fixtures, exclude none. No rule search or new fit.
