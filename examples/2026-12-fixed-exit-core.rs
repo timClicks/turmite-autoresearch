@@ -1,0 +1,303 @@
+use rayon::prelude::*;
+use std::{
+    fs,
+    io::{BufWriter, Write},
+    path::Path,
+};
+use turmite::{
+    DIRS, Rule,
+    first_passage::DepthField,
+    walkers::{PatchedAnt, RandomWalk, Walker},
+};
+
+#[derive(Default, Debug, Clone, Copy, PartialEq)]
+struct Visits {
+    n: u64,
+    inside: u64,
+    entered: Option<u64>,
+}
+impl Visits {
+    fn observe(&mut self, t: u64, d: u8, w: u8) {
+        if d == 4 * w && self.entered.is_none() {
+            self.entered = Some(t)
+        }
+        if d == 3 * w {
+            if let Some(start) = self.entered.take() {
+                self.n += 1;
+                self.inside += t - start
+            }
+        }
+    }
+}
+
+fn walk(
+    r: &mut RandomWalk,
+    mut i: usize,
+    n: usize,
+    w: u8,
+    depth: impl Fn(usize) -> u8,
+) -> (u64, Visits) {
+    let mut v = Visits::default();
+    for t in 1.. {
+        let mut h = 0;
+        r.step(&mut 0, &mut h);
+        let (a, b) = DIRS[h as usize];
+        i = i.wrapping_add_signed(a as isize + b as isize * n as isize);
+        let d = depth(i);
+        if d == 0 {
+            assert!(v.entered.is_none());
+            return (t, v);
+        }
+        v.observe(t, d, w);
+    }
+    unreachable!()
+}
+
+#[derive(Default, Debug, Clone, Copy, PartialEq)]
+struct Passage {
+    first: bool,
+    t: u64,
+    v: Visits,
+    rw: u64,
+    control: Visits,
+}
+
+fn run<W: Walker>(
+    mut walker: W,
+    n: usize,
+    cap: u64,
+    seed: u64,
+    base: u8,
+    w: u8,
+    mut observe: impl FnMut(i64, i64, u8),
+    mut emit: impl FnMut(usize, Passage),
+) -> (&'static str, u64, u64, bool, [u64; 2], u64) {
+    let mut f = DepthField::new(n);
+    let mut cells = vec![0; n * n];
+    let (mut x, mut y, mut h) = (0i64, 0i64, 0u8);
+    let mut rw = RandomWalk {
+        state: seed ^ 0x812acbb714,
+    };
+    let mut active: Option<Passage> = None;
+    let mut first = true;
+    let mut steps = [0, 0];
+    let mut armed = false;
+    let mut prev = 0;
+    let mut jumps = 0;
+    for t in 0..=cap {
+        if x.abs().max(y.abs()) >= n as i64 / 2 - 3 {
+            return ("edge", t, f.region.area, active.is_some(), steps, jumps);
+        }
+        let i = (y + n as i64 / 2) as usize * n + (x + n as i64 / 2) as usize;
+        if !f.region.visited(i) {
+            cells[i] = walker.initial_cell(x, y);
+            f.visit_observing::<255>(i, x, y, |_, _| {});
+        }
+        let d = f.depth(i);
+        let a = f.region.area;
+        observe(x, y, d);
+        if a == 221184 || t == cap {
+            assert_eq!(f.decreases, 0);
+            return (
+                if a == 221184 { "done" } else { "cap" },
+                t,
+                a,
+                active.is_some(),
+                steps,
+                jumps,
+            );
+        }
+        if cfg!(test) || matches!(a,49152..=98303|110592..=221183) {
+            let band = (a >= 110592) as usize;
+            steps[band] += 1;
+            if d == 0 {
+                first = true
+            }
+            // Filling a hole can jump over the outer contour on the next step.
+            if d == 0 {
+                armed = false;
+            }
+            if prev == 0 && d > base {
+                jumps += 1;
+            }
+            prev = d;
+            if d == base {
+                armed = true;
+            }
+            if let Some(q) = active.as_mut() {
+                if d == base {
+                    assert!(q.v.entered.is_none());
+                    q.t = t - q.t;
+                    emit(band, active.take().unwrap());
+                } else {
+                    q.v.observe(t, d - base, w)
+                }
+            } else if armed && d == base + w {
+                let (rw_time, control) = walk(&mut rw, i, n, w, |j| f.depth(j) - base);
+                active = Some(Passage {
+                    first,
+                    t,
+                    v: Visits::default(),
+                    rw: rw_time,
+                    control,
+                });
+                first = false;
+            }
+        }
+        walker.step(&mut cells[i], &mut h);
+        let (dx, dy) = DIRS[h as usize];
+        x += dx as i64;
+        y += dy as i64;
+    }
+    unreachable!()
+}
+
+fn sample(dir: &Path, r: &str, seed: u64) {
+    let path = dir.join(format!("{r}_{seed}"));
+    let done = path.with_extension("done");
+    if done.exists() {
+        return;
+    }
+    let rule: Rule = r.parse().unwrap();
+    let mut file = BufWriter::new(fs::File::create(path.with_extension("csv")).unwrap());
+    writeln!(file, "band,first,t,n,inside,rw,rn,rinside").unwrap();
+    let (status, t, a, pending, [s, l], jumps) = run(
+        PatchedAnt::new(&rule, seed, 2),
+        4096,
+        1 << 29,
+        seed,
+        24,
+        16,
+        |_, _, _| {},
+        |band, q| {
+            writeln!(
+                file,
+                "{band},{},{},{},{},{},{},{}",
+                q.first as u8, q.t, q.v.n, q.v.inside, q.rw, q.control.n, q.control.inside
+            )
+            .unwrap()
+        },
+    );
+    file.flush().unwrap();
+    let tmp = path.with_extension("tmp");
+    fs::write(
+        &tmp,
+        format!(
+            "{r},{seed},{status},{t},{a},{},{s},{l},{jumps}",
+            pending as u8
+        ),
+    )
+    .unwrap();
+    fs::rename(tmp, done).unwrap();
+}
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let p = args.next().unwrap();
+    let p = Path::new(&p);
+    let stage = args.next().unwrap();
+    let seeds = match stage.as_str() {
+        "audit" => 202612244301..=202612244316,
+        "dev" => 202612244401..=202612244402,
+        "core" => 202612244411..=202612244426,
+        _ => panic!(),
+    };
+    let dir = p.join("scratch").join(stage);
+    fs::create_dir_all(&dir).unwrap();
+    let rules = fs::read_to_string(p.join("rules.txt")).unwrap();
+    let jobs: Vec<_> = rules
+        .lines()
+        .flat_map(|r| seeds.clone().map(move |s| (r, s)))
+        .collect();
+    jobs.par_iter().for_each(|&(r, s)| sample(&dir, r, s));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+    use turmite::walkers::Rotor;
+    fn check(w: impl Walker) {
+        let mut seen = HashSet::new();
+        let mut ds = vec![];
+        let mut actual = vec![];
+        run(
+            w,
+            1024,
+            30000,
+            202612244400,
+            1,
+            1,
+            |x, y, d| {
+                seen.insert((x, y));
+                let k = (1i64..)
+                    .find(|&r| {
+                        (-r..=r).any(|i| {
+                            let h = r - i.abs();
+                            !seen.contains(&(x + i, y + h)) || !seen.contains(&(x + i, y - h))
+                        })
+                    })
+                    .unwrap()
+                    - 1;
+                assert_eq!(k, d as i64);
+                ds.push(d);
+            },
+            |_, q| actual.push((q.first, q.t, q.v.n, q.v.inside)),
+        );
+        let mut expected = vec![];
+        for trip in ds[..ds.len() - 1].split(|&d| d == 0) {
+            let mut first = true;
+            for piece in trip.split_inclusive(|&d| d == 1).skip(1) {
+                if piece.len() < 2 || piece.last() != Some(&1) {
+                    continue;
+                }
+                let mut n = 0;
+                let mut inside = 0;
+                for chunk in piece.split_inclusive(|&d| d == 4) {
+                    if let Some(i) = chunk.iter().position(|&d| d == 5) {
+                        n += 1;
+                        inside += chunk.len() - 1 - i;
+                    }
+                }
+                expected.push((first, (piece.len() - 1) as u64, n, inside as u64));
+                first = false;
+            }
+        }
+        assert!(!expected.is_empty());
+        for (j, (a, b)) in actual.iter().zip(&expected).enumerate() {
+            assert_eq!(a, b, "event {j}")
+        }
+        assert_eq!(actual.len(), expected.len());
+    }
+    #[test]
+    fn oracle() {
+        check(Rotor { seed: 202612244400 });
+        check(RandomWalk {
+            state: 202612244400,
+        });
+        check(PatchedAnt::new(
+            &"RLRLRLLL".parse().unwrap(),
+            202612244400,
+            2,
+        ));
+    }
+    #[test]
+    fn folded() {
+        let mut r = RandomWalk {
+            state: 202612244400,
+        };
+        let (mut time, mut hits, mut count) = (0, 0, 0);
+        for _ in 0..20000 {
+            let (t, v) = walk(&mut r, 5000 * 10000 + 4936, 10000, 16, |j| {
+                80 - (j % 10000).abs_diff(5000) as u8
+            });
+            time += t;
+            hits += u64::from(v.n > 0);
+            count += v.n;
+        }
+        let p = hits as f64 / 20000.;
+        let m = count as f64 / hits as f64;
+        let t = time as f64 / 20000.;
+        println!("{p} {m} {t}");
+        assert!((p - 0.25).abs() < 0.02 && (m - 4.).abs() < 0.2 && (t - 4608.).abs() < 230.4);
+    }
+}
