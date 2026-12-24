@@ -71,10 +71,11 @@ fn run<W: Walker>(
     w: u8,
     mut observe: impl FnMut(i64, i64, u8, u64),
     mut emit: impl FnMut(usize, Passage),
-    mut attempt: impl FnMut(u64, u8, usize, &DepthField),
+    mut attempt: impl FnMut(u64, u8, usize, &DepthField, &[usize], &[u8], u8, u64),
 ) -> (&'static str, u64, u64, bool, [u64; 2], u64) {
     let mut f = DepthField::new(n);
     let mut cells = vec![0; n * n];
+    let mut sites = Vec::new();
     let (mut x, mut y, mut h) = (0i64, 0i64, 0u8);
     let mut rw = RandomWalk {
         state: seed ^ 0x812acbb714,
@@ -92,6 +93,7 @@ fn run<W: Walker>(
         }
         let i = (y + n as i64 / 2) as usize * n + (x + n as i64 / 2) as usize;
         if !f.region.visited(i) {
+            sites.push(i);
             cells[i] = walker.initial_cell(x, y);
             f.visit_observing::<255>(i, x, y, |_, _| {});
         }
@@ -128,7 +130,7 @@ fn run<W: Walker>(
             }
             if let Some(q) = active.as_mut() {
                 if matches!(d, 24 | 40 | 56 | 72 | 88) {
-                    attempt(index, d, i, &f);
+                    attempt(index, d, i, &f, &sites, &cells, h, t);
                 }
                 if d == base {
                     assert!(q.v.entered.is_none());
@@ -170,9 +172,11 @@ fn sample(dir: &Path, r: &str, seed: u64) {
     let mut audit = BeforeOuter::default();
     let tracking = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "verify" | "escape"
+        "verify" | "escape" | "tape" | "sham"
     );
     let mut tracker = Tracker::default();
+    let mut forks = matches!(dir.file_name().unwrap().to_str().unwrap(), "sham" | "tape")
+        .then(|| Forks::new(&path, seed));
     let mut random = RandomWalk {
         state: seed ^ 0x874a51d2,
     };
@@ -194,7 +198,15 @@ fn sample(dir: &Path, r: &str, seed: u64) {
             )
             .unwrap()
         },
-        |index, d, i, f| {
+        |index, d, i, f, sites, cells, h, t| {
+            if let Some(forks) = forks.as_mut() {
+                if d == 40 && matches!(tracker.attempt, Some((1, _))) {
+                    forks.launch(&rule, sites, cells, f, i, h, t);
+                }
+                if matches!(d, 24 | 88) && forks.pending.is_some() {
+                    forks.finish(index, t, d);
+                }
+            }
             if let Some(out) = attempts.as_mut() {
                 if let Some((stage, counts)) = tracker.tick(d, |target| {
                     probe(&mut random, i, 4096, target, |j| f.depth(j))
@@ -210,6 +222,9 @@ fn sample(dir: &Path, r: &str, seed: u64) {
         },
     );
     file.flush().unwrap();
+    if let Some(forks) = forks.as_mut() {
+        forks.out.flush().unwrap();
+    }
     if let Some(out) = attempts.as_mut() {
         out.flush().unwrap()
     }
@@ -237,6 +252,8 @@ fn main() {
         "holes" | "audit" => 202612244301..=202612244316,
         "dev" => 202612244401..=202612244402,
         "escape" => 202612244501..=202612244516,
+        "sham" => 202612244501..=202612244502,
+        "tape" => 202612244601..=202612244616,
         "verify" => 202612244411..=202612244412,
         "core" => 202612244411..=202612244426,
         _ => panic!(),
@@ -247,7 +264,7 @@ fn main() {
     let jobs: Vec<_> = rules
         .lines()
         .filter(|r| {
-            !matches!(stage.as_str(), "verify" | "escape")
+            !matches!(stage.as_str(), "verify" | "escape" | "tape" | "sham")
                 || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
         })
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
@@ -286,7 +303,7 @@ mod tests {
                 ds.push(d);
             },
             |_, q| actual.push((q.first, q.t, q.v.n, q.v.inside)),
-            |_, _, _, _| {},
+            |_, _, _, _, _, _, _, _| {},
         );
         let mut expected = vec![];
         for trip in ds[..ds.len() - 1].split(|&d| d == 0) {
@@ -446,6 +463,7 @@ fn attempts() {
         40, 72, 88, 88, 72, 72, 88, 72, 56, 72, 56, 88, 72, 56, 40, 56, 88, 88, 72, 56, 40, 24,
     ];
     let mut tracker = Tracker::default();
+
     let out: Vec<_> = ds.iter().filter_map(|&d| tracker.tick(d, |_| 1)).collect();
     let offline: Vec<_> = ds
         .split(|&d| d == 88)
@@ -474,5 +492,179 @@ fn split_flat() {
         let p = sum as f64 / 20000.;
         println!("{x} {target} {p}");
         assert!((p - (88 - x) as f64 / (88 - target) as f64).abs() < 0.02)
+    }
+}
+
+// Reveal a uniform within-class permutation only as the replay needs it.
+// Unread sites need no draws. Swapping indices never changes the factual tape.
+fn pick(seed: &mut u64, n: usize) -> usize {
+    assert!(n > 0);
+    let limit = u64::MAX - u64::MAX % (n as u64);
+    loop {
+        let x = turmite::walkers::splitmix_next(seed);
+        if x < limit {
+            return (x % n as u64) as usize;
+        }
+    }
+}
+fn draw(
+    pool: &mut [usize],
+    used: &mut usize,
+    seed: &mut u64,
+    allowed: impl Fn(usize) -> bool,
+) -> usize {
+    let remaining = &mut pool[*used..];
+    let mut j = pick(seed, remaining.len());
+    for _ in 0..16 {
+        if allowed(remaining[j]) {
+            break;
+        }
+        j = pick(seed, remaining.len());
+    }
+    if !allowed(remaining[j]) {
+        let mut rank = pick(seed, remaining.iter().filter(|&&i| allowed(i)).count());
+        for (k, &i) in remaining.iter().enumerate() {
+            if allowed(i) {
+                if rank == 0 {
+                    j = k;
+                    break;
+                }
+                rank -= 1;
+            }
+        }
+    }
+    remaining.swap(0, j);
+    *used += 1;
+    remaining[0]
+}
+
+struct Forks {
+    out: BufWriter<fs::File>,
+    pools: Vec<Vec<usize>>,
+    area: usize,
+    scratch: Vec<u8>,
+    touched: Vec<usize>,
+    seeds: [u64; 4],
+    pending: Option<(u64, [(u8, u64); 4])>,
+}
+impl Forks {
+    fn new(path: &Path, seed: u64) -> Self {
+        Self {
+            out: BufWriter::new(fs::File::create(path.with_extension("forks")).unwrap()),
+            pools: vec![vec![]; 88],
+            area: 0,
+            scratch: vec![255; 4096 * 4096],
+            touched: vec![],
+            seeds: [0, 0, seed ^ 0x4bc69a5, seed ^ 0xf30762a1],
+            pending: None,
+        }
+    }
+    fn launch(
+        &mut self,
+        rule: &Rule,
+        sites: &[usize],
+        cells: &[u8],
+        f: &DepthField,
+        start: usize,
+        heading: u8,
+        t: u64,
+    ) {
+        assert!(self.pending.is_none());
+        if self.area != sites.len() {
+            self.area = sites.len();
+            for p in &mut self.pools {
+                p.clear()
+            }
+            for &i in sites {
+                let d = f.depth(i);
+                if (25..88).contains(&d) {
+                    self.pools[d as usize].push(i)
+                }
+            }
+        }
+        let mut outcomes = [(0, 1 << 20); 4];
+        for (arm, outcome) in outcomes.iter_mut().enumerate() {
+            let mut used = [0usize; 88];
+            let mut i = start;
+            let mut h = if arm == 1 { heading ^ 2 } else { heading };
+            for step in 1..=1 << 20 {
+                if self.scratch[i] == 255 {
+                    let d = f.depth(i) as usize;
+                    let j = if arm < 2 {
+                        i
+                    } else {
+                        draw(
+                            &mut self.pools[d],
+                            &mut used[d],
+                            &mut self.seeds[arm],
+                            |j| arm == 2 || rule.0[cells[j] as usize] == rule.0[cells[i] as usize],
+                        )
+                    };
+                    self.scratch[i] = cells[j];
+                    self.touched.push(i);
+                }
+                let c = self.scratch[i] as usize;
+                h = (h + rule.0[c].delta()) & 3;
+                self.scratch[i] = ((c + 1) % rule.len()) as u8;
+                let (dx, dy) = DIRS[h as usize];
+                i = i.wrapping_add_signed(dx as isize + 4096 * dy as isize);
+                let d = f.depth(i);
+                if d == 24 || d == 88 {
+                    *outcome = (d, step);
+                    break;
+                }
+            }
+            for j in self.touched.drain(..) {
+                self.scratch[j] = 255
+            }
+        }
+        self.pending = Some((t, outcomes));
+    }
+    fn finish(&mut self, index: u64, t: u64, d: u8) {
+        let (start, outcomes) = self.pending.take().unwrap();
+        if outcomes[0].0 != 0 {
+            assert_eq!(outcomes[0], (d, t - start))
+        }
+        write!(self.out, "{index},{d},{}", t - start).unwrap();
+        for (exit, time) in outcomes {
+            write!(self.out, ",{exit},{time}").unwrap()
+        }
+        writeln!(self.out).unwrap();
+    }
+}
+
+#[test]
+fn permutations() {
+    for preserve in [false, true] {
+        let mut seed = 202612244600;
+        let mut hist = [0; 6];
+        for _ in 0..12000 {
+            let mut pool = [0, 1, 2, 3, 4, 5];
+            let mut used = 0;
+            let mut seen = [false; 6];
+            for i in 0..6 {
+                let j = draw(&mut pool, &mut used, &mut seed, |j| {
+                    !preserve || j % 2 == i % 2
+                });
+                assert!(!seen[j]);
+                seen[j] = true;
+                if preserve {
+                    assert_eq!(i % 2, j % 2)
+                }
+                if i == 0 {
+                    hist[j] += 1
+                }
+            }
+        }
+        for (j, n) in hist.iter().enumerate() {
+            let target = if !preserve {
+                2000
+            } else if j % 2 == 0 {
+                4000
+            } else {
+                0
+            };
+            assert!(i32::abs(*n - target) < 250);
+        }
     }
 }
