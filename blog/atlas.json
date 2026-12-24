@@ -82,11 +82,11 @@
       "slug": "boundary-return",
       "question": "What controls boundary return?",
       "state": "models-rejected",
-      "state_summary": "On RLLLRRLRRRLR the shallow turn difference arrives with the cells. Fewer cells receive three interior writes before depth 25. Does the boundary move away sooner, or does the ant return less often?",
+      "state_summary": "On RLLLRRLRRRLR squares have more time for a third write in larger territories, yet fewer get one. How far into the interior do twice-written squares travel before the ant returns?",
       "reviewed": "2026-12-25",
       "claims": ["BO-01", "BO-02", "BO-03", "BO-04", "RD-01", "RD-02", "RD-03", "RD-04", "RD-05", "RD-06"],
       "evidence": [
-        {"ref": "2026-12-fixed-exit", "why": "Most of the difference in right turns at depth 25 tracked the fraction with three or more earlier interior writes. A predicted common starting phase failed. Growth transfer remains open."},
+        {"ref": "2026-12-fixed-exit", "why": "Equal time widened the third-write gap. Most additional squares with fewer than three interior writes had exactly two writes in total. The conditional counts and phase mix missed predictions."},
         {"ref": "2026-12-depth-return", "why": "Fresh starts separate time at depth from time after the final crossing. Peak matching had too little overlap."},
         {"ref": "2026-12-return-transfer", "why": "Duration dominates the change at fixed thresholds. A joint moving-threshold prediction misses its gate."},
           {"ref": "2026-10-kappa-uniform-baseline"},

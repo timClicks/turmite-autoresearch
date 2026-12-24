@@ -557,3 +557,37 @@ foreach($stage in 'boundarycheck','boundary'){
 ~~~
 
 [boundary.csv](results/boundary.csv) uses _s and _l for windows. Bare total2 and low are **large minus small**, changes in the fractions with exactly two total and fewer than three interior departures respectively. zero_b1, zero_b2 and zero_other condition the boundary count on i=0. one conditions on i=1. Empty fields indicate insufficient support. p0..p11, right and tv describe the conditional phase distribution at 25 given i≥3, its R mass and total variation from uniform. The phase accounting checks both (initial+b) and (initial+b+i) modulo 12 against the walker. The no-write, one-write, ≥3 and membership counts matched all 624 earlier snapshots on the exposure panel's first two seeds per rule. Synthetic controls check a uniform phase sample, weighting and absent groups.
+
+### 25 December · more time and fewer third visits
+
+The two new panels each supplied 16 complete patches per rule. The means below weight starts equally. ± gives sample SD across paired starts. Probabilities in the difference column are percentage points, small minus large. Times measure how long sampled cells took to go from depth ≥1 to depth ≥25 in the evolving field. A cell can cross both on the same step.
+
+| RLLLRRLRRRLR, exposure panel | Small | Large | Difference ± SD |
+|---|---:|---:|---:|
+| Available ant steps, millions | 3.281 | 8.510 | −5.229 ± 0.933 |
+| Sum of inverse areas | 56.98 | 60.46 | −3.48 ± 8.54 |
+| At least one write | 84.29% | 75.48% | 8.81 ± 5.72 |
+| At least two | 67.42% | 49.91% | 17.51 ± 11.38 |
+| At least three | 65.80% | 48.46% | 17.34 ± 11.29 |
+| Three by common step deadline | 65.66% | 18.25% | 47.42 ± 6.85 |
+| Three by common inverse-area deadline | 59.65% | 40.97% | 18.68 ± 7.65 |
+| Three by step 262144 or exit | 5.33% | 1.63% | 3.70 ± 0.83 |
+
+A passed. Every focal patch gave more time in the large window, a ratio of means of 2.59. The 47.42-point common-time difference was positive on all starts. Extra time restored 30.21 points in the larger window versus just 0.14 in the smaller one. This is an exact partition under independent pairing, not an intervention on boundary speed. Scaling by inverse area left 39.4% of the ordinary common-time difference, below the half threshold. The remaining 18.68 points were positive on all 16 starts. Thus uniform dilution is at best a partial account. The fixed deadline samples only the early tail. It leaves little time for either group.
+
+B failed. The first drop was only 50.8% of the third. Large minus small, the increases in exactly zero, one and two writes were 8.81 ± 5.72, 8.69 ± 5.66 and −0.16 ± 0.37 points respectively. Comparator RLRLLLLLLRLR full third drop −0.001 ± 0.004 points passed its bound. Its equal-step gap of 1.91 ± 0.30 points fell to 0.024 ± 0.050 on the scaled clock. See [first-contact miss](../../../notes/pruning-index/entries/NR-20261225-first-contact.md).
+
+### What the missed first-contact prediction hid
+
+The independent boundary panel counts all writes before entry at depth 25. Here differences are **large minus small**. Exactly two total writes rose from 24.97% to 47.71%, a change of 22.74 ± 11.70 points, positive on all 16 focal starts. Fewer than three interior writes rose from 29.23% to 53.10%, a change of 23.87 ± 12.51 points. Since b+i=2 implies i<3, the first increase supplies 95.3% of the second by ratio of means. This is a subset identity on one panel. The earlier 95.7% result used different seeds, a different numerator and a different denominator.
+
+| Conditional on interior count | Window | One boundary write | Two | Other |
+|---|---|---:|---:|---:|
+| Zero | Small | 6.65% | 93.35% | 0% |
+| Zero | Large | 5.75% | 94.25% | <0.001% |
+| One | Small | 86.17% | 13.83% | 0% |
+| One | Large | 90.41% | 9.59% | <0.001% |
+
+The 90% requirement failed for one interior write in the smaller window (86.17 ± 4.31%). The comparator had zero total-two mass and no supported low group in this panel. Its unconditional bound passed. Among focal cells with ≥3 interior departures, R mass was 57.98 ± 0.31% and 58.12 ± 0.27%, close to the 58.33% letter fraction. Mean distance from uniform was .02332 ± .00520 and .02851 ± .00636, missing .025 in the larger window. Comparator distances .04987 ± .00392 and .04975 ± .00181. Per-start empirical distances include finite-sample variation. These are tolerance checks. See [finite misses](../../../notes/pruning-index/entries/NR-20261225-boundary-counts.md), all twelve bins in [boundary.csv](results/boundary.csv) and the notebook.
+
+Both fresh stages reproduced all 128 raw files and two result tables byte for byte with two workers, saving into separate scratch directories. With PROPTEST_RNG_SEED=20261019 and RAYON_NUM_THREADS=2, cargo test --release --locked -j 2 passed 237 tests, and both example tests passed separately. Run uv run --frozen --offline experiments/active/2026-12-fixed-exit/scripts/notebook.py to regenerate the paired figure and checks. The documented patch sequences overlap between rules. A larger window is later on the same trajectory. Conditioning on final strip membership may select trajectories that linger there. The next question is how far the exactly-two cells travel in depth before the third write, including those still waiting at the last available observation.

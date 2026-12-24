@@ -248,3 +248,9 @@ At 6c5be23 plus boundary code, release SHA256 DB0FECF1411A6D135CE06ED02495CE2FBF
 
 ### 2026-12-25T12:28:49.8078047+13:00 · de00684 · observation
 At de00684, boundary 16 complete per rule. Focal total-two rose .24968 to .47711, Δ .22743 ± .11705 sample SD vs .23874 ± .12514 for <3 interior. Positive 16/16. Conditional counts b=2 for i=0 .93353 and .94248. b=1 for i=1 .86166 and .90414 misses small. High-group TV .02332 and .02851 misses large despite right fractions .57977 and .58118. Comparator total-two zero, no supported low groups. Two-worker exposure replay matched all 64 raw files and table.
+
+### 2026-12-25T12:30:20.9554968+13:00 · 6faa6d2 · interpretation
+At 6faa6d2 two-worker boundary replay matched all 64 files and the CSV byte for byte. Both versions passed 237 default release tests and the respective example property. Executed the notebook, reviewed the paired plot and rendered the HTML. Reported the two finite misses in NR-20261225-first-contact and NR-20261225-boundary-counts. The lower uniform-area-clock gap remains positive, so the attenuation threshold cannot establish a pure dilution model. No evidence of a permanent limit of two writes.
+
+### 2026-12-25T12:32:12.3551870+13:00 · 6faa6d2 · decision
+Closed the two panels on research/third-visit. Updated guide, homepage and blog. Atlas validation, eight atlas tests and two page generation tests passed. Saved classic HTML in scratch for review. The next cohort should start on the second departure rather than conditioning on membership at 25–32. No classification or growth exponent claim.
