@@ -1,0 +1,28 @@
+# Lab notebook for the four shifts of RRRLL
+
+### 2026-12-25 12:42 (+1300) · 4c273d0 · intent
+
+Q19/Q25. Try to separate the cost of initial phase from the cost of outward motion.
+Check the exact laws and Miller's local proof first. The archived fits are background
+only. Work on a separate branch from the interop tip, leaving both existing trees alone.
+
+### 2026-12-25 12:43 (+1300) · 4c273d0 · decision
+
+At 4c273d0520aec6c95c378f24f31b3ea117f54efe, ran `rg --files notes/pruning-index/entries`,
+read titles and membership predicates and ran `rg -i -l 'RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|RRLLL|RLLLR|logarithm|layer contraction|face crossing' notes/pruning-index/entries`.
+No matching signature for a record-stop contraction test. Text hits (IDs with NR- prefix)
+20261025-kappa-exposure-classes-exposed-edge, 20261026-wall-vs-memory-no-wall-porous,
+20261205-excursion-linear-scale, 20261218-nine-letter-swap, 20261218-seven-slow-comparisons,
+20261224-contour-traffic, 20261224-depth-shuffle, 20261224-fixed-exit-disk,
+20261224-later-phase, 20261224-profile-forecast, 20261224-shallow-score and
+20261225-phase-one refer to longer words or prescribed panels. NR-20261218-record-time
+addresses asymptotically fast non-highways. NR-20261022-additive-laws-order-blind
+covers the F2 fingerprint, not occupation. Run all five separately on blank boards,
+north, origin, through 2^28 moves each, single CPU, deterministic, no seeds or exclusions.
+No repeat fits, hazard estimates or classification tests.
+
+### 2026-12-25 12:43 (+1300) · 4c273d0 · observation
+
+The README lawmod command after uv sync --frozen --offline gave the same F2
+factors for all five. Compare two choices of set in Miller's contraction,
+including a four-layer version. No trajectory measured yet.
