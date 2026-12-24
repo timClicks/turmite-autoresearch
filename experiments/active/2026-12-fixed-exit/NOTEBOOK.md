@@ -142,3 +142,12 @@ Release suite again 237 passed. Extended build 0A652EA1D997784A73AE77F15F16625EB
 
 ### 2026-12-24T20:53:56.0081635+13:00 · 12a78be · observation
 12a78be pool stage, 32/32 starts, 69569 launches, zero caps. Profile and matched walk predictions passed, comparator passed. Focal D .1628 vs .0260, difference .1369 ± .1483, 13 positive starts. Range −.030 to .437, hence important heterogeneity. Pooled D and uniform D close to walk. This is a controlled distributional intervention, not direct evidence for the cause of the unedited effect.
+
+### 2026-12-24T20:57:07.6848425+13:00 · aed33a1 · dead-end
+NR-20261224-contour-traffic pins the joint and total clock misses at 37a4d01. NR-20261224-depth-shuffle pins the wrong-sign intervention at 67f5766. The .04 excess drop threshold also failed at 593ff71. Its observed effect had a consistent sign and uncertain magnitude, so no wider exclusion. No pruning on unsupported starts.
+
+### 2026-12-24T20:57:07.8083261+13:00 · aed33a1 · observation
+Final release suite 237 and core example seven passed. Two workers reproduced 12 extension result CSVs and 736 raw confirmation files byte for byte across core, escape, tape, pool. First notebook attempts saved outputs but returned nonzero on Windows shutdown. Setting WindowsSelectorEventLoopPolicy yielded exit 0, seven executed code cells, two figures, validated notebook, atlas check and eight atlas tests passed.
+
+### 2026-12-24T20:57:07.8847448+13:00 · aed33a1 · question
+End session. Can the pre-arrival phase histogram predict the success of outward attempts in unedited fields? Separate the sampled depth profile from correlations induced by fixing its counts. Growth causation remains open. Local commits only.
