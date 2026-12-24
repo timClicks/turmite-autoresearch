@@ -412,3 +412,28 @@ Prediction. Cells near the edge build up the contrast and carry it inward. On fo
 ### Between starts · 2026-12-25T09:23:10.2290340+13:00
 
 Secondary prediction for the focal launch sample, before opening fresh data. A large share of the mean could coexist with rewrites driving all the variation between starts. Use sample covariance of the entry decline and current decline divided by variance of current decline (undefined at zero variance). Entry and net rewrite shares add to one but can lie outside [0,1]. Predict entry share ≥.5 across starts at 25–32. Report leave-one-start-out range. This measures alignment, not explained variance.
+
+### Turn history recipe
+
+Registration f47f4e3 and 046e70b, implementation 046e70b5de86940a345ed6d9e4c5aac6bbba9fe1. Windows, Rust 1.99.1, uv 0.9.0, Python 3.12.11, locked project. Fresh release SHA256 9865C84BCF8513618FDA8D9DD3543898E980A6E022ED6FC724388B020D80AE01. Run from the repository root in a clean reproduction checkout. The validation stage reads prior scratch/joint from the preceding joint recipe. The fresh measurement needs no prior output.
+
+~~~powershell
+$e='experiments/active/2026-12-fixed-exit'
+$env:PROPTEST_RNG_SEED='20261019'
+$env:RAYON_NUM_THREADS=4
+$env:CARGO_TARGET_DIR='target/turn-history'
+cargo test --release --locked --example 2026-12-fixed-exit-history
+if(!$?){throw 'test'}
+cargo build --release --locked --example 2026-12-fixed-exit-history
+if(!$?){throw 'build'}
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-history.exe"
+Get-FileHash $exe
+foreach($stage in 'historycheck','history'){
+    & $exe $e $stage
+    if(!$?){throw $stage}
+    uv run --frozen --offline $e/scripts/history.py $stage
+    if(!$?){throw $stage}
+}
+~~~
+
+The Rust example saves a turn bit for each threshold. A departure updates only bits for thresholds strictly deeper than that departure. Inductively, at any crossed threshold the bit holds the state just after the last shallower departure, or the initial state if there was none. This also handles hole fills that jump over thresholds. A separate flag records any departure since entering each strip. The property test checks the bits and flags against direct first-crossing snapshots. The joint replay matched area, counts, destinations, passage delays and trip grouping on 8,648 old launches. Seed checkpoints appear under scratch by stage. [history.csv](results/history.csv) gives window means by start. eK means R fraction on entry at K, now is the current fraction, lr and rl are fractions of all members with opposite entry and current turns, net = lr − rl. These compare endpoints even for cells written many times. The second strip uses entry 33 for these last three fields. Window 0 is smaller. The notebook calculates covariance shares and the leave-one-out range.
