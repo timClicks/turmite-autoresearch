@@ -172,12 +172,12 @@ fn sample(dir: &Path, r: &str, seed: u64) {
     let mut audit = BeforeOuter::default();
     let tracking = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "verify" | "escape" | "tape" | "sham" | "extend" | "pool"
+        "verify" | "escape" | "tape" | "sham" | "extend" | "pool" | "predict" | "precheck"
     );
     let mut tracker = Tracker::default();
     let mut forks = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "sham" | "tape" | "extend" | "pool"
+        "sham" | "tape" | "extend" | "pool" | "predict" | "precheck"
     )
     .then(|| Forks::new(&path, seed));
     let mut random = RandomWalk {
@@ -257,6 +257,8 @@ fn main() {
         "escape" => 202612244501..=202612244516,
         "sham" => 202612244501..=202612244502,
         "extend" => 202612244601..=202612244602,
+        "precheck" => 202612244701..=202612244702,
+        "predict" => 202612245101..=202612245116,
         "pool" => 202612244701..=202612244716,
         "tape" => 202612244601..=202612244616,
         "verify" => 202612244411..=202612244412,
@@ -271,7 +273,7 @@ fn main() {
         .filter(|r| {
             !matches!(
                 stage.as_str(),
-                "verify" | "escape" | "tape" | "sham" | "extend" | "pool"
+                "verify" | "escape" | "tape" | "sham" | "extend" | "pool" | "predict" | "precheck"
             ) || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
         })
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
@@ -552,8 +554,9 @@ struct Forks {
     scratch: Vec<u8>,
     touched: Vec<usize>,
     extended: bool,
-    seeds: [u64; 6],
-    pending: Option<(u64, [(u8, u64); 6])>,
+    forecast: bool,
+    seeds: [u64; 18],
+    pending: Option<(u64, [(u8, u64); 18])>,
 }
 impl Forks {
     fn new(path: &Path, seed: u64) -> Self {
@@ -570,16 +573,30 @@ impl Forks {
                     .unwrap()
                     .to_str()
                     .unwrap(),
-                "extend" | "pool"
+                "extend" | "pool" | "predict" | "precheck"
             ),
-            seeds: [
-                0,
-                0,
-                seed ^ 0x4bc69a5,
-                seed ^ 0xf30762a1,
-                seed ^ 0x421320ac,
-                seed ^ 0x97322a48,
-            ],
+            forecast: matches!(
+                path.parent()
+                    .unwrap()
+                    .file_name()
+                    .unwrap()
+                    .to_str()
+                    .unwrap(),
+                "predict" | "precheck"
+            ),
+            seeds: {
+                let mut streams =
+                    std::array::from_fn(|i| turmite::walkers::mix64(seed ^ ((i as u64) << 48)));
+                streams[..6].copy_from_slice(&[
+                    0,
+                    0,
+                    seed ^ 0x4bc69a5,
+                    seed ^ 0xf30762a1,
+                    seed ^ 0x421320ac,
+                    seed ^ 0x97322a48,
+                ]);
+                streams
+            },
             pending: None,
         }
     }
@@ -605,14 +622,23 @@ impl Forks {
                     if self.extended {
                         self.pools[0].push(i)
                     }
+                    if self.forecast {
+                        self.pools[coarse(d as usize)].push(i);
+                    }
                     self.pools[d as usize].push(i)
                 }
             }
         }
-        let mut outcomes = [(0, 1 << 20); 6];
+        let mut outcomes = [(0, 1 << 20); 18];
         for (arm, outcome) in outcomes
             .iter_mut()
-            .take(if self.extended { 6 } else { 4 })
+            .take(if self.forecast {
+                18
+            } else if self.extended {
+                6
+            } else {
+                4
+            })
             .enumerate()
         {
             let mut used = [0usize; 88];
@@ -621,7 +647,15 @@ impl Forks {
             for step in 1..=1 << 20 {
                 if self.scratch[i] == 255 {
                     let d = f.depth(i) as usize;
-                    let j = if arm < 2 || arm == 5 {
+                    let j = if arm >= 6 {
+                        let key = match arm {
+                            6..=9 => d,
+                            10..=13 => 0,
+                            _ => coarse(d),
+                        };
+                        let pool = &self.pools[key];
+                        pool[pick(&mut self.seeds[arm], pool.len())]
+                    } else if arm < 2 || arm == 5 {
                         i
                     } else {
                         draw(
@@ -661,7 +695,13 @@ impl Forks {
             assert_eq!(outcomes[0], (d, t - start))
         }
         write!(self.out, "{index},{d},{}", t - start).unwrap();
-        for (exit, time) in outcomes.iter().take(if self.extended { 6 } else { 4 }) {
+        for (exit, time) in outcomes.iter().take(if self.forecast {
+            18
+        } else if self.extended {
+            6
+        } else {
+            4
+        }) {
             write!(self.out, ",{exit},{time}").unwrap()
         }
         writeln!(self.out).unwrap();
@@ -714,4 +754,21 @@ fn uniform_phases() {
         }
         assert!(hist.iter().all(|x| (x - 10000).abs() < 500));
     }
+}
+
+// The aggregate pool is slot 0. Slots 1..8 cannot collide with exact depths.
+fn coarse(d: usize) -> usize {
+    1 + (d - 25) / 8
+}
+
+#[test]
+fn empirical_pool() {
+    assert_eq!([25, 32, 33, 87].map(coarse), [1, 1, 2, 8]);
+    let mut seed = 202612245000;
+    let phases = [0, 0, 0, 1];
+    let mut hits = 0;
+    for _ in 0..20000 {
+        hits += phases[pick(&mut seed, 4)]
+    }
+    assert!((hits as i32 - 5000).abs() < 300);
 }
