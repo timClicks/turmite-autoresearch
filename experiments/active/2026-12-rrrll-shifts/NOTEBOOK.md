@@ -82,3 +82,11 @@ In the L-first cases T=2 suffices. Preserve these counterexamples in the index.
 Can final phase-zero sites on the RRLLR tails be charged against phases
 2, 3 and 4, allowing constant slack? The README derives the sufficient
 inequality. No such pairing has been proved.
+
+### 2026-12-25 12:52 (+1300) · cc02f24 · dead-end
+
+NR-20261225-shift-crossings covers just the three counterexamples in the
+pinned edge table. An additive constant changes the question. The executed
+shareable notebook confirmed 1447 one-layer comparisons per geometry
+over the shifts (253+465+351+378). The exposures overlap. No other
+pruning is justified.

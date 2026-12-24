@@ -799,3 +799,18 @@ falsification-harness replay, no new classification by a finite-horizon detector
   every initial discrepancy outside all future reads? [Our finite replay and the
   induction](../experiments/active/2026-12-highway-exact-footprint/README.md#why-the-spiral-keeps-working)
   cover Cai's seeded RL only. The two census observations remain unproved.
+
+### 2026-12-25 · Q19/Q25 · Early crossings in the RRRLL rotations
+
+At first face records through 2^28 moves, RRLLR kept 5C ≤ 2U on all
+506 tested pairs of sets. RLLRR, LLRRR and LRRRL broke it, yet all four
+kept 50V ≤ 49U. Here V is time in a set, U in its one-step expansion
+and C counts crossings touching the set. One blank north-facing walk
+per word, nested stops, no seed SD. These are finite observations.
+See the [pinned tables and commands](https://github.com/timClicks/turmite-autoresearch/blob/cc02f2421b01f762d4048b004d9f03ce4c1d51f2/experiments/active/2026-12-rrrll-shifts/README.md)
+and [three counterexamples](pruning-index/entries/NR-20261225-shift-crossings.md).
+The [local-time estimate](../experiments/active/2026-12-rrrll-shifts/PROOF.md)
+puts frequently visited faces within logarithmic distance of home.
+It leaves open a thinly visited outer region. Can the final site phases
+on RRLLR home tails bound 5C−2U above by a constant at every first record?
+For the other rotations, can shorter stays bound 50V−49U directly?

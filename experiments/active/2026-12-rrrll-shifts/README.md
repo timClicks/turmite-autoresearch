@@ -184,3 +184,10 @@ for file in scores allowance crossings; do cmp "$d/scratch/$file.csv" "$d/result
 The original runs redirected stdout directly into the corresponding new
 results files. Compare text with LF normalisation on Windows. No generated
 data are inputs to the walk. The three scripts read the committed CSVs.
+
+### Pruning outcome
+
+[NR-20261225-shift-crossings](../../../notes/pruning-index/entries/NR-20261225-shift-crossings.md)
+retains just the three finite counterexamples. Reopen with a different
+start, a correction or a weakened inequality. See the
+[research post](../../../blog/_posts/2026-12-25-the-ant-that-crosses-too-often.md).
