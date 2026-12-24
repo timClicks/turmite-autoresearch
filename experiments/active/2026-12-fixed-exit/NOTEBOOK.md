@@ -224,3 +224,9 @@ Release suite at 046e70b passed 237. At dd89ce4 plus revisit code, fresh release
 
 ### 2026-12-25T09:27:19.8093789+13:00 · f9c851c · observation
 revisit at f9c851c. Focal 16/16 qualify. ΔR .117186 ± .070682 sample SD, mix .112171 ± .069507 (all positive), high −.000119, low .005134. Phase 1 only .48929 and .49330, far below .90. R given ≥3 stays close to 7/12, which is also the rule R fraction. This coincidence does not establish uniform phases. Comparator 0/16 supported with 2,480 of 2,496 snapshots missing one group. Descriptive ΔR .001261 ± .003935. No comparator verdict.
+
+### 2026-12-25T09:33:23.5909073+13:00 · 89f8c3a · observation
+At evidence 1e1b982, two workers reproduced all 128 raw files and both CSVs byte for byte. Release suite passed 237 and example property passed separately. Notebook executed and validated with 25 cells. Checked paired plot and covariance share. Repeated after adding figure descriptions. Default HTML renderer omitted alt text, classic template retained all four. Atlas check and eight tests passed. Initial page fixtures failed under Windows encoding and exposed absolute drive paths. UTF-8 and relative asset links at 89f8c3a fixed both publishing tests. No local Ruby or Jekyll build.
+
+### 2026-12-25T09:33:23.7139255+13:00 · 89f8c3a · interpretation
+Closed the two panels. History selects current members, so the threshold comparison cannot distinguish less time before depth 25 from fewer visits per unit time. Preserved the phase miss in NR-20261225-phase-one. Updated the research ledger, open question, guide, atlas and blog. No asymptotic or classification claim.

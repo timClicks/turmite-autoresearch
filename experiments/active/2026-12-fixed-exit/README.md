@@ -457,3 +457,29 @@ On 101..102 validation, revisitcheck initially stopped on the comparator support
 Registration dd89ce4 and validation amendment f9c851cbfe85f60fd5619d917e941df37c3e7916, which also pins the revised example and scripts/revisit.py. Same locked environment and flags as turn history. In the preceding PowerShell recipe use a fresh target/turn-revisit, replace the stage list with 'revisitcheck','revisit' and history.py with revisit.py. Run after history to supply validation traces. Fresh release SHA256 265FD26C2ADC3FE1B4EC1F64358C044B7F49789EFBF01DAD6C9F4AB82B3ADED6. Synthetic unequal-size mixture and per-cell phase checks passed. All 624 prior snapshots matched current and entry counts, strip sizes and area.
 
 [revisit.csv](results/revisit.csv) has one row per start. Suffixes 0 and 1 are small and large windows, unsuffixed proportions give their difference. one is the phase-1 share at depth 1. right is the R share at 25. h, u and v are defined above. mix, high and low give the three additive terms in formula order. empty counts snapshots missing a group. Only unconditional right and h alongside run metadata are available for completed unsupported starts. The uniform area grid supplies 156 snapshots per completed start. Neither this panel nor history estimates variability by treating those as independent.
+
+### 25 December · the turn difference arrived with the cells
+
+All 32 history starts completed with no empty strips, 24,778 focal launches and 45,376 comparator launches. Each row below is a difference in percentage points between small and large windows for RLLLRRLRRRLR. ± is sample SD across 16 paired starts. The first four rows look back at the same cells that are at depths 25–32 at launch. Each past threshold is crossed at a different time for each cell.
+
+| When the turn was read | Small R % | Large R % | Difference ± SD (pp) |
+|---|---:|---:|---:|
+| Entry at 1 | 0.52 | 0.33 | 0.19 ± 0.11 |
+| Entry at 9 | 12.51 | 8.11 | 4.40 ± 4.26 |
+| Entry at 17 | 26.90 | 17.30 | 9.59 ± 8.29 |
+| Entry at 25 | 39.25 | 27.00 | 12.25 ± 7.68 |
+| Launch | 44.47 | 32.52 | 11.95 ± 6.89 |
+
+All history predictions passed. The entry difference was positive on 15 starts. Entry supplied 102.5% of the mean launch difference. Its covariance share was 1.092 (leave-one-out 1.052–1.135). Later net changes slightly damped the difference. At least one write since entry occurred for 66.67% versus 48.94% of members. L→R endpoint changes contributed +4.27 ± 2.32 points to the difference, R→L contributed −4.57 ± 2.80, leaving −0.30 ± 1.68. Large gross changes can almost cancel. First launch per trip gave entry 12.27 ± 7.75 and current 11.97 ± 6.86. Uniform area sampling gave 12.37 ± 7.52 and 12.00 ± 6.75. In the deeper strip launch sample the difference fell from 12.25 ± 7.32 at 33 to 10.68 ± 5.79 at observation. Comparator 25–32 current difference was 0.013 ± 0.113 points.
+
+### A threshold that worked for an unexpected reason
+
+In the separate revisit panel all 16 focal starts qualified. The depth-25 entry difference was 11.72 ± 7.07 points. Cells with ≥3 interior writes made up 67.14% versus 47.17%, a difference of 19.97 ± 12.33 points. Within that group 58.03% versus 58.06% instructed R. Below three writes, 2.52% versus 1.32% did. The composition term supplied 11.22 ± 6.95 points (95.7% of the mean, positive on 16/16). Conditional changes supplied −0.012 ± 0.391 points in the upper group and +0.513 ± 0.263 below three. These meet the decline and composition criteria.
+
+The phase rationale failed. Only 48.93 ± 0.19% and 49.33 ± 0.12% were in phase 1 at depth 1, far below 90% ([finite signature](../../../notes/pruning-index/entries/NR-20261225-phase-one.md)). Several phases can instruct L. Neither the number of boundary departures nor their distribution follows from a single turn bit. The ≥3 right fraction happens to be close to 7/12, the fraction of R in this rule. A full phase histogram would test uniformity.
+
+Comparator RLRLLLLLLRLR had 2,480 empty lower groups among 2,496 snapshots, no eligible pair. All runs completed. The overall entry difference was 0.126 ± 0.394 points descriptively. The conditional comparison and registered comparator verdict remain unavailable.
+
+These calculations condition on later membership. They do not measure what would happen if writes were prevented. Differences in traffic and boundary advance could both change exposure to writes. The ant could also alter which cells are still in the band. Distinguishing fewer visits from shorter time available requires measuring exposure from entry at 1 to entry at 25. No prediction of large territories from small ones or derivation of the growth exponent follows here.
+
+Rerun uv run --frozen --offline experiments/active/2026-12-fixed-exit/scripts/notebook.py for the figure and paired arithmetic. With RAYON_NUM_THREADS=2 and a separate empty experiment scratch directory, both fresh stages on the revised binary reproduced all 128 raw files and both summary tables byte for byte. PROPTEST_RNG_SEED=20261019 cargo test --release --locked -j 2 passed 237 tests. The explicit example test passed separately.

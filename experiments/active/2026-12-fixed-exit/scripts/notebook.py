@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence a29b7c7005ac544013cd66969e4b1fc24ddf13de')
+print('Evidence 1e1b982b068d654d06f9836eee230b774613cfe5')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -143,10 +143,73 @@ plt.show()"""),
 md("""One dot per patch. On the left, the shallow intervention recovered 86% of the mean focal effect. On the right, below the diagonal favours the two extra counts. They cut mean absolute error by 1.93 percentage points on the focal rule. Brier gain cleared the win count but missed .002. The comparator barely changed. These scores measure different things. A field summary can track variation across starts while giving little resolution within a window. An open question is why that summary changes with growth, and whether earlier fields predict it.""")
 ])
 
+book.cells.extend([
+md("""## When did these cells acquire their turns?
+For each late approach to depth 40, take the cells currently at depths 25–32. Follow those same cells backwards. Depth only increases, so entry at 9 means the first time depth reached or crossed 9. Keep the membership fixed when comparing these past turns with the launch. Compare small and large windows within each of 16 patches per rule (202612250101–116). The cells in the two windows can differ. A positive difference means R was more frequent in the smaller window."""),
+code("""from statistics import covariance, variance, mean, stdev
+history=read('history')
+assert history.height == 32*2*2*3 and history['ok'].min()==1 and history['gaps'].max()==0
+focal='RLLLRRLRRRLR'
+def paired(rule, sample='launch', depth=25):
+    a=history.filter((pl.col('rule')==rule)&(pl.col('sample')==sample)&(pl.col('depth')==depth)).sort('seed','window')
+    assert a.height==32 and a['window'].to_list()==[0,1]*16
+    assert a['seed'].to_list()==[s for s in range(202612250101,202612250117) for _ in range(2)]
+    assert (a['now']-a['e'+str(depth)]-a['lr']+a['rl']).abs().max()<1e-12
+    return {k:[x-y for x,y in zip(a[k][::2],a[k][1::2])] for k in
+            ('e1','e9','e17','e25','now','net','touched','lr','rl')+ (('e33',) if depth==33 else ())}
+def stats(x):
+    return round(mean(x),6), round(stdev(x),6), sum(v>0 for v in x)
+for rule in sorted(history['rule'].unique()):
+    for sample in ['launch','first','area']:
+        d=paired(rule,sample)
+        print(rule,sample,'entry and current, paired mean / SD / positive',stats(d['e25']),stats(d['now']))
+d=paired(focal)
+x,y=d['now'],d['e25']
+def share(x,y):
+    return covariance(x,y)/variance(x)
+loo=[share(x[:i]+x[i+1:],y[:i]+y[i+1:]) for i in range(len(x))]
+print('Entry / current means',mean(y)/mean(x),'covariance share',share(x,y),'leave one out',min(loo),max(loo))
+print('Depth 33 entry and current',stats(paired(focal,depth=33)['e33']),stats(paired(focal,depth=33)['now']))"""),
+md("""Entry at 25 already carries the gap. Rewriting adds right turns in both windows, slightly more in the larger one. This damps the contrast and lets the entry share exceed one. The covariance share measures alignment between paired differences. It is not a fraction of variance explained.
+
+## Does reaching three writes matter?
+A fresh area sample (202612250201–216) groups those cells by whether they had at least three departures at depths 1–24. Write the entry proportion as h u + (1−h) v, where h is the fraction reaching three and u and v are conditional right-turn fractions. Compare the two windows by averaging both orders of changing h and changing the conditional proportions. In the right plot each dot is one patch."""),
+code("""panel=read('revisit')
+a=panel.filter(pl.col('rule')==focal).sort('seed')
+b=panel.filter(pl.col('rule')!=focal)
+assert a.height==b.height==16 and a['ok'].sum()==16 and b['ok'].sum()==0
+assert (a['right']-a['mix']-a['high']-a['low']).abs().max()<1e-12
+for k in ['one0','one1','h0','h1','u0','u1','v0','v1','right','mix','high','low']:
+    print(k,stats(a[k].to_list()))
+print('Ratio of means',a['mix'].mean()/a['right'].mean())
+print('Comparator empty groups',b['empty'].sum(),'descriptive only',stats(b['right'].to_list()))
+fig,axes=plt.subplots(1,2,figsize=(9,3.9),layout='constrained')
+keys=['e1','e9','e17','e25','now']
+for i in range(16):
+    axes[0].plot([100*d[k][i] for k in keys],color='#25658c',alpha=.2)
+axes[0].plot([100*mean(d[k]) for k in keys],color='#163f5c',marker='o',lw=2.5)
+axes[0].set(xticks=range(5),xticklabels=['1','9','17','25','Launch'],xlabel='Depth on entry, then current turn',ylabel='Small minus large R fraction (pp)',title='Same cells at different depths')
+axes[0].axhline(0,color='gray',ls=':')
+axes[1].plot([0,30],[0,30],color='gray',ls=':')
+axes[1].scatter(100*a['right'],100*a['mix'],color='#a74625',alpha=.8)
+axes[1].set(xlabel='Full R difference at depth 25 (pp)',ylabel='Contribution from group sizes (pp)',title='Three or more writes versus fewer')
+plt.show()"""),
+md("""On the left, each light line is a patch and the dark line is their mean. On the right, group sizes account for 95.7% of the mean difference. The phase prediction failed. Only about 49% of cells began depth 1 at phase 1. Among cells with at least three interior writes about 58% instructed R at depth 25 in both windows. This is close to the fraction of R letters in the rule, but one binary statistic cannot establish uniform phases. The comparator had an empty group on 2,480 of 2,496 snapshots, so its conditional prediction remains untested. These histories condition on which cells are still in the strip. What controls the fraction reaching three writes before the boundary moves away?""")
+])
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
 for c in book.cells:
     c.metadata.pop("execution",None)
+figures = [o for c in book.cells for o in c.get("outputs", []) if "image/png" in o.get("data", {})]
+descriptions = [
+    "Across six rules displacement times stay close to a ratio of one, while inward exits increase. Bars show between-start SD.",
+    "The difference between depth and pooled shuffles varies widely on the focal rule and clusters near zero on the comparator.",
+    "The shallow intervention recovers most of the edited effect. Absolute decline errors often fall with the two added turn counts.",
+    "The mean right-turn gap rises from near zero at depth 1 to 12 points by depth 25. The contribution from the three-write split tracks the gap across 16 fresh starts.",
+]
+for output, description in zip(figures, descriptions, strict=True):
+    output.metadata.setdefault("image/png", {})["alt"] = description
 nb.validate(book)
 nb.write(book,p/"notebook.ipynb")
