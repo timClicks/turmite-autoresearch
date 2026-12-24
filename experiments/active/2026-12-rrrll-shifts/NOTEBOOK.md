@@ -47,3 +47,18 @@ The full panel and score.py completed, producing records.csv and scores.csv.
 P1–P3 all held. LLRRR reaches 473/541 at the first home layer, RLLRR
 636/745 in a ball around record 30. These are nested stops on single walks.
 The four-layer tests therefore add no independent evidence.
+
+### 2026-12-25 12:48 (+1300) · ff88cb2 · observation
+
+allowance.py produced allowance.csv. P4 held. The criterion succeeds only
+on the control at these final records. This is a limitation of the budget
+and the loose bound, not a negative result on growth.
+
+### 2026-12-25 12:48 (+1300) · ff88cb2 · decision
+
+At ff88cb26f67dc9eaa3d4af4344e7f9b3a1faf2e7 repeated the preflight above adding `|crossing fraction`.
+Same candidate IDs and predicates (index unchanged), no matching exclusion.
+Replay the identical five starts through 2^28 once to collect the missing
+edge counts and compare every original row. No new words, horizons or seeds.
+Test P5 as registered. Are extra crossings absorbed by the next layer or
+does the stay-length estimate need slack too?

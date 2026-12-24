@@ -64,3 +64,26 @@ A single different verdict fails the prediction. Report the largest signed
 excess and its radius. This is a check on the usefulness of the sufficient
 condition at this budget. It cannot test its eventual validity. Same inputs
 and preflight, no new sweep.
+
+## 2026-12-25 12:48 (+1300) · Follow-up on the crossing count
+
+P1–P3 held at all recorded stops. Before replaying, distinguish the two
+steps in [Miller's proof](https://github.com/josh150/rrrll-logarithmic-growth/blob/a113641a1e73fc54e25b547cce4722e2f3e37c6a/PROOF.md).
+For each original unit pair (S, S⁺), let C count left turns on edges incident
+to S, I count all reads there, V count time in S and U time in S⁺.
+Test 5C ≤ 2I, 5C ≤ 2U and 20V ≤ 49C. The last two imply 50V ≤ 49U.
+The first inequality is stronger than the second because I ≤ U.
+
+P5. Predict 20V ≤ 49C in every case (parity survives all shifts).
+For the middle inequality predict no exceptions for RRLLR, but at least
+one for each of RLLRR, LLRRR and LRRRL, pooling both geometries per word.
+RRLLR initially requires two rights and might have enough spare reads in
+the next layer. In both L-first rotations the first two moves already give
+two crossings at radius two, a known check, not a blind prediction.
+Report the stronger first inequality descriptively. Require zero violations
+of all three for RRRLL. One wrong word verdict fails P5.
+
+At ff88cb26f67dc9eaa3d4af4344e7f9b3a1faf2e7 repeated the preflight above adding `|crossing fraction`.
+Same candidate IDs and predicates (index unchanged), no matching exclusion.
+Replay the identical five starts through 2^28 once to collect the missing
+edge counts and compare every original row. No new words, horizons or seeds.
