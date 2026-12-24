@@ -197,3 +197,6 @@ Fresh target/profile3 build SHA256 2DFDDB169D541687964107AB3FF31F0D5951ED9962073
 
 ### 2026-12-24T23:00:52.4861698+13:00 · d697c09 · observation
 Synthetic unbalanced fit, clipping and centred loss checks passed. jointcheck matched shared arms and features on 3,624 + 5,310 launches. All 68,961 fit launches agree with factor on the six common arms. All 32 starts eligible. Freeze weights and scoring before 301..316.
+
+### 2026-12-24T23:02:14.5692258+13:00 · 27f3ee1 · observation
+joint at 27f3ee1. All 32 supported, 24,972 + 44,597 launches, zero caps or fallback. Focal T minus P .06954, S minus P .05996, S beats J 14/16. Comparator .00164. Natural decline error .03173 vs .05102. Gain .001873 on 14 positive starts fails .002, centred .000653 meets small-gain prediction. First launches .001623 gain. Retain the miss.
