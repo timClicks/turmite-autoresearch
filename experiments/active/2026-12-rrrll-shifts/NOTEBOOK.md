@@ -62,3 +62,10 @@ Replay the identical five starts through 2^28 once to collect the missing
 edge counts and compare every original row. No new words, horizons or seeds.
 Test P5 as registered. Are extra crossings absorbed by the next layer or
 does the stay-length estimate need slack too?
+
+### 2026-12-25 12:49 (+1300) · 0cc70e3 · observation
+
+The locked release suite passed. The extended example oracle test also
+passed. At each record in the test window, compare the edge counters
+recovered by telescoping with direct incident reads and observed left
+turns in the reference trace.

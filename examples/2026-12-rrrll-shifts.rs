@@ -63,10 +63,60 @@ fn profile(counts: impl Iterator<Item = (Point, u64)>, hit: Point) -> Vec<(u64, 
     totals
 }
 
+struct Edges {
+    reads: Vec<u64>,
+    sites: Vec<Point>,
+}
+impl Edges {
+    fn new() -> Self {
+        Self {
+            reads: vec![0; N * N],
+            sites: vec![],
+        }
+    }
+    fn read(&mut self, site: Point) {
+        let n = &mut self.reads[index(site)];
+        if *n == 0 {
+            self.sites.push(site);
+        }
+        *n += 1;
+    }
+    fn totals(&self, hit: Point, k: usize, p: usize) -> [u64; 4] {
+        let mut sums = [0; 4];
+        let w = [0, 2, 4, 6, 3];
+        for &(x, y) in &self.sites {
+            let n = self.reads[index((x, y))];
+            // 5C - 2I is a telescoping difference at each site.
+            let c = (2 * n + w[p] - w[(p + n as usize) % 5]) / 5;
+            let ends = if (x + y) % 2 == 0 {
+                [(x, y), (x - 1, y - 1)]
+            } else {
+                [(x - 1, y), (x, y - 1)]
+            };
+            if ends.iter().any(|&v| distance(v, (0, 0)) >= k) {
+                sums[0] += n;
+                sums[1] += c;
+            }
+            if ends.iter().any(|&v| distance(v, hit) <= k) {
+                sums[2] += n;
+                sums[3] += c;
+            }
+        }
+        sums
+    }
+}
+
 fn main() {
-    println!("rule,m,t,x,y,k,home_tail,hit_ball");
+    let edges = std::env::args().nth(1).as_deref() == Some("--edges");
+    let suffix = if edges {
+        ",home_reads,home_cross,hit_reads,hit_cross"
+    } else {
+        ""
+    };
+    println!("rule,m,t,x,y,k,home_tail,hit_ball{suffix}");
     for (p, word) in WORDS.iter().enumerate() {
         let mut a = Walk::new(p as u8);
+        let mut sites = Edges::new();
         let mut visits = vec![0_u64; N * N];
         let mut seen = BTreeMap::new();
         let mut record = 0;
@@ -77,6 +127,9 @@ fn main() {
                 seen.insert(f, i);
             }
             visits[i] += 1;
+            if edges {
+                sites.read(a.pos);
+            }
             a.step();
             let hit = a.face();
             let m = distance(hit, (0, 0));
@@ -87,7 +140,13 @@ fn main() {
                 assert_eq!(rows[0], (t, 0));
                 assert!(rows[1].1 >= 1 && rows[m - 1].0 >= 1);
                 for (k, (h, b)) in rows.into_iter().enumerate() {
-                    println!("{word},{m},{t},{},{},{k},{h},{b}", hit.0, hit.1);
+                    let extra = if edges {
+                        let [i, c, r, l] = sites.totals(hit, k, p);
+                        format!(",{i},{c},{r},{l}")
+                    } else {
+                        String::new()
+                    };
+                    println!("{word},{m},{t},{},{},{k},{h},{b}{extra}", hit.0, hit.1);
                 }
             }
         }
@@ -103,8 +162,10 @@ mod tests {
     fn every_shift_matches_sparse_walk_and_direct_counts() {
         for (p, word) in WORDS.iter().enumerate() {
             let mut a = Walk::new(p as u8);
+            let mut sites = Edges::new();
             let mut oracle = Ant::new(word.parse().unwrap());
             let mut history = Vec::new();
+            let mut edges = Vec::new();
             let mut counts = BTreeMap::new();
             let mut f = (0, 0);
             let mut record = 0;
@@ -112,8 +173,14 @@ mod tests {
                 history.push(f);
                 *counts.entry(a.face()).or_insert(0) += 1;
                 let (x, y) = oracle.pos;
+                sites.read((x, y));
                 let old = oracle.heading;
                 oracle.step();
+                edges.push((
+                    f,
+                    (2 * x - 1 - f.0, 2 * y - 1 - f.1),
+                    oracle.heading != (old + 1) % 4,
+                ));
                 // A left crosses at the current site to the opposite face.
                 if oracle.heading == (old + 3) % 4 {
                     f = (2 * x - 1 - f.0, 2 * y - 1 - f.1);
@@ -145,6 +212,18 @@ mod tests {
                             })
                             .count();
                         assert_eq!(row, (h as u64, b as u64));
+                        let mut expected = [0; 4];
+                        for &(u, v, left) in &edges {
+                            if distance(u, (0, 0)).max(distance(v, (0, 0))) >= k {
+                                expected[0] += 1;
+                                expected[1] += left as u64;
+                            }
+                            if distance(u, f).min(distance(v, f)) <= k {
+                                expected[2] += 1;
+                                expected[3] += left as u64;
+                            }
+                        }
+                        assert_eq!(sites.totals(f, k, p), expected);
                     }
                 }
             }
