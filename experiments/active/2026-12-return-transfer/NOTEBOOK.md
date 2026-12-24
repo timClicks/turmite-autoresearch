@@ -7,3 +7,9 @@ Index at 7ee107391a15b6ab7bdd7b28ebbfd3288c4457c0. Listed all 16 titles and chec
 
 ### 2026-12-24 17:54 +1300 · 7ee1073 · deviation
 F2 check with lawmod.py on rules.txt hit the free-rank check at 11. uv run --frozen scripts/laws.py (experiment-relative script, repository cwd) raised the local 11 cap to three and finished. No law used to distinguish rules. No ant outcomes newly measured.
+
+### 2026-12-24 17:57 +1300 · 670ed29 · observation
+uv run --frozen experiments/active/2026-12-return-transfer/scripts/analyze.py passed synthetic shifts and archive checks. summary.json gives 45 fixed wins, 30 moving wins, 7.68% median error for doubling. rules.csv shows one fixed exception RLLLRRRLL and large B errors even with target means. Release log finished, inspect totals before signoff.
+
+### 2026-12-24 17:58 +1300 · 670ed29 · decision
+Post hoc diagnostic 2026-12-24 17:58 +1300. After seeing the pooled target oracle miss by 0.248 on RLLRRLLLLLLL, predict pooled in-band time weighting accounts for at least 90% of that absolute gap and of aggregate oracle MAE. Compare pooled D/(D+T) to sum(B)/sum(S) and to mean(B/S) on identical outcome starts. Record covariance and per-start data. Same manifest and index at 670ed29, additional grep 'pooling|time.weight|seed.weight|20261020900' hits NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261028-excursion-score-compact-d-calibrators, NR-20261205-excursion-linear-scale and NR-20261218-interior-area-spread. These concern exposure classes or duration/area summaries, no matching test. Include all original eligible completed target rows.
