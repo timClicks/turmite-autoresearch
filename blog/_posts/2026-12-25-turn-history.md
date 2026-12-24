@@ -36,4 +36,3 @@ Here is the part I got wrong. I thought at least 90% of the squares would start 
 What I want to know now is how much time the ant had. A square could miss its third visit because the ant rarely comes close. Or the growing territory could carry that square past depth 24 before it gets another chance. The count alone cannot tell me which happened.
 
 [Registrations, two seed panels and reproduction commands](https://github.com/timClicks/turmite-autoresearch/tree/1e1b982b068d654d06f9836eee230b774613cfe5/experiments/active/2026-12-fixed-exit) · [Notebook and paired plots]({{ '/experiments/2026-12-fixed-exit/' | relative_url }})
-

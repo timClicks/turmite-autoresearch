@@ -103,4 +103,3 @@ if __name__ == "__main__":
     else:
         report(rows)
         save("history.csv", rows)
-

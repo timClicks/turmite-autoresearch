@@ -87,4 +87,3 @@ if __name__ == "__main__":
                 print("Descriptive only", len(d), mean(d), stdev(d), "empty", sum(r["empty"] for r in rows))
     if stage == "revisit":
         save("revisit.csv", panel)
-

@@ -42,4 +42,3 @@
 ## Amendments (append only)
 
 None.
-
