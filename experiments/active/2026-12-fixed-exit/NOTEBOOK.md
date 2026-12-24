@@ -139,3 +139,6 @@ Focal prediction: depth shuffle D≥.08 and pooling reduces it by ≥.05. Predic
 
 ### 2026-12-24T20:52:27.8289440+13:00 · 67f5766 · observation
 Release suite again 237 passed. Extended build 0A652EA1D997784A73AE77F15F16625EBF71B5F3511BA4FF7BAE3B266CD2EBA4 seven tests including uniform phase check passed. Extended 8503 previous launches on four starts, every original and edited outcome and time agreed with old tape traces. Proceed with pooled comparison.
+
+### 2026-12-24T20:53:56.0081635+13:00 · 12a78be · observation
+12a78be pool stage, 32/32 starts, 69569 launches, zero caps. Profile and matched walk predictions passed, comparator passed. Focal D .1628 vs .0260, difference .1369 ± .1483, 13 positive starts. Range −.030 to .437, hence important heterogeneity. Pooled D and uniform D close to walk. This is a controlled distributional intervention, not direct evidence for the cause of the unedited effect.

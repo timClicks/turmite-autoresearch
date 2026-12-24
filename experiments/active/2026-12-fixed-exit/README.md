@@ -264,3 +264,40 @@ After tape, index at 5e96bbbb28e77d0e09439bb30c395e90bc42067e. Prior tape search
 The depth shuffle preserved a potentially important input. Pool phases across the whole mutable annulus (25 through 87), permute uniformly without replacement, preserving the global phase histogram but removing depth dependence in expectation. Also try independent uniform phases over the rule. Retain earlier arms, and use the existing walk launched from each actual 40 as a geometry benchmark. Validate unchanged earlier branches on old tape starts and uniform sampling before proceeding.
 
 Focal prediction: depth shuffle D≥.08 and pooling reduces it by ≥.05. Predict pooled and uniform D each within .03 of matched walk D. Comparator absolute depth versus pooled difference ≤.03. Report paired SD and signs. The main contrast between two randomisations tests retaining the observed phase distribution by depth in a randomised background. It cannot establish that this distribution is necessary in unedited fields. If pooling fails, consider global phase composition or walker-specific responses to geometry. No further model tuning on this sample.
+
+### What changed when the tape was edited?
+
+[Per-start](results/tape.csv) and [per-rule](results/interventions.csv) scores at 67f5766. All 32 starts and 70,144 launch sites completed, no replay cap, no original mismatch. D is the small minus large probability of getting from 40 to 24 before 88 after an outward crossing of 72 and 56. Entries are means ± sample SD across 16 paired starts. Positive D means harder escape at larger area.
+
+| Rule | Unedited | Heading reversed | Depth shuffle | Next turns preserved |
+|---|---:|---:|---:|---:|
+| RLLLRRLRRRLR |.091 ± .049|.098 ± .062|.134 ± .061|.100 ± .045|
+| RLRLLLLLLRLR |.025 ± .018|.025 ± .010|.030 ± .016|.029 ± .022|
+
+Natural, heading and retention predictions passed, as did the comparator check. The full depth shuffle **failed in the opposite direction**. Original minus shuffled D was −.0432 ± .0379 (one positive pair), against ≥+.05 predicted. In small territories it increased mean escape from .759 to .782, in large ones it decreased it from .668 to .648. It changed which exit was reached on 35.3% and 44.3% of launches respectively (mean start fractions). Preserving next turns still changed 34.0% and 38.3%. A small aggregate difference can hide many changes of individual outcomes. The two shuffled arms have different permutation constraints, so their difference is not a fraction of information in the next turn.
+
+### Removing the variation in colour mix across depths
+
+[Starts](results/pool.csv), [summary](results/profile.csv). Registration 67f5766, sampler and scoring 12a78be, fresh SHA256 0A652EA1D997784A73AE77F15F16625EBF71B5F3511BA4FF7BAE3B266CD2EBA4. In the core reproduction sequence build the final binary and after tape run the following. The extend stage rechecks the first two earlier tape starts on each rule. All 8,503 launches matched on every pre-existing branch including duration. The uniform sampler passed its synthetic frequency check.
+
+~~~powershell
+foreach($stage in 'extend','pool'){
+  & $exe $p $stage
+  if(!$?){throw $stage}
+  uv run --frozen $p/scripts/tape.py $stage
+  if(!$?){throw $stage}
+}
+~~~
+
+All 32 starts and 69,569 launch sites completed with no cap and no factual mismatch. Each D is a mean of paired differences ± between-start SD. The walks average two draws per site.
+
+| Rule | Natural | Depth shuffle | Pooled shuffle | Uniform phases | Walk |
+|---|---:|---:|---:|---:|---:|
+| RLLLRRLRRRLR |.116 ± .100|.163 ± .134|.026 ± .023|.030 ± .020|.038 ± .017|
+| RLRLLLLLLRLR |.027 ± .022|.034 ± .017|.024 ± .019|.024 ± .016|.028 ± .009|
+
+All three predictions passed. On the focal rule retaining each depth's phase counts gave .787→.625 escape. Permuting the same overall set of phases across depths gave .803→.777. The paired contrast in D was **.137 ± .148** (13/16 positive, range −.030 to .437). Comparator .010 ± .025. Thus the broad result has substantial start dependence. Both pooled and uniform replays are within .013 of the focal walk in D. This does not imply equal paths, diffusion, or even equal absolute escape rates.
+
+**What the intervention identifies.** The ant, incoming direction, site, visited shape, total phase counts in the annulus and stopping rule agree between the two permutation ensembles. Changing which phases may be assigned to each depth changes the escape contrast. Global colour composition alone is inadequate to reproduce the depth-shuffled result here. Local density profiles and the correlations induced by exact sampling within levels change together. The phase counts can also correlate with age, connectivity, prior visits and the selected launch sites. We have not demonstrated necessity in reachable natural states, identified a particular colour, or experimentally changed growth. One randomisation per arm per launch contributes Monte Carlo variation. The two rules were chosen after earlier results. Patch labels are shared. The starts, not the thousands of dependent launch sites, are the replication units.
+
+The weak point in a universal geometric explanation is now concrete. In a compact disk with size-invariant transport, contour traffic per birth approaching a constant and a return clock proportional to radius would give the cube-root law. The forecast failed on two supported rules. The strongest outlier combines greater access with repeated failed escapes, especially on the way from 40 to 24. The next challenge is to predict site-level escape from the pre-launch depth histograms without target trajectories, then test whether the same feature predicts the number of returns per new site.
