@@ -10,3 +10,15 @@ Base 7daa7d601c0a8c96821e00bea771930f5dd8c122. Checked all 17 titles and members
 
 ### 2026-12-24 19:57 +1300 · da065b8 · deviation
 All 48 reached target, 2-thread release sample. Python wrote status.csv and starts.csv then Polars inferred mixed numpy and Python booleans as float, blocking rule summaries. Saw first two start records. Preserve partial outputs in scratch and explicitly cast the eligibility flag to bool. No thresholds changed.
+
+### 2026-12-24 19:58 +1300 · 1340712 · observation
+Rerun analyze.py succeeded. P1/P2 3,0,0,8,0,0 eligible starts, P3 8,0,0,8,8,8 in rules.txt order. All four supported P3 rows meet both criteria. Two starts of RLLRRLLLLLLL had no large-band long trips. Do not lower the gates retrospectively.
+## Follow-up registration · 2026-12-24 19:58 +1300
+
+Stage one inconclusive. P1/P2 support 1/6 rules, P3 4/6. Even the large-only trips have physical depth data, so avoid matching for a spatial accounting test. Inspected stage-one summaries and support before designing this stage. New seeds 202612240201..216 per rule, same six, board, windows, cap, patch, two workers. Index 1340712, same predicates as above. Repeat git grep -ilE '2026122402|first hit|first.passage|return time|depth' hits the initial list minus NR-20261028-excursion-score-compact-d-calibrators and NR-20261218-bounded-passage-delays. No seed match in experiments for 20261224020. No exclusion, no reopening.
+
+Per start require both windows complete and >=20 long trips per window (T>=4096). No peak overlap needed. Separately require >=40 hits of depth 16 per window on all trips for the crossing test. Require >=12 of 16 starts per rule and >=5 rules per test, pass on >=5 rules. Keep starts equally weighted. Report start SD, missing starts and a 100-trip sensitivity. Do not retrofit to stage one.
+
+A. Mean peak and mean T both increase. More than half of the increase in mean T is spent physically at d>=64 (threshold about half the small geometric ceiling). Record sensitivity at 32, 96, 128. This addresses where extra time goes, but deep residence alone could reflect slower motion.
+B. Among all trips hitting 16, predict mean time from first 16 increases >=1.5x and mean time from LAST 16 stays within [0.8,1.25] (mean of start ratios). The final leg includes the last 16 and all subsequent interior steps. It is selected by future behaviour. Also measure last 64 among long trips reaching 64, and a peak-matched check on long trips with exact peak shared by both bands, min-share weights as P2, report coverage and no generalisation beyond overlap.
+C. For a separate check on penetration, trips with H>=128 are impossible in band zero. Predict trips in that class contribute over half the long-mean increase (total T of those trips divided by ALL long trip count, compare to half the difference, require positive increase). Contrast with time actually beyond 127. No claim that every step on such a trip is caused by going deeper. Synthetic decomposition, updated offline oracle and tie fixture must pass before launch.
