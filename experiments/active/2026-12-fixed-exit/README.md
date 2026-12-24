@@ -355,3 +355,46 @@ After the factor results, at 788b4eb1fe1024cfd7c0aa2643d4200410504da1 plus local
 In the independent-site model compare P with full T, and with T only at 25..40 (S) or only at 41..87 (J), using P elsewhere, four draws each. Predict g(T)−g(P) ≥.04 on focal, S alone retains ≥75% of the positive T effect and S>J on ≥12 paired starts. Compare comparator |T−P| ≤.03. This tests edited trajectories.
 
 Before launching any replay count the fraction of cells currently instructing R in each of 25..32 and 33..40. Use these two fractions and log2(area/49152) in a rule-specific linear probability forecast of natural exit. Compare to log area alone. Fit both by weighted ridge on training starts with unit total weight, equal weight per start and per band, equal launches within band. Standardise by weighted training SD, penalise slopes by .01 times sum of squares added to weighted MSE, leave intercept free. Clip predictions to [0,1]. No replay results or target data for fitting. On focal expect paired decline MAE below .055 and below area alone, and Brier gain ≥.002 overall, positive on ≥12 starts. Predict <.002 absolute within-window gain, given prior poor resolution. Report first-per-trip sensitivity, SD and comparator results. Validate feature counts, previous trace identity, synthetic fits and freeze weights before testing. No further model choice on these test starts.
+
+## 24 December · what the profile predicts
+
+Three separate panels all cleared support, 16 starts per rule per panel, no capped exits or missing turn classes. The ± values below are sample SD across paired starts. The shared seed ranges across rules do not create independent replication of a rule family. RLLLRRLRRRLR was selected for a large repeat effect. All panel scores use launch weighting within a start-window unless marked first per trip.
+
+1. [Exact and coarse forecasts](results/prediction.csv), [starts](results/predict.csv), 68,669 launches. Focal natural decline .10655 ± .09475. Independent exact depth D gave .14886 against depth permutation .15535 and pooled P .03406. Eight-cell C gave .15212. Replacement and coarsening passed. The comparator D minus P was about .005. Focal simulation-corrected Brier loss .20805 against .22135 pooled, gain .01330 ± .02707, only 11 positive starts. Centred gain .00053 ± .01114. Both predictive criteria missed. First per trip gain −.00727 ± .03249. Raw four-draw losses .25657 and .26199 both exceed the historical .21011. Mean absolute decline error .06856 ± .07148 beat pooled .10213 but missed .055 and trailed the prior .06458. Comparator gain −.00152 ± .00595 met its bound.
+2. [Component swaps](results/components.csv), [starts](results/factor.csv), 68,961 launches. Focal natural .09536 ± .05042. C .13669, P .03311, T .10936, H .03651, O .12369, I .03910. Of C−P .10358 ± .07642, conditional phase received .01536 ± .01894 (14.8%), immediate turn the remaining 85.2%. H beat T on 0/16. The separate location split gave 90.8% to 25..40 (.09409 ± .06674). Interactions .02394 and .00701 respectively. The two percentages overlap. Comparator C−P .00058. Blend passed with decline error .03234 ± .03939 against .04456 prior and .04971 C. Corrected loss .19717 against .19988 and .20024, within-window gain over prior .00158 ± .00405. Four-draw blend loss .20894 still lost to prior.
+3. [Joint test](results/shallow.csv), [starts](results/joint.csv), 69,569 launches. Focal natural .10013 ± .07050. T .09883, S .08925, J .03192, P .02929. T−P .06954 ± .05322, S−P .05996 ± .05021. Ratio of means 86.2%, S>J on 14/16. Comparator T−P .00164 ± .01322. All intervention criteria passed. Matching the natural average closely was incidental. Edited trajectories need not resemble individual factual paths.
+
+### Frozen fits on unedited exits
+
+[Training starts](results/training.csv), [coefficients](results/weights.csv), [estimator](scripts/joint.py). In order, the columns measure log area, fraction instructing R at 25..32 and at 33..40. Evaluate intercept plus sum of beta times (feature−mu)/sd and clip. Features cover the whole indicated depth band before launch. Slopes are conditional associations. The model sees current territory at both sizes, never future exit, elapsed duration or ultimate maximum.
+
+On the focal panel the two fractions reduced absolute decline error from .05102 to .03173 ± .02417 (11/16 improvements, paired reduction .01929 ± .03778). The average decline forecasts .09665 and .09352 actually favour area alone against .10013. The advantage is in tracking differences **between starts**. Brier loss .201031 to .199158, gain .001873 ± .001628 positive on 14/16. The .002 test failed. Centred gain .000653 ± .000647 met the small-gain prediction. First launch per trip still gives gain .001623 ± .001915 and errors .06374 versus .05190. Comparator errors .00884 and .00884 with gain −.0000175 ± .0000752.
+
+The artificial phase assignments isolate the role of where turn probabilities vary in this edited ensemble. Natural variation might come from prior paths changing the field, contention between available routes, or a different mix of arrival states. A shallow turn fraction can proxy all three. Even perfect predictions here would still require predicting entry frequency, subsequent repeats, time per visit and boundary advance to explain width growth.
+
+### Reproduction after predict
+
+Registration b183934, sampler 788b4eb, factor evidence and joint registration d697c09, fitted weights and final code 27f3ee1, test evidence a29b7c7. Fresh release SHA256 for factor 910BAAA665F8181DCB5AA2489168463957A91995A35C7546E61C97C2F20F5FB0 and for fit and joint 2DFDDB169D541687964107AB3FF31F0D5951ED996207310DB684DC3C30904179. Use the same locked Windows environment, repository root, p and four workers as above. Use fresh build directories for each historical binary. To reproduce together with final code after predict, run in a clean reproduction checkout.
+
+~~~powershell
+$env:CARGO_TARGET_DIR='target/profile3'
+$env:PROPTEST_RNG_SEED=20261224
+cargo build --release --locked --example 2026-12-fixed-exit-core
+if(!$?){throw 'build'}
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-core.exe"
+Get-FileHash $exe
+cargo test --release --locked --example 2026-12-fixed-exit-core
+if(!$?){throw 'tests'}
+foreach($stage in 'factorcheck','factor','fit','jointcheck','joint'){
+  & $exe $p $stage
+  if(!$?){throw $stage}
+  $script=if($stage.StartsWith('factor')){'predict'}else{'joint'}
+  uv run --frozen "$p/scripts/$script.py" $stage
+  if(!$?){throw $stage}
+}
+uv run --frozen $p/scripts/notebook.py
+~~~
+
+In the original run the Rust jointcheck preceded fit, then the Python checks ran before fitting. The script above runs fit first to supply feature traces for that comparison. The checkpoints live under scratch by stage and seed. Use empty scratch for a fresh simulation. Prior traces agreed at 9,002 precheck and 8,526 factorcheck launches. Independent counts and common arms agreed at 8,934 jointcheck launches. All 68,961 training traces recovered the shared six arms. Synthetic tests include fair-coin loss, a known conditional phase distribution, unequal replication of two training points, clipping and zero within-window variance.
+
+See the finite pruning entries [profile forecast](../../../notes/pruning-index/entries/NR-20261224-profile-forecast.md), [later phase](../../../notes/pruning-index/entries/NR-20261224-later-phase.md) and [shallow score](../../../notes/pruning-index/entries/NR-20261224-shallow-score.md). A small positive gain missing a numerical threshold says little about its population value.

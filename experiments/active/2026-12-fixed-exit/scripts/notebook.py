@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence aed33a1e5df215803335971158dec15f92ff5259')
+print('Evidence a29b7c7005ac544013cd66969e4b1fc24ddf13de')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -106,6 +106,43 @@ fig.tight_layout()
 plt.show()"""),
 md("""On 13 of 16 focal starts the difference is positive. The mean is 13.7 percentage points with SD 14.8, versus 1.0 with SD 2.5 on the comparator. Global colour counts are identical across the paired shuffles. Changing the allocation by depth matters in these edited states. This does not prove that the natural trajectories require the same mechanism, or that it sets the growth exponent. A next test should predict escape from the field before launching an ant. See the README for all registrations, unsupported starts and exact commands.""")
 ])
+book.cells.extend([
+md("""## Can we predict the next escape?
+At the late 40 landmark, success means hitting 24 before returning to 88. Each panel uses 16 new starts per rule. Positive declines mean less escape in the larger area window. The first panel compares independent draws of initial phases at exact depth (D), in eight-cell bins (C) and across the annulus (P). Each site then evolves normally. The product of errors in two independent halves estimates squared error without the extra simulation variance. Only raw loss scores the actual four draws."""),
+code("""for row in read('prediction').to_dicts():
+    print(row['rule'], {k:round(row[k],6) for k in
+        ('D','C','P','gain_loss','gain_loss_sd','gain_loss_pos','gain_within','first_gain_loss','D_ae','D_raw','prior_loss')})
+for row in read('components').to_dicts():
+    print(row['rule'], {k:round(row[k],6) for k in
+        ('coarse','hidden','hidden_sd','hidden_win_pos','outer','interaction','blend_loss','blend_raw','prior_loss')})"""),
+md("""The exact profile missed the positive-start, centred gain and decline error criteria. In a second panel, split phase into immediate turn and phase conditional on turn. The latter contributed just 15% of the focal difference under symmetric averaging of both orders. The separate spatial split assigned 91% to depths 25–40. Those shares can overlap. Shrinking toward the historical probability helped after simulation correction, but the noisy four-draw blend lost to that prior.
+
+## Testing the overlap on untouched starts
+Four edited arms retain the depth dependence of the immediate turn everywhere (T), only at 25–40 (S), only deeper (J) or nowhere (P). Separately, predict natural exits with two frozen fits from panel two. Both see log area. One also sees the two shallow right-turn fractions. These observations require seeing the larger field when the ant arrives."""),
+code("""data=read('joint')
+print(read('weights').select('rule','model','intercept','beta0','beta1','beta2'))
+assert data.height==32 and data['ok'].sum()==32
+print('launches', (data['n0']+data['n1']).sum(), 'caps', data['caps'].sum())
+fig,axes=plt.subplots(1,2,figsize=(9,3.6))
+for name in sorted(data['rule'].unique()):
+    a=data.filter(pl.col('rule')==name)
+    print(name, 'S vs J wins', (a['S']>a['J']).sum())
+    for k in ['natural','TP','SP','area_ae','turn_ae','gain_loss','gain_within','first_gain_loss']:
+        print(k, 'mean, SD, positive',round(a[k].mean(),6),round(a[k].std(),6),(a[k]>0).sum())
+    axes[0].scatter(100*a['TP'],100*a['SP'],label=name,alpha=.7)
+    axes[1].scatter(100*a['area_ae'],100*a['turn_ae'],alpha=.7)
+for ax,x,y in zip(axes,['All depths','Area only'],['Shallow only','Area and shallow turns']):
+    lo,hi=ax.get_xlim()
+    ax.plot([lo,hi],[lo,hi],ls=':',color='gray')
+    ax.set(xlabel=x,ylabel=y)
+axes[0].set_title('Edited decline above pooling (pp)')
+axes[1].set_title('Natural decline error (pp)')
+axes[0].legend(fontsize=8)
+fig.tight_layout()
+plt.show()"""),
+md("""One dot per patch. On the left, the shallow intervention recovered 86% of the mean focal effect. On the right, below the diagonal favours the two extra counts. They cut mean absolute error by 1.93 percentage points on the focal rule. Brier gain cleared the win count but missed .002. The comparator barely changed. These scores measure different things. A field summary can track variation across starts while giving little resolution within a window. An open question is why that summary changes with growth, and whether earlier fields predict it.""")
+])
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))

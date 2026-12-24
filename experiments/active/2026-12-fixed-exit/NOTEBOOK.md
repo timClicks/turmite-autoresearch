@@ -200,3 +200,6 @@ Synthetic unbalanced fit, clipping and centred loss checks passed. jointcheck ma
 
 ### 2026-12-24T23:02:14.5692258+13:00 · 27f3ee1 · observation
 joint at 27f3ee1. All 32 supported, 24,972 + 44,597 launches, zero caps or fallback. Focal T minus P .06954, S minus P .05996, S beats J 14/16. Comparator .00164. Natural decline error .03173 vs .05102. Gain .001873 on 14 positive starts fails .002, centred .000653 meets small-gain prediction. First launches .001623 gain. Retain the miss.
+
+### 2026-12-24T23:04:58.2787031+13:00 · a29b7c7 · observation
+At a29b7c7 the default cargo test --release --locked -j 2 suite passed 237 tests. Two-worker replay in scratch/predict-replay matched all 160 files per stage for predict, factor, fit and joint plus all eight output tables byte for byte. Executed notebook in a new kernel. The pooled mean error ranking differs from paired MAE. Area alone is closer to the panel mean. Sample SD of paired error reduction .03778 exceeds the .01929 mean. Preserved the three finite misses in the pruning index.
