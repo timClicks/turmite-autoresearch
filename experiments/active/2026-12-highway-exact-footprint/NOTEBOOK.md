@@ -653,3 +653,17 @@ gave 2,264 labels, 1,600 sites, 283 differences and 361 positive images with no 
 The seventh-turn and heading checks passed. The existing check_atlas_onsets.py also passed
 with (501869307, 501869308, 501869324) and (126542106, 126542107, 126542108).
 Same uv command with the script name replaced. No upstream Lean build.
+
+### 2026-12-25 12:30 (+1300) · 1702048 · decision
+
+Close the literature and regression update here. Verification on this branch used
+`uv sync --frozen` (Python 3.12.11), both amended notebooks executed in memory with
+`nbclient.NotebookClient` from each experiment directory, and `cargo test --release --locked -j 3`
+(rustc 1.99.1, PROPTEST_RNG_SEED=20261225, RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2).
+Both notebooks and the release suite passed. Only markdown cells were appended.
+Atlas validation, experiment rendering and the strict Jekyll build with base URL
+`/turmite-autoresearch` passed. The site checker passed. Two unrelated source references
+remain unavailable in the tiled-grid and kappa-rule-space pages. No new sweep or fit.
+The individual CLI replay of the nested stride-18-exception certificate printed
+`P104 position=87518 pose=87519` with the README command. The Git blobs for
+fixtures/seed.json and fixtures/samples.json match the pinned upstream inputs exactly.

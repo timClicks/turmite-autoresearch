@@ -156,3 +156,14 @@ initially nonzero sites read, so the four uniform shifts remain outside its uppe
 The equal-state Ising identity concerns the face distribution in a parity sector. It does
 not identify a single trajectory's occupation frequencies. References and conventions
 are appended to the README. No census, curve fitting, Lean build or harness run.
+
+### 2026-12-25 12:30 (+1300) · 1702048 · decision
+
+Close the literature and regression update here. Verification on this branch used
+`uv sync --frozen` (Python 3.12.11), both amended notebooks executed in memory with
+`nbclient.NotebookClient` from each experiment directory, and `cargo test --release --locked -j 3`
+(rustc 1.99.1, PROPTEST_RNG_SEED=20261225, RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2).
+Both notebooks and the release suite passed. Only markdown cells were appended.
+Atlas validation, experiment rendering and the strict Jekyll build with base URL
+`/turmite-autoresearch` passed. The site checker passed. Two unrelated source references
+remain unavailable in the tiled-grid and kappa-rule-space pages. No new sweep or fit.
