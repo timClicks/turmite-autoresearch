@@ -25,3 +25,6 @@ C. For a separate check on penetration, trips with H>=128 are impossible in band
 
 ### 2026-12-24 20:00 +1300 · 679fb8b · observation
 Updated tie and offline tests both passed, follow.py --check passed. Fresh binary DB7D21F73867772E4D60B2FBE91C31B4E147C16B1DC80D38F24919F01511C3AF in target/depth-679fb8b. Launch 96 registered follow starts.
+
+### 2026-12-24 20:02 +1300 · e89618d · observation
+Follow run wrote 96 markers. follow.py passed A and C in five supported rules, B in all six. RLLRRLLLLLLL had only 11 eligible pairs for A/C. The 100-trip sensitivity lacks panel support. PowerShell Import-Csv rejects h0/H0 despite distinct names in Polars. Retain original follow CSVs in scratch, rename hit counts for portability and add a post hoc within-long comparison to check that B generalises to the primary population. No verdict change. Replay with one worker in an independent directory and compare raw files.

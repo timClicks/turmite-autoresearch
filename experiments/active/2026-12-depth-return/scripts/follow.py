@@ -58,7 +58,7 @@ def main():
             bands=[a[a[:,0]==i,1:] for i in [0,1]]
             x,y=[b[b[:,0]>=4096] for b in bands]
             u,v=[b[b[:,1]>=16] for b in bands]
-            row.update(n0=len(x),n1=len(y),h0=len(u),h1=len(v),ok=min(len(x),len(y))>=20,
+            row.update(n0=len(x),n1=len(y),hits0=len(u),hits1=len(v),ok=min(len(x),len(y))>=20,
                        strong=min(len(x),len(y))>=100,cross=min(len(u),len(v))>=40)
             if len(u) and len(v):
                 f,l=clock(u)
@@ -66,6 +66,12 @@ def main():
                 row.update(first0=f,first1=g,final0=l,final1=m,first=g/f,final=m/l)
             if len(x) and len(y):
                 row.update(measure(x,y))
+                # Exploratory restriction of the first/last comparison to long trips.
+                i,j=x[x[:,1]>=16],y[y[:,1]>=16]
+                if len(i) and len(j):
+                    f,l=clock(i)
+                    g,m=clock(j)
+                    row.update(long_first=g/f,long_final=m/l)
     df=pl.DataFrame(rows,infer_schema_length=None)
     df.write_csv(out/"follow_starts.csv")
     results=[]
@@ -74,7 +80,7 @@ def main():
             a=group.filter(pl.col(gate))
             b=group.filter(pl.col("cross"))
             z=dict(rule=rule,gate=gate,n=len(a),cross=len(b))
-            for sample,cols in [(a,"T0 T1 H0 H1 T H d32 d64 d96 d128 new p128_1 matched mass leg_ratio"),
+            for sample,cols in [(a,"T0 T1 H0 H1 T H d32 d64 d96 d128 new p128_1 matched mass leg_ratio long_first long_final"),
                                 (b,"first0 first1 final0 final1 first final")]:
                 for k in cols.split():
                     z[k]=sample[k].mean()
