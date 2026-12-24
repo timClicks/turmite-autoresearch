@@ -96,3 +96,6 @@ An intermediate edit left the arm unset (oracle 0 vs 1286). Final oracle with ex
 
 ### 2026-12-24T20:41:26.3422294+13:00 · 1f2470c · decision
 Independent counter tracks 72→88→72 before ever hitting 24 since depth zero. Hand fixture expected 5 initially, but the two actual elapsed intervals in the synthetic list are 2 and 1, corrected expectation to 3. Three release tests passed. Fresh binary E5457D0BF22923121A490FD0932C2F75A497EE7814DCC34BFB653340E7280BA2. core.py pure shifts passed. Need exact reconciliation over 192 bands.
+
+### 2026-12-24T20:42:26.1091879+13:00 · d710ed2 · observation
+Independent counter at d710ed2 reconciles all 192 bands to the step. Every unmatched wait was before first 24. RLRLRLLL count share .277939 instead of .28145. Proceed with frozen core confirmation.

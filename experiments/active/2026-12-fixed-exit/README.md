@@ -154,3 +154,32 @@ Require direct depth and offline path oracle on ant, rotor and walk, known annul
 ### Instrument correction · 2026-12-24T20:38:21.7498661+13:00
 
 Before confirmation a scaled rotor fixture exhibited a depth jump from 0 to 4 after filling a hole. The 24→40 definition requires observing 24 first. Arm only on 24, record starts above it after zero. Extend validation to all holdout starts, same index at c51bb8d as above, validation only. Preserve all earlier predictions and results.
+
+### Core study reproduction
+
+Use the same locked environment and release settings above. [Sampler](../../../examples/2026-12-fixed-exit-core.rs), [scores](scripts/core.py), [independent accounting check](scripts/holes.py). Initial dev and audit at 1f2470c used SHA256 0AD9E7D0EFC45D7574BEB358E3869A98EFD2EB51ED3F52FEB505F4F4420DFFAC. The extra independent stream at d710ed2 emits .holes alongside the same events. Fresh SHA256 E5457D0BF22923121A490FD0932C2F75A497EE7814DCC34BFB653340E7280BA2. Scratch checkpoints are per start. The audit and holes stages replay the same 96 earlier H starts for validation only. They are not new samples.
+
+~~~powershell
+$p='experiments/active/2026-12-fixed-exit'
+$env:PROPTEST_RNG_SEED=20261224
+$env:RAYON_NUM_THREADS=4
+$env:CARGO_TARGET_DIR='target/core-reproduction'
+cargo test --release --locked --test first_passage
+cargo test --release --locked --example 2026-12-fixed-exit-core -- --nocapture
+cargo build --release --locked --example 2026-12-fixed-exit-core
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-core.exe"
+Get-FileHash $exe
+foreach($stage in 'dev','audit','holes','core'){
+  & $exe $p $stage
+  if(!$?){throw $stage}
+  if($stage -eq 'holes'){uv run --frozen $p/scripts/holes.py}
+  else{uv run --frozen $p/scripts/core.py $stage}
+  if(!$?){throw $stage}
+}
+~~~
+
+Validation used directly scanned Manhattan balls and offline segmentation of rotor, walk and ant paths. A flat strip folded at depth 104 with absorbing endpoints at depth 24 has unfolded length 160. From 16 steps in, a planar simple walk has p=16/64, M=1/(1−48/64) and mean 2×16×144 steps since half the moves are lateral. Across 20,000 walks with stream seed 202612244400 we measured .25195, 3.95138 and 4585.994 (bias +.00195, −1.22%, −.48%). A synthetic skipped contour and pure probability and multiplicity shifts also passed after the corrections in the lab log.
+
+### Correction to nested waits · 24 December 2026
+
+The statement above that every 88→72 wait lies inside a 40→24 wait is false. A newly visited hole can open directly into a high-depth part of the field. The depth is Lipschitz on each fixed visited set, but the set changes on discovery. [Audit](results/core_audit.csv) and [separate milestone stream](results/holes.csv) reconcile every count and step in 192 H bands. On RLRLRLLL, 73 waits totalling 240,220 steps occurred before the first 24 of their boundary excursion. [Corrected nested results](results/nested_corrected.csv) supersede nested.csv for interpretation. K goes from .4183 to .6297 and the count share is 27.79% instead of 28.14%. Other rules agree, including RLLLRRLRRRLR. H measured separate first exits and its verdict is unchanged. The core study below counts only observed 24→40→24 passages. Time outside them stays in the total growth clock.
