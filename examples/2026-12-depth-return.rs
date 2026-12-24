@@ -17,6 +17,8 @@ struct Trip {
     first: u64,
     hit: u64,
     deep: u64,
+    layers: [u64; 3],
+    last: [u64; 2],
 }
 impl Trip {
     fn push(&mut self, d: u8) {
@@ -28,6 +30,15 @@ impl Trip {
             }
         }
         self.deep += u64::from(d >= 128);
+        for (i, h) in [32, 64, 96].into_iter().enumerate() {
+            self.layers[i] += u64::from(d >= h)
+        }
+        if d == 16 {
+            self.last[0] = self.t;
+        }
+        if d == 64 {
+            self.last[1] = self.t;
+        }
         self.t += 1;
     }
     fn back(self) -> u64 {
@@ -92,7 +103,12 @@ fn sample(dir: &Path, rule: &str, seed: u64) {
         return;
     }
     let mut file = BufWriter::new(fs::File::create(dir.join(format!("{name}.csv"))).unwrap());
-    writeln!(file, "band,t,peak,back,from16,deep").unwrap();
+    let second = seed >= 202612240201;
+    write!(file, "band,t,peak,back,from16,deep").unwrap();
+    if second {
+        write!(file, ",d32,d64,d96,last16,last64").unwrap()
+    }
+    writeln!(file).unwrap();
     let r: Rule = rule.parse().unwrap();
     let (status, t, a) = run(
         PatchedAnt::new(&r, seed, 2),
@@ -107,7 +123,7 @@ fn sample(dir: &Path, rule: &str, seed: u64) {
             };
             if q.t >= 2048 || q.peak >= 16 {
                 assert!(q.peak <= 127 || band == 1);
-                writeln!(
+                write!(
                     file,
                     "{band},{},{},{},{},{}",
                     q.t,
@@ -117,6 +133,13 @@ fn sample(dir: &Path, rule: &str, seed: u64) {
                     q.deep
                 )
                 .unwrap();
+                if second {
+                    let [a, b, c] = q.layers;
+                    let leg = |i, h| if q.peak >= h { q.t - q.last[i] } else { 0u64 };
+                    writeln!(file, ",{a},{b},{c},{},{}", leg(0usize, 16), leg(1usize, 64)).unwrap()
+                } else {
+                    writeln!(file).unwrap()
+                }
             }
         },
     );
@@ -128,12 +151,24 @@ fn sample(dir: &Path, rule: &str, seed: u64) {
 fn main() {
     let path = std::env::args().nth(1).unwrap();
     let p = Path::new(&path);
-    let dir = p.join("scratch/raw");
+    let second = std::env::args().nth(2).as_deref() == Some("follow");
+    let dir = p.join(if second {
+        "scratch/follow"
+    } else {
+        "scratch/raw"
+    });
     fs::create_dir_all(&dir).unwrap();
     let rules = fs::read_to_string(p.join("rules.txt")).unwrap();
     let jobs: Vec<_> = rules
         .lines()
-        .flat_map(|r| (202612240101..=202612240108).map(move |s| (r, s)))
+        .flat_map(|r| {
+            (if second {
+                202612240201..=202612240216
+            } else {
+                202612240101..=202612240108
+            })
+            .map(move |s| (r, s))
+        })
         .collect();
     jobs.par_iter().for_each(|&(r, s)| sample(&dir, r, s));
 }
@@ -183,6 +218,8 @@ mod tests {
                     first,
                     hit,
                     deep: 0,
+                    layers: [32, 64, 96].map(|h| seg.iter().filter(|x| x.0 >= h).count() as u64),
+                    last: [16, 64].map(|h| seg.iter().rposition(|x| x.0 == h).unwrap_or(0) as u64),
                 },
             ));
         }
@@ -202,5 +239,7 @@ mod tests {
             q.push(d)
         }
         assert_eq!((q.t, q.back(), q.from16(), q.deep), (257, 130, 242, 2));
+        assert_eq!(q.layers, [195, 131, 67]);
+        assert_eq!(q.last, [241, 193]);
     }
 }
