@@ -82,11 +82,11 @@
       "slug": "boundary-return",
       "question": "What controls boundary return?",
       "state": "models-rejected",
-      "state_summary": "RLLLRRLRRRLR both enters more often and returns more often. In edited fields, preserving the colour mix at each depth makes escape harder as area grows. Can the natural return rate be predicted from that mix?",
+      "state_summary": "On RLLLRRLRRRLR the shallow turn mix predicts which starts lose more escape probability. Individual exits remain hard to predict. Why does the mix change as the boundary advances?",
       "reviewed": "2026-12-24",
       "claims": ["BO-01", "BO-02", "BO-03", "BO-04", "RD-01", "RD-02", "RD-03", "RD-04", "RD-05", "RD-06"],
       "evidence": [
-        {"ref": "2026-12-fixed-exit", "why": "An area-only growth forecast misses its gate. Depth-preserving and pooled colour shuffles give different escape changes on the outlier."},
+        {"ref": "2026-12-fixed-exit", "why": "Growth transfer failed. Shallow turn frequencies retain most of the edited escape contrast. Natural decline predictions improved, but Brier gain missed its target."},
         {"ref": "2026-12-depth-return", "why": "Fresh starts separate time at depth from time after the final crossing. Peak matching had too little overlap."},
         {"ref": "2026-12-return-transfer", "why": "Duration dominates the change at fixed thresholds. A joint moving-threshold prediction misses its gate."},
           {"ref": "2026-10-kappa-uniform-baseline"},

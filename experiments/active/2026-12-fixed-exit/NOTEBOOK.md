@@ -167,7 +167,7 @@ Q. Predict focal mean absolute error of the paired decline (small minus large) �
 ### 2026-12-24T22:51:27.1222675+13:00 · 3c0609a · observation
 Fresh release SHA256 8B65AF5C867056C0CACED7039788903CEDB85DAD4B3A0E990AF2904736D1D273. Eight tests passed. The scratch sentinel assigns on first read only. Checked persistence via unchanged natural and uniform phase arms and agreement with all six earlier branches at 9002 sites, 4 starts, no caps. Exact enumeration recovers .25 rather than the .3125 noisy four-draw loss. Freeze sampler and forecast.
 ### 2026-12-24T22:53:20.7802865+13:00 · 28c5ee5 · observation
-32 starts, 68669 launches, no cap. Focal loss gain .01330 ± .02707, 11 positive, centred .00053 and first-only −.00727. Decline MAE .06856 vs prior .06458. C reproduces D, with replacement retains the contrast. Preserve P and Q misses. 
+32 starts, 68669 launches, no cap. Focal loss gain .01330 ± .02707, 11 positive, centred .00053 and first-only −.00727. Decline MAE .06856 vs prior .06458. C reproduces D, with replacement retains the contrast. Preserve P and Q misses.
 ### 2026-12-24T22:53:20.7804199+13:00 · 28c5ee5 · decision
 ## Splitting the profile · 2026-12-24T22:53:20.6927870+13:00
 
@@ -182,7 +182,7 @@ Predict natural escape conservatively by averaging the previous pool rule-window
 ### 2026-12-24T22:54:53.4988928+13:00 · b183934 · observation
 Two-worker predict replay matched both CSVs including after extending the analysis. Factor build SHA256 910BAAA665F8181DCB5AA2489168463957A91995A35C7546E61C97C2F20F5FB0. Nine release tests, synthetic pure terms and 8526-launch comparison on four previous starts passed. Freeze and proceed.
 ### 2026-12-24T22:57:19.7553060+13:00 · 788b4eb · surprise
-Factor all 32 starts, 68961 launches, no cap or class fallback. Hidden contribution .01536 of .10358 and 0/16 H>T. Outer .09409. Blend passed with .03234 decline MAE and .19717 corrected loss but .20894 raw exceeds prior .19988. These are different forecasts. 
+Factor all 32 starts, 68961 launches, no cap or class fallback. Hidden contribution .01536 of .10358 and 0/16 H>T. Outer .09409. Blend passed with .03234 decline MAE and .19717 corrected loss but .20894 raw exceeds prior .19988. These are different forecasts.
 ### 2026-12-24T22:57:19.7553728+13:00 · 788b4eb · decision
 ## Shallow turn profile · 2026-12-24T22:57:19.7338697+13:00
 
@@ -203,3 +203,6 @@ joint at 27f3ee1. All 32 supported, 24,972 + 44,597 launches, zero caps or fallb
 
 ### 2026-12-24T23:04:58.2787031+13:00 · a29b7c7 · observation
 At a29b7c7 the default cargo test --release --locked -j 2 suite passed 237 tests. Two-worker replay in scratch/predict-replay matched all 160 files per stage for predict, factor, fit and joint plus all eight output tables byte for byte. Executed notebook in a new kernel. The pooled mean error ranking differs from paired MAE. Area alone is closer to the panel mean. Sample SD of paired error reduction .03778 exceeds the .01929 mean. Preserved the three finite misses in the pruning index.
+
+### 2026-12-24T23:05:56.6349419+13:00 · c78e72c · interpretation
+Notebook validated, 20 cells with all code executed. Atlas --check and eight tests passed. Updated the homepage and completed the draft. Closed this panel without refitting. Next distinction is whether membership changes or rewrites generate the shallow profile. The observed covariates already encode territory history. No causal or exponent claim for unedited dynamics.
