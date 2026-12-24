@@ -81,7 +81,7 @@ def analyze():
                             if name!="hit":
                                 row[name+str(i)]=z[:,col].mean()
                     row.update(delta=row["T1"]-row["T0"],dh=row["H1"]-row["H0"])
-                    row["ok"]=min(len(x),len(y))>=100 and min(row["overlap0"],row["overlap1"])>=.5
+                    row["ok"]=bool(min(len(x),len(y))>=100 and min(row["overlap0"],row["overlap1"])>=.5)
                     assert row["deep0"]==0
                 rows.append(row)
     pl.DataFrame(status).write_csv(out/"status.csv")

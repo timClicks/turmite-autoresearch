@@ -7,3 +7,6 @@ Base 7daa7d601c0a8c96821e00bea771930f5dd8c122. Checked all 17 titles and members
 
 ### 2026-12-24 19:56 +1300 · ffba05d · observation
 11 first_passage and 2 example release tests passed in target/depth-ffba05d. Sparse shell distance and offline trip checks on 20,000-step rotor, random walk and PatchedAnt fixtures (seed 20261224), hand tie path and analyze.py --check pure shifts/disjoint support passed. Binary SHA256 CBA4F691676655AEABEBF0CA773ABEE2F2E1EACEA77CD0B7BF02F839C9AE562D. Proceed with frozen rules.txt and starts, no exclusions.
+
+### 2026-12-24 19:57 +1300 · da065b8 · deviation
+All 48 reached target, 2-thread release sample. Python wrote status.csv and starts.csv then Polars inferred mixed numpy and Python booleans as float, blocking rule summaries. Saw first two start records. Preserve partial outputs in scratch and explicitly cast the eligibility flag to bool. No thresholds changed.
