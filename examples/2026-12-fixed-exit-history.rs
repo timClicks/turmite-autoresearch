@@ -90,7 +90,46 @@ impl Observation {
     }
 }
 
-fn sample(dir: &Path, word: &str, seed: u64) {
+#[derive(Default, Clone, Copy)]
+struct Writes {
+    at_one: u8,
+    interior: u32,
+    at_25: u8,
+}
+
+fn count_writes(
+    sites: &[usize],
+    cells: &[Cell],
+    visits: &[Writes],
+    f: &DepthField,
+    rule: &Rule,
+    out: &mut impl Write,
+) {
+    let mut counts = [0u32; 6];
+    for &i in sites {
+        if !(25..=32).contains(&f.depth(i)) {
+            continue;
+        }
+        let w = visits[i];
+        let phase = (w.at_one as usize + w.interior as usize) % rule.len();
+        assert_eq!(phase, w.at_25 as usize);
+        let right = rule.0[phase] == Turn::R;
+        assert_eq!(right, cells[i].entry & 8 != 0);
+        counts[0] += 1;
+        counts[1] += u32::from(rule.0[cells[i].phase as usize] == Turn::R);
+        counts[2] += u32::from(w.at_one == 1);
+        counts[3] += u32::from(w.interior >= 3);
+        counts[4] += u32::from(w.interior >= 3 && right);
+        counts[5] += u32::from(w.interior < 3 && right);
+    }
+    write!(out, "{}", f.region.area).unwrap();
+    for n in counts {
+        write!(out, ",{n}").unwrap();
+    }
+    writeln!(out).unwrap();
+}
+
+fn sample(dir: &Path, word: &str, seed: u64, revisit: bool) {
     let path = dir.join(format!("{word}_{seed}"));
     let done = path.with_extension("done");
     if done.exists() {
@@ -101,6 +140,11 @@ fn sample(dir: &Path, word: &str, seed: u64) {
     let right = |phase: u8| rule.0[phase as usize] == Turn::R;
     let mut ant = PatchedAnt::new(&rule, seed, 2);
     let mut cells = vec![Cell::default(); N * N];
+    let mut visits = if revisit {
+        vec![Writes::default(); N * N]
+    } else {
+        Vec::new()
+    };
     let mut sites = Vec::new();
     let mut f = DepthField::new(N);
     let (mut x, mut y, mut h) = (0i64, 0i64, 0u8);
@@ -120,6 +164,13 @@ fn sample(dir: &Path, word: &str, seed: u64) {
             sites.push(i);
             let phase = ant.initial_cell(x, y);
             cells[i] = Cell::new(phase, right(phase));
+            if revisit {
+                visits[i] = Writes {
+                    at_one: phase,
+                    interior: 0,
+                    at_25: phase,
+                };
+            }
             f.visit_observing::<255>(i, x, y, |_, _| {});
         }
         let d = f.depth(i);
@@ -130,7 +181,11 @@ fn sample(dir: &Path, word: &str, seed: u64) {
         if t == 1 << 29 {
             break "cap";
         }
-        if matches!(area,49152..=98303|110592..=221183) {
+        if revisit {
+            if birth && area % 1024 == 0 && matches!(area,49152..=98303|110592..=221183) {
+                count_writes(&sites, &cells, &visits, &f, &rule, &mut out);
+            }
+        } else if matches!(area,49152..=98303|110592..=221183) {
             let observe = || Observation {
                 area,
                 trip,
@@ -170,6 +225,15 @@ fn sample(dir: &Path, word: &str, seed: u64) {
         }
         let cell = &mut cells[i];
         ant.step(&mut cell.phase, &mut h);
+        if revisit && d < 25 {
+            let w = &mut visits[i];
+            if d == 0 {
+                w.at_one = cell.phase;
+            } else {
+                w.interior += 1;
+            }
+            w.at_25 = cell.phase;
+        }
         if d <= 40 {
             cell.record(d, right(cell.phase));
         }
@@ -197,8 +261,11 @@ fn main() {
     let seeds = match stage.as_str() {
         "historycheck" => 202612245301..=202612245302,
         "history" => 202612250101..=202612250116,
-        _ => panic!("expected historycheck or history"),
+        "revisitcheck" => 202612250101..=202612250102,
+        "revisit" => 202612250201..=202612250216,
+        _ => panic!("expected history or revisit, optionally suffixed with check"),
     };
+    let revisit = stage.starts_with("revisit");
     let dir = Path::new(&root).join("scratch").join(stage);
     fs::create_dir_all(&dir).unwrap();
     let jobs: Vec<_> = ["RLLLRRLRRRLR", "RLRLLLLLLRLR"]
@@ -206,7 +273,7 @@ fn main() {
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
         .collect();
     jobs.par_iter()
-        .for_each(|&(word, seed)| sample(&dir, word, seed));
+        .for_each(|&(word, seed)| sample(&dir, word, seed, revisit));
 }
 
 #[cfg(test)]
