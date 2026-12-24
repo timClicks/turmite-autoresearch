@@ -61,7 +61,7 @@ def compare(a,b):
     for k in x:
         if k in y and k.endswith(("deep","tail")):
             z[k]=y[k]-x[k]
-        elif k in y and k.endswith(("strip","diamond","rw")):
+        elif k in y and x[k] and k.endswith(("strip","diamond","rw")):
             z[k]=y[k]/x[k]
     for k in ("count","duration"):
         other="count" if k=="duration" else "duration"
@@ -92,6 +92,8 @@ def collect(stage):
     seeds=range(202612244001,202612244003) if stage=="pilot" else range(202612244101,202612244117)
     if stage=="follow":
         seeds=range(202612244201,202612244217)
+    if stage=="hold":
+        seeds=range(202612244301,202612244317)
     for rule in (P/"rules.txt").read_text().splitlines():
         for seed in seeds:
             f=P/"scratch"/stage/f"{rule}_{seed}"
@@ -100,7 +102,7 @@ def collect(stage):
             with f.with_suffix(".csv").open() as file:
                 groups=split(({k:int(v) for k,v in row.items()} for row in csv.DictReader(file)),
                              lambda row:(row["m"],row["band"]))
-            for m in ([72] if stage=="follow" else [24,48,72]):
+            for m in ([24,72] if stage=="hold" else [72] if stage=="follow" else [24,48,72]):
                 a,b=groups[m,0],groups[m,1]
                 z=dict(rule=r,seed=seed,m=m,status=status,t=t,area=area,pending=pending,ok=0,
                        n_0=len(a),n_1=len(b),trips_0=sum(x["src"]==0 for x in a),
@@ -108,6 +110,10 @@ def collect(stage):
                 if status=="done" and a and b:
                     assert pending=="0"
                     z.update(compare(a,b))
+                    if stage=="hold":
+                        for i,rows in enumerate((a,b)):
+                            z[f"exits{i}"]=sum(r["deep"] for r in rows)
+                        z={k:v for k,v in z.items() if "rw" not in k and "rdeep" not in k}
                     if stage=="follow":
                         transfer(z,a,b)
                 if stage=="pilot":
@@ -205,3 +211,4 @@ if __name__=="__main__" and len(sys.argv)>1:
 
     if stage=="follow":
         save("geometry.csv",score(rows))
+

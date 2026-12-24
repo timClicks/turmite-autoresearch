@@ -72,6 +72,14 @@ impl Clock {
     }
 }
 
+fn windows(seed: u64) -> (u64, u64) {
+    match seed {
+        202612244201..=202612244216 => (49152, 196608),
+        202612244301..=202612244316 => (49152, 110592),
+        _ => (16384, 65536),
+    }
+}
+
 fn run<W: Walker>(
     mut walker: W,
     n: usize,
@@ -89,8 +97,8 @@ fn run<W: Walker>(
     let mut rw = RandomWalk {
         state: seed ^ 0xa14f2823,
     };
-    let follow = cap == 1 << 29;
-    let scale = if follow { 3 } else { 1 };
+    let (small, large) = windows(seed);
+    let follow = large == 196608;
     let mut back = RandomWalk {
         state: seed ^ 0x37b1492e,
     };
@@ -111,14 +119,10 @@ fn run<W: Walker>(
         let d = f.depth(i);
         let area = f.region.area;
         observe(x, y, d);
-        if area == 131072 * scale || t == cap {
+        if area == 2 * large || t == cap {
             assert_eq!(f.decreases, 0);
             return (
-                if area == 131072 * scale {
-                    "done"
-                } else {
-                    "cap"
-                },
+                if area == 2 * large { "done" } else { "cap" },
                 t,
                 area,
                 clocks.iter().filter(|c| c.event.is_some()).count(),
@@ -127,7 +131,7 @@ fn run<W: Walker>(
         let old = h;
         walker.step(&mut cells[i], &mut h);
         let (a, b) = DIRS[h as usize];
-        if cfg!(test) || matches!(area/scale,16384..=32767|65536..=131071) {
+        if cfg!(test) || (small..2 * small).contains(&area) || (large..2 * large).contains(&area) {
             for (&mid, c) in mids.iter().zip(&mut clocks) {
                 let mut source = 0;
                 if let Some(q) = c.tick(t, x, y, d, mid, width) {
@@ -152,7 +156,9 @@ fn run<W: Walker>(
                         up: f.depth(j) > mid,
                         ..Default::default()
                     });
-                    c.control = shadow(&mut rw, i, n, mid, width, |j| f.depth(j));
+                    if large != 110592 {
+                        c.control = shadow(&mut rw, i, n, mid, width, |j| f.depth(j));
+                    }
                 }
             }
         }
@@ -163,7 +169,7 @@ fn run<W: Walker>(
 }
 
 fn sample(dir: &Path, rule: &str, seed: u64) {
-    let follow = seed >= 202612244201;
+    let (_, large) = windows(seed);
     let name = format!("{rule}_{seed}");
     let done = dir.join(format!("{name}.done"));
     if done.exists() {
@@ -179,16 +185,20 @@ fn sample(dir: &Path, rule: &str, seed: u64) {
     let (status, t, a, pending) = run(
         PatchedAnt::new(&r, seed, 2),
         4096,
-        if follow { 1 << 29 } else { 1 << 28 },
+        if large != 65536 { 1 << 29 } else { 1 << 28 },
         seed,
-        if follow { &[72] } else { &[24, 48, 72] },
+        match large {
+            110592 => &[24, 72],
+            196608 => &[72],
+            _ => &[24, 48, 72],
+        },
         16,
         |_, _, _| {},
         |area, m, q, (rw, rd)| {
             writeln!(
                 file,
                 "{},{m},{},{},{},{},{},{},{},{rw},{},{}",
-                (area >= if follow { 196608 } else { 65536 }) as u8,
+                (area >= large) as u8,
                 q.source,
                 q.right as u8,
                 q.up as u8,
@@ -215,6 +225,7 @@ fn main() {
     let stage = args.next().unwrap();
     let seeds = match stage.as_str() {
         "pilot" => 202612244001..=202612244002,
+        "hold" => 202612244301..=202612244316,
         "follow" => 202612244201..=202612244216,
         "confirm" => 202612244101..=202612244116,
         _ => panic!(),
