@@ -25,7 +25,7 @@ G2. At each actual deep exit (88), launch one additional independent RW until de
 
 ## Primary results · 24 December 2026
 
-All 12 pilot and 96 confirmatory starts completed with no censoring. The pilot supplied only support counts. In confirmation 90 pairs qualify at 48. Four RLLRRLLLLLLL and two RLRLRLLL starts miss the gate. At 24 five rules pass P1, with RLLLRRLRRRLR missing on direction. At 72 only RLRLLLLLLRLR has enough starts. The main limitation there is reaching 72 on enough separate trips in the smaller territory. Its panel verdict is inconclusive.
+All 12 pilot and 96 confirmatory starts completed with no censoring. The pilot supplied only support counts. In confirmation 90 pairs qualify at 48. Four RLLRRLLLLLLL and two RLRLRLLL starts miss the gate. At 24 five rules pass P1, with RLLLRRLRRRLR missing on direction. At 72 only RLRLLLLLLRLR has enough starts. All 59 excluded starts there lack 60% common arrival mass (including empty samples). Of these, 20 also have fewer than ten small-band launching trips and 22 fewer than 40 small-band launches. Its panel verdict is inconclusive.
 
 At 48 only RLRLLLLLLRLR meets P1. None meets the broad slowing alternative. Positive probability changes mean more exits at 64. Time ratios are large over small, ± sample SD across starts. Return compares mean time left after first reaching 48. Share counts the added time from 64 until next hitting 48, including any loops. See [rules](results/rules.csv), [starts](results/confirm.csv), [development](results/pilot.csv) and [finite negative signature](../../../notes/pruning-index/entries/NR-20261224-fixed-exit-direction.md).
 
@@ -51,3 +51,62 @@ In a disk of radius R take the contour radius b=R−72. For planar diffusion wit
 Exploratory disk prediction passed, paired superiority failed (3/5, see results/disk.csv). Before new runs, repeat same search as exploratory at c2cf082aee6287f911df3b13047e1c81d18654b5. Same 11 matches and dispositions, no experiment Markdown hits for 2026122443. All six, no pruning. Fresh 202612244301..316, same setup, cap 2^29, four workers. Area [49152,98304) to [110592,221184), so planned radius ratio 1.5. Use m=24 and 72 with half-width 16. Same clocks and G2 support gates at BOTH centres on same starts. No shadow walks needed for scoring.
 
 H. Use only the smaller mean deep wait for each start and centre times (1.5R−m−8)/(R−m−8), R as above. Require median absolute relative error <=15% and strictly better than scaling by 1.5 at BOTH centres, plus higher observed wait multiplier at 72 than 24 on >=12 paired starts, jointly for >=5 rules. Report between-start SD and compare also the change in observed multipliers against the predicted difference. No claim on full return or fitting D. Seed roles disjoint. No further tuning.
+
+## Geometry transfer results · 24 December 2026
+
+All 96 complete. [Per-start estimates](results/follow.csv) and [rule scores](results/geometry.csv) at c2cf082. G1, its MAE comparison, G2 and the repeat P1 passed on the five supported rules (16 starts each). RLLRRLLLLLLL had ten starts, below the gate. Its descriptive inward shift of .082 against .049 for the walk merits caution. P1 at 72 in these larger windows does not repair the initial support failure or the P1 miss at 48.
+
+| Rule | Δ inward minus RW ± SD | Strip ratio minus RW ± SD | Median wait multiplier | Median error RW | Double | Disk, post hoc |
+|---|---:|---:|---:|---:|---:|---:|
+| RLLLLRLLRLRL |.001 ± .013|.000 ± .021|3.14|8.4%|36.2%|5.3%|
+| RLLLRRLRRRLR |.012 ± .018|.023 ± .032|3.37|3.6%|40.6%|8.0%|
+| RLRLLLLLLRLR |−.002 ± .014|.010 ± .014|3.00|4.4%|33.3%|5.7%|
+| RLRLRLLL |−.001 ± .031|−.005 ± .055|3.20|6.2%|37.4%|10.7%|
+| RLRLRRL |.000 ± .021|.000 ± .032|3.06|8.2%|34.5%|7.8%|
+
+Actual inward shifts .035–.071, mean absolute prediction errors .010–.025, diamond ratios .993–1.007. Persistence median errors for waits 66.7–70.3%. One RW per event adds simulation noise, so signed agreement alone would be weak. A walker given the ant's exact sites in the target window gets considerable information. The [exploratory disk](results/disk.csv) with fixed multiplier 3.164 passed its tolerance too. The paired forecast beat both alternatives in mean error in only three rules. RLLLLRLLRLRL did slightly worse even against mismatched starts. This misses the exploratory criterion and leaves the added value of detailed site information uncertain.
+
+## Reproduce
+
+Run from the repository root on a clean checkout. Windows, Rust 1.99.1, Python 3.12.11, uv 0.9.0. Set a fresh target path. Use a new scratch tree for any changed specification. Each completed start checkpoints its CSV with an atomic .done marker. Interrupted starts rerun from the seed. Only run analysis after the whole stage succeeds. Output files under results are generated. Use a separate checkout to preserve existing results.
+
+~~~powershell
+$p='experiments/active/2026-12-fixed-exit'
+uv sync --frozen
+uv run --frozen experiments/_lib/lawmod.py @(Get-Content $p/rules.txt) --family F2
+$env:PROPTEST_RNG_SEED=20261224
+$env:RAYON_NUM_THREADS=2
+cargo test --release --locked -j 2
+$env:CARGO_TARGET_DIR='target/fixed-reproduction'
+cargo test --release --locked --test first_passage
+cargo test --release --locked --example 2026-12-fixed-exit -- --nocapture
+cargo build --release --locked --example 2026-12-fixed-exit
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit.exe"
+Get-FileHash $exe
+$env:RAYON_NUM_THREADS=4
+uv run --frozen $p/scripts/analyze.py
+foreach($stage in 'pilot','confirm','follow'){
+  & $exe $p $stage
+  if(!$?){throw $stage}
+  uv run --frozen $p/scripts/analyze.py $stage
+}
+uv run --frozen $p/scripts/disk.py
+& $exe $p hold
+uv run --frozen $p/scripts/hold.py
+uv run --frozen $p/scripts/notebook.py
+uv run --frozen blog/scripts/atlas.py --check
+~~~
+
+[Sampler](../../../examples/2026-12-fixed-exit.rs), [primary and geometry analysis](scripts/analyze.py), [disk diagnostic](scripts/disk.py), [holdout](scripts/hold.py). Original registrations 9200126, c3035e9, c2cf082 and 2a3b37e. Sampler SHA256 by stage, fresh release builds.
+
+- Pilot a411f85 and confirm d76652f, 902CF1DFA5E1E22DA7387196B2DFE021477341490C4E77E85C62131560B8019A
+- Follow a90f81d, E0E56E3F227AEE784660F1A51173EA77C8DDFAD49D106FC3B1E4D7704F308A9C
+- Hold 69240c9, 7151CEAE131A16465955E9A2FDDB708E1AF09E3FC8854244FF9857DCB3164C0F
+
+Start tables use suffixes _0 and _1 for bands. n counts launches there, trips counts distinct interior trips reaching m. In rule tables n counts eligible starts, nd requires positive deep counts, ng requires 40 deep exits per band. Unsupported rule rows are descriptive only. s0, s1 and s2 denote first arrival, return from shallow and return from deep. std uses shared mass, trip weights trips equally within start and pool weights all eligible launches together. Unsuffixed strip and diamond compare means by ratio, deep and tail by difference. count and duration without band suffix are midpoint contributions in steps. G1 residuals dp and dt are ant minus walk. scaled, double and persist are absolute relative errors. _sd denotes sample SD across starts and _med the median. Shared labels across rules make cross-rule independence unsafe.
+
+Direct Manhattan-ball depth and offline first-hit checks ran at reduced width on rotor, random walk and patched ant. A synthetic recrossing separates clocks. The planar walk stays put in the depth coordinate half the time, so the exact mean is twice 16². With 20,000 trials each the two-sided mean was 514.565 and inward fraction .5042, folded lower-target mean 509.120. Synthetic mixture and pure slowing tests distinguish the estimators. No growth exponent was estimated.
+
+## Nested waits · 2026-12-24T20:25:09.5589176+13:00
+
+H failed. Post hoc diagnostic on identical holdout pairs. At 69240c9 repeat disk search with '|nested' added. Same 11 matches, no exclusion or reopening. Every 88→72 wait lies in a 40→24 wait because all paths start at the boundary and cannot skip contours. For each start, W24 = B + K W72 where K counts 88 exits per 40 exit, W denotes mean wait, B is the remaining time per 40 exit (can include visits above 72). Split the product difference symmetrically. On RLLLRRLRRRLR predict K growth accounts for over half of the mean W24 increase, with both diamond ratios within 10% of unity. Contrast the other supported rules. This is accounting on selected data.

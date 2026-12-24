@@ -51,3 +51,10 @@ H. Use only the smaller mean deep wait for each start and centre times (1.5R−m
 
 ### 2026-12-24T20:23:06.2409749+13:00 · 2a3b37e · observation
 Pilot and confirmation with two threads and follow with three reproduced all six CSV files including disk byte-for-byte. Third build 7151CEAE131A16465955E9A2FDDB708E1AF09E3FC8854244FF9857DCB3164C0F passes four release tests. Synthetic H passes. Frozen predictions 1.63705 and 2.08183.
+
+### 2026-12-24T20:24:52.6718892+13:00 · 69240c9 · observation
+Hold 96/96 complete. H misses (3/5 supported). RLLLRRLRRRLR reverses mean ordering, only 5/16 have higher multiplier at 72. RLRLRLLL narrowly loses to 1.5 at 24. Six RLLRRLLLLLLL insufficient pairs. Post hoc initial support audit of confirm.csv found all 59 excluded centre-72 starts below overlap or absent, only 22 below 40 launches in small, corrected draft. Inspect the outlier's two clocks descriptively on same H pairs.
+### 2026-12-24T20:25:09.6323559+13:00 · 69240c9 · decision
+## Nested waits · 2026-12-24T20:25:09.5589176+13:00
+
+H failed. Post hoc diagnostic on identical holdout pairs. At 69240c9 repeat disk search with '|nested' added. Same 11 matches, no exclusion or reopening. Every 88→72 wait lies in a 40→24 wait because all paths start at the boundary and cannot skip contours. For each start, W24 = B + K W72 where K counts 88 exits per 40 exit, W denotes mean wait, B is the remaining time per 40 exit (can include visits above 72). Split the product difference symmetrically. On RLLLRRLRRRLR predict K growth accounts for over half of the mean W24 increase, with both diamond ratios within 10% of unity. Contrast the other supported rules. This is accounting on selected data.
