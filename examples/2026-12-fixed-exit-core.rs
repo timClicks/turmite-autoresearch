@@ -172,11 +172,14 @@ fn sample(dir: &Path, r: &str, seed: u64) {
     let mut audit = BeforeOuter::default();
     let tracking = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "verify" | "escape" | "tape" | "sham"
+        "verify" | "escape" | "tape" | "sham" | "extend" | "pool"
     );
     let mut tracker = Tracker::default();
-    let mut forks = matches!(dir.file_name().unwrap().to_str().unwrap(), "sham" | "tape")
-        .then(|| Forks::new(&path, seed));
+    let mut forks = matches!(
+        dir.file_name().unwrap().to_str().unwrap(),
+        "sham" | "tape" | "extend" | "pool"
+    )
+    .then(|| Forks::new(&path, seed));
     let mut random = RandomWalk {
         state: seed ^ 0x874a51d2,
     };
@@ -253,6 +256,8 @@ fn main() {
         "dev" => 202612244401..=202612244402,
         "escape" => 202612244501..=202612244516,
         "sham" => 202612244501..=202612244502,
+        "extend" => 202612244601..=202612244602,
+        "pool" => 202612244701..=202612244716,
         "tape" => 202612244601..=202612244616,
         "verify" => 202612244411..=202612244412,
         "core" => 202612244411..=202612244426,
@@ -264,8 +269,10 @@ fn main() {
     let jobs: Vec<_> = rules
         .lines()
         .filter(|r| {
-            !matches!(stage.as_str(), "verify" | "escape" | "tape" | "sham")
-                || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
+            !matches!(
+                stage.as_str(),
+                "verify" | "escape" | "tape" | "sham" | "extend" | "pool"
+            ) || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
         })
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
         .collect();
@@ -544,8 +551,9 @@ struct Forks {
     area: usize,
     scratch: Vec<u8>,
     touched: Vec<usize>,
-    seeds: [u64; 4],
-    pending: Option<(u64, [(u8, u64); 4])>,
+    extended: bool,
+    seeds: [u64; 6],
+    pending: Option<(u64, [(u8, u64); 6])>,
 }
 impl Forks {
     fn new(path: &Path, seed: u64) -> Self {
@@ -555,7 +563,23 @@ impl Forks {
             area: 0,
             scratch: vec![255; 4096 * 4096],
             touched: vec![],
-            seeds: [0, 0, seed ^ 0x4bc69a5, seed ^ 0xf30762a1],
+            extended: matches!(
+                path.parent()
+                    .unwrap()
+                    .file_name()
+                    .unwrap()
+                    .to_str()
+                    .unwrap(),
+                "extend" | "pool"
+            ),
+            seeds: [
+                0,
+                0,
+                seed ^ 0x4bc69a5,
+                seed ^ 0xf30762a1,
+                seed ^ 0x421320ac,
+                seed ^ 0x97322a48,
+            ],
             pending: None,
         }
     }
@@ -578,29 +602,40 @@ impl Forks {
             for &i in sites {
                 let d = f.depth(i);
                 if (25..88).contains(&d) {
+                    if self.extended {
+                        self.pools[0].push(i)
+                    }
                     self.pools[d as usize].push(i)
                 }
             }
         }
-        let mut outcomes = [(0, 1 << 20); 4];
-        for (arm, outcome) in outcomes.iter_mut().enumerate() {
+        let mut outcomes = [(0, 1 << 20); 6];
+        for (arm, outcome) in outcomes
+            .iter_mut()
+            .take(if self.extended { 6 } else { 4 })
+            .enumerate()
+        {
             let mut used = [0usize; 88];
             let mut i = start;
             let mut h = if arm == 1 { heading ^ 2 } else { heading };
             for step in 1..=1 << 20 {
                 if self.scratch[i] == 255 {
                     let d = f.depth(i) as usize;
-                    let j = if arm < 2 {
+                    let j = if arm < 2 || arm == 5 {
                         i
                     } else {
                         draw(
-                            &mut self.pools[d],
-                            &mut used[d],
+                            &mut self.pools[if arm == 4 { 0 } else { d }],
+                            &mut used[if arm == 4 { 0 } else { d }],
                             &mut self.seeds[arm],
-                            |j| arm == 2 || rule.0[cells[j] as usize] == rule.0[cells[i] as usize],
+                            |j| arm != 3 || rule.0[cells[j] as usize] == rule.0[cells[i] as usize],
                         )
                     };
-                    self.scratch[i] = cells[j];
+                    self.scratch[i] = if arm == 5 {
+                        pick(&mut self.seeds[arm], rule.len()) as u8
+                    } else {
+                        cells[j]
+                    };
                     self.touched.push(i);
                 }
                 let c = self.scratch[i] as usize;
@@ -626,7 +661,7 @@ impl Forks {
             assert_eq!(outcomes[0], (d, t - start))
         }
         write!(self.out, "{index},{d},{}", t - start).unwrap();
-        for (exit, time) in outcomes {
+        for (exit, time) in outcomes.iter().take(if self.extended { 6 } else { 4 }) {
             write!(self.out, ",{exit},{time}").unwrap()
         }
         writeln!(self.out).unwrap();
@@ -666,5 +701,17 @@ fn permutations() {
             };
             assert!(i32::abs(*n - target) < 250);
         }
+    }
+}
+
+#[test]
+fn uniform_phases() {
+    for n in [7, 8, 12] {
+        let mut seed = 202612244700;
+        let mut hist = vec![0i32; n];
+        for _ in 0..n * 10000 {
+            hist[pick(&mut seed, n)] += 1
+        }
+        assert!(hist.iter().all(|x| (x - 10000).abs() < 500));
     }
 }
