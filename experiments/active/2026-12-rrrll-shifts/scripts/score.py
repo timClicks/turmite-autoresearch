@@ -57,4 +57,3 @@ if __name__ == "__main__":
     print("rule,records,set,stride,pairs,failures,first_failed_m,worst_m,t,k,numerator,denominator")
     for row in score():
         print(*row, sep=",")
-

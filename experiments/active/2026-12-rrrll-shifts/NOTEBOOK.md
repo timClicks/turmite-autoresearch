@@ -90,3 +90,17 @@ pinned edge table. An additive constant changes the question. The executed
 shareable notebook confirmed 1447 one-layer comparisons per geometry
 over the shifts (253+465+351+378). The exposures overlap. No other
 pruning is justified.
+
+### 2026-12-25 12:55 (+1300) · 725486b · decision
+
+All five regenerated CSVs from the final instrument matched Git with
+LF normalization. nbformat validation and nbclient execution from this
+directory reproduced the saved outputs. Trimming the final empty line
+of score.py left scores unchanged. The example test and the final
+cargo test --release --locked -j 2 passed (PROPTEST_RNG_SEED=20261225,
+RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2). The blog README preparation
+with the frozen blog group, atlas.py, strict Jekyll production build
+and scripts/check.rb at /turmite-autoresearch passed. The two existing
+unavailable references are in tiled-grid-backend and kappa-rule-space.
+Leave the four upper bounds open and prioritise RRLLR's signed phase
+imbalance. No push, merge or change to the interop tree.
