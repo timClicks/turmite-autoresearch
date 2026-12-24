@@ -71,6 +71,7 @@ fn run<W: Walker>(
     w: u8,
     mut observe: impl FnMut(i64, i64, u8, u64),
     mut emit: impl FnMut(usize, Passage),
+    mut attempt: impl FnMut(u64, u8, usize, &DepthField),
 ) -> (&'static str, u64, u64, bool, [u64; 2], u64) {
     let mut f = DepthField::new(n);
     let mut cells = vec![0; n * n];
@@ -81,6 +82,7 @@ fn run<W: Walker>(
     let mut active: Option<Passage> = None;
     let mut first = true;
     let mut steps = [0, 0];
+    let mut index = 0;
     let mut armed = false;
     let mut prev = 0;
     let mut jumps = 0;
@@ -125,10 +127,14 @@ fn run<W: Walker>(
                 armed = true;
             }
             if let Some(q) = active.as_mut() {
+                if matches!(d, 24 | 40 | 56 | 72 | 88) {
+                    attempt(index, d, i, &f);
+                }
                 if d == base {
                     assert!(q.v.entered.is_none());
                     q.t = t - q.t;
                     emit(band, active.take().unwrap());
+                    index += 1;
                 } else {
                     q.v.observe(t, d - base, w)
                 }
@@ -162,6 +168,16 @@ fn sample(dir: &Path, r: &str, seed: u64) {
     let mut file = BufWriter::new(fs::File::create(path.with_extension("csv")).unwrap());
     writeln!(file, "band,first,t,n,inside,rw,rn,rinside").unwrap();
     let mut audit = BeforeOuter::default();
+    let tracking = matches!(
+        dir.file_name().unwrap().to_str().unwrap(),
+        "verify" | "escape"
+    );
+    let mut tracker = Tracker::default();
+    let mut random = RandomWalk {
+        state: seed ^ 0x874a51d2,
+    };
+    let mut attempts = tracking
+        .then(|| BufWriter::new(fs::File::create(path.with_extension("attempts")).unwrap()));
     let (status, t, a, pending, [s, l], jumps) = run(
         PatchedAnt::new(&rule, seed, 2),
         4096,
@@ -178,8 +194,25 @@ fn sample(dir: &Path, r: &str, seed: u64) {
             )
             .unwrap()
         },
+        |index, d, i, f| {
+            if let Some(out) = attempts.as_mut() {
+                if let Some((stage, counts)) = tracker.tick(d, |target| {
+                    probe(&mut random, i, 4096, target, |j| f.depth(j))
+                }) {
+                    writeln!(
+                        out,
+                        "{index},{stage},{},{},{},{}",
+                        counts[0], counts[1], counts[2], counts[3]
+                    )
+                    .unwrap();
+                }
+            }
+        },
     );
     file.flush().unwrap();
+    if let Some(out) = attempts.as_mut() {
+        out.flush().unwrap()
+    }
     let mut out = fs::File::create(path.with_extension("holes")).unwrap();
     for (b, (n, time)) in audit.totals.iter().enumerate() {
         writeln!(out, "{b},{n},{time}").unwrap();
@@ -203,14 +236,20 @@ fn main() {
     let seeds = match stage.as_str() {
         "holes" | "audit" => 202612244301..=202612244316,
         "dev" => 202612244401..=202612244402,
+        "escape" => 202612244501..=202612244516,
+        "verify" => 202612244411..=202612244412,
         "core" => 202612244411..=202612244426,
         _ => panic!(),
     };
-    let dir = p.join("scratch").join(stage);
+    let dir = p.join("scratch").join(&stage);
     fs::create_dir_all(&dir).unwrap();
     let rules = fs::read_to_string(p.join("rules.txt")).unwrap();
     let jobs: Vec<_> = rules
         .lines()
+        .filter(|r| {
+            !matches!(stage.as_str(), "verify" | "escape")
+                || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
+        })
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
         .collect();
     jobs.par_iter().for_each(|&(r, s)| sample(&dir, r, s));
@@ -247,6 +286,7 @@ mod tests {
                 ds.push(d);
             },
             |_, q| actual.push((q.first, q.t, q.v.n, q.v.inside)),
+            |_, _, _, _| {},
         );
         let mut expected = vec![];
         for trip in ds[..ds.len() - 1].split(|&d| d == 0) {
@@ -348,4 +388,91 @@ fn skipped_outer() {
         a.tick(d, 49152)
     }
     assert_eq!(a.totals, [(2, 3), (0, 0)]);
+}
+
+fn probe(
+    r: &mut RandomWalk,
+    mut i: usize,
+    n: usize,
+    target: u8,
+    depth: impl Fn(usize) -> u8,
+) -> u8 {
+    loop {
+        let mut h = 0;
+        r.step(&mut 0, &mut h);
+        let (a, b) = DIRS[h as usize];
+        i = i.wrapping_add_signed(a as isize + b as isize * n as isize);
+        let d = depth(i);
+        if d == target {
+            return 1;
+        }
+        if d == 88 {
+            return 0;
+        }
+    }
+}
+
+#[derive(Default)]
+struct Tracker {
+    hit: bool,
+    attempt: Option<(u8, [u8; 4])>,
+}
+impl Tracker {
+    fn tick(&mut self, d: u8, mut launch: impl FnMut(u8) -> u8) -> Option<(u8, [u8; 4])> {
+        if d == 88 {
+            self.hit = true;
+            return self.attempt.take();
+        }
+        if d == 72 && self.hit {
+            self.hit = false;
+            self.attempt = Some((0, [launch(56) + launch(56), 0, 0, launch(24)]));
+        } else if let Some((stage, counts)) = self.attempt.as_mut() {
+            if d == 56 - 16 * (*stage) {
+                *stage += 1;
+                if *stage == 3 {
+                    return self.attempt.take();
+                }
+                let target = d - 16;
+                counts[*stage as usize] = launch(target) + launch(target);
+            }
+        }
+        None
+    }
+}
+
+#[test]
+fn attempts() {
+    let ds = [
+        40, 72, 88, 88, 72, 72, 88, 72, 56, 72, 56, 88, 72, 56, 40, 56, 88, 88, 72, 56, 40, 24,
+    ];
+    let mut tracker = Tracker::default();
+    let out: Vec<_> = ds.iter().filter_map(|&d| tracker.tick(d, |_| 1)).collect();
+    let offline: Vec<_> = ds
+        .split(|&d| d == 88)
+        .skip(1)
+        .filter(|s| s.contains(&72))
+        .map(|s| [56, 40, 24].iter().filter(|x| s.contains(x)).count() as u8)
+        .collect();
+    assert_eq!(offline, vec![0, 1, 2, 3]);
+    assert_eq!(out.iter().map(|x| x.0).collect::<Vec<_>>(), offline);
+    assert_eq!(out[3].1, [2, 2, 2, 1]);
+}
+
+#[test]
+fn split_flat() {
+    let mut r = RandomWalk {
+        state: 202612244500,
+    };
+    for (x, target) in [(72, 56), (56, 40), (40, 24), (72, 24)] {
+        let sum: u64 = (0..20000)
+            .map(|_| {
+                probe(&mut r, 5000 * 10000 + x, 10000, target, |i| {
+                    (i % 10000) as u8
+                }) as u64
+            })
+            .sum();
+        let p = sum as f64 / 20000.;
+        println!("{x} {target} {p}");
+        assert!((p - (88 - x) as f64 / (88 - target) as f64).abs() < 0.02)
+    }
 }
