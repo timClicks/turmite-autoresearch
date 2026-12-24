@@ -626,3 +626,22 @@ Index at `de818dd1d193580089bdfe5ceeb354ad03c3d71e`. Listed the entries, checked
 Only `NR-20261026-wall-vs-memory-no-wall-porous` matched (a longer word ending in RRRLL).
 Its 48 fresh-turn noise runs have a different model and objective. No match for certificate
 interoperability or Cai's spiral. Run all fixed fixtures, exclude none. No rule search or new fit.
+
+### 2026-12-25 12:23 (+1300) · 1ec3703 · observation
+
+After registration 9d0234e, ran `uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/test_rl_certificate.py -v`.
+All five tests passed. All nine T values and T+105 gave the expected onsets, as did blank.
+The distant obstacle failed at the future-read test. Cai's entry and next two endpoints
+matched. These are external regression targets. Neither that prefix nor certificate rejection
+establishes aperiodicity.
+
+### 2026-12-25 12:24 (+1300) · 1ec3703 · decision
+
+Extend the regression to the finite obligations in Cai's written proof. The two lap endpoints
+have already been tested. Label sets and discrepancies have not been evaluated here.
+Index `1ec3703939d2dfb39ccf62f4f0d77ed8920946a9`, query `rg -il 'Cai|spiral|fold|double lap' notes/pruning-index/entries`.
+Incidental matches NR-20261022-additive-laws-order-blind, NR-20261025-crawler-window-single-letter,
+NR-20261028-excursion-score-compact-d-calibrators, NR-20261218-bounded-passage-delays,
+NR-20261224-contour-traffic and NR-20261224-fixed-exit-disk. None covers a growing RL double lap
+(checks of additive laws, blob mutants, calibrators, uniformly bounded passages or boundary statistics).
+Run the single published seed, no exclusions.

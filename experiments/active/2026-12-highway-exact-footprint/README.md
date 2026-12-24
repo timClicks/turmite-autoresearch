@@ -476,3 +476,39 @@ Index at `de818dd1d193580089bdfe5ceeb354ad03c3d71e`. Listed the entries, checked
 Only `NR-20261026-wall-vs-memory-no-wall-porous` matched (a longer word ending in RRRLL).
 Its 48 fresh-turn noise runs have a different model and objective. No match for certificate
 interoperability or Cai's spiral. Run all fixed fixtures, exclude none. No rule search or new fit.
+
+**Replay at `1ec3703` after registration `9d0234e`.** All five tests passed, including 9/9 published
+pose onsets and their late copies at T+105. Blank gives 9,976 for position and 9,977 for pose.
+The obstacle ten periods ahead fails the all-future test. The spiral prefix matches.
+Run the tests or check a single [format](fixtures/README.md) input from the repository root.
+
+```sh
+uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/test_rl_certificate.py -v
+uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/check_rl_certificate.py certificate.json
+```
+
+Supply a JSON object with `ant`, `heading`, `black`, `T`, `shift` in east/north coordinates.
+The nested `certificate` object of any sample is such a file. T counts completed moves.
+Both y coordinates and drift y change sign. The incoming heading number stays fixed.
+We check every pair of departures 104 apart starting before T, then require the claimed
+drift, closed heading and Method B colour certificate from T onward. For RL, matching
+incoming and outgoing headings determine the read. The pose onset therefore also starts
+the exact colour trace. The position at the preceding move already matches by stepping
+back along the matching heading. Its own incoming heading can still differ.
+This explains the one-move difference from `tests/onset.rs`.
+
+### Cai fold regression · 2026-12-25 12:24 NZDT
+
+Added after checking the prefix. Before evaluating the fold locally, expect all 2,264 label
+sets in Cai §2 to pull back exactly, 1,600 distinct first-lap-pair reads (sites), 283 initial
+discrepancies and 361 distinct forward images of them, none in the first read set. Expect
+turn seven of V and W1 to differ. All targets come from the paper. Use the same seed and
+first two double laps above. This checks the published arithmetic independently of the
+upstream program. It does not replay Lean.
+
+Index `1ec3703939d2dfb39ccf62f4f0d77ed8920946a9`, query `rg -il 'Cai|spiral|fold|double lap' notes/pruning-index/entries`.
+Incidental matches NR-20261022-additive-laws-order-blind, NR-20261025-crawler-window-single-letter,
+NR-20261028-excursion-score-compact-d-calibrators, NR-20261218-bounded-passage-delays,
+NR-20261224-contour-traffic and NR-20261224-fixed-exit-disk. None covers a growing RL double lap
+(checks of additive laws, blob mutants, calibrators, uniformly bounded passages or boundary statistics).
+Run the single published seed, no exclusions.
