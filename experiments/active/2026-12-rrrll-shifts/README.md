@@ -52,3 +52,15 @@ No repeat fits, hazard estimates or classification tests.
 uv sync --frozen
 uv run --frozen experiments/_lib/lawmod.py RRRLL RRLLR RLLRR LLRRR LRRRL --family F2
 ```
+
+## Additional registration before the panel
+
+2026-12-25 12:47 (+1300), c0094d9. [Expanding balls](PROOF.md) give an
+area-independent allowance K_p(j). P4 asks whether even the largest record
+reached by each walk at the budget has B(j) > K_p(j) somewhere in
+1 ≤ j ≤ floor(m/2). Predict yes for phase zero and no for each rotation,
+since even the centre allowance for a shift approaches a million ticks.
+A single different verdict fails the prediction. Report the largest signed
+excess and its radius. This is a check on the usefulness of the sufficient
+condition at this budget. It cannot test its eventual validity. Same inputs
+and preflight, no new sweep.

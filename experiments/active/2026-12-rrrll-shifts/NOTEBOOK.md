@@ -26,3 +26,11 @@ No repeat fits, hazard estimates or classification tests.
 The README lawmod command after uv sync --frozen --offline gave the same F2
 factors for all five. Compare two choices of set in Miller's contraction,
 including a four-layer version. No trajectory measured yet.
+
+### 2026-12-25 12:47 (+1300) · c0094d9 · interpretation
+
+Miller's faceSet_window uses the initial weight on incident sites only.
+Centred at a target, the ball of radius j has 4(j+1)² incident sites.
+Summing the discounted polynomial gives a uniform individual-face bound.
+See PROOF.md. Registered P4 on exactly the original panel before the full
+walks, with no changes to P1–P3. The release build is underway.
