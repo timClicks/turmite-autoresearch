@@ -69,7 +69,7 @@ fn run<W: Walker>(
     seed: u64,
     base: u8,
     w: u8,
-    mut observe: impl FnMut(i64, i64, u8),
+    mut observe: impl FnMut(i64, i64, u8, u64),
     mut emit: impl FnMut(usize, Passage),
 ) -> (&'static str, u64, u64, bool, [u64; 2], u64) {
     let mut f = DepthField::new(n);
@@ -95,7 +95,7 @@ fn run<W: Walker>(
         }
         let d = f.depth(i);
         let a = f.region.area;
-        observe(x, y, d);
+        observe(x, y, d, a);
         if a == 221184 || t == cap {
             assert_eq!(f.decreases, 0);
             return (
@@ -161,6 +161,7 @@ fn sample(dir: &Path, r: &str, seed: u64) {
     let rule: Rule = r.parse().unwrap();
     let mut file = BufWriter::new(fs::File::create(path.with_extension("csv")).unwrap());
     writeln!(file, "band,first,t,n,inside,rw,rn,rinside").unwrap();
+    let mut audit = BeforeOuter::default();
     let (status, t, a, pending, [s, l], jumps) = run(
         PatchedAnt::new(&rule, seed, 2),
         4096,
@@ -168,7 +169,7 @@ fn sample(dir: &Path, r: &str, seed: u64) {
         seed,
         24,
         16,
-        |_, _, _| {},
+        |_, _, d, a| audit.tick(d, a),
         |band, q| {
             writeln!(
                 file,
@@ -179,6 +180,10 @@ fn sample(dir: &Path, r: &str, seed: u64) {
         },
     );
     file.flush().unwrap();
+    let mut out = fs::File::create(path.with_extension("holes")).unwrap();
+    for (b, (n, time)) in audit.totals.iter().enumerate() {
+        writeln!(out, "{b},{n},{time}").unwrap();
+    }
     let tmp = path.with_extension("tmp");
     fs::write(
         &tmp,
@@ -196,7 +201,7 @@ fn main() {
     let p = Path::new(&p);
     let stage = args.next().unwrap();
     let seeds = match stage.as_str() {
-        "audit" => 202612244301..=202612244316,
+        "holes" | "audit" => 202612244301..=202612244316,
         "dev" => 202612244401..=202612244402,
         "core" => 202612244411..=202612244426,
         _ => panic!(),
@@ -227,7 +232,7 @@ mod tests {
             202612244400,
             1,
             1,
-            |x, y, d| {
+            |x, y, d, _| {
                 seen.insert((x, y));
                 let k = (1i64..)
                     .find(|&r| {
@@ -300,4 +305,47 @@ mod tests {
         println!("{p} {m} {t}");
         assert!((p - 0.25).abs() < 0.02 && (m - 4.).abs() < 0.2 && (t - 4608.).abs() < 230.4);
     }
+}
+// Independent milestone stream, including paths which never launched at 40.
+#[derive(Default)]
+struct BeforeOuter {
+    t: u64,
+    seen24: bool,
+    seen72: bool,
+    start: Option<u64>,
+    totals: [(u64, u64); 2],
+}
+impl BeforeOuter {
+    fn tick(&mut self, d: u8, a: u64) {
+        self.t += 1;
+        if !matches!(a,49152..=98303|110592..=221183) {
+            return;
+        }
+        match d {
+            0 => {
+                self.seen24 = false;
+                self.seen72 = false;
+                assert!(self.start.is_none())
+            }
+            24 => self.seen24 = true,
+            72 => {
+                self.seen72 = true;
+                if let Some(t) = self.start.take() {
+                    let z = &mut self.totals[(a >= 110592) as usize];
+                    z.0 += 1;
+                    z.1 += self.t - t;
+                }
+            }
+            88 if !self.seen24 && self.seen72 && self.start.is_none() => self.start = Some(self.t),
+            _ => (),
+        }
+    }
+}
+#[test]
+fn skipped_outer() {
+    let mut a = BeforeOuter::default();
+    for d in [0, 72, 88, 88, 72, 88, 72, 24, 40, 72, 88, 72, 24, 0, 88, 72] {
+        a.tick(d, 49152)
+    }
+    assert_eq!(a.totals, [(2, 3), (0, 0)]);
 }

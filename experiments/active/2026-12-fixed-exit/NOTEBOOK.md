@@ -90,3 +90,9 @@ Folded RW 20000 samples .25195, 3.95138, 4585.994 vs .25, 4, 4608. First new ora
 
 ### 2026-12-24T20:38:41.3024088+13:00 · c51bb8d · observation
 An intermediate edit left the arm unset (oracle 0 vs 1286). Final oracle with explicit arming, direct depth and independently split paths passed all three walkers. 11 first_passage tests passed. Fresh release SHA256 0AD9E7D0EFC45D7574BEB358E3869A98EFD2EB51ED3F52FEB505F4F4420DFFAC. Audit and dev only.
+
+### 2026-12-24T20:40:22.2241758+13:00 · 1f2470c · observation
+1f2470c dev 12/12, audit 96/96 completed. 40→24 counts and elapsed sums match hold.csv exactly. All differences in deeper totals confined to RLRLRLLL, 73 fewer events and 240220 fewer steps inside armed passages. Strict all-72 nesting in the initial post hoc analysis was false. Directly count 72→88→72 before first 24 and check reconciliation per band before scoring. Preserve old files.
+
+### 2026-12-24T20:41:26.3422294+13:00 · 1f2470c · decision
+Independent counter tracks 72→88→72 before ever hitting 24 since depth zero. Hand fixture expected 5 initially, but the two actual elapsed intervals in the synthetic list are 2 and 1, corrected expectation to 3. Three release tests passed. Fresh binary E5457D0BF22923121A490FD0932C2F75A497EE7814DCC34BFB653340E7280BA2. core.py pure shifts passed. Need exact reconciliation over 192 bands.
