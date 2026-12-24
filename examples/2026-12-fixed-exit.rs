@@ -22,6 +22,7 @@ struct Event {
     strip: u64,
     deep: bool,
     wait: u64,
+    rw_wait: u64,
 }
 
 fn shadow(
@@ -88,6 +89,11 @@ fn run<W: Walker>(
     let mut rw = RandomWalk {
         state: seed ^ 0xa14f2823,
     };
+    let follow = cap == 1 << 29;
+    let scale = if follow { 3 } else { 1 };
+    let mut back = RandomWalk {
+        state: seed ^ 0x37b1492e,
+    };
     for t in 0..=cap {
         if x.abs().max(y.abs()) >= n as i64 / 2 - 3 {
             return (
@@ -105,10 +111,14 @@ fn run<W: Walker>(
         let d = f.depth(i);
         let area = f.region.area;
         observe(x, y, d);
-        if area == 131072 || t == cap {
+        if area == 131072 * scale || t == cap {
             assert_eq!(f.decreases, 0);
             return (
-                if area == 131072 { "done" } else { "cap" },
+                if area == 131072 * scale {
+                    "done"
+                } else {
+                    "cap"
+                },
                 t,
                 area,
                 clocks.iter().filter(|c| c.event.is_some()).count(),
@@ -117,12 +127,19 @@ fn run<W: Walker>(
         let old = h;
         walker.step(&mut cells[i], &mut h);
         let (a, b) = DIRS[h as usize];
-        if cfg!(test) || matches!(area,16384..=32767|65536..=131071) {
+        if cfg!(test) || matches!(area/scale,16384..=32767|65536..=131071) {
             for (&mid, c) in mids.iter().zip(&mut clocks) {
                 let mut source = 0;
                 if let Some(q) = c.tick(t, x, y, d, mid, width) {
                     emit(area, mid, q, c.control);
                     source = 1 + q.deep as u8;
+                }
+                if follow && d == mid + width {
+                    if let Some(q) = c.event.as_mut() {
+                        if q.deep && q.start + q.strip == t {
+                            q.rw_wait = shadow(&mut back, i, n, mid, 0, |j| f.depth(j)).0;
+                        }
+                    }
                 }
                 if d == mid && c.event.is_none() {
                     let j = i.wrapping_add_signed(a as isize + b as isize * n as isize);
@@ -146,27 +163,32 @@ fn run<W: Walker>(
 }
 
 fn sample(dir: &Path, rule: &str, seed: u64) {
+    let follow = seed >= 202612244201;
     let name = format!("{rule}_{seed}");
     let done = dir.join(format!("{name}.done"));
     if done.exists() {
         return;
     }
     let mut file = BufWriter::new(fs::File::create(dir.join(format!("{name}.csv"))).unwrap());
-    writeln!(file, "band,m,src,right,up,diamond,strip,deep,wait,rw,rdeep").unwrap();
+    writeln!(
+        file,
+        "band,m,src,right,up,diamond,strip,deep,wait,rw,rdeep,rw_wait"
+    )
+    .unwrap();
     let r: Rule = rule.parse().unwrap();
     let (status, t, a, pending) = run(
         PatchedAnt::new(&r, seed, 2),
         4096,
-        1 << 28,
+        if follow { 1 << 29 } else { 1 << 28 },
         seed,
-        &[24, 48, 72],
+        if follow { &[72] } else { &[24, 48, 72] },
         16,
         |_, _, _| {},
         |area, m, q, (rw, rd)| {
             writeln!(
                 file,
-                "{},{m},{},{},{},{},{},{},{},{rw},{}",
-                (area >= 65536) as u8,
+                "{},{m},{},{},{},{},{},{},{},{rw},{},{}",
+                (area >= if follow { 196608 } else { 65536 }) as u8,
                 q.source,
                 q.right as u8,
                 q.up as u8,
@@ -174,7 +196,8 @@ fn sample(dir: &Path, rule: &str, seed: u64) {
                 q.strip,
                 q.deep as u8,
                 q.wait,
-                rd as u8
+                rd as u8,
+                q.rw_wait
             )
             .unwrap()
         },
@@ -192,6 +215,7 @@ fn main() {
     let stage = args.next().unwrap();
     let seeds = match stage.as_str() {
         "pilot" => 202612244001..=202612244002,
+        "follow" => 202612244201..=202612244216,
         "confirm" => 202612244101..=202612244116,
         _ => panic!(),
     };
@@ -210,6 +234,24 @@ mod tests {
     use super::*;
     use std::collections::HashSet;
     use turmite::walkers::Rotor;
+    #[test]
+    fn lower() {
+        // Fold the planar interval about its centre. Both ends now have depth 72.
+        let mut r = RandomWalk {
+            state: 202612244200,
+        };
+        let total: u64 = (0..20000)
+            .map(|_| {
+                shadow(&mut r, 5000 * 10000 + 5000, 10000, 72, 0, |i| {
+                    88 - (i % 10000).abs_diff(5000) as u8
+                })
+                .0
+            })
+            .sum();
+        let mean = total as f64 / 20000.;
+        println!("lower {mean}");
+        assert!((mean - 512.).abs() < 25.6);
+    }
     #[test]
     fn planar() {
         let mut r = RandomWalk {
@@ -284,6 +326,7 @@ mod tests {
                 strip: (j - i) as u64,
                 deep,
                 wait: (k - j) as u64,
+                rw_wait: 0,
             });
             source = if ds[k].2 == 0 { 0 } else { 1 + deep as u8 };
             pos = k;

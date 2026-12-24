@@ -3,7 +3,7 @@ import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean, stdev
+from statistics import mean, stdev, median
 
 ROOT = Path(__file__).resolve().parents[4]
 P = Path(__file__).resolve().parents[1]
@@ -90,6 +90,8 @@ if __name__=="__main__":
 
 def collect(stage):
     seeds=range(202612244001,202612244003) if stage=="pilot" else range(202612244101,202612244117)
+    if stage=="follow":
+        seeds=range(202612244201,202612244217)
     for rule in (P/"rules.txt").read_text().splitlines():
         for seed in seeds:
             f=P/"scratch"/stage/f"{rule}_{seed}"
@@ -98,7 +100,7 @@ def collect(stage):
             with f.with_suffix(".csv").open() as file:
                 groups=split(({k:int(v) for k,v in row.items()} for row in csv.DictReader(file)),
                              lambda row:(row["m"],row["band"]))
-            for m in (24,48,72):
+            for m in ([72] if stage=="follow" else [24,48,72]):
                 a,b=groups[m,0],groups[m,1]
                 z=dict(rule=r,seed=seed,m=m,status=status,t=t,area=area,pending=pending,ok=0,
                        n_0=len(a),n_1=len(b),trips_0=sum(x["src"]==0 for x in a),
@@ -106,6 +108,8 @@ def collect(stage):
                 if status=="done" and a and b:
                     assert pending=="0"
                     z.update(compare(a,b))
+                    if stage=="follow":
+                        transfer(z,a,b)
                 if stage=="pilot":
                     z={k:v for k,v in z.items() if k in "rule seed m status t area pending ok n_0 n_1 trips_0 trips_1 mass".split()}
                 yield z
@@ -152,10 +156,52 @@ def save(name,rows):
         writer.writerows(rows)
 
 
+
+def transfer(z,a,b):
+    z["dp"]=z["deep"]-z["rdeep"]
+    z["dt"]=z["strip"]-z["rw"]
+    z["err"]=abs(z["dp"])
+    z["null"]=abs(z["deep"])
+    for i,rows in enumerate([a,b]):
+        waits=[r["rw_wait"] for r in rows if r["deep"]]
+        assert all(w>=16 for w in waits)
+        z[f"exits{i}"]=len(waits)
+        if waits:
+            z[f"back{i}"]=mean(waits)
+    if min(z["exits0"],z["exits1"])>=40:
+        z["mult"]=z["back1"]/z["back0"]
+        z["observed"]=z["duration_1"]/z["duration_0"]
+        for k,value in [("scaled",z["mult"]),("double",2),("persist",1)]:
+            z[k]=abs(value/z["observed"]-1)
+
+
+def score(rows):
+    for q in summarize(rows):
+        a=[r for r in rows if r["rule"]==q["rule"] and r["ok"]]
+        b=[r for r in a if "scaled" in r]
+        q["ng"]=len(b)
+        for subset,keys in [(a,"dp dt err null"),(b,"scaled double persist observed mult")]:
+            for k in keys.split():
+                vals=[r[k] for r in subset]
+                if vals:
+                    q[k]=mean(vals)
+                    q[k+"_med"]=median(vals)
+                    q[k+"_sd"]=stdev(vals) if len(vals)>1 else None
+        if len(a)>=12:
+            q["G1"]=abs(q["dp"])<=.05 and abs(q["dt"])<=.10 and .9<=q["diamond"]<=1.1
+            q["beats"]=q["err"]<q["null"]
+        if len(b)>=12:
+            q["G2"]=q["scaled_med"]<=.25 and q["scaled_med"]<q["double_med"]
+        yield q
+
+
 if __name__=="__main__" and len(sys.argv)>1:
     stage=sys.argv[1]
-    assert stage in ("pilot","confirm")
+    assert stage in ("pilot","confirm","follow")
     rows=list(collect(stage))
     save(stage+".csv",rows)
     if stage=="confirm":
         save("rules.csv",summarize(rows))
+
+    if stage=="follow":
+        save("geometry.csv",score(rows))
