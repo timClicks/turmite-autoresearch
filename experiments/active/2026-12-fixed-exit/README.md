@@ -22,3 +22,27 @@ After d76652f confirmation P1 failed at 48 and support failed at 72. Repeat inde
 G1. Predict large minus small deep exit probability by the same change for one RW per actual centre launch. Predict strip time ratio by RW ratio. Require mean paired signed residual across eligible starts within ±.05 for probability and ±.10 for ratio, and diamond ratio within [0.9,1.1], jointly on >=5 rules. Require smaller start MAE for probability than zero change on >=5 rules separately.
 
 G2. At each actual deep exit (88), launch one additional independent RW until depth 72 on this same frozen map. Predict large mean wait by small mean ant wait times large/small mean RW wait. Require >=40 deep exits each side plus original gates. Compare absolute relative errors per start. Predict median <=.25 AND strictly beating a doubled small mean in median error within >=5 rules. Report persistence, dispersion and support. RW uses target sites and geometry, so this tests conditional transfer only. A miss may reflect finite RW sampling, conditioning on exit locations, or genuinely different deep motion. No fit. Require lower-hit RW calibration in a synthetic bounded strip and unchanged oracle tests first.
+
+## Primary results · 24 December 2026
+
+All 12 pilot and 96 confirmatory starts completed with no censoring. The pilot supplied only support counts. In confirmation 90 pairs qualify at 48. Four RLLRRLLLLLLL and two RLRLRLLL starts miss the gate. At 24 five rules pass P1, with RLLLRRLRRRLR missing on direction. At 72 only RLRLLLLLLRLR has enough starts. The main limitation there is reaching 72 on enough separate trips in the smaller territory. Its panel verdict is inconclusive.
+
+At 48 only RLRLLLLLLRLR meets P1. None meets the broad slowing alternative. Positive probability changes mean more exits at 64. Time ratios are large over small, ± sample SD across starts. Return compares mean time left after first reaching 48. Share counts the added time from 64 until next hitting 48, including any loops. See [rules](results/rules.csv), [starts](results/confirm.csv), [development](results/pilot.csv) and [finite negative signature](../../../notes/pruning-index/entries/NR-20261224-fixed-exit-direction.md).
+
+| Rule | Pairs | Strip | Diamond | Δ inward | RW Δ | Return | Share |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RLLLLRLLRLRL |16|0.874 ± .075|1.012 ± .032|.101 ± .040|.099|2.12|94%|
+| RLLLRRLRRRLR |16|0.963 ± .043|1.005 ± .028|.144 ± .037|.126|3.91|73%|
+| RLLRRLLLLLLL |12|0.993 ± .064|1.013 ± .049|.194 ± .053|.118|4.08|81%|
+| RLRLLLLLLRLR |16|0.891 ± .048|0.997 ± .022|.084 ± .017|.086|2.24|92%|
+| RLRLRLLL |14|0.785 ± .103|1.018 ± .039|.203 ± .088|.197|2.20|88%|
+| RLRLRRL |16|0.875 ± .061|0.986 ± .024|.109 ± .029|.106|2.23|93%|
+
+One miss (.101) is marginal. RLRLRLLL also exits faster than predicted. RLLRRLLLLLLL shows the largest excess inward shift over the random walk. Standardising leaves mean common mass .769–.901, diamond ratios .985–1.018 and positive deep changes .076–.177. Direction shifts remain positive separately at first hits, after returning from 32 and after returning from 64. First-only strip ratios .805–.971, equal-trip .797–.941, pooled .786–.987. Equal-trip diamond ratios .971–1.014. The fraction of strip times beyond 2048 changes by at most about a percentage point. These diagnostics weaken explanations based solely on these measured arrival classes, oversampling repeaters or common long strip traps. They cannot rule out other state variables or rare traps further in.
+
+P2 passes in all six. Deep exits per launching trip rise from 0.92–4.70 to 2.65–18.47 across rules. Longer waits contribute more than increased counts in five. For RLLLRRLRRRLR the count term is 31,270 steps per trip versus 29,839 for duration. Both matter. This split is an identity once paths are known. A predictive test needs information independent of the ant's future wait.
+## Exploratory benchmark · 2026-12-24T20:21:10.5856965+13:00
+
+After seeing the narrow G2 multipliers, same follow cohort only, no new trajectories. Repeat search at a90f81d14849f4675390eb7aa81f57b85c4481bc with rules file and previous follow expression plus '|disk|circle'. Same ten plus local NR-20261224-fixed-exit-direction (primary P1 only). No exclusions or reopening. Use identical G2 support.
+
+In a disk of radius R take the contour radius b=R−72. For planar diffusion with constant coefficient D the expected time to first hit that circle from radius r is (b²−r²)/(4D), by applying D times the Laplacian and setting zero boundary value. Starting at b−16 gives a mean proportional to R−80. Set R=sqrt(A/π) at the geometric midpoint of each area band. This ignores holes, departure locations, lattice anisotropy and actual within-band weighting. Predict this fixed multiplier also achieves median relative error <=.25 in >=5 rules. Compare paired RW to this disk and to all other same-rule starts' RW multipliers, using mean absolute relative errors averaged over starts and all mismatches. Expect the paired control to beat both in >=5 rules if the actual map and sites matter. Exploratory, no significance test. Verify a pure scale fixture and exact equality for constant multipliers.

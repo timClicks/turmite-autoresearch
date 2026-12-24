@@ -27,3 +27,15 @@ G2. At each actual deep exit (88), launch one additional independent RW until de
 
 ### 2026-12-24T20:18:12.2419279+13:00 · c3035e9 · observation
 Lower target calibration mean 509.1197 vs 512 (-0.56%). Four release example tests passed, synthetic analysis rerun. Fresh binary E0E56E3F227AEE784660F1A51173EA77C8DDFAD49D106FC3B1E4D7704F308A9C. Proceed with registered follow-up.
+
+### 2026-12-24T20:20:46.5440852+13:00 · a90f81d · observation
+Follow-up a90f81d completed all 96. G1, beats, G2 and P1 passed in all five supported rules. RLLRRLLLLLLL only 10. Median G2 errors .036–.084. Surprising consistency of the multipliers raises a simpler null, an equal-area disk.
+
+### 2026-12-24T20:20:46.7409900+13:00 · a90f81d · deviation
+Replay used original binary for pilot and confirm (header without rw_wait), which rejected follow at CLI before measuring. Retain replay-follow.log locally. Restarted only follow with verified second binary and three workers.
+### 2026-12-24T20:21:10.6480420+13:00 · a90f81d · decision
+## Exploratory benchmark · 2026-12-24T20:21:10.5856965+13:00
+
+After seeing the narrow G2 multipliers, same follow cohort only, no new trajectories. Repeat search at a90f81d14849f4675390eb7aa81f57b85c4481bc with rules file and previous follow expression plus '|disk|circle'. Same ten plus local NR-20261224-fixed-exit-direction (primary P1 only). No exclusions or reopening. Use identical G2 support.
+
+In a disk of radius R take the contour radius b=R−72. For planar diffusion with constant coefficient D the expected time to first hit that circle from radius r is (b²−r²)/(4D), by applying D times the Laplacian and setting zero boundary value. Starting at b−16 gives a mean proportional to R−80. Set R=sqrt(A/π) at the geometric midpoint of each area band. This ignores holes, departure locations, lattice anisotropy and actual within-band weighting. Predict this fixed multiplier also achieves median relative error <=.25 in >=5 rules. Compare paired RW to this disk and to all other same-rule starts' RW multipliers, using mean absolute relative errors averaged over starts and all mismatches. Expect the paired control to beat both in >=5 rules if the actual map and sites matter. Exploratory, no significance test. Verify a pure scale fixture and exact equality for constant multipliers.
