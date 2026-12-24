@@ -31,3 +31,6 @@ Follow run wrote 96 markers. follow.py passed A and C in five supported rules, B
 
 ### 2026-12-24 20:04 +1300 · 35b725b · observation
 After preserving the initial follow summaries, reran follow.py. Post hoc long-only first ratios 1.95–4.63 vs final 0.956–1.004 on the five supported rules. 237 release tests passed. Used scratch/replay as a second experiment directory with copies of rules.txt and scripts, final binary with RAYON_NUM_THREADS=1, both commands and analyses. Get-FileHash matched 96 first-stage and 192 follow raw/marker files and all five summary files. Threshold 96 accounts for 29–50%, so distinguish occupying deep layers from taking a path that merely reaches them. No negative signature warranted for the first panel because support failed.
+
+### 2026-12-24 20:07 +1300 · 42b0064 · decision
+Executed notebook.py in a clean uv kernel (Windows selector and local transport warnings), validated blog/scripts/atlas.py --check and eight test_atlas.py tests. Record first-stage failure of support and second-stage positive finite-panel results separately. End current runs. Keep the recorder available for comparing first exits without conditioning on peak.

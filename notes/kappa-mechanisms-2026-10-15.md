@@ -301,3 +301,9 @@ and a future occupation prediction. No such follow-up was run.
 [Experiment](../experiments/active/2026-12-return-transfer/README.md) at 8832f976d2fdf6b6a41a8503996990f765d34d72. Run uv run --frozen experiments/active/2026-12-return-transfer/scripts/analyze.py then uv run --frozen experiments/active/2026-12-return-transfer/scripts/weights.py. [Rules](../experiments/active/2026-12-return-transfer/results/rules.csv) and [weights](../experiments/active/2026-12-return-transfer/results/weights.csv).
 
 Duration among trips >=4096 dominates 45/46 changes against 9/46 same-size controls. A moving threshold joint test misses (30/46, needed 33). Doubling the band 1 mean cuts median relative error on pooled T to 7.68% on this known panel. Post hoc, even target pooled renewal means estimate time-weighted occupation while scoring weights starts equally. Predict per start before averaging. P2 stands. No independent confirmation, spatial or asymptotic claim. Can depth reached and time conditional on reaching it separate penetration from delayed return?
+
+## Depth and return · 2026-12-24
+
+[Protocol and rerun commands](../experiments/active/2026-12-depth-return/README.md) · [observations](../experiments/active/2026-12-depth-return/results/follow_rules.csv) at 42b0064cbd87bde932d5712e485ab6b7dd0e11ab. Run the release example 2026-12-depth-return with experiment path then follow, then uv run --frozen experiments/active/2026-12-depth-return/scripts/follow.py.
+
+Matching peaks proved inconclusive on the initial 48 starts. On 96 further starts, time from the first hit of depth 16 rose 1.96–4.77 times while the last leg stayed at 0.96–1.03 times across six rules. Of five supported rules, all spent over half the extra long-trip time at depth >=64 but under one fifth at >=128. The 100-trip sensitivity lacks support. Last exits select on future motion. An exit test on a fixed strip would separate local holding from recurrent detours without knowing the future peak.
