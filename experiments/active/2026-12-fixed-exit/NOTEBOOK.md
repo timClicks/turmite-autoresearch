@@ -245,3 +245,6 @@ At db31e438369f33a44d56357983757f75c9e21a59 confirmed 25 unchanged records. rg -
 
 ### 2026-12-25T12:27:31.9435940+13:00 · 6c5be23 · observation
 At 6c5be23 plus boundary code, release SHA256 DB0FECF1411A6D135CE06ED02495CE2FBF37989C9F35E048D0F9561C5C174B99. History property, synthetic uniform mixture, absent group, and comparison with exposure time traces at 624 snapshots passed. The latter matched zero, one, ≥3 and member counts plus final time. Focal threshold support fixed before new starts. Full release suite on the exposure implementation passed 237 tests.
+
+### 2026-12-25T12:28:49.8078047+13:00 · de00684 · observation
+At de00684, boundary 16 complete per rule. Focal total-two rose .24968 to .47711, Δ .22743 ± .11705 sample SD vs .23874 ± .12514 for <3 interior. Positive 16/16. Conditional counts b=2 for i=0 .93353 and .94248. b=1 for i=1 .86166 and .90414 misses small. High-group TV .02332 and .02851 misses large despite right fractions .57977 and .58118. Comparator total-two zero, no supported low groups. Two-worker exposure replay matched all 64 raw files and table.

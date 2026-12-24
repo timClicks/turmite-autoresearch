@@ -532,3 +532,28 @@ Same two rules, patch, uniform area windows, 25–32 members, seed weights, cap 
 P. A common two-write population. Predict focal P(b=2 | i=0) and P(b=1 | i=1) both ≥.90 in both windows as panel means. Predict large minus small change of P(b+i=2) ≥75% of the positive change of P(i<3), with positive total-two change on ≥12 starts. Report b=1, b=2 and other for each group. Comparator absolute total-two change ≤.01. No conditional prediction for comparator.
 
 Q. Approximate phase uniformity. For i≥3 cells, compute the 12-bin phase distribution on entry at 25, including the patch offset. Near 7/12 right turns might reflect nearly uniform use of the 12 phases. Predict focal mean total variation from uniform ≤.025 in each window. Use half the L1 distance per start-window, then average. Report all bins and comparator. No claim of independent sites.
+
+### Absolute counts recipe
+
+Registration 6c5be23, implementation de00684fa2aa1767649b7095ed8e5059976b3966. Same locked setup as exposure above, fresh release SHA256 DB0FECF1411A6D135CE06ED02495CE2FBF37989C9F35E048D0F9561C5C174B99. Run after exposure for the validation files.
+
+~~~powershell
+$e='experiments/active/2026-12-fixed-exit'
+$env:PROPTEST_RNG_SEED='20261019'
+$env:RAYON_NUM_THREADS=4
+$env:CARGO_TARGET_DIR='target/third-visit-boundary'
+cargo test --release --locked --example 2026-12-fixed-exit-history
+if(!$?){throw 'test'}
+cargo build --release --locked --example 2026-12-fixed-exit-history
+if(!$?){throw 'build'}
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-history.exe"
+Get-FileHash $exe
+foreach($stage in 'boundarycheck','boundary'){
+    & $exe $e $stage
+    if(!$?){throw $stage}
+    uv run --frozen --offline $e/scripts/boundary_writes.py $stage
+    if(!$?){throw $stage}
+}
+~~~
+
+[boundary.csv](results/boundary.csv) uses _s and _l for windows. Bare total2 and low are **large minus small**, changes in the fractions with exactly two total and fewer than three interior departures respectively. zero_b1, zero_b2 and zero_other condition the boundary count on i=0. one conditions on i=1. Empty fields indicate insufficient support. p0..p11, right and tv describe the conditional phase distribution at 25 given i≥3, its R mass and total variation from uniform. The phase accounting checks both (initial+b) and (initial+b+i) modulo 12 against the walker. The no-write, one-write, ≥3 and membership counts matched all 624 earlier snapshots on the exposure panel's first two seeds per rule. Synthetic controls check a uniform phase sample, weighting and absent groups.
