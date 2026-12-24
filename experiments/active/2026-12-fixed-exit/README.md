@@ -451,3 +451,9 @@ For x in h,u,v let Δx mean small minus large and bar denote the midpoint. Then 
 ### Validation amendment · 2026-12-25T09:26:35.5976940+13:00
 
 On 101..102 validation, revisitcheck initially stopped on the comparator support assertion. All 312 comparator snapshots lacked the <3 group. Zero empty groups on focal. Preserve the support gate unchanged. If support fails, the conditional split and registered verdict are unavailable. Report unconditional ΔR and h descriptively for any complete starts without imputing a missing conditional mean. Added empty counts and changed validation to require complete grid and agreement rather than two supported comparator starts. Freeze before 201..216.
+
+### Revisit recipe
+
+Registration dd89ce4 and validation amendment f9c851cbfe85f60fd5619d917e941df37c3e7916, which also pins the revised example and scripts/revisit.py. Same locked environment and flags as turn history. In the preceding PowerShell recipe use a fresh target/turn-revisit, replace the stage list with 'revisitcheck','revisit' and history.py with revisit.py. Run after history to supply validation traces. Fresh release SHA256 265FD26C2ADC3FE1B4EC1F64358C044B7F49789EFBF01DAD6C9F4AB82B3ADED6. Synthetic unequal-size mixture and per-cell phase checks passed. All 624 prior snapshots matched current and entry counts, strip sizes and area.
+
+[revisit.csv](results/revisit.csv) has one row per start. Suffixes 0 and 1 are small and large windows, unsuffixed proportions give their difference. one is the phase-1 share at depth 1. right is the R share at 25. h, u and v are defined above. mix, high and low give the three additive terms in formula order. empty counts snapshots missing a group. Only unconditional right and h alongside run metadata are available for completed unsupported starts. The uniform area grid supplies 156 snapshots per completed start. Neither this panel nor history estimates variability by treating those as independent.
