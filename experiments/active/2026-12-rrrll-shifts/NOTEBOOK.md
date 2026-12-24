@@ -69,3 +69,16 @@ The locked release suite passed. The extended example oracle test also
 passed. At each record in the test window, compare the edge counters
 recovered by telescoping with direct incident reads and observed left
 turns in the reference trace.
+
+### 2026-12-25 12:50 (+1300) · 6307535 · observation
+
+--edges replay matched every record. edges.py found 0, 160, 328 and 112
+failures of 5C ≤ 2U respectively in phases 1 through 4. P5 held. At T=94,
+RLLRR has 39 crossings on 94 reads, refuting that step of a direct transfer.
+In the L-first cases T=2 suffices. Preserve these counterexamples in the index.
+
+### 2026-12-25 12:51 (+1300) · 6307535 · question
+
+Can final phase-zero sites on the RRLLR tails be charged against phases
+2, 3 and 4, allowing constant slack? The README derives the sufficient
+inequality. No such pairing has been proved.

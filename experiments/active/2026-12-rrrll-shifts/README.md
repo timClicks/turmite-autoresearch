@@ -87,3 +87,100 @@ At ff88cb26f67dc9eaa3d4af4344e7f9b3a1faf2e7 repeated the preflight above adding 
 Same candidate IDs and predicates (index unchanged), no matching exclusion.
 Replay the identical five starts through 2^28 once to collect the missing
 edge counts and compare every original row. No new words, horizons or seeds.
+
+## Results at the registered horizon
+
+2026-12-25 (+1300). P1, P2 and P3 held. The largest ratios below are
+exact counts. The pair counts apply **per geometry**. The four-layer test
+is redundant once both one-layer inequalities hold.
+
+| word | records | unit pairs | four-layer pairs | largest H(d)/H(d−1) | largest B(j)/B(j+1) |
+|---|---:|---:|---:|---:|---:|
+| RRRLL | 22 | 231 | 171 | 86387227/111093145 | 855169/1600455 |
+| RRLLR | 23 | 253 | 190 | 259565/333071 | 6423/11899 |
+| RLLRR | 31 | 465 | 378 | 3567/4246 | 636/745 |
+| LLRRR | 27 | 351 | 276 | 473/541 | 852/1063 |
+| LRRRL | 28 | 378 | 300 | 83/104 | 78/112 |
+
+[First hits](results/records.csv) · [scores and worst cases](results/scores.csv).
+P4 also held. At the largest record per walk the [sufficient test](results/allowance.csv)
+passed on RRRLL only. On RRLLR even the least negative margin was −990333.
+The individual-face bound in [PROOF.md](PROOF.md) is too loose to explain
+these records. No failure of the asymptotic claim follows.
+
+### Why RRLLR is the next proof target
+
+P5 held. Of the combined unit comparisons, these many violated each inequality.
+The two geometries can overlap. See [per-set counts](results/crossings.csv)
+and [full replay](results/edges.csv). The replay matched every first-hit row.
+
+| word | comparisons | 5C > 2I | 5C > 2U | 20V > 49C |
+|---|---:|---:|---:|---:|
+| RRRLL | 462 | 0 | 0 | 0 |
+| RRLLR | 506 | 0 | 0 | 0 |
+| RLLRR | 930 | 919 | 160 | 0 |
+| LLRRR | 702 | 702 | 328 | 0 |
+| LRRRL | 756 | 752 | 112 | 0 |
+
+RLLRR at T = 94, m = 3, d = 1 gives V = 67, U = I = 94,
+C = 39. Thus 5C = 195 > 188 = 2U while 50V = 3350 < 4606 = 49U.
+Both L-first words already fail the crossing inequality at T = 2, m = 2,
+d = 1 with V = 1, C = I = U = 2. These exact counterexamples rule out
+copying that intermediate inequality unchanged to all four starts.
+The combined contraction has room because the ant spends less time per crossing.
+Even RRLLR cannot use the original sitewise proof. Four reads RRLL give
+two crossings. The observed cancellation on larger sets needs explanation.
+
+For RRLLR let n_i count the **read** sites touching S that finish in absolute
+phase i of RRRLL. By the weight identity in [PROOF.md](PROOF.md),
+
+    5C − 2U = 2n_0 − 2n_2 − 4n_3 − n_4 − 2(U−I).
+
+Can one bound the right side above by a constant A ≥ 0 on home tails at
+all first records? This would suffice. Miller's
+[local_window](https://github.com/josh150/rrrll-finite-starts/blob/281f753996d91165139c4d9750fe4defdf0fe660/window/WindowLocal.lean)
+gives 20V ≤ 49C + 140, hence H(d) ≤ q H(d−1) + 7 + 49A/100.
+Iteration to d = ceil(log(T)/log(50/49)) gives H(d) ≤ 351 + 49A/2
+if d < m. Since H(d) ≥ m−d by unit steps, this proves a logarithmic
+upper bound **conditional on the missing constant**. For the other shifts
+the more promising quantity is the combined deficit 50V−49U.
+
+All starts are deterministic, one trajectory per word. No between-seed SD
+exists. First hits are nested and the maxima are selected over the observed
+records. The tests concern neither all stopping times nor other backgrounds.
+No fitted exponent, random-walk calibration, Lean build or falsification
+harness was used. The statistic is an integer count checked directly against
+the sparse oracle. No new asymptotic classification is asserted.
+
+### Reproduce from the repository root
+
+Registration d4fb788 (P1–P3), ae2fc57 (P4), 0cc70e3 (P5).
+Rust 1.99.1 on Windows, uv 0.9.0, Python 3.12.11, locked dependencies.
+The first binary was built from c0094d9 (same source at ae2fc57),
+SHA-256 94e25decb0df4dc28134c21f9a7ca05f3295cfe27457d1c6837d78bc720367e2.
+score.py ran at ae2fc57 and allowance.py at ff88cb2. The replay and
+edges.py use 6307535, binary SHA-256
+00c58cd0660d7abb7fd4476de5731c3fe61f0d7df4c987288b3304a2d7918633.
+The replay version also reproduces the original format without --edges.
+The grid is 512 square with a bounds assertion. No truncation occurred.
+The example test compares poses, every write, independently tracked faces,
+incident reads and crossings, and direct counts through 65536 steps on each start.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+uv sync --frozen
+cargo test --release --locked --example 2026-12-rrrll-shifts
+cargo build --release --locked --example 2026-12-rrrll-shifts
+mkdir -p "$d/scratch"
+target/release/examples/2026-12-rrrll-shifts > "$d/scratch/records.csv"
+target/release/examples/2026-12-rrrll-shifts --edges > "$d/scratch/edges.csv"
+for file in records edges; do cmp "$d/scratch/$file.csv" "$d/results/$file.csv"; done
+uv run --frozen "$d/scripts/score.py" > "$d/scratch/scores.csv"
+uv run --frozen "$d/scripts/allowance.py" > "$d/scratch/allowance.csv"
+uv run --frozen "$d/scripts/edges.py" > "$d/scratch/crossings.csv"
+for file in scores allowance crossings; do cmp "$d/scratch/$file.csv" "$d/results/$file.csv"; done
+```
+
+The original runs redirected stdout directly into the corresponding new
+results files. Compare text with LF normalisation on Windows. No generated
+data are inputs to the walk. The three scripts read the committed CSVs.
