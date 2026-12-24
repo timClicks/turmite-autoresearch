@@ -61,3 +61,12 @@ H failed. Post hoc diagnostic on identical holdout pairs. At 69240c9 repeat disk
 
 ### 2026-12-24T20:26:00.8079283+13:00 · f694353 · surprise
 Nested prediction missed. RLLLRRLRRRLR count term 36.5% despite K nearly doubling, diamond ratios .991 and .996. Other supported count shares .250–.281. Remainder includes high-depth motion, no direct attribution to traps. H merits a finite signature. Post hoc diagnostics on the same rows do not independently exclude mechanisms.
+
+### 2026-12-24T20:29:34.6772192+13:00 · 1b98467 · observation
+Notebook executed from a clean kernel with four code cells, one plot and no error outputs, nbformat validated. Windows reported kernel permissions warnings. Initial atlas check caught missing guide. Added experiment-guides.tsv row, atlas check and eight tests passed. Final release repeat 237 passed. Final two-worker replay of 300 starts reproduced all nine result CSVs and all status markers byte for byte. Raw follow/hold identical, pilot/confirm match after extra unused zero column and identical on original binary.
+
+### 2026-12-24T20:29:34.8009592+13:00 · 1b98467 · dead-end
+NR-20261224-fixed-exit-direction pins c3035e9 and NR-20261224-fixed-exit-disk pins f694353. Defer exact failed panel predictions only. Other horizons, contours or objectives remain open. No signature for missing overlap or the post hoc accounting on reused data.
+
+### 2026-12-24T20:29:34.8787577+13:00 · 1b98467 · question
+Can we predict the chance of first entry to depth 88 separately from repeat visits within a 40→24 interval? End session with local evidence and no push.

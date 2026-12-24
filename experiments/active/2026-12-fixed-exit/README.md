@@ -93,6 +93,7 @@ foreach($stage in 'pilot','confirm','follow'){
 uv run --frozen $p/scripts/disk.py
 & $exe $p hold
 uv run --frozen $p/scripts/hold.py
+uv run --frozen $p/scripts/nested.py
 uv run --frozen $p/scripts/notebook.py
 uv run --frozen blog/scripts/atlas.py --check
 ~~~
@@ -134,4 +135,8 @@ The added time is concentrated after inward exits. Local displacement changes li
 
 For a fixed contour and offset, the disk calculation gives a wait asymptotically linear in radius **if** effective diffusivity remains constant. For this to yield cube-root growth, entries to such waits per boundary cycle must stay of constant order, other contributions must not dominate, and mean area gain per cycle must stabilise. Then dA/dt scales as 1/R and compact A proportional to R² gives R proportional to t^(1/3). The post-exit forecast tests only one link. Counts are visibly changing here. No causal intervention, asymptotic inference, regime classification or falsification-harness verdict is claimed. Next target the number of nested visits and the probability of reaching the first contour from the boundary.
 
-Run uv run --frozen experiments/active/2026-12-fixed-exit/scripts/nested.py after hold.py and before notebook.py. The holdout uses no RW estimates. Earlier builds omitted the unused rw_wait column in raw pilot and confirmation files. An initial replay with the earlier binary rejected the follow argument before running that stage. The correct follow build completed the replay.
+The holdout uses no RW estimates. Earlier builds omitted the unused rw_wait column in raw pilot and confirmation files. An initial replay with the earlier binary rejected the follow argument before running that stage. The correct follow build completed the replay.
+
+### Verification
+
+The final sampler ran every stage again with two Rayon workers and an independent scratch tree. All nine result CSVs and all 300 status markers matched byte for byte. Raw follow and hold events matched exactly. For pilot and confirm the final raw event rows matched after accounting for the added zero column. Replays with the original binary also matched these raw files byte for byte. The default release suite passed 237 tests and the example passed four. The executed notebook reads evidence at 1b98467.

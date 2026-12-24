@@ -211,4 +211,3 @@ if __name__=="__main__" and len(sys.argv)>1:
 
     if stage=="follow":
         save("geometry.csv",score(rows))
-

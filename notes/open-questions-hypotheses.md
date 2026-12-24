@@ -756,3 +756,7 @@ reject the rear-square explanation. Three extra visits by the copy
 changed the colour at another site. Why three visits in both selected
 detours? No generality inferred. Reproduce with
 `uv run --frozen --offline experiments/active/2026-12-record-speed/scripts/reunion.py`.
+
+## 24 December 2026 · Q36, what determines access to the core?
+
+The [fixed-exit study](https://github.com/timClicks/turmite-autoresearch/tree/1b98467ef50a670b65b372315c8acf599f420d5c/experiments/active/2026-12-fixed-exit) found stable times to move 16 steps from depth 48 alongside more frequent inward exits. A disk approximation transferred better at depth 72 than 24, missing its joint holdout criterion. On RLLLRRLRRRLR the number of 88→72 waits per 40→24 wait grew from .648 to 1.278 across 16 paired starts. Does this reflect more paths reaching 88 at least once, or more returns to 88 after the first? Can either be predicted before entering the larger territory? [Nested accounting and between-start SD](https://github.com/timClicks/turmite-autoresearch/tree/1b98467ef50a670b65b372315c8acf599f420d5c/experiments/active/2026-12-fixed-exit/results/nested.csv), [commands and finite misses](kappa-mechanisms-2026-10-15.md). Run uv run --frozen experiments/active/2026-12-fixed-exit/scripts/nested.py on the committed holdout.

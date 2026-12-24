@@ -82,10 +82,11 @@
       "slug": "boundary-return",
       "question": "What controls boundary return?",
       "state": "models-rejected",
-      "state_summary": "Long trips penetrate deeper on five supported rules. Time after the last visit to depth 16 changes little, while time after the first visit grows. The cause of prolonged motion in the interior remains open.",
+      "state_summary": "Local displacement times change little at depth 48. More paths exit inward and the wait to come back grows. A disk model misses its two-depth test. What controls repeated access to the core?",
       "reviewed": "2026-12-24",
       "claims": ["BO-01", "BO-02", "BO-03", "BO-04", "RD-01", "RD-02", "RD-03", "RD-04", "RD-05", "RD-06"],
       "evidence": [
+        {"ref": "2026-12-fixed-exit", "why": "A walk on the observed contours predicts deeper waits. An area-only forecast fails its joint holdout test."},
         {"ref": "2026-12-depth-return", "why": "Fresh starts separate time at depth from time after the final crossing. Peak matching had too little overlap."},
         {"ref": "2026-12-return-transfer", "why": "Duration dominates the change at fixed thresholds. A joint moving-threshold prediction misses its gate."},
           {"ref": "2026-10-kappa-uniform-baseline"},
