@@ -34,3 +34,16 @@ Centred at a target, the ball of radius j has 4(j+1)² incident sites.
 Summing the discounted polynomial gives a uniform individual-face bound.
 See PROOF.md. Registered P4 on exactly the original panel before the full
 walks, with no changes to P1–P3. The release build is underway.
+
+### 2026-12-25 12:47 (+1300) · ae2fc57 · observation
+
+cargo test --release --locked --example 2026-12-rrrll-shifts passed.
+The dense face tracker agreed with reference::Ant and direct counts at every
+record through 65536 steps per word. Proceed with the registered panel.
+
+### 2026-12-25 12:48 (+1300) · ae2fc57 · observation
+
+The full panel and score.py completed, producing records.csv and scores.csv.
+P1–P3 all held. LLRRR reaches 473/541 at the first home layer, RLLRR
+636/745 in a ball around record 30. These are nested stops on single walks.
+The four-layer tests therefore add no independent evidence.
