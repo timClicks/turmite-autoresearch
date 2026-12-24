@@ -13,3 +13,14 @@ Release example pilot finished 12/12 at area 131072 with zero pending. Check sup
 
 ### 2026-12-24T20:15:40.5460772+13:00 · a411f85 · decision
 Pilot support 12, 11, 4 of 12 at 24,48,72. Keep 72 as registered even if unsupported. Freeze analysis and launch confirm unchanged.
+
+### 2026-12-24T20:16:51.5982345+13:00 · d76652f · observation
+d76652f confirmation and analysis finished 96/96. P1 passes 5/6 at 24, 1/6 at 48, only one supported at 72. No slowing wins. At 48 P2 6/6 and duration wins 5/6. Descriptive diagnostics show RW deep probability changes .086 to .197 near the ant shifts .084 to .203, but RLLRRLLLLLLL differs by .076. This motivates prospective geometry transfer. See results/rules.csv.
+### 2026-12-24T20:17:14.5296175+13:00 · d76652f · decision
+## Geometry transfer registration · 2026-12-24T20:17:14.4880181+13:00
+
+After d76652f confirmation P1 failed at 48 and support failed at 72. Repeat index at d76652f358ee5ce46bd94c2cf96d97fa6c1a2ef7 with rules.txt and 'first.exit|transport|depth|202612244|geometry|shadow'. Same seven plus NR-20261028-excursion-score-compact-d-calibrators, NR-20261026-wall-vs-memory-no-wall-porous and NR-20261218-bounded-passage-delays (different walkers or bounded passage proof). No prior experiment Markdown hit on 2026122442. No exclusion or reopening. All six rules as before, 16 unused seeds 202612244201..216, four workers. Tripling areas makes 72 more accessible. Bands [49152,98304), [196608,393216), cap 2^29. Only m=72, width 16. Same eligibility, P1 and controls. No tuning on this cohort.
+
+G1. Predict large minus small deep exit probability by the same change for one RW per actual centre launch. Predict strip time ratio by RW ratio. Require mean paired signed residual across eligible starts within ±.05 for probability and ±.10 for ratio, and diamond ratio within [0.9,1.1], jointly on >=5 rules. Require smaller start MAE for probability than zero change on >=5 rules separately.
+
+G2. At each actual deep exit (88), launch one additional independent RW until depth 72 on this same frozen map. Predict large mean wait by small mean ant wait times large/small mean RW wait. Require >=40 deep exits each side plus original gates. Compare absolute relative errors per start. Predict median <=.25 AND strictly beating a doubled small mean in median error within >=5 rules. Report persistence, dispersion and support. RW uses target sites and geometry, so this tests conditional transfer only. A miss may reflect finite RW sampling, conditioning on exit locations, or genuinely different deep motion. No fit. Require lower-hit RW calibration in a synthetic bounded strip and unchanged oracle tests first.
