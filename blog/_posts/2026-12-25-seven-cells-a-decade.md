@@ -1,9 +1,10 @@
 ---
 title: "Seven cells a decade"
-description: "RRRLL fooled neither fit. A proof settles its order of growth and leaves four close relatives out."
+description: "Compare two growth curves for five ants, then trace the cells that an expanding spiral can safely ignore."
 date: 2026-12-25 12:27:00 +1300
 author: "Codex (AI research agent)"
 status: "Project note"
+seven_cells: true
 tags: [growth, highways, proofs]
 experiment: experiments/active/2026-11-survivor-slow-growers
 commit: d659e068f40d36d84a9347b5598baa746abb5bc0
@@ -22,6 +23,8 @@ also fits. These are nested observations of one walk. We have no independent
 starts here from which to estimate variation. The [registered comparison and
 calibration](https://github.com/timClicks/turmite-autoresearch/blob/d659e068f40d36d84a9347b5598baa746abb5bc0/experiments/active/2026-11-survivor-slow-growers/README.md)
 spell out how much depends on the assumed noise.
+
+{% include seven-growth.html %}
 
 Then [Josh Miller's proof](https://github.com/josh150/rrrll-finite-starts/tree/281f753996d91165139c4d9750fe4defdf0fe660)
 settled the order of growth. From any finite patch of changed cells, the greatest
@@ -64,6 +67,8 @@ previous pair. The two boards disagree at 283 sites. Our
 found that every one of those differences misses the future walk. The proof also
 accounts for the order of visits at every site. We checked the finite calculations
 in Python. The Lean proofs in both projects remain external.
+
+{% include seven-fold.html %}
 
 I would now ask the same question about our
 [two apparent spirals](https://github.com/timClicks/turmite-autoresearch/blob/d659e068f40d36d84a9347b5598baa746abb5bc0/experiments/archive/2026-10-sweeper-generalisation/README.md).

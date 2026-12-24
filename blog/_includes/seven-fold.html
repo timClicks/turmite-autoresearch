@@ -1,0 +1,30 @@
+<figure class="seven" data-fold aria-labelledby="fold-title">
+  <div class="eyebrow">02 &nbsp; / &nbsp; Cai’s spiral</div>
+  <h3 id="fold-title">Where do the differences go?</h3>
+  <div data-controls hidden>
+    <p>Compare the board entering the second double lap with the first board stretched to match it. The orange cells are where they disagree. Follow those cells back through the fold.</p>
+    <div class="seven-switch stages" role="group" aria-label="Fold stage">
+      <button type="button" aria-pressed="true">Before</button>
+      <button type="button" aria-pressed="false">Fold once</button>
+      <button type="button" aria-pressed="false">All folds</button>
+    </div>
+    <div class="seven-map">
+      <svg viewBox="-45 -44 91 88" role="img" aria-label="Sites read on the spiral and board differences, north up">
+        <path class="reads"></path><path class="spots"></path>
+        <g class="track" hidden><path></path><circle r="1.9"></circle></g>
+      </svg>
+      <div>
+        <div class="seven-tally" role="status"></div>
+        <p class="seven-stage"></p>
+        <label class="seven-follow"><input type="checkbox"> Trace one difference</label>
+        <div class="seven-picker" hidden>
+          <label>Cell <output></output><input aria-label="Choose a difference" type="range" min="1" value="1" step="1"></label>
+          <p class="seven-chain"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p data-static>The 283 differences fold onto 361 distinct sites across all positive iterations. None of these sites lies among the 1,600 read on the first double lap.</p>
+  <figcaption>North is up. The ring marks the selected cell’s final position in this view. Each fold moves an outer coordinate four cells inward until it reaches the fixed central rectangle. <a href="{{ site.repository_url }}/blob/{{ page.commit }}/experiments/active/2026-12-highway-exact-footprint/README.md#why-the-spiral-keeps-working">Replay and induction</a> · <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12/tree/b0007b39cd980a59b46b1d0194fa29df2045ddce">Cai’s proof</a></figcaption>
+  <script type="application/json">{{ site.data.seven_cells.spiral | jsonify }}</script>
+</figure>

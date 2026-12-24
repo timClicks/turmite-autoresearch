@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   {% if page.preliminary_results %}<link rel="stylesheet" href="{{ '/assets/results.css' | relative_url }}"><script src="{{ '/assets/results.js' | relative_url }}" defer></script>{% endif %}
   {% if page.interactive_stats %}<script src="{{ '/assets/stats.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.seven_cells %}
+  <link rel="stylesheet" href="{{ '/assets/seven-cells.css' | relative_url }}">
+  <script src="{{ '/assets/seven-cells.js' | relative_url }}" defer></script>
+  {% endif %}
   {% feed_meta %}
 </head>
 <body>

@@ -68,6 +68,7 @@ jobs:
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
+          uv run --frozen --only-group blog blog/scripts/export_seven_cells.py --check
           uv run --frozen --only-group blog blog/scripts/test_experiments.py
           uv run --frozen --only-group blog blog/scripts/export_results.py --check
           uv run --frozen --only-group blog blog/scripts/experiments.py --baseurl "$SITE_BASE_PATH" --repository-url "$REPOSITORY_URL"
@@ -82,8 +83,10 @@ jobs:
         env:
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: bundle exec ruby scripts/check.rb _site "$SITE_BASE_PATH"
-      - name: Check preliminary result cards
-        run: node blog/scripts/test_results.js
+      - name: Check result cards and post interactives
+        run: |
+          node blog/scripts/test_results.js
+          node blog/scripts/test_seven_cells.js
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         with:

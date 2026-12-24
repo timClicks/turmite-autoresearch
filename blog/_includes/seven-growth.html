@@ -1,0 +1,25 @@
+{% assign seven = site.data.seven_cells %}
+<figure class="seven" data-growth aria-labelledby="growth-title">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Five starting phases</div>
+  <h3 id="growth-title">Can you tell the curves apart?</h3>
+  <div data-controls hidden>
+    <p>Choose a cyclic shift of RRRLL. Each step to the right multiplies the move count by ten. The fits use the last four measurements. The shaded column shows how well they predict the earlier one.</p>
+    <div class="seven-switch rules" role="group" aria-label="Rule">
+      {% for item in seven.shifts %}<button type="button" aria-pressed="{{ forloop.first }}">{{ item.rule }}</button>{% endfor %}
+    </div>
+    <div class="seven-key">
+      <span class="dot">Observed</span><span class="log">Log</span><span class="power">Power</span>
+      <label><input type="checkbox"> Show errors</label>
+    </div>
+    <svg class="seven-chart" role="img" aria-label="Larger box side in cells against completed moves"></svg>
+    <p class="seven-result" role="status"></p>
+    <details><summary>Values and fit details</summary>
+      <table><thead><tr><th>Moves</th><th>Observed</th><th>Log</th><th>Power</th></tr></thead><tbody></tbody></table>
+      <p class="seven-fit"></p>
+      <p>One blank, north-facing walk per rule. The five observations share a trajectory, so there’s no between-seed error bar. Curves use the saved, rounded fits. The power curve is anchored at its saved prediction for 10⁷ moves. Errors show prediction minus observation, in cells.</p>
+    </details>
+  </div>
+  <p data-static>At 10⁷ moves RRRLL spans 35 cells. The logarithmic fit predicted 34.63 and the power fit 36.67. Both fit the four later observations closely.</p>
+  <figcaption>Five shifts from the <a href="{{ '/experiments/2026-11-survivor-slow-growers/' | relative_url }}">slow-grower study</a> · <a href="{{ site.repository_url }}/blob/{{ page.commit }}/experiments/active/2026-11-survivor-slow-growers/results/growth_fit.csv">Saved fits</a></figcaption>
+  <script type="application/json">{{ seven.shifts | jsonify }}</script>
+</figure>

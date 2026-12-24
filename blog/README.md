@@ -141,6 +141,21 @@ windows, slider bounds, reset and independent instances. This preserves the
 existing estimator; any future estimator change requires scientific calibration
 under the repository's normal experiment conventions.
 
+### Seven cells a decade
+
+The post opts in with `seven_cells: true` and includes `seven-growth.html` and
+`seven-fold.html`. The first compares the five cyclic shifts of RRRLL using the
+saved four-point fits. The error view subtracts observed side length from each
+prediction. The second reuses the two checked double laps of Cai’s RL start.
+Before folding it shows the later read set. Both folded views use the earlier
+read set. Repeated images count once, including fixed points.
+
+Run `uv run --frozen blog/scripts/export_seven_cells.py` from the repository root
+to rebuild `blog/_data/seven_cells.json` after changing the pinned inputs.
+Use `--check` to compare without writing. The export checks the proof fixture
+and records input hashes. The display runs offline. After building Jekyll, run
+`node blog/scripts/test_seven_cells.js` with the existing web test dependencies.
+
 ## Homepage
 
 The preliminary results section (**What we have found so far**) gives each of the manuscript's nine key-result

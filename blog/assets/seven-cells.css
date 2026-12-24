@@ -1,0 +1,83 @@
+.seven {
+  --teal: #186858;
+  margin: 2.25em 0;
+  padding: 24px 0 17px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.seven [hidden] { display: none; }
+.seven .eyebrow { color: var(--accent); font-weight: bold; }
+.prose .seven h3 { margin: 8px 0; font-size: 28px; letter-spacing: -.025em; }
+.seven p { margin: 12px 0; font-size: 16px; line-height: 1.55; }
+.seven figcaption { margin-top: 16px; font-size: 14px; line-height: 1.55; }
+.seven .seven-switch { display: flex; gap: 4px; margin: 18px 0; }
+.seven button, .seven-key, .seven label, .seven-tally, .seven summary, .seven table {
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.seven button {
+  flex: 1;
+  cursor: pointer;
+  min-height: 40px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 4px 0;
+}
+.seven button:hover { border-color: var(--ink); }
+.seven button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seven :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.seven label, .seven summary, .seven input { cursor: pointer; }
+.seven input { accent-color: var(--accent); margin: 0; }
+.seven input[type=checkbox] { width: 16px; height: 16px; }
+.seven-key, .seven-key label, .seven-follow, .seven-key span { display: flex; align-items: center; gap: 7px; }
+.seven-key { flex-wrap: wrap; gap: 6px 19px; margin-bottom: 11px; }
+.seven-key label { margin-left: auto; min-height: 32px; }
+.seven-key span::before, .seven-tally span::before { content: ""; display: inline-block; }
+.seven-key .dot::before { background: var(--ink); border-radius: 50%; width: 8px; height: 8px; }
+.seven-key .log::before { border-top: 3px solid var(--teal); width: 24px; }
+.seven-key .power::before { border-top: 3px dashed var(--accent); width: 24px; }
+.seven-key.errors .dot { visibility: hidden; }
+.seven-key.errors span::before { border-top-style: solid; border-top-width: 9px; width: 9px; }
+.seven svg { display: block; width: 100%; height: auto; }
+.seven-chart text { font: 12px ui-monospace, monospace; fill: var(--muted); text-anchor: middle; }
+.seven-chart .tick { text-anchor: end; }
+.seven-chart circle, .seven-chart .side { fill: var(--ink); font-weight: bold; }
+.seven-chart circle { stroke: var(--paper); stroke-width: 1.5; }
+.seven-chart .log { color: var(--teal); }
+.seven-chart .power { color: var(--accent); stroke-dasharray: 7 5; }
+.seven-chart polyline { stroke: currentColor; stroke-width: 2.7; fill: none; }
+.seven-chart rect[class] { fill: currentColor; }
+.seven .seven-result { padding: 12px 15px; border-left: 3px solid var(--teal); background: var(--panel); }
+.seven summary { padding-block: 6px; }
+.seven table { display: table; width: 100%; }
+.seven th, .seven td { padding: 7px 4px; text-align: right; }
+.seven th:first-child { text-align: left; }
+.seven details p { font-size: 14px; }
+.seven-map { display: grid; grid-template-columns: 1.55fr 1fr; gap: 26px; align-items: center; }
+.seven-map svg { background: var(--panel); }
+.seven-map .reads { fill: var(--teal); }
+.seven-map .spots { fill: var(--accent); }
+.seven-map .track { stroke: var(--ink); stroke-width: .65; fill: none; }
+.seven-map .track circle { stroke-width: .55; }
+.seven-map .track path { fill: var(--ink); stroke: none; }
+.seven-map .reads, .seven-map .spots { shape-rendering: crispEdges; }
+.seven-tally { display: grid; gap: 6px; }
+.seven-tally span::before { margin-right: 8px; width: 10px; height: 10px; background: var(--teal); }
+.seven-tally span + span::before { background: var(--accent); }
+.seven-tally strong { font: 25px Georgia, serif; margin-top: 5px; }
+.seven-follow { border-top: 1px solid var(--line); padding: 12px 0; }
+.seven-picker input { width: 100%; display: block; min-height: 28px; }
+.seven .seven-chain { font: 12px/1.6 ui-monospace, monospace; margin: 2px 0; }
+@media (prefers-color-scheme: dark) { .seven { --teal: #83cbb8; } }
+@media (max-width: 640px) {
+  .seven-map { grid-template-columns: 1fr; gap: 16px; }
+  .seven-map svg { max-width: 400px; margin: auto; }
+  .seven-tally { grid-template-columns: auto auto; }
+  .seven-tally strong { grid-column: 1 / -1; }
+  .seven .seven-key, .seven label, .seven button, .seven table, .seven-tally { font-size: 12px; }
+  .seven-key { column-gap: 11px; }
+  .seven-key span::before { max-width: 16px; }
+}
+@media (max-width: 390px) { .seven-key label { margin-left: 0; } }
