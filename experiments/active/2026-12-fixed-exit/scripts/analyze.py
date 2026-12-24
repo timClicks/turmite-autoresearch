@@ -86,3 +86,76 @@ def check():
 
 if __name__=="__main__":
     check()
+
+
+def collect(stage):
+    seeds=range(202612244001,202612244003) if stage=="pilot" else range(202612244101,202612244117)
+    for rule in (P/"rules.txt").read_text().splitlines():
+        for seed in seeds:
+            f=P/"scratch"/stage/f"{rule}_{seed}"
+            r,s,status,t,area,pending=f.with_suffix(".done").read_text().strip().split(",")
+            assert (r,int(s))==(rule,seed)
+            with f.with_suffix(".csv").open() as file:
+                groups=split(({k:int(v) for k,v in row.items()} for row in csv.DictReader(file)),
+                             lambda row:(row["m"],row["band"]))
+            for m in (24,48,72):
+                a,b=groups[m,0],groups[m,1]
+                z=dict(rule=r,seed=seed,m=m,status=status,t=t,area=area,pending=pending,ok=0,
+                       n_0=len(a),n_1=len(b),trips_0=sum(x["src"]==0 for x in a),
+                       trips_1=sum(x["src"]==0 for x in b))
+                if status=="done" and a and b:
+                    assert pending=="0"
+                    z.update(compare(a,b))
+                if stage=="pilot":
+                    z={k:v for k,v in z.items() if k in "rule seed m status t area pending ok n_0 n_1 trips_0 trips_1 mass".split()}
+                yield z
+
+
+def summarize(rows):
+    for (m,r),allrows in split(rows,lambda z:(z["m"],z["rule"])).items():
+        a=[z for z in allrows if z["ok"]]
+        b=[z for z in a if min(z["count_0"],z["count_1"])>0]
+        q=dict(m=m,rule=r,n=len(a),nd=len(b))
+        if a:
+            for k in "strip diamond deep rw rdeep tail std_strip std_diamond std_deep std_rw std_tail trip_strip trip_diamond trip_deep mass total_0 total_1 inside_0 inside_1 outside_0 outside_1 crossing_0 crossing_1 count_0 count_1 duration_0 duration_1".split()+[f"s{i}_{j}" for i in range(3) for j in ("strip","diamond","deep")]:
+                vals=[z[k] for z in a if k in z]
+                if vals:
+                    q[k]=mean(vals)
+                    q[k+"_sd"]=stdev(vals) if len(vals)>1 else None
+                    if k.startswith(("s0","s1","s2")):
+                        q[k+"_n"]=len(vals)
+            for k in ("strip","diamond"):
+                def pool(i):
+                    return sum(z[k+i]*z["n"+i] for z in a)/sum(z["n"+i] for z in a)
+                q["pool_"+k]=pool("_1")/pool("_0")
+            q["ratio"]=q["total_1"]/q["total_0"]
+            delta=q["total_1"]-q["total_0"]
+            if delta:
+                q["share"]=(q["inside_1"]-q["inside_0"])/delta
+            if len(a)>=12:
+                q["P1"]=all(.8<=q[k]<=1.25 for k in ("strip","diamond","std_strip","std_diamond")) and abs(q["deep"])<=.1
+                q["slow"]=min(q["std_strip"],q["std_diamond"])>1.25
+                q["P2"]=q["ratio"]>=1.5 and q["share"]>.5
+        if len(b)>=12:
+            for k in ("count","duration"):
+                q[k]=avg(b,k)
+                q[k+"_sd"]=stdev(z[k] for z in b)
+            q["wait_wins"]=q["duration"]>q["count"]
+        yield q
+
+
+def save(name,rows):
+    rows=list(rows)
+    with (P/"results"/name).open("w",newline="") as file:
+        writer=csv.DictWriter(file,fieldnames=list(dict.fromkeys(k for r in rows for k in r)),lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+if __name__=="__main__" and len(sys.argv)>1:
+    stage=sys.argv[1]
+    assert stage in ("pilot","confirm")
+    rows=list(collect(stage))
+    save(stage+".csv",rows)
+    if stage=="confirm":
+        save("rules.csv",summarize(rows))

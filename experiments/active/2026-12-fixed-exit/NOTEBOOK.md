@@ -7,3 +7,9 @@ Two pilot and sixteen confirmatory patches per rule at cap 2^28, four CPU worker
 
 ### 2026-12-24T20:14:52.0778900+13:00 · 9200126 · observation
 Fresh release build 902CF1DFA5E1E22DA7387196B2DFE021477341490C4E77E85C62131560B8019A. All 11 first_passage and 3 example tests passed. Planar 20000 RW exits mean 514.56465 (+0.50%), p 0.5042 (+.0042). Offline scaled clocks agree on rotor, ant and RW. uv run --frozen analyze.py synthetic composition and doubling passed. Proceed to pilot.
+
+### 2026-12-24T20:15:07.9648531+13:00 · a411f85 · observation
+Release example pilot finished 12/12 at area 131072 with zero pending. Check support only.
+
+### 2026-12-24T20:15:40.5460772+13:00 · a411f85 · decision
+Pilot support 12, 11, 4 of 12 at 24,48,72. Keep 72 as registered even if unsupported. Freeze analysis and launch confirm unchanged.
