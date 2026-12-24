@@ -58,3 +58,6 @@ Hold 96/96 complete. H misses (3/5 supported). RLLLRRLRRRLR reverses mean orderi
 ## Nested waits · 2026-12-24T20:25:09.5589176+13:00
 
 H failed. Post hoc diagnostic on identical holdout pairs. At 69240c9 repeat disk search with '|nested' added. Same 11 matches, no exclusion or reopening. Every 88→72 wait lies in a 40→24 wait because all paths start at the boundary and cannot skip contours. For each start, W24 = B + K W72 where K counts 88 exits per 40 exit, W denotes mean wait, B is the remaining time per 40 exit (can include visits above 72). Split the product difference symmetrically. On RLLLRRLRRRLR predict K growth accounts for over half of the mean W24 increase, with both diamond ratios within 10% of unity. Contrast the other supported rules. This is accounting on selected data.
+
+### 2026-12-24T20:26:00.8079283+13:00 · f694353 · surprise
+Nested prediction missed. RLLLRRLRRRLR count term 36.5% despite K nearly doubling, diamond ratios .991 and .996. Other supported count shares .250–.281. Remainder includes high-depth motion, no direct attribution to traps. H merits a finite signature. Post hoc diagnostics on the same rows do not independently exclude mechanisms.

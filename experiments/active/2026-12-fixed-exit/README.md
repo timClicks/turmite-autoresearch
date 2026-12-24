@@ -110,3 +110,28 @@ Direct Manhattan-ball depth and offline first-hit checks ran at reduced width on
 ## Nested waits · 2026-12-24T20:25:09.5589176+13:00
 
 H failed. Post hoc diagnostic on identical holdout pairs. At 69240c9 repeat disk search with '|nested' added. Same 11 matches, no exclusion or reopening. Every 88→72 wait lies in a 40→24 wait because all paths start at the boundary and cannot skip contours. For each start, W24 = B + K W72 where K counts 88 exits per 40 exit, W denotes mean wait, B is the remaining time per 40 exit (can include visits above 72). Split the product difference symmetrically. On RLLLRRLRRRLR predict K growth accounts for over half of the mean W24 increase, with both diamond ratios within 10% of unity. Contrast the other supported rules. This is accounting on selected data.
+
+## Holdout results · 24 December 2026
+
+All 96 finished. [Joint support and errors](results/forecast.csv), [start estimates](results/hold.csv) at f694353. The disk forecast failed its panel test, three wins where five were required. At 72 alone it beat radius scaling with median errors below 15% in every supported rule. Means below are paired wait multipliers ± between-start SD. Errors are medians of absolute relative errors, disk versus 1.5. Final count is the number of starts with a larger multiplier at 72.
+
+| Rule | n | W24 (forecast 1.637) | Errors % | W72 (forecast 2.082) | Errors % | Higher |
+|---|---:|---:|---:|---:|---:|---:|
+| RLLLLRLLRLRL |16|1.612 ± .125|5.8 / 7.2|2.092 ± .211|5.3 / 27.1|16|
+| RLLLRRLRRRLR |16|2.280 ± .380|23.6 / 30.0|2.108 ± .177|6.6 / 26.9|5|
+| RLLRRLLLLLLL |10|unsupported|—|—|—|—|
+| RLRLLLLLLRLR |16|1.631 ± .142|6.8 / 9.0|2.010 ± .174|7.3 / 24.5|16|
+| RLRLRLLL |16|1.653 ± .275|10.21 / 9.95|2.375 ± .534|11.3 / 31.5|16|
+| RLRLRRL |16|1.649 ± .125|6.8 / 9.9|2.231 ± .205|7.8 / 33.0|16|
+
+RLRLRLLL narrowly lost to radius scaling at 24. The stronger miss is RLLLRRLRRRLR. Its multiplier difference was −.173 ± .336 against +.445 predicted. Other supported differences were +.380 to +.722. [Finite signature](../../../notes/pruning-index/entries/NR-20261224-fixed-exit-disk.md).
+
+[Post hoc accounting](results/nested.csv) also missed its count prediction. On RLLLRRLRRRLR, K grew from .648 to 1.278. Of 5,445 extra steps per 40→24 return, higher counts contribute 1,988 (36.5%), longer 88→72 waits 2,165 and the remainder 1,292. Other supported count shares range from 25.0 to 28.1%. The diamond ratios on the anomalous rule were .991 and .996. Multiple effects coexist. The clock at launch can miss trapping or directional memory later in the path.
+
+## Implications
+
+The added time is concentrated after inward exits. Local displacement changes little at the tested sites. Changes in exit direction and in deep waits are partly predictable from geometry. This favours greater accessible extent over a general local slowdown on this panel. The strongest counterexample to a universal disk model occurs at the shallower contour. A planar disk is only a proxy for Manhattan depth. Rule-dependent access to the core, nonuniform site sampling, changing shape, holes, correlations and field history remain entangled. The overlapping paths across centres are paired, never pooled as independent replicates. A start gate can select against fast or unusual growth.
+
+For a fixed contour and offset, the disk calculation gives a wait asymptotically linear in radius **if** effective diffusivity remains constant. For this to yield cube-root growth, entries to such waits per boundary cycle must stay of constant order, other contributions must not dominate, and mean area gain per cycle must stabilise. Then dA/dt scales as 1/R and compact A proportional to R² gives R proportional to t^(1/3). The post-exit forecast tests only one link. Counts are visibly changing here. No causal intervention, asymptotic inference, regime classification or falsification-harness verdict is claimed. Next target the number of nested visits and the probability of reaching the first contour from the boundary.
+
+Run uv run --frozen experiments/active/2026-12-fixed-exit/scripts/nested.py after hold.py and before notebook.py. The holdout uses no RW estimates. Earlier builds omitted the unused rw_wait column in raw pilot and confirmation files. An initial replay with the earlier binary rejected the follow argument before running that stage. The correct follow build completed the replay.
