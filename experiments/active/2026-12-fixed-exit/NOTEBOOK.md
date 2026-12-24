@@ -178,3 +178,6 @@ Factor the empirical phase distribution at a site into its probability of an imm
 Let g(X) be the small minus large escape probability of arm X, averaged across starts. Predict focal g(C)−g(P)≥.05. If later instructions carry the signal, expect the midpoint H contribution [(H−P)+(C−T)]/2 ≥70% of this positive change, with H>T on ≥12 pairs. Predict the O contribution [(O−P)+(C−I)]/2 ≥70% if the shallow band is responsible. Report interactions C−T−H+P and C−O−I+P. Expect comparator absolute C−P ≤.03. No inference to unedited phase necessity.
 
 Predict natural escape conservatively by averaging the previous pool rule-window probability and the C forecast 50:50, shrinking exaggerated declines toward the prior. Require focal decline MAE <.055 and below both prior and C, and simulation-corrected loss below both overall. Separately score within-window gain over the prior and report four-draw error. These scores use the same starts as the factor test. No change to earlier verdicts.
+
+### 2026-12-24T22:54:53.4988928+13:00 · b183934 · observation
+Two-worker predict replay matched both CSVs including after extending the analysis. Factor build SHA256 910BAAA665F8181DCB5AA2489168463957A91995A35C7546E61C97C2F20F5FB0. Nine release tests, synthetic pure terms and 8526-launch comparison on four previous starts passed. Freeze and proceed.

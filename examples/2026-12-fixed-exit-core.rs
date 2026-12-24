@@ -172,12 +172,21 @@ fn sample(dir: &Path, r: &str, seed: u64) {
     let mut audit = BeforeOuter::default();
     let tracking = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "verify" | "escape" | "tape" | "sham" | "extend" | "pool" | "predict" | "precheck"
+        "verify"
+            | "escape"
+            | "tape"
+            | "sham"
+            | "extend"
+            | "pool"
+            | "predict"
+            | "precheck"
+            | "factor"
+            | "factorcheck"
     );
     let mut tracker = Tracker::default();
     let mut forks = matches!(
         dir.file_name().unwrap().to_str().unwrap(),
-        "sham" | "tape" | "extend" | "pool" | "predict" | "precheck"
+        "sham" | "tape" | "extend" | "pool" | "predict" | "precheck" | "factor" | "factorcheck"
     )
     .then(|| Forks::new(&path, seed));
     let mut random = RandomWalk {
@@ -258,6 +267,8 @@ fn main() {
         "sham" => 202612244501..=202612244502,
         "extend" => 202612244601..=202612244602,
         "precheck" => 202612244701..=202612244702,
+        "factorcheck" => 202612245101..=202612245102,
+        "factor" => 202612245201..=202612245216,
         "predict" => 202612245101..=202612245116,
         "pool" => 202612244701..=202612244716,
         "tape" => 202612244601..=202612244616,
@@ -273,7 +284,16 @@ fn main() {
         .filter(|r| {
             !matches!(
                 stage.as_str(),
-                "verify" | "escape" | "tape" | "sham" | "extend" | "pool" | "predict" | "precheck"
+                "verify"
+                    | "escape"
+                    | "tape"
+                    | "sham"
+                    | "extend"
+                    | "pool"
+                    | "predict"
+                    | "precheck"
+                    | "factor"
+                    | "factorcheck"
             ) || matches!(*r, "RLLLRRLRRRLR" | "RLRLLLLLLRLR")
         })
         .flat_map(|r| seeds.clone().map(move |s| (r, s)))
@@ -555,8 +575,10 @@ struct Forks {
     touched: Vec<usize>,
     extended: bool,
     forecast: bool,
-    seeds: [u64; 18],
-    pending: Option<(u64, [(u8, u64); 18])>,
+    factor: bool,
+    fallback: u64,
+    seeds: [u64; 34],
+    pending: Option<(u64, [(u8, u64); 34])>,
 }
 impl Forks {
     fn new(path: &Path, seed: u64) -> Self {
@@ -573,7 +595,7 @@ impl Forks {
                     .unwrap()
                     .to_str()
                     .unwrap(),
-                "extend" | "pool" | "predict" | "precheck"
+                "extend" | "pool" | "predict" | "precheck" | "factor" | "factorcheck"
             ),
             forecast: matches!(
                 path.parent()
@@ -582,8 +604,18 @@ impl Forks {
                     .unwrap()
                     .to_str()
                     .unwrap(),
-                "predict" | "precheck"
+                "predict" | "precheck" | "factor" | "factorcheck"
             ),
+            factor: matches!(
+                path.parent()
+                    .unwrap()
+                    .file_name()
+                    .unwrap()
+                    .to_str()
+                    .unwrap(),
+                "factor" | "factorcheck"
+            ),
+            fallback: 0,
             seeds: {
                 let mut streams =
                     std::array::from_fn(|i| turmite::walkers::mix64(seed ^ ((i as u64) << 48)));
@@ -629,10 +661,12 @@ impl Forks {
                 }
             }
         }
-        let mut outcomes = [(0, 1 << 20); 18];
+        let mut outcomes = [(0, 1 << 20); 34];
         for (arm, outcome) in outcomes
             .iter_mut()
-            .take(if self.forecast {
+            .take(if self.factor {
+                34
+            } else if self.forecast {
                 18
             } else if self.extended {
                 6
@@ -647,10 +681,22 @@ impl Forks {
             for step in 1..=1 << 20 {
                 if self.scratch[i] == 255 {
                     let d = f.depth(i) as usize;
-                    let j = if arm >= 6 {
+                    let j = if (18..26).contains(&arm) {
+                        conditional_index(
+                            &mut self.seeds[arm],
+                            &self.pools[0],
+                            &self.pools[coarse(d)],
+                            arm < 22,
+                            rule,
+                            cells,
+                            &mut self.fallback,
+                        )
+                    } else if arm >= 6 {
                         let key = match arm {
                             6..=9 => d,
                             10..=13 => 0,
+                            26..=29 if d > 40 => 0,
+                            30..=33 if d <= 40 => 0,
                             _ => coarse(d),
                         };
                         let pool = &self.pools[key];
@@ -695,7 +741,9 @@ impl Forks {
             assert_eq!(outcomes[0], (d, t - start))
         }
         write!(self.out, "{index},{d},{}", t - start).unwrap();
-        for (exit, time) in outcomes.iter().take(if self.forecast {
+        for (exit, time) in outcomes.iter().take(if self.factor {
+            34
+        } else if self.forecast {
             18
         } else if self.extended {
             6
@@ -703,6 +751,10 @@ impl Forks {
             4
         }) {
             write!(self.out, ",{exit},{time}").unwrap()
+        }
+        if self.factor {
+            write!(self.out, ",{}", self.fallback).unwrap();
+            self.fallback = 0;
         }
         writeln!(self.out).unwrap();
     }
@@ -771,4 +823,72 @@ fn empirical_pool() {
         hits += phases[pick(&mut seed, 4)]
     }
     assert!((hits as i32 - 5000).abs() < 300);
+}
+
+// The first draw supplies only the immediate turn. The second supplies
+// the whole phase, conditional on having that turn.
+fn conditional_index(
+    seed: &mut u64,
+    global: &[usize],
+    local: &[usize],
+    local_turn: bool,
+    rule: &Rule,
+    cells: &[u8],
+    fallback: &mut u64,
+) -> usize {
+    let (turn_pool, phase_pool) = if local_turn {
+        (local, global)
+    } else {
+        (global, local)
+    };
+    let source = turn_pool[pick(seed, turn_pool.len())];
+    let turn = rule.0[cells[source] as usize];
+    let agrees = |i: usize| rule.0[cells[i] as usize] == turn;
+    for _ in 0..24 {
+        let i = phase_pool[pick(seed, phase_pool.len())];
+        if agrees(i) {
+            return i;
+        }
+    }
+    let mut candidates = phase_pool.iter().copied().filter(|&i| agrees(i));
+    let n = candidates.clone().count();
+    if n == 0 {
+        // Only H can miss. Its pooled source already has the conditional law.
+        assert!(!local_turn);
+        *fallback += 1;
+        return source;
+    }
+    candidates.nth(pick(seed, n)).unwrap()
+}
+
+#[test]
+fn conditional_laws() {
+    let rule: Rule = "LLRR".parse().unwrap();
+    let cells = [0, 1, 1, 2, 3, 3, 3, 3];
+    let global = [0, 1, 2, 3, 4, 5, 6, 7];
+    for (local, flag, expected) in [
+        (&[0, 1, 3][..], true, [20., 40., 6., 24.]),
+        (&[0, 1, 3][..], false, [16.875, 16.875, 56.25, 0.]),
+        (&[0][..], false, [33.75, 0., 11.25, 45.]),
+    ] {
+        let mut fallback = 0;
+        let mut seed = 202612245200;
+        let mut counts = [0.; 4];
+        for _ in 0..90000 {
+            let i = conditional_index(
+                &mut seed,
+                &global,
+                local,
+                flag,
+                &rule,
+                &cells,
+                &mut fallback,
+            );
+            counts[cells[i] as usize] += 1.;
+        }
+        for (c, e) in counts.into_iter().zip(expected) {
+            assert!(f64::abs(c / 1000. - e) < 0.75)
+        }
+        assert_eq!(fallback > 0, local.len() == 1);
+    }
 }
