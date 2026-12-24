@@ -4,6 +4,7 @@ Keep this README as a reference index: layout rules, the folder mapping and link
 content belongs in each experiment's own README and notebooks, or in `notes/`.
 
 - [Experiment template](_template/README.md)
+- [First-passage return transfer and start weighting](active/2026-12-return-transfer/README.md)
 - [Exact additive modular invariant miner](archive/2026-10-invariant-mining/README.md)
 - [Negative-result pruning index](../notes/pruning-index/README.md)
 - [Dead-end signature template](_template/DEAD_END.md)

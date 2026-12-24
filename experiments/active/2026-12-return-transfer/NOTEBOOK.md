@@ -16,3 +16,9 @@ Post hoc diagnostic 2026-12-24 17:58 +1300. After seeing the pooled target oracl
 
 ### 2026-12-24 17:59 +1300 · c6bb36e · observation
 uv run --frozen experiments/active/2026-12-return-transfer/scripts/weights.py checked 366 starts. Oracle to pooled MAE 3.16e-8 vs equal-start 0.03208, exact pooled agreement on RLLRRLLLLLLL. Post hoc diagnostic met both criteria. Reran both scripts after hashing existing outputs with Get-FileHash, five hashes identical. Release log 237 passed, zero failed or ignored. H2 fails 30/46 despite close medians. Only defer this exact panel test.
+
+### 2026-12-24 18:01 +1300 · 8832f97 · observation
+uv run --frozen experiments/active/2026-12-return-transfer/scripts/notebook.py succeeded in a clean kernel. Warnings about Windows selector fallback and local kernel transport. No new simulations. Updated mechanism ledger, blog, index and atlas. Keep the instrument active for a fresh-start check.
+
+### 2026-12-24 18:02 +1300 · 8832f97 · decision
+Atlas validation initially flagged the missing reader guide. Added the row, uv run --frozen blog/scripts/atlas.py --check succeeded and uv run --frozen blog/scripts/test_atlas.py passed all eight tests. End this secondary analysis here. The registered duration result constrains the mechanism. The moving-threshold miss and time-weight discrepancy argue for recording depth per start in a separate prospective test.

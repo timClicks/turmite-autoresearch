@@ -295,3 +295,9 @@ the delayed-divergence argument already occur in the c-law renewal record.
 The new result motivates distinguishing collective phase organisation from
 individual delayed instructions, with adequate preconfirmed episode support
 and a future occupation prediction. No such follow-up was run.
+
+## Return transfer · 2026-12-24
+
+[Experiment](../experiments/active/2026-12-return-transfer/README.md) at 8832f976d2fdf6b6a41a8503996990f765d34d72. Run uv run --frozen experiments/active/2026-12-return-transfer/scripts/analyze.py then uv run --frozen experiments/active/2026-12-return-transfer/scripts/weights.py. [Rules](../experiments/active/2026-12-return-transfer/results/rules.csv) and [weights](../experiments/active/2026-12-return-transfer/results/weights.csv).
+
+Duration among trips >=4096 dominates 45/46 changes against 9/46 same-size controls. A moving threshold joint test misses (30/46, needed 33). Doubling the band 1 mean cuts median relative error on pooled T to 7.68% on this known panel. Post hoc, even target pooled renewal means estimate time-weighted occupation while scoring weights starts equally. Predict per start before averaging. P2 stands. No independent confirmation, spatial or asymptotic claim. Can depth reached and time conditional on reaching it separate penetration from delayed return?
