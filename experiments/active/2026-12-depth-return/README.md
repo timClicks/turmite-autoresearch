@@ -23,3 +23,53 @@ Per start require both windows complete and >=20 long trips per window (T>=4096)
 A. Mean peak and mean T both increase. More than half of the increase in mean T is spent physically at d>=64 (threshold about half the small geometric ceiling). Record sensitivity at 32, 96, 128. This addresses where extra time goes, but deep residence alone could reflect slower motion.
 B. Among all trips hitting 16, predict mean time from first 16 increases >=1.5x and mean time from LAST 16 stays within [0.8,1.25] (mean of start ratios). The final leg includes the last 16 and all subsequent interior steps. It is selected by future behaviour. Also measure last 64 among long trips reaching 64, and a peak-matched check on long trips with exact peak shared by both bands, min-share weights as P2, report coverage and no generalisation beyond overlap.
 C. For a separate check on penetration, trips with H>=128 are impossible in band zero. Predict trips in that class contribute over half the long-mean increase (total T of those trips divided by ALL long trip count, compare to half the difference, require positive increase). Contrast with time actually beyond 127. No claim that every step on such a trip is caused by going deeper. Synthetic decomposition, updated offline oracle and tie fixture must pass before launch.
+
+## Findings · 24 December 2026
+
+All 48 initial and 96 follow-up runs reached area 131072. No cap or escape. **The first registration was inconclusive on every panel test.** Matching required shared peaks, precisely the data lost when trajectories reach new depths. The only fully supported primary rule, RLRLLLLLLRLR, had a matched return ratio of 0.741 (SD 0.046), or 0.747 at exact depth. Only 18.5% of its extra time was at depths >=128. All four supported crossing rules met P3. Neither observation rescues the panel gates.
+
+The separate follow-up met A and C in five supported rules and B in all six. Each row compares starts with themselves, then averages across starts. Depth shares are ratios of mean differences. First and last columns are means of per-start time ratios for all trips reaching depth 16, with between-start sample SD. Deep time is counted directly, including on the outward journey.
+
+| Rule | A/C starts | Mean peak, small → large | Extra steps per long trip | Share at d≥64 | Share at d≥128 | First 16 ratio ± SD | Last 16 ratio ± SD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RLLLLRLLRLRL |16|65 → 97|10,069|87%|14%|2.09 ± 0.37|0.96 ± 0.06|
+| RLLLRRLRRRLR |16|68 → 124|99,028|63%|8%|4.77 ± 2.24|0.96 ± 0.09|
+| RLLRRLLLLLLL |11|insufficient|—|—|—|3.28 ± 1.69|1.03 ± 0.38|
+| RLRLLLLLLRLR |16|67 → 96|11,150|85%|19%|2.03 ± 0.07|1.00 ± 0.03|
+| RLRLRLLL |16|63 → 95|7,236|86%|9%|1.96 ± 0.26|0.99 ± 0.05|
+| RLRLRRL |16|70 → 106|8,676|89%|16%|2.14 ± 0.26|0.99 ± 0.03|
+
+B has 16 starts per rule except RLLRRLLLLLLL (14). In the five supported long-trip rules, the post hoc restriction of B to long trips gave 1.95–4.63 for first and 0.956–1.004 for last. From the first hit the ant can still head inward or revisit the contour. From the last hit it has only the final approach left. The difference localises the increase before final exit. Neither measure identifies an intrinsic movement speed.
+
+**Where the extra time goes.** Raising the threshold from 32 to 64, 96 and 128 changes the fraction of extra time above it from 94–103% to 63–89%, 29–50% and 8–19%. Subtracting nested counts leaves a substantial contribution from intermediate depths. Trips reaching 128 account for 89–119% of the increase when counting their entire duration (C). This can exceed 100% because the contribution from other trips shrinks. Do not infer most added time is at unprecedented depths. Requiring 100 long trips leaves only RLRLLLLLLRLR supported, so that sensitivity is inconclusive.
+
+**Interpretation.** The larger territory permits much deeper journeys. There is no general slowdown on the last leg. In the five supported rules, mean last-64 ratios are 0.675–0.946 and exact peak-matched returns from the first peak are 0.375–0.846. But the latter compares only 14–51% common probability mass on average. Conditioning on eventual maximum selects different paths. Depth records cannot distinguish greater distance from repeated deep loops or slower movement within the interior. Growth history, holes and shape also change with area. These are finite observations on selected rules, not a causal proof or an exponent. Next compare first exits from a fixed depth interval in both directions before conditioning on a future maximum.
+
+## Reproduction
+
+Windows, starts, thresholds and oracle checks are registered above. Stage-one registration ffba05d, sampler da065b8, corrected analysis 1340712, follow registration 679fb8b, sampler e89618d, post hoc columns 35b725b. Windows, Rust 1.99.1 edition 2024, Python 3.12.11, locked uv. No changes to shared walkers. [Sampler](../../../examples/2026-12-depth-return.rs), [analysis](scripts/analyze.py), [follow-up](scripts/follow.py). The current binary reproduces both stages. Use an empty scratch directory on a fresh checkout. The per-start .done markers resume the same recipe only. Use a new directory for any modified recipe.
+
+```powershell
+$p='experiments/active/2026-12-depth-return'
+uv sync --frozen
+uv run --frozen experiments/_lib/lawmod.py @(Get-Content $p/rules.txt) --family F2
+$env:PROPTEST_RNG_SEED=20261224
+$env:RAYON_NUM_THREADS=2
+cargo test --release --locked -j 2
+$env:CARGO_TARGET_DIR='target/depth-reproduction'
+cargo test --release --locked --test first_passage
+cargo test --release --locked --example 2026-12-depth-return
+cargo build --release --locked --example 2026-12-depth-return
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-depth-return.exe"
+Get-FileHash $exe
+uv run --frozen $p/scripts/follow.py --check
+& $exe $p
+uv run --frozen $p/scripts/analyze.py
+& $exe $p follow
+uv run --frozen $p/scripts/follow.py
+uv run --frozen $p/scripts/notebook.py
+```
+
+Production SHA256 first CBA4F691676655AEABEBF0CA773ABEE2F2E1EACEA77CD0B7BF02F839C9AE562D, follow DB7D21F73867772E4D60B2FBE91C31B4E147C16B1DC80D38F24919F01511C3AF. [First status](results/status.csv), [start results](results/starts.csv), [rule results](results/rules.csv), [fresh starts](results/follow_starts.csv), [follow rules](results/follow_rules.csv). In follow_rules use gate ok for primary and strong for 100-trip sensitivity. B repeats unchanged across gates. T, H and d columns without band suffix are large minus small differences, suffixes 0 and 1 indicate bands, new counts whole-trip contribution of H≥128. Missing verdicts mark insufficient support. The same numerical seeds across rules mean rule comparisons need not be independent.
+
+A one-worker replay from the final sampler reproduced all 288 raw files and markers and all five result files byte for byte. The release suite passed 237 tests plus the two example tests.

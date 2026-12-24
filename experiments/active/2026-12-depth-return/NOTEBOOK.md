@@ -28,3 +28,6 @@ Updated tie and offline tests both passed, follow.py --check passed. Fresh binar
 
 ### 2026-12-24 20:02 +1300 · e89618d · observation
 Follow run wrote 96 markers. follow.py passed A and C in five supported rules, B in all six. RLLRRLLLLLLL had only 11 eligible pairs for A/C. The 100-trip sensitivity lacks panel support. PowerShell Import-Csv rejects h0/H0 despite distinct names in Polars. Retain original follow CSVs in scratch, rename hit counts for portability and add a post hoc within-long comparison to check that B generalises to the primary population. No verdict change. Replay with one worker in an independent directory and compare raw files.
+
+### 2026-12-24 20:04 +1300 · 35b725b · observation
+After preserving the initial follow summaries, reran follow.py. Post hoc long-only first ratios 1.95–4.63 vs final 0.956–1.004 on the five supported rules. 237 release tests passed. Used scratch/replay as a second experiment directory with copies of rules.txt and scripts, final binary with RAYON_NUM_THREADS=1, both commands and analyses. Get-FileHash matched 96 first-stage and 192 follow raw/marker files and all five summary files. Threshold 96 accounts for 29–50%, so distinguish occupying deep layers from taking a path that merely reaches them. No negative signature warranted for the first panel because support failed.
