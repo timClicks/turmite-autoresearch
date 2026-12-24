@@ -236,3 +236,6 @@ At de818dd1d193580089bdfe5ceeb354ad03c3d71e, listed 25 entries, retaining the ti
 
 ### 2026-12-25T12:23:29.9687452+13:00 · 1ad3484 · observation
 At 1ad3484 plus example and script. Seven library tests and the new online crossing property passed. timecheck matched final times, areas, membership and third-write counts on all 624 validation snapshots. Unequal weights, zero time, ties, failures and all-pairs oracle passed. Freeze with release SHA256 6782BDAB533DEC476994E38B07DA513067567E05B885E11C583E42A1215CCC19. No new panel viewed.
+
+### 2026-12-25T12:25:10.4020193+13:00 · f94b62a · observation
+At f94b62a all 32 complete. Available time rose 3.281M to 8.510M focal, larger in all 16. Third drop .173438 ± .112885 sample SD, equal steps .474167 ± .068451, equal scaled units .186820 ± .076526. A and scaled attenuation pass, comparator full −.000010. First drop .088126 ± .057195, only 50.8%, so B failed. Extra failures split between zero and one. Perhaps both groups left the boundary with different numbers of writes and converge on the same total.
