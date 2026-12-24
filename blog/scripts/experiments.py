@@ -6,6 +6,7 @@ import csv
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -100,7 +101,7 @@ def build(baseurl: str, repository: str) -> None:
             raise ValueError("Reader guide coverage differs from tracked experiments: "
                              + str(sorted(set(guides) ^ {p.name for p in experiments})))
     figure_path = BLOG / "experiment-figures.json"
-    figures = json.loads(figure_path.read_text()) if figure_path.is_file() else {"library": {}, "experiments": {}}
+    figures = json.loads(figure_path.read_text(encoding="utf-8")) if figure_path.is_file() else {"library": {}, "experiments": {}}
     if figure_path.is_file():
         manifest["inputs"][figure_path.relative_to(ROOT).as_posix()] = digest(figure_path)
         if set(figures["experiments"]) - {p.name for p in experiments}:
@@ -111,6 +112,10 @@ def build(baseurl: str, repository: str) -> None:
 
     def repo_url(path: Path, fragment: str = "") -> str:
         return repository + "/blob/" + commit + "/" + quote(path.relative_to(ROOT).as_posix()) + fragment
+
+    def local_url(path: Path, experiment: Path) -> str:
+        # URL parsers treat a Windows drive letter as an external scheme.
+        return quote(Path(os.path.relpath(path, experiment)).as_posix())
 
     def rewrite(fragment: str, source: Path, experiment: Path) -> str:
         soup = BeautifulSoup(fragment, "html.parser")
@@ -176,7 +181,7 @@ def build(baseurl: str, repository: str) -> None:
 
     def render_markdown(path: Path, experiment: Path) -> str:
         manifest["inputs"][path.relative_to(ROOT).as_posix()] = digest(path)
-        notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(path.read_text(), id="document")])
+        notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(path.read_text(encoding="utf-8"), id="document")])
         notebook.metadata.language_info = {"name": "python", "pygments_lexer": "python3"}
         body, _ = exporter.from_notebook_node(notebook, resources={"metadata": {"path": str(path.parent)}})
         return rewrite(body, path, experiment)
@@ -185,7 +190,7 @@ def build(baseurl: str, repository: str) -> None:
         experiment = readme.parent
         notebooks = sorted(p for p in tracked if p.suffix == ".ipynb"
                            and (p.parent == experiment or experiment / "notebooks" in p.parents))
-        text = readme.read_text()
+        text = readme.read_text(encoding="utf-8")
         title_match = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
         title = title_match.group(1).replace("`", "") if title_match else experiment.name
         overview = render_markdown(readme, experiment)
@@ -203,7 +208,7 @@ def build(baseurl: str, repository: str) -> None:
             if evidence not in tracked or not evidence.is_file():
                 raise ValueError(f"Reader guide evidence must be tracked: {evidence}")
             manifest["inputs"][guide["evidence"]] = digest(evidence)
-            evidence_html = rewrite('<a href="' + html.escape(str(evidence), quote=True) + '">Read the evidence and reproduction recipe ↗</a>', readme, experiment)
+            evidence_html = rewrite('<a href="' + local_url(evidence, experiment) + '">Read the evidence and reproduction recipe ↗</a>', readme, experiment)
             sections.append('<p class="guide-evidence">' + evidence_html + '</p>')
         else:
             sections.append('<section class="prose reader-guide"><h2>About this record</h2>'
@@ -216,10 +221,10 @@ def build(baseurl: str, repository: str) -> None:
             if asset not in tracked or recipe not in tracked or not asset.is_file() or not recipe.is_file():
                 raise ValueError(f"Figure and recipe must be tracked files: {figure}")
             manifest["inputs"][figure["recipe"]] = digest(recipe)
-            fragment = ('<figure><a href="' + html.escape(str(asset), quote=True) + '">'
-                        '<img src="' + html.escape(str(asset), quote=True) + '" alt="' + html.escape(figure["alt"], quote=True)
+            fragment = ('<figure><a href="' + local_url(asset, experiment) + '">'
+                        '<img src="' + local_url(asset, experiment) + '" alt="' + html.escape(figure["alt"], quote=True)
                         + '" loading="lazy"></a><figcaption>' + html.escape(figure["caption"])
-                        + ' <a href="' + html.escape(str(recipe), quote=True) + '">Figure source and recipe ↗</a></figcaption></figure>')
+                        + ' <a href="' + local_url(recipe, experiment) + '">Figure source and recipe ↗</a></figcaption></figure>')
             # Both the full-size link and inline image use the copied site asset.
             rendered = rewrite(fragment, readme, experiment)
             soup = BeautifulSoup(rendered, "html.parser")
@@ -287,12 +292,12 @@ def build(baseurl: str, repository: str) -> None:
         destination = OUTPUT / experiment.name / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text("---\n" + json.dumps(metadata, ensure_ascii=False) + "\n---\n{% raw %}\n"
-                               + "\n".join(sections) + "\n{% endraw %}\n")
+                               + "\n".join(sections) + "\n{% endraw %}\n", encoding="utf-8")
         catalog.append({**metadata, "url": "/experiments/" + experiment.name + "/"})
     data_dir = BLOG / "_data"
     data_dir.mkdir(exist_ok=True)
-    (data_dir / "experiments.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
-    (OUTPUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    (data_dir / "experiments.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(f"Published {len(catalog)} experiment pages, {sum(len(p['notebooks']) for p in catalog)} notebooks; "
           f"{len(manifest['missing_links'])} unavailable source references recorded in experiments/manifest.json.")
 

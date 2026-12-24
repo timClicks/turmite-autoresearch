@@ -84,10 +84,10 @@ class PublishingTest(unittest.TestCase):
                 snapshot = render()
                 self.assertEqual(snapshot, render())
                 self.assertEqual(notebook_path.read_bytes(), original)
-                catalog = json.loads((blog / "_data/experiments.json").read_text())
+                catalog = json.loads((blog / "_data/experiments.json").read_text(encoding="utf-8"))
                 self.assertEqual(len(catalog), 2)
-                first_page = (blog / "experiments" / first.name / "index.html").read_text()
-                second_page = (blog / "experiments" / second.name / "index.html").read_text()
+                first_page = (blog / "experiments" / first.name / "index.html").read_text(encoding="utf-8")
+                second_page = (blog / "experiments" / second.name / "index.html").read_text(encoding="utf-8")
                 front = lambda page: json.loads(page.split("\n")[1])
                 self.assertEqual(front(first_page)["redirect_from"], ["/experiments/2026-10-19-first/"])
                 self.assertNotIn("redirect_from", front(second_page))
@@ -102,13 +102,15 @@ class PublishingTest(unittest.TestCase):
                 self.assertIn('href="/project/experiments/' + first.name + '/assets/', first_page)
                 self.assertIn('id="first-experiment"', first_page)
                 self.assertIn('href="#first-experiment"', first_page)
+                self.assertNotIn(str(root), first_page)
+                self.assertIn("Read the evidence and reproduction recipe ↗", first_page)
                 self.assertIn("saved traceback", first_page)
                 self.assertIn('<details class="notebook-code">', first_page)
                 self.assertIn("/project/experiments/2026-10-second/", first_page)
                 self.assertIn("/assets/experiments/active/2026-10-first/plot.svg", first_page)
                 self.assertIn("https://github.com/example/project/blob/", first_page)
                 self.assertIn("No committed Jupyter notebook", second_page)
-                manifest = json.loads((blog / "experiments/manifest.json").read_text())
+                manifest = json.loads((blog / "experiments/manifest.json").read_text(encoding="utf-8"))
                 self.assertEqual(manifest["missing_links"][0]["target"], "gone.csv")
                 self.assertEqual(len(catalog[1]["notebooks"]), 1)
                 self.assertTrue(catalog[1]["reader_guide"])
@@ -127,7 +129,7 @@ class PublishingTest(unittest.TestCase):
                     patch.object(experiments, "git", return_value=""):
                 with self.assertRaisesRegex(RuntimeError, "unmarked"):
                     experiments.build("", "")
-            self.assertEqual(sentinel.read_text(), "existing file")
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "existing file")
 
 
 if __name__ == "__main__":
