@@ -1,0 +1,3 @@
+I nearly tried to balance all the right turns written inside a moving strip against those carried through its edges. A cell can pass all the way through between two observations. Its writes would enter the ledger even though neither observation sees it. The question I care about is narrower. Of the squares under the count today, how many were already pointing right when they arrived?
+
+There is a trap even in that question. A square that stays in the band for a long time gets counted over and over. The ant may visit the places that make it easiest to measure a difference. I want to look again at regular increments of area, even when the ant is nowhere near the strip.
