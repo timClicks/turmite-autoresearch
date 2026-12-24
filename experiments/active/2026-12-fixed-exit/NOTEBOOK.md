@@ -126,3 +126,13 @@ D = small minus large fraction reaching 24 first. For focal RLLLRRLRRRLR predict
 
 ### 2026-12-24T20:49:38.1836819+13:00 · 593ff71 · observation
 Fresh release 9D043D585E722B09E34A8EB536C7F4F9E82BFF50725F2539F5B9406B83689F9B passed six tests including permutation support, uniqueness, class and frequency checks. Four prior starts using sham produced identical unedited passage and attempt traces to 6aa98c4. 8685 replay records verified against original branch outcomes. Freeze and proceed.
+### 2026-12-24T20:51:26.7922951+13:00 · 5e96bbb · surprise
+All 70144 factual outcomes matched and no cap. D focal .09054 ± .04892. Reverse .09831, next turn preserved .09988. Depth shuffle .13376, reduction −.04322 ± .03790, only one positive. Comparator meets tolerance. Reproduced tapes and scores with two workers.
+### 2026-12-24T20:51:26.7923472+13:00 · 5e96bbb · decision
+## Does the colour distribution by depth matter? · 2026-12-24T20:51:26.7053458+13:00
+
+After tape, index at 5e96bbbb28e77d0e09439bb30c395e90bc42067e. Prior tape search replacing 2026122446 with 2026122447 and adding '|gradient' yields identical 17 matches. No hits for new prefix in experiment Markdown. Same two words, no exclusion or reopening. All tape gates, conditions, board, windows, replay cap and workers unchanged. New starts 202612244701..716. Independent seeded arms on every same launch.
+
+The depth shuffle preserved a potentially important input. Pool phases across the whole mutable annulus (25 through 87), permute uniformly without replacement, preserving the global phase histogram but removing depth dependence in expectation. Also try independent uniform phases over the rule. Retain earlier arms, and use the existing walk launched from each actual 40 as a geometry benchmark. Validate unchanged earlier branches on old tape starts and uniform sampling before proceeding.
+
+Focal prediction: depth shuffle D≥.08 and pooling reduces it by ≥.05. Predict pooled and uniform D each within .03 of matched walk D. Comparator absolute depth versus pooled difference ≤.03. Report paired SD and signs. The main contrast between two randomisations tests retaining the observed phase distribution by depth in a randomised background. It cannot establish that this distribution is necessary in unedited fields. If pooling fails, consider global phase composition or walker-specific responses to geometry. No further model tuning on this sample.

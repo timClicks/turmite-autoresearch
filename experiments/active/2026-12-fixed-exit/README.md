@@ -197,3 +197,70 @@ After the escape study, at 6aa98c408d7b2201e798b63142585899cecb605c plus local c
 At the first 40 after a 72 outward attempt that got through 56, freeze before processing 40. Run until 24 (success) or 88. Use (i) original replay, (ii) reverse incoming heading only, (iii) uniformly permute phases separately within each exact depth 25..87, (iv) permute within depth AND current turn, preserving every next instruction. Actual launch position, shape and field outside stay fixed. One sample per shuffle arm and launch, fresh deterministic streams. No feedback into factual path. Record at most 2^20 steps per replay. Report censored episodes, bound success from unresolved, require zero censoring and exact original replay agreement for primary scoring. At least 100 launches per band in ≥10 boundary trips, ≥12 of 16 pairs per rule. Equal start weight and sample SD. Check against old traces, known synthetic cases and full permutation law before fresh runs. Edited states need not be reachable.
 
 D = small minus large fraction reaching 24 first. For focal RLLLRRLRRRLR predict original D ≥.08, full shuffle reduces D by ≥.05, heading reversal changes D by <.03. Predict preserving next turns retains ≥75% of original D if currently visible instructions organise the barrier. Report paired changes in outcomes even if D is stable. Comparator RLRLLLLLLRLR should have |original D| and |full change in D| ≤.04. These are finite effects of specified interventions on sampled states. No claim that a site, turn or phase is individually necessary.
+
+## Results on fresh starts · 24 December 2026
+
+### Getting in and going back
+
+[Start data](results/core.csv) and [scores](results/traffic.csv) at 37a4d01. All 96 completed. Five rules have 16 paired starts. RLLRRLLLLLLL has 11 and no verdict. The nominal disk gives p=.191→.216, M=3.078→3.465. K ratios below are means of paired ratios. The two contributions are mean differences in visits per 40→24 passage.
+
+| Rule | p small → large | M small → large | K ratio ± SD | Walk ratio | Access | Repeats |
+|---|---:|---:|---:|---:|---:|---:|
+| RLLLLRLLRLRL |.165→.195|3.35→3.81|1.36 ± .14|1.32|.108|.084|
+| RLLLRRLRRRLR |.197→.268|3.34→4.90|2.03 ± .70|1.41|.299|.373|
+| RLRLLLLLLRLR |.167→.192|3.53→3.95|1.30 ± .10|1.29|.095|.077|
+| RLRLRLLL |.127→.165|3.54→4.09|1.63 ± .73|1.63|.143|.078|
+| RLRLRRL |.158→.192|3.38→3.88|1.41 ± .19|1.31|.123|.088|
+
+Both A predictions passed on the focal rule. Multiplicity increased in 16/16. Its share of the increment was 55.5%, with large heterogeneity (repeat contribution .373 ± .380, access .299 ± .109). Keeping only the first 40 passage in each boundary excursion **reverses the ranking** (.277 versus .364). The decomposition is sensitive to which visits have weight. On the other four supported rules access contributes more. A walk given the 40 launch site but no later ant positions tracks K most closely on the comparator and RLRLRLLL. This is a conditional comparison, not proof of diffusive paths.
+
+### Time per site added
+
+Both B and the separate growth criterion failed with three wins rather than five. [Finite scope](../../../notes/pruning-index/entries/NR-20261224-contour-traffic.md). Predicted rate ratios 1.091 and 1.388 and time ratios 1.787 and 2.889 at 24 and 72. Table entries are median absolute relative errors in percent, per paired start. Plain scales total time per site by 1.5.
+
+| Rule | Rate 24 | Rate 72 | Time 24 | Time 72 | Growth | Plain |
+|---|---:|---:|---:|---:|---:|---:|
+| RLLLLRLLRLRL |7.0|6.0|7.2|9.4|6.1|5.8|
+| RLLLRRLRRRLR |25.7|13.6|8.4|20.4|12.0|9.9|
+| RLRLLLLLLRLR |4.5|6.3|5.1|7.8|3.4|3.6|
+| RLRLRLLL |11.0|15.9|16.9|28.4|12.3|14.7|
+| RLRLRRL |3.1|13.2|9.9|12.9|7.6|7.4|
+
+The inner time forecast beats both constant crossing rate (25.5–44.3% error) and uniform 1.5 scaling (46.3–59.8%) across all five. The total clock gains little against plain scaling. In RLLLRRLRRRLR crossings at 40 per added site fall to .854 of their old rate while the time per site spent in those waits rises to 1.914. The mean residual ratio is .790. A forecast can approximate a time budget while getting the factors wrong.
+
+### The way out
+
+[Attempts aggregated by start](results/escape.csv) and [stage scores](results/stages.csv) at 593ff71. Both rules have all 16 eligible fresh starts. Escape to 24 before another 88 from the return to 72 falls .302→.228 for RLLLRRLRRRLR. Walks launched there fall .315→.276. The excess drop is .0355 ± .0284, positive in 16/16 but below the registered .04. Comparator excess −.0026 ± .0139 passes. First attempts alone give focal ant drop .070, restricting to first 40 passages gives .091.
+
+Each stage starts on first reaching its outer milestone during this attempt. Conditional ant chances, small→large, and contributions to mean log multiplicity change follow. Positive means harder escape.
+
+| Stage | Focal chance | Focal log term ± SD | Matched walk log term | Comparator log term |
+|---|---:|---:|---:|---:|
+| 72→56 |.546→.512|.065 ± .032|.048|.035|
+| 56→40 |.705→.662|.062 ± .054|.035|.035|
+| 40→24 |.786→.672|.159 ± .078|.041|.027|
+
+The final stage contributes 55.5% of .286 mean log growth and declines on 16/16 starts. This share concerns a different estimand from A. Walks launched at those same 40 sites fall only .805→.773. The outcome is whether 24 comes before 88. An attempt can wander through the whole interval before that decision. The location of the responsible instructions cannot be inferred from the launch contour alone.
+
+### Escape and tape recipes
+
+Use the core commands above with a fresh target, then these additional stages. [Escape scoring](scripts/escape.py) at 6aa98c4, fresh binary SHA256 E17B83E3346D357675F3549E2962D4E64D2653D58F09BA29935A44B8C039243C. Verify repeats two prior core starts for each targeted rule. The offline attempt check uses returns separated by 88 and compares the sequence with the streamed stages. Flat interval tests with seed 202612244500 and 20,000 walks each gave .4957, .66965, .74405 and .2476 against .5, 2/3, .75 and .25. The final sampler adds passive [tape replays](scripts/tape.py) at 5e96bbb, fresh binary SHA256 9D043D585E722B09E34A8EB536C7F4F9E82BFF50725F2539F5B9406B83689F9B.
+
+~~~powershell
+foreach($stage in 'verify','escape','sham','tape'){
+  & $exe $p $stage
+  if(!$?){throw $stage}
+  if($stage -in 'verify','escape'){uv run --frozen $p/scripts/escape.py $stage}
+  else{uv run --frozen $p/scripts/tape.py $stage}
+  if(!$?){throw $stage}
+}
+~~~
+
+The sham stage repeats escape seeds 202612244501..502, checking the factual traces and 8,685 fork points. The shuffle samples without replacement as sites are first read. In the constrained arm the pool is restricted to the same current turn. Every unread completion is irrelevant until visited. Conditional on earlier draws every eligible remaining index is equally likely, including after rejection fallback. Repeated reads use the edited cyclic clock. Original and reversed branches use the unedited tape. The sampler verifies natural outcomes and elapsed steps. Synthetic draws check full membership, uniqueness and first-draw frequencies. The common-site walk comparisons are observational controls, whereas the branch comparisons intervene on the same saved dynamical state.
+## Does the colour distribution by depth matter? · 2026-12-24T20:51:26.7053458+13:00
+
+After tape, index at 5e96bbbb28e77d0e09439bb30c395e90bc42067e. Prior tape search replacing 2026122446 with 2026122447 and adding '|gradient' yields identical 17 matches. No hits for new prefix in experiment Markdown. Same two words, no exclusion or reopening. All tape gates, conditions, board, windows, replay cap and workers unchanged. New starts 202612244701..716. Independent seeded arms on every same launch.
+
+The depth shuffle preserved a potentially important input. Pool phases across the whole mutable annulus (25 through 87), permute uniformly without replacement, preserving the global phase histogram but removing depth dependence in expectation. Also try independent uniform phases over the rule. Retain earlier arms, and use the existing walk launched from each actual 40 as a geometry benchmark. Validate unchanged earlier branches on old tape starts and uniform sampling before proceeding.
+
+Focal prediction: depth shuffle D≥.08 and pooling reduces it by ≥.05. Predict pooled and uniform D each within .03 of matched walk D. Comparator absolute depth versus pooled difference ≤.03. Report paired SD and signs. The main contrast between two randomisations tests retaining the observed phase distribution by depth in a randomised background. It cannot establish that this distribution is necessary in unedited fields. If pooling fails, consider global phase composition or walker-specific responses to geometry. No further model tuning on this sample.
