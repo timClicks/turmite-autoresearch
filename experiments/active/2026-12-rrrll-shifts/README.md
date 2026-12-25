@@ -266,3 +266,18 @@ No rotation pooling or fitting.
 
 Budget one CPU for each of the two checks. Keep all the specified seeds
 even if an early result makes the threshold unreachable.
+
+## 2026-12-25 13:51 (+1300) · Can the control fail?
+
+P9 failed with zero shortages. Does the group structure force that?
+At 1f810a16c6a4763a76cea716cd3556fe19df134d repeated the P9 index
+query adding `|adversarial rearrangement`. Same two IDs and scope,
+index unchanged. No exclusion. Reuse the same eight records and groups,
+one deterministic optimisation per centre and weighting. No new walk.
+
+P11. Predict each record admits an allowed permutation that leaves some
+single site unable to pay its exact demand within two hops. One record
+with no such centre defeats P11. Also report the relaxed version
+descriptively. These are artificial assignments. They preserve crossing
+parity and incident shell sums, without necessarily satisfying the
+walk's chronological or directional constraints.

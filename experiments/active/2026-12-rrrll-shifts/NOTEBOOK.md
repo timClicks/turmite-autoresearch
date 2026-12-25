@@ -168,3 +168,22 @@ P10 held. At t=1113894 the site (0,2) needs 2 units and sees only 1
 within two hops. Its 26429 reads are well beyond the relaxed threshold.
 No singleton broke the relaxed test through 2^24. This says nothing
 about collective shortages.
+
+### 2026-12-25 13:51 (+1300) · 1f810a1 · surprise
+
+No shuffled record had an unpaid unit (0 of 256, fraction mean and
+between-seed SD both zero). P9 failed. The observed matching may be
+typical under the group constraints. Check feasibility of failure.
+
+P9 failed with zero shortages. Does the group structure force that?
+At 1f810a16c6a4763a76cea716cd3556fe19df134d repeated the P9 index
+query adding `|adversarial rearrangement`. Same two IDs and scope,
+index unchanged. No exclusion. Reuse the same eight records and groups,
+one deterministic optimisation per centre and weighting. No new walk.
+
+P11. Predict each record admits an allowed permutation that leaves some
+single site unable to pay its exact demand within two hops. One record
+with no such centre defeats P11. Also report the relaxed version
+descriptively. These are artificial assignments. They preserve crossing
+parity and incident shell sums, without necessarily satisfying the
+walk's chronological or directional constraints.
