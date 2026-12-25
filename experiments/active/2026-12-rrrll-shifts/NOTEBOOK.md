@@ -260,3 +260,19 @@ All four release example tests passed. Compared every running maximum
 through 16384 steps on each of five words against a sparse reference
 trace, direct counts of distinct landing faces and a separate time
 histogram. Proceed to the registered horizon.
+
+### 2026-12-25 14:07 (+1300) · a8f45d7 · observation
+
+--contraction completed all five 2^28 prefixes. P12, P13 and P14 held.
+The worst V/B is 244/22 at LLRRR T=266 d=0, F/B is 11/3 at LRRRL
+T=22 d=0. Both L-first words attain X/B=12 at T=4. P15 failed on
+LLRRR and LRRRL. The other three never reached the half-frequency
+condition. Do not confuse absence of qualifying cases with evidence.
+
+### 2026-12-25 14:07 (+1300) · a8f45d7 · interpretation
+
+An edge with a crossing can be charged to the farther of its two
+endpoints. Each outer face has at most two inward ports. This reduces
+the question to F/B. Iterating the localized inequality on a set of
+faces clipped to the outer region appears to give a stronger statement
+about the total excess above a uniform visit cap. Prove this next.
