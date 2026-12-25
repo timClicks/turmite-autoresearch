@@ -301,3 +301,21 @@ P15 failures. NR-20261225-high-frequency-stays retains those exact
 failures. Changing the frequency threshold or allowing slack changes
 the question. Added a dated follow-up to the original post, preserving
 the conjecture and distinguishing the partial proof from the finite run.
+
+### 2026-12-25 14:17 (+1300) · d5af061 · decision
+
+Locked release suite passed with PROPTEST_RNG_SEED=20261225,
+RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2 and -j 2. The notebook and
+pinned CSV hash checked out. An initial raw cell comparison differed
+in the number of stdout messages in an older cell. The text agreed.
+Preserved all earlier cells unchanged and verified the appended notebook
+again in a clean kernel. Frozen blog rendering, atlas, strict production
+Jekyll build and check.rb at /turmite-autoresearch passed (354 pages).
+Inspected the rendered conjecture, update and proof link. The same two
+unrelated source references in tiled-grid-backend and kappa-rule-space
+remain unavailable. No push or deployment.
+
+The middle crossing regime remains open. The next missing inequality
+is a bound on first discoveries per boundary visit, with additive slack.
+The ray relaxation isolates the clockwise access rule as an essential
+constraint for this approach.
