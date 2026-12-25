@@ -293,3 +293,11 @@ passed. check_contraction.py independently replayed the early maxima
 and found four P15 failures at (word,d,T) = (LLRRR,0,746),
 (LLRRR,1,715), (LRRRL,0,138), (LRRRL,1,133). Only six layers qualified.
 The clock remainder checks agreed with the proof.
+
+### 2026-12-25 14:15 (+1300) · 6c8b045 · dead-end
+
+The executed notebook reproduced all five maxima rows and the four
+P15 failures. NR-20261225-high-frequency-stays retains those exact
+failures. Changing the frequency threshold or allowing slack changes
+the question. Added a dated follow-up to the original post, preserving
+the conjecture and distinguishing the partial proof from the finite run.

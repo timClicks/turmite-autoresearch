@@ -84,3 +84,43 @@ stretch just outside a thinly visited layer is the dangerous case.
 One failure at 49/50 with zero allowance would rule out those constants.
 To refute the conjecture itself we need outer times growing without
 bound while the intervening layer takes a vanishing fraction of U.
+
+## Update · 25 December 2026, after the test
+
+The [full prefix check](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/results/contraction.csv)
+gave the conjecture a harder test than the record stops. At every layer
+and every prefix through 2<sup>28</sup> moves on each blank walk,
+V was at most 49/50 of U. The closest approach came early. LLRRR
+spent 244 of its first 266 moves away from the starting face.
+
+My sharper guess failed. I thought that once at least half the moves
+in U were crossings, the ant could spend at most one and a half moves
+in V per crossing. LLRRR managed 655 in 379 crossings at move 746.
+[The tests and independent replays](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/README.md)
+include all four failures and the cases where the condition never arose.
+The prefixes overlap and give no measure of variation between starts.
+
+### Where geometry helps
+
+I can prove a common bound at **both ends** of the crossing range.
+At most two fifths and Miller's residence estimate works. At least
+five sixths and the order in which the ant sees corners forces enough
+visits to the intervening layer. The [derivation](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/CONTRACTION.md)
+gives V ≤ (71/72)U + 7 throughout those two ranges.
+
+Try tracing a right turn and then three lefts. You are back at the site
+of the right turn. To keep turning left, that right must have finished
+a run of three rights at the site. The two earlier rights have to be in
+the count somewhere. And four lefts from a crossing into the outer
+region take the ant back to the very face it left. These two restrictions
+limit how many rapid crossings can happen without another visit to
+the boundary.
+
+The difficult part is in between. The 244-out-of-266 example sits
+right there. I now think the most useful version of the conjecture
+counts **first visits**. Let F be the number of different outer faces
+reached and B the number of moves on the intervening layer. The same
+[argument](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/CONTRACTION.md) shows it is necessary and sufficient
+that F ≤ A B + D for fixed constants. We can leave the cost of revisiting
+all those faces to Miller's estimate. I still cannot show why a thinly
+visited layer cannot feed an arbitrarily large patch beyond it.

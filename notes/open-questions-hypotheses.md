@@ -829,3 +829,20 @@ at all times. See [P6–P11 and reproduction](../experiments/active/2026-12-rrrl
 and [NR-20261225-rrllr-local-matching](pruning-index/entries/NR-20261225-rrllr-local-matching.md).
 Can the radial sums be bounded directly, allowing the cancellation
 distance within a shell to grow? No asymptotic conclusion yet.
+
+### 2026-12-25 · Q19/Q25 · The common contraction conjecture
+
+For each of the five blank rotations write U and V for pre-turn time
+at face distance at least d and d+1, respectively. Can V ≤ ρU + K
+hold with common ρ < 1 and bounded K for every prefix? The
+[partial proof](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/CONTRACTION.md) gives ρ=71/72, K=7
+when the fraction of U crossing an edge incident to the outer region
+is ≤2/5 or ≥5/6. The high end uses the forced return to a corner.
+The conjecture is equivalent to a uniform affine bound on the number
+of different outer faces reached in terms of U−V. The intermediate
+crossing range is open. The [all-prefix test](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/README.md)
+through 2^28 per word found no V/U above 49/50, with one deterministic
+blank north start each. A stronger residence prediction failed
+([NR-20261225-high-frequency-stays](pruning-index/entries/NR-20261225-high-frequency-stays.md)).
+Can the order of corner visits limit first discoveries even in the middle
+range, where the clocks and time per crossing alone permit escape?
