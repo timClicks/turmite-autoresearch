@@ -425,3 +425,81 @@ No exclusion. Run literal RRRLL, RRLLR, RLLRR, LLRRR, LRRRL through
 2^28 moves each, north, blank, origin, no RNG, one CPU. Reuse the
 horizon for comparison with P1. Record stops alone cannot answer these
 all-prefix questions.
+
+## 2026-12-25 · Contraction results and proof status
+
+**Open for the full range.** [The proof](CONTRACTION.md) gives one
+common bound, V ≤ (71/72)U + 7, whenever C ≤ 2U/5 or C ≥ 5U/6.
+The high-frequency case uses the order of turns, including the return
+to the same corner after three intervening lefts. The low-frequency
+case uses Miller's local residence estimate. No Lean build or formal
+verification of our derivation was performed.
+
+The conjecture is equivalent to F ≤ A B + D with fixed constants.
+Alternatively it suffices, and is necessary, to bound the number of
+incident sites with 49c ≥ 20i > 0 by A B + D, where i counts reads
+and c counts crossings at that site. Such sites have at most 147 reads.
+Neither statement follows just from the separate clock and residence
+bounds. The relaxed ray example in the proof shows why.
+
+### Every prefix through 2^28
+
+[Layer maxima](results/contraction.csv), one north-facing blank walk per
+word. These are dependent prefixes, not replicate starts. There is no
+between-start SD. The maxima in a row can occur at different times.
+
+| Word | Layers with B positive | Max V/B | Max F/B | Max X/B | Max V/C given 2C ≥ U > 0 |
+|---|---:|---:|---:|---:|---:|
+| RRRLL | 23 | 48896072/13980199 | 1/4 | −4732/58999207 | none |
+| RRLLR | 24 | 50206/14055 | 1/3 | −173/5752989 | none |
+| RLLRR | 32 | 4300/689 | 8/9 | 1542/689 | none |
+| LLRRR | 28 | 122/11 | 3 | 12 | 655/379 |
+| LRRRL | 29 | 20/3 | 11/3 | 12 | 117/71 |
+
+P12–P14 held. The largest V/U was 244/266 at LLRRR d=0, T=266.
+The largest F/B was 11/3 at LRRRL d=0, T=22. The X/B bound was
+attained at T=4, d=0 by both L-first words. The RLLRR maximum of V/B
+came much later at d=21, T=103187952. None of these observations
+establishes a time-independent bound.
+
+P15 failed. At LLRRR d=0, T=746, there were 379 crossings and 655
+outer moves, so 2C ≥ U but 2V > 3C. LRRRL also fails at d=0, T=138.
+Both words also fail at d=1. Only d=0,1,2 qualified for each of them.
+The R-first words gave no qualifying comparison, including RLLRR.
+No new highway or asymptotic classification was tested. See
+[NR-20261225-high-frequency-stays](../../../notes/pruning-index/entries/NR-20261225-high-frequency-stays.md).
+
+### Reproducing P12–P15
+
+The post at b87d679 precedes registration at 26a2ae8. Example source
+a8f45d7, data 660e87f, mathematical note 7576ed2. Same locked Windows
+toolchain as P6. SHA-256 of the release binary used here was
+068a419f2b1f8b3eb479cbbd9be470e0d1fa51ae35cd204cb89b5ececf1d34b8.
+The original stdout was saved to results/contraction.csv. Re-run in
+scratch to avoid changing evidence.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+uv sync --frozen
+cargo test --release --locked --example 2026-12-rrrll-shifts
+cargo build --release --locked --example 2026-12-rrrll-shifts
+mkdir -p "$d/scratch"
+target/release/examples/2026-12-rrrll-shifts --contraction > "$d/scratch/contraction.csv"
+cmp "$d/scratch/contraction.csv" "$d/results/contraction.csv"
+uv run --frozen "$d/scripts/check_contraction.py"
+```
+
+The grid asserts bounds. No truncation. The counter updates precisely
+d ≤ the current pre-turn radius. On an outward landing the new face
+is in all those tails and no deeper one. For each ratio use signed
+integer cross products with a strict update for the earliest tie.
+A zero denominator in the saved V/C row flags no eligible prefix.
+There are 136 boundary layers across five words and four rows per layer.
+
+All four release example tests passed. The new test compares all running
+maxima with sparse reference histograms through 16384 steps per word.
+The independent Python check uses square centres, replays all saved
+maximisers through T=2048 including the P15 counterexamples, checks
+the clock inequalities and validates the recorded ratios. These are
+exact counts without a fitted estimator or stochastic calibration.
+A second full replay produced byte-identical CSV.

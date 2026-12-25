@@ -285,3 +285,11 @@ The upper regime uses a four-left return to the pre-entry face and
 charges long runs after a right to triples of earlier rights. A relaxed
 ray example defeats a proof using only (1), clocks and marked parity.
 It drops the order of scans and therefore cannot refute the conjecture.
+
+### 2026-12-25 14:13 (+1300) · 7576ed2 · observation
+
+The full release suite and the byte comparison of the 2^28 rerun
+passed. check_contraction.py independently replayed the early maxima
+and found four P15 failures at (word,d,T) = (LLRRR,0,746),
+(LLRRR,1,715), (LRRRL,0,138), (LRRRL,1,133). Only six layers qualified.
+The clock remainder checks agreed with the proof.
