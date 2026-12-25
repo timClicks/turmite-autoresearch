@@ -369,3 +369,14 @@ per child. For RLLRR, h(m)=3m−2 at positive incoming counts makes
 h(child) ≤ h(parent)/4. On long degree-two paths, try counting rights
 on the two path edges only. Each passage through a vertex misses a
 possible right, while a reversal supplies at most one.
+
+### 2026-12-25 14:35 (+1300) · c9d6f6a · observation
+
+The skeleton proof works. An E arrival at a two-port vertex forces
+the opposite skeleton port to be marked, so no skeleton right is
+available. Each ordinary child needs at least three crossings of its
+parent edge. Comparing the two counts pays for whole paths. Checked
+the coefficients in DISCOVERY.md, using 10^9 after substitution.
+Planar Euler counting reduces the question to short cycles of bounded
+occupation. L-first runs give a direct but less informative version.
+Next try to distinguish costly cycles from forced closures.
