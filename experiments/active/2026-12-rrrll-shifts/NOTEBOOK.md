@@ -161,3 +161,10 @@ singleton failure per weighting).
 The three release example tests passed, including a full recount of
 two-hop supply at each positive site in the sparse reference trace
 through 4096 steps.
+
+### 2026-12-25 13:50 (+1300) · a655493 · observation
+
+P10 held. At t=1113894 the site (0,2) needs 2 units and sees only 1
+within two hops. Its 26429 reads are well beyond the relaxed threshold.
+No singleton broke the relaxed test through 2^24. This says nothing
+about collective shortages.
