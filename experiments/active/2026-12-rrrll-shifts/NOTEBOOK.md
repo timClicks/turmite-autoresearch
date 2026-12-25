@@ -229,3 +229,27 @@ State the common one-layer conjecture for all blank prefixes in the
 blog before new work. Investigate a direct time bound. Crossing and
 residence ratios alone cancel algebraically. Seek an independent
 inequality on the path and try to break specific constants.
+
+### 2026-12-25 14:03 (+1300) · b87d679 · decision
+
+Register P12–P15 before measuring. Try to exchange an occupation bound
+for a distinct-face bound using the finite crossing inventory of each
+newly used site. Check the signed excess and the high-frequency regime
+separately from the combined bound.
+
+At b87d679bdd235cd7cc17735cdb493ceddf79c314 checked
+`rg --files notes/pruning-index/entries`, titles and predicates and
+`rg -il 'contraction|residence time|RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|crossing frequency|outer support|distinct sites' notes/pruning-index/entries`.
+NR-20261225-shift-crossings covers only three crossing witnesses,
+NR-20261225-rrllr-local-matching only specific matching and shuffle tests.
+The other text hits (NR-20261026-wall-vs-memory-no-wall-porous,
+NR-20261205-excursion-linear-scale, NR-20261218-seven-slow-comparisons,
+NR-20261224-contour-traffic, NR-20261224-depth-shuffle,
+NR-20261224-fixed-exit-disk, NR-20261224-later-phase,
+NR-20261224-profile-forecast, NR-20261224-shallow-score and
+NR-20261225-phase-one) concern different words or start panels.
+F2 was checked for all five at the start of this investigation.
+No exclusion. Run literal RRRLL, RRLLR, RLLRR, LLRRR, LRRRL through
+2^28 moves each, north, blank, origin, no RNG, one CPU. Reuse the
+horizon for comparison with P1. Record stops alone cannot answer these
+all-prefix questions.

@@ -382,3 +382,46 @@ The final column of matching.csv gives the deficient set at one hop
 as x:y coordinates separated by vertical bars. The shuffle uses an
 independent neighbourhood construction. The optimiser also tests a toy
 case by enumerating all allowed permutations.
+
+## 2026-12-25 14:03 (+1300) · Common contraction, all prefixes
+
+After [stating the conjecture](../../../blog/_posts/2026-12-25-five-ants-one-inequality.md)
+and before new measurements, fix d ≥ 0, T ≥ 1. Write U = H(d,T),
+V = H(d+1,T), B = U−V (visits on layer d), C = crossings incident
+to the outer tail, X = 5C−2U. Count as F the number of distinct outer
+faces reached through T, **including the landing face**. A single
+exception in any of the five words refutes the specified test.
+
+* P12. V ≤ 49 B at every prefix, the conjecture with ρ=49/50, K=0.
+* P13. F ≤ 4 B at every prefix. Each new face reached gives a new
+  opportunity for early crossings. If B can pay a bounded cost for
+  discoveries, the residence estimate handles revisits.
+* P14. X ≤ 12 B at every prefix. The crossing excess can be positive.
+  For example the existing LLRRR row at T=16, d=0 has X=33 and B=4.
+* P15. Whenever C/U ≥ 1/2 and C > 0, predict V/C ≤ 3/2. This
+  deliberately tests a stronger restriction than V ≤ U implies at
+  the threshold. It would cover only part of the crossing range.
+  Negative correlation by itself is uninformative.
+
+Maximise V/B, F/B, X/B and the conditional V/C on positive denominators,
+keeping the earliest maximisers per layer. B=0 forces V=F=C=0.
+Report absent conditional samples. All bounds concern radial tails,
+all prefixes from time zero. Failed numerical constants would leave
+the existential conjecture open.
+
+At b87d679bdd235cd7cc17735cdb493ceddf79c314 checked
+`rg --files notes/pruning-index/entries`, titles and predicates and
+`rg -il 'contraction|residence time|RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|crossing frequency|outer support|distinct sites' notes/pruning-index/entries`.
+NR-20261225-shift-crossings covers only three crossing witnesses,
+NR-20261225-rrllr-local-matching only specific matching and shuffle tests.
+The other text hits (NR-20261026-wall-vs-memory-no-wall-porous,
+NR-20261205-excursion-linear-scale, NR-20261218-seven-slow-comparisons,
+NR-20261224-contour-traffic, NR-20261224-depth-shuffle,
+NR-20261224-fixed-exit-disk, NR-20261224-later-phase,
+NR-20261224-profile-forecast, NR-20261224-shallow-score and
+NR-20261225-phase-one) concern different words or start panels.
+F2 was checked for all five at the start of this investigation.
+No exclusion. Run literal RRRLL, RRLLR, RLLRR, LLRRR, LRRRL through
+2^28 moves each, north, blank, origin, no RNG, one CPU. Reuse the
+horizon for comparison with P1. Record stops alone cannot answer these
+all-prefix questions.
