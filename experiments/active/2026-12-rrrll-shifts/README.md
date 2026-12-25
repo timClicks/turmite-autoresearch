@@ -557,3 +557,41 @@ external return at each top edge on the first pass, will reach all n²
 faces with 3n outside reads. Check n=1..32 against the same oracle,
 no RNG, one CPU. Require exact agreement on every event. Only a test
 of the drive and the proof, no blank inference.
+
+### Outcome · 25 December
+
+[Branch theorem](DISCOVERY.md) · [Driven patches](DRIVE.md) ·
+[Research post](../../../blog/_posts/2026-12-25-what-a-branch-can-afford.md).
+
+For the actual blank walks, F ≤ 10⁹(B+k+1) with k the number of
+independent cycles of the simple outer crossed graph. For RRLLR and
+RLLRR this pays for trees and arbitrarily long paths joining cycles.
+It suffices to control vertices on bounded-length cycles whose faces
+all have bounded occupation. For the two L-first starts cycles are
+already forced by runs of discoveries. Dense sets of short cycles
+remain an open problem. No previously open growth classification
+has been proved.
+
+On the controlled squares both schedules work for every n by induction.
+The same release test checked both at n=1..32. The first version of
+the reverse check had inconsistent position and heading before its
+first read. Correcting the heading gave exact agreement, with no changes
+to the predicted reads or counts. These are deterministic proof checks.
+No estimator, seeds, variation across starts, or classification harness.
+The obstruction concerns arbitrary exterior inputs only, as recorded in
+[NR-20261225-driven-rows](../../../notes/pruning-index/entries/NR-20261225-driven-rows.md).
+
+Evidence 7ff2509d97f03e8087e1667ce9a066fa38f17849. Reproduce with Rust 1.99.1 from
+the root. For the full suite set PROPTEST_RNG_SEED=20261225,
+RAYON_NUM_THREADS=2 and RUST_TEST_THREADS=2.
+
+```sh
+cargo test --release --locked -j 2 --example 2026-12-rrrll-shifts-drive
+cargo test --release --locked -j 2 --example 2026-12-rrrll-shifts
+cargo test --release --locked -j 2
+```
+
+The mathematical input is Miller's local estimate as cited in
+[CONTRACTION.md](CONTRACTION.md). Reviewed the two PROOF accounts,
+the Lean search and entry statements and the window derivation.
+No Lean kernel replay or new formalisation.

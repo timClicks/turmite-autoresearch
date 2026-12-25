@@ -435,3 +435,13 @@ the east port's position but Ant::new's north heading. Set both parts
 of the exterior pose consistently. The paired reference check now
 passes every registered event. The direct top-down construction
 avoids assumptions about reversing unvisited boundary sites.
+
+### 2026-12-25 14:48 (+1300) · 7ff2509 · observation
+
+Final locked CPU suite passed with the README seed and thread settings.
+Fresh-kernel notebook execution matched the previous cells' stdout.
+The added arithmetic gives coefficients 962441839, 481219400 and
+240631400, each below 10^9. Verified both drive hashes from Git.
+NR-20261225-driven-rows covers the controlled patches only.
+Initial experiment render saw the new signature as unavailable while
+untracked. Rebuild after committing it.

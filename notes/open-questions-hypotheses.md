@@ -846,3 +846,22 @@ blank north start each. A stronger residence prediction failed
 ([NR-20261225-high-frequency-stays](pruning-index/entries/NR-20261225-high-frequency-stays.md)).
 Can the order of corner visits limit first discoveries even in the middle
 range, where the clocks and time per crossing alone permit escape?
+
+### 2026-12-25 · Q19/Q25 · How does the second eastbound pass get there?
+
+For the five blank rotations let k count independent cycles of the
+outer graph of distinct crossed edges. The [branch proof](https://github.com/timClicks/turmite-autoresearch/blob/7ff2509d97f03e8087e1667ce9a066fa38f17849/experiments/active/2026-12-rrrll-shifts/DISCOVERY.md)
+gives F ≤ 10⁹(B+k+1) at every layer and prefix. For RRLLR and RLLRR
+a tree or a few long cycles cannot sustain a failure. It is enough to
+control bounded-length cycles on bounded-occupation faces. The L-first
+words force cycles even on initial runs of discoveries.
+
+With arbitrary exterior repositioning, [two passes per row](https://github.com/timClicks/turmite-autoresearch/blob/7ff2509d97f03e8087e1667ce9a066fa38f17849/experiments/active/2026-12-rrrll-shifts/DRIVE.md)
+cover n² squares for 7n−4 exterior reads on RRLLR and 3n on LLRRR.
+Both are proofs for driven squares. [Oracle checks and commands](../experiments/active/2026-12-rrrll-shifts/README.md)
+cover n=1..32 with no randomness.
+[NR-20261225-driven-rows](pruning-index/entries/NR-20261225-driven-rows.md)
+excludes perimeter accounting under those inputs only. Can one charge
+repeated passages in the same direction to the actual exterior history
+when the charged set is just one separating layer? All four shifted
+upper bounds remain open.
