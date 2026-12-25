@@ -92,6 +92,8 @@ impl Observation {
 
 #[derive(Default, Clone, Copy)]
 struct Writes {
+    initial: u8,
+    boundary: u32,
     at_one: u8,
     interior: u32,
     at_25: u8,
@@ -104,7 +106,9 @@ fn count_writes(
     f: &DepthField,
     rule: &Rule,
     out: &mut impl Write,
+    detailed: bool,
 ) {
+    let mut detail = [0u32; 19];
     let mut counts = [0u32; 6];
     for &i in sites {
         if !(25..=32).contains(&f.depth(i)) {
@@ -113,6 +117,24 @@ fn count_writes(
         let w = visits[i];
         let phase = (w.at_one as usize + w.interior as usize) % rule.len();
         assert_eq!(phase, w.at_25 as usize);
+        if detailed {
+            assert_eq!(
+                (w.initial as u32 + w.boundary) % rule.len() as u32,
+                w.at_one as u32
+            );
+            if w.interior < 2 {
+                let b = match w.boundary {
+                    1 => 0,
+                    2 => 1,
+                    _ => 2,
+                };
+                detail[3 * w.interior as usize + b] += 1;
+            }
+            detail[6] += u32::from(w.boundary + w.interior == 2);
+            if w.interior >= 3 {
+                detail[7 + phase] += 1;
+            }
+        }
         let right = rule.0[phase] == Turn::R;
         assert_eq!(right, cells[i].entry & 8 != 0);
         counts[0] += 1;
@@ -126,10 +148,16 @@ fn count_writes(
     for n in counts {
         write!(out, ",{n}").unwrap();
     }
+    if detailed {
+        for n in detail {
+            write!(out, ",{n}").unwrap();
+        }
+    }
     writeln!(out).unwrap();
 }
 
 fn sample(dir: &Path, word: &str, seed: u64, revisit: bool) {
+    let detailed = dir.ends_with("boundary") || dir.ends_with("boundarycheck");
     let path = dir.join(format!("{word}_{seed}"));
     let done = path.with_extension("done");
     if done.exists() {
@@ -166,6 +194,8 @@ fn sample(dir: &Path, word: &str, seed: u64, revisit: bool) {
             cells[i] = Cell::new(phase, right(phase));
             if revisit {
                 visits[i] = Writes {
+                    initial: phase,
+                    boundary: 0,
                     at_one: phase,
                     interior: 0,
                     at_25: phase,
@@ -183,7 +213,7 @@ fn sample(dir: &Path, word: &str, seed: u64, revisit: bool) {
         }
         if revisit {
             if birth && area % 1024 == 0 && matches!(area,49152..=98303|110592..=221183) {
-                count_writes(&sites, &cells, &visits, &f, &rule, &mut out);
+                count_writes(&sites, &cells, &visits, &f, &rule, &mut out, detailed);
             }
         } else if matches!(area,49152..=98303|110592..=221183) {
             let observe = || Observation {
@@ -228,6 +258,7 @@ fn sample(dir: &Path, word: &str, seed: u64, revisit: bool) {
         if revisit && d < 25 {
             let w = &mut visits[i];
             if d == 0 {
+                w.boundary += 1;
                 w.at_one = cell.phase;
             } else {
                 w.interior += 1;
@@ -263,9 +294,11 @@ fn main() {
         "history" => 202612250101..=202612250116,
         "revisitcheck" => 202612250101..=202612250102,
         "revisit" => 202612250201..=202612250216,
-        _ => panic!("expected history or revisit, optionally suffixed with check"),
+        "boundarycheck" => 202612251101..=202612251102,
+        "boundary" => 202612251201..=202612251216,
+        _ => panic!("expected history, revisit or boundary, optionally suffixed with check"),
     };
-    let revisit = stage.starts_with("revisit");
+    let revisit = stage.starts_with("revisit") || stage.starts_with("boundary");
     let dir = Path::new(&root).join("scratch").join(stage);
     fs::create_dir_all(&dir).unwrap();
     let jobs: Vec<_> = ["RLLLRRLRRRLR", "RLRLLLLLLRLR"]

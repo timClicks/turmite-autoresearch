@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence 1e1b982b068d654d06f9836eee230b774613cfe5')
+print('Evidence 6faa6d2d6332f09f914a4ae7d19d010db68070f7')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -197,6 +197,59 @@ plt.show()"""),
 md("""On the left, each light line is a patch and the dark line is their mean. On the right, group sizes account for 95.7% of the mean difference. The phase prediction failed. Only about 49% of cells began depth 1 at phase 1. Among cells with at least three interior writes about 58% instructed R at depth 25 in both windows. This is close to the fraction of R letters in the rule, but one binary statistic cannot establish uniform phases. The comparator had an empty group on 2,480 of 2,496 snapshots, so its conditional prediction remains untested. These histories condition on which cells are still in the strip. What controls the fraction reaching three writes before the boundary moves away?""")
 ])
 
+book.cells.extend([
+md("""## Was there less time to write?
+In a new panel (202612251101–116), start each cell's clock on entry at depth 1. Stop on reaching or crossing 25. The sample is still the cells seen at 25–32 at the area checkpoints. Compare an independently chosen small and large observation from the same patch. Truncate both at the shorter record, retaining all cells with no visits. This requires no estimate of when a third write would have happened after the boundary passed.
+
+The second clock credits each step with the reciprocal of current visited area. It measures expected visits under hypothetical uniform site choice. The real ant has no obligation to sample uniformly. All differences below use patches as replicates."""),
+code("""time=read("exposure")
+assert time.height==time["ok"].sum()==32
+for rule in sorted(time["rule"].unique()):
+    t=time.filter(pl.col("rule")==rule)
+    assert t.height==16
+    assert (t["common3"]+t["extra"]-t["hit3"]).abs().max()<1e-12
+    assert (t["zero"]+t["one"]+t["two"]+t["hit3"]).abs().max()<1e-12
+    print(rule, "large/small time", round(t["steps_l"].mean()/t["steps_s"].mean(),3))
+    for key in ["steps","units","hit1","hit2","hit3","common3","scaled3","fixed"]:
+        print(key,round(t[key+"_s"].mean(),5),round(t[key+"_l"].mean(),5),stats(t[key].to_list()))
+t=time.filter(pl.col("rule")==focal)
+print("First / third drop",t["hit1"].mean()/t["hit3"].mean())
+print("Scaled / ordinary common drop",t["scaled3"].mean()/t["common3"].mean())"""),
+md("""All 16 focal patches gave more time in the large window. Yet the third-write fraction fell by 17.34 percentage points. Under equal step counts the gap was 47.42 points. The longer records compensated for part of it. Dividing by area attenuated the gap but left 18.68 points. Zero interior writes explained only 51% of the full difference, missing the 75% prediction. Almost as much came from exactly one interior write.
+
+## What happened before depth 1?
+A fresh panel (202612251201–216) counts every boundary departure b and interior departure i before reaching 25. Here a positive difference means **more** low counts in the larger window. Exactly two total writes is a subset of i < 3. Within i ≥ 3 we can check the full phase histogram against uniformity."""),
+code("""counts=read("boundary")
+assert counts.height==counts["ok"].sum()==32
+for rule in sorted(counts["rule"].unique()):
+    a=counts.filter(pl.col("rule")==rule)
+    print(rule, "two total",stats(a["total2"].to_list()), "under three interior",stats(a["low"].to_list()))
+    for suffix in ["_s","_l"]:
+        bins=[f"p{j}"+suffix for j in range(12)]
+        assert (a["total2"+suffix]<=a["low"+suffix]+1e-12).all()
+        for row in a.select(bins+["tv"+suffix]).rows():
+            assert abs(sum(row[:-1])-1)<1e-12
+            assert abs(sum(abs(x-1/12) for x in row[:-1])/2-row[-1])<1e-12
+        print(suffix,"phase means",[round(a[k].mean(),5) for k in bins])
+        for k in ["zero_b1","zero_b2","zero_other","one_b1","one_b2","one_other","tv","right"]:
+            col=a[k+suffix].drop_nulls()
+            if len(col)>=12:
+                print(k,stats(col.to_list()))
+a=counts.filter(pl.col("rule")==focal)
+print("Share of the mean increase",a["total2"].mean()/a["low"].mean())
+fig,axes=plt.subplots(1,2,figsize=(9,3.9),layout="constrained")
+for j,k in enumerate(["hit3","common3","scaled3"]):
+    axes[0].scatter([j+(i%5-2)*.04 for i in range(16)],100*t[k],alpha=.65,color="#25658c")
+    axes[0].scatter(j,100*t[k].mean(),marker="D",color="black")
+axes[0].set(xticks=[0,1,2],xticklabels=["Full","Equal steps","Area scaled"],ylabel="Small minus large (pp)",title="Three or more interior writes")
+axes[0].axhline(0,color="gray",ls=":")
+axes[1].plot([0,45],[0,45],ls=":",color="gray")
+axes[1].scatter(100*a["low"],100*a["total2"],color="#a74625")
+axes[1].set(xlabel="Increase with fewer than three interior (pp)",ylabel="Increase with exactly two total (pp)",title="Counting boundary writes as well")
+plt.show()"""),
+md("""Each dot is a patch of RLLLRRLRRRLR. The diamonds on the left show means. The second panel attributes 95.3% of the mean increase to exactly two total writes. The conditional test missed 90% for one interior write in the small window. The mean phase distance exceeded .025 in the large window. The comparator had no low group here. These observations select cells that remained in the strip. Do cells reach a third departure later, or do some stay at two while the boundary recedes?""")
+])
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
@@ -208,6 +261,7 @@ descriptions = [
     "The difference between depth and pooled shuffles varies widely on the focal rule and clusters near zero on the comparator.",
     "The shallow intervention recovers most of the edited effect. Absolute decline errors often fall with the two added turn counts.",
     "The mean right-turn gap rises from near zero at depth 1 to 12 points by depth 25. The contribution from the three-write split tracks the gap across 16 fresh starts.",
+    "The third-write difference widens when time is equalised. Across a new panel the increase in cells with two total writes tracks the increase with fewer than three interior writes.",
 ]
 for output, description in zip(figures, descriptions, strict=True):
     output.metadata.setdefault("image/png", {})["alt"] = description

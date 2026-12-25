@@ -230,3 +230,27 @@ At evidence 1e1b982, two workers reproduced all 128 raw files and both CSVs byte
 
 ### 2026-12-25T09:33:23.7139255+13:00 · 89f8c3a · interpretation
 Closed the two panels. History selects current members, so the threshold comparison cannot distinguish less time before depth 25 from fewer visits per unit time. Preserved the phase miss in NR-20261225-phase-one. Updated the research ledger, open question, guide, atlas and blog. No asymptotic or classification claim.
+
+### 2026-12-25T12:21:14.4712002+13:00 · de818dd · intent
+At de818dd1d193580089bdfe5ceeb354ad03c3d71e, listed 25 entries, retaining the title and predicate review of the previous 24 and reading NR-20261225-phase-one. rg -il 'RLLLRRLRRRLR|RLRLLLLLLRLR|202612251|third (visit|departure)|time at risk|exposure time|three interior writes' notes/pruning-index/entries returned NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} and NR-20261225-phase-one. None tested elapsed time for interior departures. The last record covers only the 90% phase-1 prediction. No 202612251 hits in experiment CSV or Markdown. Include both exact rules, no pruning or reopening. Repeated uv run --frozen experiments/_lib/lawmod.py RLLLRRLRRRLR RLRLLLLLLRLR --family F2, which does not fix residence times. Measure available time and the first three departures, keep failures, compare equal prefixes. Carry both rules without requiring any failures.
+
+### 2026-12-25T12:23:29.9687452+13:00 · 1ad3484 · observation
+At 1ad3484 plus example and script. Seven library tests and the new online crossing property passed. timecheck matched final times, areas, membership and third-write counts on all 624 validation snapshots. Unequal weights, zero time, ties, failures and all-pairs oracle passed. Freeze with release SHA256 6782BDAB533DEC476994E38B07DA513067567E05B885E11C583E42A1215CCC19. No new panel viewed.
+
+### 2026-12-25T12:25:10.4020193+13:00 · f94b62a · observation
+At f94b62a all 32 complete. Available time rose 3.281M to 8.510M focal, larger in all 16. Third drop .173438 ± .112885 sample SD, equal steps .474167 ± .068451, equal scaled units .186820 ± .076526. A and scaled attenuation pass, comparator full −.000010. First drop .088126 ± .057195, only 50.8%, so B failed. Extra failures split between zero and one. Perhaps both groups left the boundary with different numbers of writes and converge on the same total.
+
+### 2026-12-25T12:25:45.9193578+13:00 · db31e43 · intent
+At db31e438369f33a44d56357983757f75c9e21a59 confirmed 25 unchanged records. rg -il 'RLLLRRLRRRLR|RLRLLLLLLRLR|2026122512|boundary departures|two writes|phase histogram|phase uniformity' notes/pruning-index/entries returned NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} and NR-20261225-phase-one. The last concerns phase at first entry irrespective of later writes. None addresses actual totals or the phase histogram at 25 conditional on prior writes. No experiment Markdown or CSV hit for 2026122512. Include both exact words, no pruning or reopening. Same F2 check. The pending first-contact miss concerns different starts and a different objective. Test whether zero and one interior departures converge at two total departures by 25, and whether R frequency near 7/12 conceals biased phases.
+
+### 2026-12-25T12:27:31.9435940+13:00 · 6c5be23 · observation
+At 6c5be23 plus boundary code, release SHA256 DB0FECF1411A6D135CE06ED02495CE2FBF37989C9F35E048D0F9561C5C174B99. History property, synthetic uniform mixture, absent group, and comparison with exposure time traces at 624 snapshots passed. The latter matched zero, one, ≥3 and member counts plus final time. Focal threshold support fixed before new starts. Full release suite on the exposure implementation passed 237 tests.
+
+### 2026-12-25T12:28:49.8078047+13:00 · de00684 · observation
+At de00684, boundary 16 complete per rule. Focal total-two rose .24968 to .47711, Δ .22743 ± .11705 sample SD vs .23874 ± .12514 for <3 interior. Positive 16/16. Conditional counts b=2 for i=0 .93353 and .94248. b=1 for i=1 .86166 and .90414 misses small. High-group TV .02332 and .02851 misses large despite right fractions .57977 and .58118. Comparator total-two zero, no supported low groups. Two-worker exposure replay matched all 64 raw files and table.
+
+### 2026-12-25T12:30:20.9554968+13:00 · 6faa6d2 · interpretation
+At 6faa6d2 two-worker boundary replay matched all 64 files and the CSV byte for byte. Both versions passed 237 default release tests and the respective example property. Executed the notebook, reviewed the paired plot and rendered the HTML. Reported the two finite misses in NR-20261225-first-contact and NR-20261225-boundary-counts. The lower uniform-area-clock gap remains positive, so the attenuation threshold cannot establish a pure dilution model. No evidence of a permanent limit of two writes.
+
+### 2026-12-25T12:32:12.3551870+13:00 · 6faa6d2 · decision
+Closed the two panels on research/third-visit. Updated guide, homepage and blog. Atlas validation, eight atlas tests and two page generation tests passed. Saved classic HTML in scratch for review. The next cohort should start on the second departure rather than conditioning on membership at 25–32. No classification or growth exponent claim.
