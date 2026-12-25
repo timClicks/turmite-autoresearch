@@ -512,3 +512,14 @@ uv. All local lemmas passed. This enumerates symbolic transitions,
 not trajectories. In the flat estimate the open marks could consume
 the entire surplus. Two tight endpoints cannot supply the prior rights,
 since a deleted entry would seal one of the subsequently scanned ports.
+
+### 2026-12-25 16:06 (+1300) · bd50259 · interpretation
+
+CONTINUITY.md derives the flat bound, then the folded potential
+estimate. A first attempt at bounding open marks by half their number
+overlooked their two endpoints. The correct coefficient is one.
+The tight open case and the deletion chronology pay for that equality.
+Charge the final displacement to distinct unused or read frontier
+ports, leaving all surplus at crossed edges available. The argument
+requires a centre shift and a seam count. It does not control an
+arbitrary fixed axis. The two release examples passed (five tests).
