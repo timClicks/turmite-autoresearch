@@ -222,3 +222,10 @@ source references remain confined to tiled-grid-backend and kappa-rule-space.
 Keep the follow-up on research/rrrll-shifts after fast-forwarding local
 main to the original study at 403e981. Prioritise a direct radial argument.
 The all-time two-hop counterexample leaves record-only matching open.
+
+### 2026-12-25 14:01 (+1300) · 7b93723 · intent
+
+State the common one-layer conjecture for all blank prefixes in the
+blog before new work. Investigate a direct time bound. Crossing and
+residence ratios alone cancel algebraically. Seek an independent
+inequality on the path and try to break specific constants.
