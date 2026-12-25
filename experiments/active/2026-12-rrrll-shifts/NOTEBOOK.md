@@ -427,3 +427,11 @@ external return at each top edge on the first pass, will reach all n²
 faces with 3n outside reads. Check n=1..32 against the same oracle,
 no RNG, one CPU. Require exact agreement on every event. Only a test
 of the drive and the proof, no blank inference.
+
+### 2026-12-25 14:41 (+1300) · 5a84648 · observation
+
+First reverse checker failed before any read because the pose used
+the east port's position but Ant::new's north heading. Set both parts
+of the exterior pose consistently. The paired reference check now
+passes every registered event. The direct top-down construction
+avoids assumptions about reversing unvisited boundary sites.

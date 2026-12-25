@@ -18,6 +18,7 @@ fn site(x: i32, y: i32, port: u8) -> (i32, i32) {
 
 struct Drive {
     ant: Ant,
+    first_left: u8,
     n: i32,
     outside: u64,
     visits: BTreeMap<(i32, i32), u64>,
@@ -50,7 +51,7 @@ impl Drive {
         assert_eq!(self.ant.colour_at(self.ant.pos), colour);
         self.ant.step();
         let (a, b) = [(0, 1), (1, 0), (0, -1), (-1, 0)][port as usize];
-        let next = if colour == 2 || colour == 3 {
+        let next = if colour == self.first_left || colour == self.first_left + 1 {
             (x + a, y + b, (port + 3) % 4)
         } else {
             (x, y, (port + 1) % 4)
@@ -75,6 +76,7 @@ fn check(n: i32) {
     ant.pos = site(0, -1, N);
     let mut d = Drive {
         ant,
+        first_left: 2,
         n,
         outside: 0,
         visits: BTreeMap::new(),
@@ -123,9 +125,50 @@ fn check(n: i32) {
     assert_eq!(d.ant.steps, (8 * n * n + 3 * n - 4) as u64);
 }
 
+fn reverse_rows(n: i32) {
+    let mut ant = Ant::new("LLRRR".parse().unwrap());
+    ant.pos = site(-1, n - 1, E);
+    ant.heading = E;
+    let mut d = Drive {
+        ant,
+        first_left: 0,
+        n,
+        outside: 0,
+        visits: BTreeMap::new(),
+    };
+    for y in (0..n).rev() {
+        for colour in [0, 1] {
+            d.read(-1, y, E, colour);
+            for x in 0..n {
+                if colour == 0 {
+                    d.read(x, y, N, 0);
+                    if y + 1 < n {
+                        d.read(x, y + 1, W, 2 + u8::from(x > 0));
+                        d.read(x, y + 1, N, 3);
+                        d.read(x, y + 1, E, 2);
+                    }
+                    d.read(x, y + 1, S, 1);
+                } else {
+                    d.read(x, y, N, 2);
+                }
+                d.read(x, y, E, colour);
+            }
+        }
+    }
+    assert_eq!(d.current(), (n, 0));
+    assert_eq!(d.outside, (3 * n) as u64);
+    for y in 0..n {
+        for x in 0..n {
+            assert_eq!(d.visits[&(x, y)], if y == 0 { 4 } else { 8 });
+        }
+    }
+    assert_eq!(d.ant.steps, (8 * n * n - n) as u64);
+}
+
 fn main() {
     for n in 1..=32 {
         check(n);
+        reverse_rows(n);
     }
 }
 
