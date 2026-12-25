@@ -460,3 +460,55 @@ single ant supplies the next west entry. Focus on how consecutive
 same-direction passages can be connected under the actual exterior
 history. The radial first-discovery bound is unresolved for all four
 shifts.
+
+### 2026-12-25 15:48 (+1300) · b59d4e2 · intent
+
+Can two parallel passes be paid for by continuity alone? Keep track
+of actual displacement between inputs and the part that can be spent
+inside the charged layer. Seek a bound on the independent cycles.
+
+At b59d4e2617e1b7037cc29bb6381e197dd5741f87 listed the pruning
+entries, reviewed predicates and searched
+`rg -il 'RRLLR|return journey|directed passage|clockwise|cycle rank|continuity' notes/pruning-index/entries`.
+NR-20261225-driven-rows permits exterior resets. NR-20261225-rrllr-local-matching,
+NR-20261225-high-frequency-stays and NR-20261225-shift-crossings cover
+specific earlier inequalities. NR-20261026-wall-vs-memory-no-wall-porous
+is a different noisy panel. No exclusion. Study the continuous RRLLR
+blank walk at all layers and prefixes. No sweep. F2 checked in the
+initial discovery session.
+
+### 2026-12-25 15:52 (+1300) · b59d4e2 · interpretation
+
+Use Miller's return deletion, whose net effect on R minus crossings
+is zero globally. At a face with no same-direction pair, remember
+incoming and outgoing open marks separately. The clockwise distance
+from I to O minus two appears to pay for the length minus two of
+each reduced stay. Two marks pay at most one, covered by unfinished
+clocks. A clean vertex with balanced crossings must read every port
+equally often. With four total reads on the parent edge, the first
+discovery forces at least three reads at the parent and only one at
+the child. Try to bound all sites by the exceptional ones.
+
+### 2026-12-25 15:59 (+1300) · b59d4e2 · interpretation
+
+There is an exact identity. Subtract the cost of unfinished A marks
+from the clock surplus R−C. Distribute open marks' costs along a
+diagonal gradient. The sum of unused clock credits and local stay
+slack is at most the final displacement plus four times the number
+of paired passages against the gradient, up to boundary errors.
+Exploratory symbolic enumeration of all oriented masks (236 legal
+one-stay transitions) and no-repeat local histories suggests equality
+forbids a same-direction edge having two regular endpoints. An exposed
+port in each column and row of the last component may pay for the
+terminal displacement. Write an independent exact checker. No walk
+simulated. Need allow for gradient seams.
+
+### 2026-12-25 16:02 (+1300) · b59d4e2 · observation
+
+check_continuity.py found the four rotations of a single length-three
+stay for the flat tight open case and three tilted words with a same
+passage. Replaced the diagnostic print by assertions and reran under
+uv. All local lemmas passed. This enumerates symbolic transitions,
+not trajectories. In the flat estimate the open marks could consume
+the entire surplus. Two tight endpoints cannot supply the prior rights,
+since a deleted entry would seal one of the subsequently scanned ports.

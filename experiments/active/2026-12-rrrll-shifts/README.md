@@ -595,3 +595,19 @@ The mathematical input is Miller's local estimate as cited in
 [CONTRACTION.md](CONTRACTION.md). Reviewed the two PROOF accounts,
 the Lean search and entry statements and the window derivation.
 No Lean kernel replay or new formalisation.
+
+### 2026-12-25 15:48 (+1300) · b59d4e2 · intent
+
+Can two parallel passes be paid for by continuity alone? Keep track
+of actual displacement between inputs and the part that can be spent
+inside the charged layer. Seek a bound on the independent cycles.
+
+At b59d4e2617e1b7037cc29bb6381e197dd5741f87 listed the pruning
+entries, reviewed predicates and searched
+`rg -il 'RRLLR|return journey|directed passage|clockwise|cycle rank|continuity' notes/pruning-index/entries`.
+NR-20261225-driven-rows permits exterior resets. NR-20261225-rrllr-local-matching,
+NR-20261225-high-frequency-stays and NR-20261225-shift-crossings cover
+specific earlier inequalities. NR-20261026-wall-vs-memory-no-wall-porous
+is a different noisy panel. No exclusion. Study the continuous RRLLR
+blank walk at all layers and prefixes. No sweep. F2 checked in the
+initial discovery session.
