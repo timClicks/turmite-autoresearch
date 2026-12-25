@@ -202,3 +202,10 @@ witnesses.py replayed both failures with complex headings and direct
 site counts. At 45630 demand 36 sees 14 units in one hop. At 1113894
 demand 2 sees one in two hops. No network solver needed to refute either
 universal claim.
+
+### 2026-12-25 13:55 (+1300) · 206900b · observation
+
+The release suite and all example checks passed. A fresh replay of the
+final binary and three analyses matched all six committed CSVs after LF
+normalisation. The executed notebook reproduced the P6–P11 tables.
+NR-20261225-rrllr-local-matching preserves the limited failures.

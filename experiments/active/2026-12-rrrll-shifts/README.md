@@ -281,3 +281,104 @@ with no such centre defeats P11. Also report the relaxed version
 descriptively. These are artificial assignments. They preserve crossing
 parity and incident shell sums, without necessarily satisfying the
 walk's chronological or directional constraints.
+
+## Follow-up results · 2026-12-25
+
+**The strongest observation is still the simplest one.** Every home tail
+of RRLLR kept 5C ≤ 2I ≤ 2U throughout the first 1,073,741,824 moves.
+This covers the intervals between first records too. It does not prove
+the inequality forever. The [matching criterion](PROOF.md#a-sufficient-condition-using-only-nearby-sites)
+would suffice for logarithmic growth even with some unmatched demand.
+
+| Prediction | Result | Evidence |
+|---|---|---|
+| P6, every prefix | Held. Largest 5C−2I and 5C−2U with C positive both −13, at d=1 and T=9. All 25 reached tails tested. | [Maxima](results/prefixes.csv) |
+| P7, exact matching | Held. One hop failed at 16 of 25 first records, two succeeded at all 25. | [Site counts](results/sites.csv), [flows](results/matching.csv) |
+| P8, relaxed matching | Failed. One hop failed at 8 of 25 records. Two sufficed in this window. | [Flows](results/matching.csv) |
+| P9, angular shuffle | Failed. All 256 shuffled cases also matched within two hops. Fraction failing across eight records per seed had mean 0 and sample SD 0 across 32 seeds. | [Shuffle](results/shuffle.csv) |
+| P10, between records | Held. An exact singleton first fails at 1113894. No relaxed singleton failure through 2^24. | [First witness](results/singleton.csv) |
+| P11, worst allowed permutation | Held. Each of eight records allows an isolated shortage under either weighting. | [Optimisation](results/adversary.csv) |
+
+One north-facing blank trajectory per word. The 25 RRLLR and 13 RRRLL
+records are nested. Between-walk SD is undefined. The RRRLL control
+had zero demand at every record. The two matching tests measure different
+units. Compare feasibility, not the magnitude of deficits across weightings.
+There is no estimator or fitted window. We used exact integer checks against
+known controls and direct counts. No new classification or harness run.
+
+### Two small obstructions
+
+At RRLLR record 10 (T=45630), site (−7,−2) has four crossings in
+nine reads. Its relaxed demand is 99·4−40·9 = 36. Its six neighbours
+together can provide only 14. This refutes P8 even before competition.
+At T=1113894 site (0,2) has 10572 crossings in 26429 reads. Its
+exact demand of two sees one unit in two hops. That time lies between
+records 14 and 15. The [independent recount](scripts/witnesses.py)
+checks both facts without a flow solver. Neither is a counterexample to
+the radial inequality. A singleton check can reject a matching but cannot
+certify one.
+
+### What the shuffles remove
+
+The shuffle preserves every terminal mark, every home-tail incident
+balance and the total number of visits. It removes angular information
+within the allowed groups. It need not preserve U, the order of visits
+or even reachability. P9 offers no evidence that the actual angular order
+is needed for two-hop matching at these sizes. P11 checks that failure was
+possible. For each candidate centre, put the largest balance of its group
+there. Within each group put the largest remaining balances in the two-hop
+neighbourhood. This simultaneously maximises demand at the centre and
+minimises available supply. The script builds and checks a permutation
+for each positive optimum. At m=25, 1532 of 2102 centres admit an exact
+shortage **under separate assignments**. The random control can miss
+a feasible failure by a wide margin.
+
+The most direct remaining question concerns the radial sums themselves.
+Can one prove 5C−2I bounded above on the incident sites of every home
+tail at record times, without pairing sites in angle? A growing matching
+radius would leave this question open. See
+[NR-20261225-rrllr-local-matching](../../../notes/pruning-index/entries/NR-20261225-rrllr-local-matching.md)
+for the limited negative results.
+
+### Reproduction for P6–P11
+
+P6–P8 registered at f68aa82, P9–P10 at 17f55e3, P11 at b3eb71e.
+Same Windows toolchain as above. Prefix source 308812f, binary SHA-256
+a9fe338db0deb895b11f584daf583c22c070178bd11809462fdf149213962281.
+Singleton source a655493, binary SHA-256
+a7caa2332146169dabc907c9e8fc6362416cc6dce4c3a9b8aa6ffd7cb952848b.
+Analysis scripts first run at d2a7f33 (matching), 1f810a1 (shuffle),
+c2d13e8 (adversary), with witnesses committed at 206900b. Reproduce
+using the [pinned version](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/scripts/matching.py) at
+206900b from the repository root. Use a fresh output directory. The first
+runs used results/ directly for new files. Scripts read committed results.
+Normalise CRLF to LF before byte comparison on Windows.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+out="$d/scratch/replay"
+mkdir -p "$out"
+uv sync --frozen
+cargo test --release --locked --example 2026-12-rrrll-shifts
+cargo build --release --locked --example 2026-12-rrrll-shifts
+target/release/examples/2026-12-rrrll-shifts --prefixes "$out/prefixes.csv" > "$out/sites.csv"
+target/release/examples/2026-12-rrrll-shifts --singleton > "$out/singleton.csv"
+for name in matching shuffle adversary; do
+    uv run --frozen "$d/scripts/$name.py" > "$out/$name.csv"
+done
+uv run --frozen "$d/scripts/witnesses.py"
+for name in prefixes sites singleton matching shuffle adversary; do
+    cmp "$out/$name.csv" "$d/results/$name.csv"
+done
+```
+
+Only a crossing can raise an excess, so the Rust counter checks all
+possible maxima by updating at crossings and keeping the first tie.
+The prefix test recomputes all counts from the sparse oracle for 65536
+steps per word. The singleton test compares with a full recount for
+4096 steps. The flow code verifies the residual cut and checks every
+2-by-3 incidence matrix at fixed capacities against exhaustive enumeration.
+The final column of matching.csv gives the deficient set at one hop
+as x:y coordinates separated by vertical bars. The shuffle uses an
+independent neighbourhood construction. The optimiser also tests a toy
+case by enumerating all allowed permutations.

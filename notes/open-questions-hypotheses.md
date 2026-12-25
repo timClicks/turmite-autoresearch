@@ -814,3 +814,18 @@ puts frequently visited faces within logarithmic distance of home.
 It leaves open a thinly visited outer region. Can the final site phases
 on RRLLR home tails bound 5C−2U above by a constant at every first record?
 For the other rotations, can shorter stays bound 50V−49U directly?
+
+### 2026-12-25 · Q19/Q25 · Radial sums survive a local failure
+
+RRLLR kept 5C ≤ 2I on every home tail at every prefix through 2^30,
+where I counts all reads touching that tail. The
+[per-tail maxima](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/results/prefixes.csv) are from one blank north start.
+A [bounded-distance matching](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/PROOF.md) at records would suffice
+for a logarithmic upper bound. Two hops covered all 25 records, but
+[all 256 shell and parity shuffles](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/results/shuffle.csv) passed too
+(32 seeds, eight nested stops, failure-fraction SD zero). A [single
+shortage](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/results/singleton.csv) disproves exact two-hop matching
+at all times. See [P6–P11 and reproduction](../experiments/active/2026-12-rrrll-shifts/README.md)
+and [NR-20261225-rrllr-local-matching](pruning-index/entries/NR-20261225-rrllr-local-matching.md).
+Can the radial sums be bounded directly, allowing the cancellation
+distance within a shell to grow? No asymptotic conclusion yet.
