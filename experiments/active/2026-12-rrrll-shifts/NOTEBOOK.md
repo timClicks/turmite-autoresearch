@@ -155,3 +155,9 @@ between records. Keep the literal RRLLR origin/north blank start only.
 No rotation pooling or fitting.
 Run P9 (32 seeds on eight saved stops) and P10 (through 2^24, first
 singleton failure per weighting).
+
+### 2026-12-25 13:49 (+1300) · 17f55e3 · observation
+
+The three release example tests passed, including a full recount of
+two-hop supply at each positive site in the sparse reference trace
+through 4096 steps.

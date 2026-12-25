@@ -107,6 +107,9 @@ impl Edges {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--singleton") {
+        return singleton();
+    }
     if std::env::args().nth(1).as_deref() == Some("--prefixes") {
         return prefixes(&std::env::args().nth(2).expect("new path for prefix peaks"));
     }
@@ -372,6 +375,160 @@ fn peaks_match_every_reference_prefix() {
             }
             if left {
                 f = (2 * x - 1 - f.0, 2 * y - 1 - f.1);
+            }
+        }
+    }
+}
+
+// Include the centre. Its own supply is zero whenever we test its demand.
+fn nearby((x, y): Point) -> Vec<Point> {
+    let mut region = std::collections::BTreeSet::from([(x, y)]);
+    for _ in 0..2 {
+        let before = region.clone();
+        for (u, v) in before {
+            let faces = if (u + v) % 2 == 0 {
+                [(u, v), (u - 1, v - 1)]
+            } else {
+                [(u - 1, v), (u, v - 1)]
+            };
+            for (a, b) in faces {
+                region.extend([(a, b), (a + 1, b), (a, b + 1), (a + 1, b + 1)]);
+            }
+        }
+    }
+    region.into_iter().collect()
+}
+
+struct Ledger {
+    z: Vec<i64>,
+    available: Vec<i64>,
+    a: i64,
+    b: i64,
+}
+
+impl Ledger {
+    fn new(a: i64, b: i64) -> Self {
+        Self {
+            z: vec![0; N * N],
+            available: vec![0; N * N],
+            a,
+            b,
+        }
+    }
+    fn change(&mut self, site: Point, left: bool, neighbours: &[Point]) -> Option<Point> {
+        let i = index(site);
+        let old = self.z[i];
+        self.z[i] += self.a * (left as i64) - self.b;
+        let delta = old.min(0) - self.z[i].min(0);
+        // Only the changed site's demand and its neighbours' supply can change.
+        // Until we stop, every other comparison was true at the previous step.
+        if delta != 0 {
+            for &other in neighbours {
+                let j = index(other);
+                self.available[j] += delta;
+                if self.z[j] > self.available[j] {
+                    return Some(other);
+                }
+            }
+        }
+        (self.z[i] > self.available[i]).then_some(site)
+    }
+}
+
+fn singleton() {
+    let mut walk = Walk::new(1);
+    let mut links = vec![Vec::new(); N * N];
+    let mut ledgers = [Ledger::new(5, 2), Ledger::new(99, 40)];
+    let mut done = [false; 2];
+    let mut reads = vec![0; N * N];
+    let mut crossings = vec![0; N * N];
+    println!("a,b,through,found,x,y,reads,crossings,demand,available");
+    for t in 1..=1 << 24 {
+        let site = walk.pos;
+        let i = index(site);
+        if links[i].is_empty() {
+            links[i] = nearby(site);
+        }
+        let f = walk.face();
+        walk.step();
+        let left = f != walk.face();
+        reads[i] += 1;
+        crossings[i] += left as i32;
+        for (k, l) in ledgers.iter_mut().enumerate() {
+            if done[k] {
+                continue;
+            }
+            if let Some((x, y)) = l.change(site, left, &links[i]) {
+                let j = index((x, y));
+                let supply: i64 = nearby((x, y))
+                    .into_iter()
+                    .map(|p| (-l.z[index(p)]).max(0))
+                    .sum();
+                assert_eq!(supply, l.available[j]);
+                println!(
+                    "{},{},{t},1,{x},{y},{},{},{},{}",
+                    l.a, l.b, reads[j], crossings[j], l.z[j], supply
+                );
+                done[k] = true;
+            }
+        }
+        if done == [true, true] {
+            break;
+        }
+    }
+    for (k, l) in ledgers.iter().enumerate() {
+        if !done[k] {
+            println!("{},{},{},0,,,,,,", l.a, l.b, 1 << 24);
+        }
+    }
+}
+
+#[test]
+fn singleton_matches_full_recount() {
+    use turmite::reference::Ant;
+    let endpoints = |(x, y): Point| {
+        [(x, y), (x - 1, y), (x, y - 1), (x - 1, y - 1)]
+            .into_iter()
+            .filter(|(u, v)| (u + v) % 2 == 0)
+            .collect::<Vec<_>>()
+    };
+    for (a, b) in [(5, 2), (99, 40)] {
+        let mut oracle = Ant::new("RRLLR".parse().unwrap());
+        let mut ledger = Ledger::new(a, b);
+        let mut history = BTreeMap::<Point, (i64, i64)>::new();
+        for _ in 0..4096 {
+            let site = oracle.pos;
+            let old = oracle.heading;
+            oracle.step();
+            let left = oracle.heading != (old + 1) % 4;
+            let pair = history.entry(site).or_default();
+            pair.0 += 1;
+            pair.1 += left as i64;
+            let witness = ledger.change(site, left, &nearby(site));
+            let mut failed = false;
+            for (&p, &(i, c)) in &history {
+                let z = a * c - b * i;
+                if z <= 0 {
+                    continue;
+                }
+                let faces = endpoints(p);
+                let mut supply = 0;
+                for (&q, &(j, d)) in &history {
+                    if b * j <= a * d {
+                        continue;
+                    }
+                    if endpoints(q)
+                        .iter()
+                        .any(|&v| faces.iter().any(|&u| distance(u, v) <= 1))
+                    {
+                        supply += b * j - a * d;
+                    }
+                }
+                failed |= z > supply;
+            }
+            assert_eq!(witness.is_some(), failed);
+            if failed {
+                break;
             }
         }
     }
