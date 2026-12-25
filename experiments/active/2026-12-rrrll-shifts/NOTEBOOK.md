@@ -121,3 +121,9 @@ No matching exclusion. Run literal RRLLR through 2^30 steps, RRRLL through
 2^20 as a phase-zero control. One blank north start at the origin each,
 no RNG, one CPU, no other words. The overlapping interval tests every
 prefix and new edge observables. Cross-check the old record rows.
+
+### 2026-12-25 13:46 (+1300) · f68aa82 · observation
+
+Both release example tests passed. Direct sparse reference comparisons
+check every prefix through 65536 on both starts, including the maxima
+and tie-breaking. Proceed with --prefixes.
