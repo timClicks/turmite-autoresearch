@@ -402,3 +402,28 @@ reference::Ant at n=1..32, one CPU, no random numbers. A single mismatch
 requires revisiting the construction. The proof must hold for all n.
 The drive can choose the outside face and port freely between input
 events. This changes the question and cannot refute a blank-start claim.
+
+### 2026-12-25 14:38 (+1300) · 20b302f · observation
+
+The registered box construction passed the Rust example test at every n
+from 1 through 32. Used reference::Ant directly, changing position and
+heading only outside. In particular every interior face below the top
+receives exactly eight turns. The horizontal edges conduct A and E in
+the same direction. The vertical ones use opposite directions. This
+shows why local clock order alone may be insufficient.
+
+### 2026-12-25 14:40 (+1300) · 20b302f · decision
+
+The locked CPU suite and four original shift tests passed. The first
+log redirection lacked a scratch directory, created before rerunning.
+Repeat index listing at 20b302f502c676dfd81144d7de897a060ae7ba74
+and search `rg -il 'LLRRR|boundary injection|driven patch|clockwise|time reversal|local potential' notes/pruning-index/entries`.
+Same predicates. NR-20261026-wall-vs-memory-no-wall-porous and
+NR-20261205-excursion-linear-scale have other words, NR-20261225-high-frequency-stays
+and NR-20261225-shift-crossings concern literal blank walks. No match.
+The reverse of RRLL on a completed site starts LLRR. For LLRRR predict
+two eastbound passes per row from the top down, with an immediate
+external return at each top edge on the first pass, will reach all n²
+faces with 3n outside reads. Check n=1..32 against the same oracle,
+no RNG, one CPU. Require exact agreement on every event. Only a test
+of the drive and the proof, no blank inference.
