@@ -276,3 +276,12 @@ endpoints. Each outer face has at most two inward ports. This reduces
 the question to F/B. Iterating the localized inequality on a set of
 faces clipped to the outer region appears to give a stronger statement
 about the total excess above a uniform visit cap. Prove this next.
+
+### 2026-12-25 14:12 (+1300) · 660e87f · interpretation
+
+CONTRACTION.md proves the low and high crossing regimes, two equivalent
+counting formulations and a bound on the total time above a visit cap.
+The upper regime uses a four-left return to the pre-entry face and
+charges long runs after a right to triples of earlier rights. A relaxed
+ray example defeats a proof using only (1), clocks and marked parity.
+It drops the order of scans and therefore cannot refute the conjecture.
