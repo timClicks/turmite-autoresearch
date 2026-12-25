@@ -503,3 +503,19 @@ maximisers through T=2048 including the P15 counterexamples, checks
 the clock inequalities and validates the recorded ratios. These are
 exact counts without a fitted estimator or stochastic calibration.
 A second full replay produced byte-identical CSV.
+
+## 2026-12-25 14:23 (+1300) · First discoveries
+
+At 65da2be866a364491d5e782b2b441e737cc21abb listed the pruning entries,
+read titles and predicates and searched with
+`rg -il 'RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|first discovery|clockwise|corner order' notes/pruning-index/entries`.
+The relevant hits NR-20261225-shift-crossings, NR-20261225-rrllr-local-matching
+and NR-20261225-high-frequency-stays cover specific inequalities or shuffles.
+Other hits (NR- prefix) 20261026-wall-vs-memory-no-wall-porous,
+20261205-excursion-linear-scale, 20261224-contour-traffic, 20261224-depth-shuffle,
+20261224-fixed-exit-disk, 20261224-later-phase, 20261224-profile-forecast,
+20261224-shallow-score and 20261225-phase-one use different words or starts.
+NR-20261022-additive-laws-order-blind covers F2 only. No matching exclusion.
+Proceed with proofs for all five literal blank starts and exact local case
+analysis. No new trajectory sweep or stochastic test. Rechecked the F2
+recipe above after frozen offline sync, factors 2,20,20 throughout.

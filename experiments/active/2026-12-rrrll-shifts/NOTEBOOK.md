@@ -319,3 +319,53 @@ The middle crossing regime remains open. The next missing inequality
 is a bound on first discoveries per boundary visit, with additive slack.
 The ray relaxation isolates the clockwise access rule as an essential
 constraint for this approach.
+
+### 2026-12-25 14:23 (+1300) · 65da2be · intent
+
+Start from the shifts tip in a separate branch. Seek an unavoidable cost
+of first entries using clockwise scans. Check the derivations before
+relying on them.
+
+At 65da2be866a364491d5e782b2b441e737cc21abb listed the pruning entries,
+read titles and predicates and searched with
+`rg -il 'RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|first discovery|clockwise|corner order' notes/pruning-index/entries`.
+The relevant hits NR-20261225-shift-crossings, NR-20261225-rrllr-local-matching
+and NR-20261225-high-frequency-stays cover specific inequalities or shuffles.
+Other hits (NR- prefix) 20261026-wall-vs-memory-no-wall-porous,
+20261205-excursion-linear-scale, 20261224-contour-traffic, 20261224-depth-shuffle,
+20261224-fixed-exit-disk, 20261224-later-phase, 20261224-profile-forecast,
+20261224-shallow-score and 20261225-phase-one use different words or starts.
+NR-20261022-additive-laws-order-blind covers F2 only. No matching exclusion.
+Proceed with proofs for all five literal blank starts and exact local case
+analysis. No new trajectory sweep or stochastic test. Rechecked the F2
+recipe above after frozen offline sync, factors 2,20,20 throughout.
+
+### 2026-12-25 14:23 (+1300) · 65da2be · observation
+
+Read both of Miller's PROOF files and the Lean statements and proof steps
+in Check, Entry, Stay, WindowLocal and Window. The latter uses stock over
+read sites. Counting unread sites too in the ball calculation is a safe
+upper bound. No Lean build. The clock, episode and counting estimates
+check out. In particular nine lefts require three at the first site,
+and the 17C inequality gives B ≥ U/72 at the stated threshold.
+
+### 2026-12-25 14:24 (+1300) · 65da2be · interpretation
+
+A deleted return is a tree node. It causes three scans at the child
+apart from its entry port. For RRLLR a first such crossing costs two
+prior rights and one initiating scan. The apparent reproduction factor
+is exactly one. But two incoming returns on different ports at one
+face force a later scan of the earlier entry port. Count these reads
+against the second cycle or the residual rights. Need also account
+for the surviving crossings.
+
+### 2026-12-25 14:29 (+1300) · 65da2be · interpretation
+
+Change viewpoint from deleted nodes to the discovery forest. Cut at
+endpoints of first crossings between old faces and retain paths to those
+endpoints. Off these paths a child has just one way back and sends no
+rights to its incoming edge. Each visit from above supplies one scan
+per child. For RLLRR, h(m)=3m−2 at positive incoming counts makes
+h(child) ≤ h(parent)/4. On long degree-two paths, try counting rights
+on the two path edges only. Each passage through a vertex misses a
+possible right, while a reversal supplies at most one.
