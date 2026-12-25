@@ -86,7 +86,7 @@
       "reviewed": "2026-12-25",
       "claims": ["BO-01", "BO-02", "BO-03", "BO-04", "RD-01", "RD-02", "RD-03", "RD-04", "RD-05", "RD-06"],
       "evidence": [
-        {"ref": "2026-12-fixed-exit", "why": "Equal time widened the third-write gap. Most additional squares with fewer than three interior writes had exactly two writes in total. The conditional counts and phase mix missed predictions."},
+        {"ref": "2026-12-fixed-exit", "why": "Equal time widened the third-write gap. Most additional squares with fewer than three interior writes had exactly two writes in total. The conditional counts and phase mix missed predictions. The earlier shallow-turn forecast lowered the paired decline error only modestly, by about two standard errors, and its Brier gain missed the registered target."},
         {"ref": "2026-12-depth-return", "why": "Fresh starts separate time at depth from time after the final crossing. Peak matching had too little overlap."},
         {"ref": "2026-12-return-transfer", "why": "Duration dominates the change at fixed thresholds. A joint moving-threshold prediction misses its gate."},
           {"ref": "2026-10-kappa-uniform-baseline"},

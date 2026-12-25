@@ -140,7 +140,7 @@ axes[1].set_title('Natural decline error (pp)')
 axes[0].legend(fontsize=8)
 fig.tight_layout()
 plt.show()"""),
-md("""One dot per patch. On the left, the shallow intervention recovered 86% of the mean focal effect. On the right, below the diagonal favours the two extra counts. They cut mean absolute error by 1.93 percentage points on the focal rule. Brier gain cleared the win count but missed .002. The comparator barely changed. These scores measure different things. A field summary can track variation across starts while giving little resolution within a window. An open question is why that summary changes with growth, and whether earlier fields predict it.""")
+md("""One dot per patch. On the left, the shallow intervention recovered 86% of the mean focal effect. The paired gap between the full and shallow effects is 0.96 points, SD 2.44, positive on 10/16 starts, and a start-level bootstrap puts the ratio between about 70% and 103%. On the right, below the diagonal favours the two extra counts. They cut mean absolute error by 1.93 percentage points on the focal rule, SD 3.78, with 11/16 starts improved. A perfect forecast would still miss a start's decline by about 2 points on average because of sampling noise, so this is weak evidence of tracking differences between starts. Brier gain cleared the win count but missed .002. The comparator barely changed, but its own natural decline was only about 2.4 points, so its bound was close to automatic. These scores measure different things. A field summary can track variation across starts while giving little resolution within a window. An open question is why that summary changes with growth, and whether earlier fields predict it.""")
 ])
 
 book.cells.extend([

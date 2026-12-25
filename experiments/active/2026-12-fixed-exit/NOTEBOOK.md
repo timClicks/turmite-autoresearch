@@ -254,3 +254,6 @@ At 6faa6d2 two-worker boundary replay matched all 64 files and the CSV byte for 
 
 ### 2026-12-25T12:32:12.3551870+13:00 · 6faa6d2 · decision
 Closed the two panels on research/third-visit. Updated guide, homepage and blog. Atlas validation, eight atlas tests and two page generation tests passed. Saved classic HTML in scratch for review. The next cohort should start on the second departure rather than conditioning on membership at 25–32. No classification or growth exponent claim.
+
+### 2026-12-25T17:15:00+13:00 · 635c118 · decision
+Append a dated clarification to the README for the automated review of merged #54. Recomputed from joint.csv: focal paired MAE reduction .01929 ± .03778 (11/16, t ≈ 2.0); binomial SE of a start's observed decline .0234–.0281, perfect-forecast expected absolute error about .0205; paired T−S .00958 ± .02444 (10/16); start bootstrap of (S−P)/(T−P), 100,000 resamples, seed 20261225, 95% .700–1.031; comparator natural decline .02384. No prediction, threshold or verdict changed. Wall-clock stage durations are not committed; the diamond path oracle runs at width 1. Tightened the profile-forecast and turn-history posts, the core-access verdict sentence, the homepage, the atlas evidence line and the notebook caption.
