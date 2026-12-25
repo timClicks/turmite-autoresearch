@@ -253,3 +253,10 @@ No exclusion. Run literal RRRLL, RRLLR, RLLRR, LLRRR, LRRRL through
 2^28 moves each, north, blank, origin, no RNG, one CPU. Reuse the
 horizon for comparison with P1. Record stops alone cannot answer these
 all-prefix questions.
+
+### 2026-12-25 14:04 (+1300) · 26a2ae8 · observation
+
+All four release example tests passed. Compared every running maximum
+through 16384 steps on each of five words against a sparse reference
+trace, direct counts of distinct landing faces and a separate time
+histogram. Proceed to the registered horizon.

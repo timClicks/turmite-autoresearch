@@ -107,6 +107,9 @@ impl Edges {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--contraction") {
+        return contraction();
+    }
     if std::env::args().nth(1).as_deref() == Some("--singleton") {
         return singleton();
     }
@@ -529,6 +532,159 @@ fn singleton_matches_full_recount() {
             assert_eq!(witness.is_some(), failed);
             if failed {
                 break;
+            }
+        }
+    }
+}
+
+// P12--P15. All cross products fit i64 at 2^28, including |5C-2U|*B.
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+struct Layer {
+    b: i64,
+    v: i64,
+    c: i64,
+    f: i64,
+}
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+struct Maximum {
+    t: u64,
+    num: i64,
+    den: i64,
+    at: Layer,
+}
+impl Maximum {
+    fn offer(&mut self, t: u64, num: i64, den: i64, at: Layer) {
+        if self.t == 0 || num * self.den > self.num * den {
+            *self = Self { t, num, den, at };
+        }
+    }
+}
+#[derive(Default)]
+struct Profile {
+    total: Layer,
+    best: [Maximum; 4],
+}
+impl Profile {
+    fn observe(&mut self, t: u64) {
+        let l = self.total;
+        let u = l.b + l.v;
+        self.best[0].offer(t, l.v, l.b, l);
+        self.best[1].offer(t, l.f, l.b, l);
+        self.best[2].offer(t, 5 * l.c - 2 * u, l.b, l);
+        if 2 * l.c >= u && l.c > 0 {
+            self.best[3].offer(t, l.v, l.c, l);
+        }
+    }
+}
+
+fn update_layers(rows: &mut [Profile], t: u64, old: Point, new: Point, fresh: bool) {
+    let r = distance(old, (0, 0));
+    let s = distance(new, (0, 0));
+    // Deeper layers see no change, even on an outward crossing:
+    // its new face is on their boundary or inside it.
+    for (d, row) in rows[..=r].iter_mut().enumerate() {
+        let l = &mut row.total;
+        l.b += (r == d) as i64;
+        l.v += (r > d) as i64;
+        l.c += (old != new && r.max(s) > d) as i64;
+        l.f += (fresh && s > d) as i64;
+        row.observe(t);
+    }
+}
+
+fn contraction() {
+    println!("rule,d,ratio,t,numerator,denominator,B,V,C,F");
+    for (p, word) in WORDS.iter().enumerate() {
+        let mut ant = Walk::new(p as u8);
+        let mut seen = vec![false; N * N];
+        seen[index((0, 0))] = true;
+        let mut rows: Vec<_> = (0..N).map(|_| Profile::default()).collect();
+        for t in 1..=1u64 << 28 {
+            let old = ant.face();
+            ant.step();
+            let new = ant.face();
+            let i = index(new);
+            update_layers(&mut rows, t, old, new, !seen[i]);
+            seen[i] = true;
+        }
+        for (d, row) in rows.iter().enumerate().filter(|(_, x)| x.total.b > 0) {
+            for (kind, m) in ["V/B", "F/B", "X/B", "V/C"].iter().zip(&row.best) {
+                let l = m.at;
+                println!(
+                    "{word},{d},{kind},{},{},{},{},{},{},{}",
+                    m.t, m.num, m.den, l.b, l.v, l.c, l.f
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn layers_match_sparse_reference() {
+    use std::collections::BTreeSet;
+    for word in WORDS {
+        let mut a = turmite::reference::Ant::new(word.parse().unwrap());
+        let mut face = (0, 0);
+        let mut seen = BTreeSet::from([face]);
+        let mut rows: Vec<_> = (0..32).map(|_| Profile::default()).collect();
+        let mut history = Vec::new();
+        let mut visits = [0i64; 32];
+        let mut exits = [0i64; 32];
+        let mut check = [[Maximum::default(); 4]; 32];
+        for t in 1..=16384 {
+            let prev = face;
+            let ((x, y), h) = (a.pos, a.heading);
+            a.step();
+            if a.heading == (h + 3) % 4 {
+                face = (2 * x - 1 - face.0, 2 * y - 1 - face.1);
+            }
+            history.push((prev, face));
+            let is_new = seen.insert(face);
+            update_layers(&mut rows, t, prev, face, is_new);
+            let radius = |(x, y): Point| x.abs().max(y.abs()) as usize;
+            visits[radius(prev)] += 1;
+            if face != prev {
+                exits[radius(prev).max(radius(face))] += 1;
+            }
+            for d in 0..32 {
+                let b = visits[d];
+                let v = visits[d + 1..].iter().sum::<i64>();
+                let c = exits[d + 1..].iter().sum::<i64>();
+                let f = seen.iter().filter(|&&u| radius(u) > d).count() as i64;
+                let at = Layer { b, v, c, f };
+                assert_eq!(rows[d].total, at);
+                if t % 2048 == 0 {
+                    assert_eq!(
+                        v,
+                        history.iter().filter(|&&(u, _)| radius(u) > d).count() as i64
+                    );
+                    assert_eq!(
+                        c,
+                        history
+                            .iter()
+                            .filter(|&&(u, w)| u != w && (radius(u) > d || radius(w) > d))
+                            .count() as i64
+                    );
+                }
+                let valid = 2 * c >= b + v && c > 0;
+                for (k, (num, den)) in [
+                    (v, b),
+                    (f, b),
+                    (5 * c - 2 * (b + v), b),
+                    (v, if valid { c } else { 0 }),
+                ]
+                .into_iter()
+                .enumerate()
+                {
+                    let best = &mut check[d][k];
+                    if den > 0
+                        && (best.den == 0
+                            || (num as f64) / (den as f64) > (best.num as f64) / (best.den as f64))
+                    {
+                        *best = Maximum { t, num, den, at };
+                    }
+                }
+                assert_eq!(check[d], rows[d].best);
             }
         }
     }
