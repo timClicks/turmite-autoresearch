@@ -611,3 +611,35 @@ specific earlier inequalities. NR-20261026-wall-vs-memory-no-wall-porous
 is a different noisy panel. No exclusion. Study the continuous RRLLR
 blank walk at all layers and prefixes. No sweep. F2 checked in the
 initial discovery session.
+
+### 25 December · A partial answer from continuity
+
+For the actual blank RRLLR walk, pair each site's first and second
+left instructions within each clock cycle. Count M pairs going the
+same way at edges touching the exterior. The [proof](CONTINUITY.md)
+gives F ≤ 225(B+1+M). A second bound uses continuity to replace M by
+opposed traffic in groups of cuts. In particular, if the parallel
+pairs go east on the eastern side or north on the northern side, apart from P
+exceptions, F ≤ 4·10¹⁰(B+1) + 40,000P. See the two corollaries for
+exact direction and boundary conventions. Arbitrary counterflows
+remain uncontrolled. No new logarithmic-growth theorem or blank-run
+measurement.
+
+Evidence 8105b38e2f960cdbb97532ba3e29d7f7af517280.
+[Local checker](scripts/check_continuity.py) at bd50259, using doubled
+integer charges. The 236 one-stay transitions exhaust all even
+oriented masks and legal visible skips. The equality tests stop at
+four stays by the number of available crossing slots after setting
+aside repeated pairs and post-E reads. The exposed-port tests handle
+all larger counts analytically. No ant implementation, estimator, RNG,
+or simulation cutoff is used in these finite lemmas. No Lean replay.
+The full locked suite and both release examples passed using the
+previous seed and thread settings.
+
+```sh
+uv run --frozen experiments/active/2026-12-rrrll-shifts/scripts/check_continuity.py
+cargo test --release --locked -j 2 --example 2026-12-rrrll-shifts --example 2026-12-rrrll-shifts-drive
+cargo test --release --locked -j 2
+```
+
+[Research post](../../../blog/_posts/2026-12-25-which-way-did-the-ant-cross.md).

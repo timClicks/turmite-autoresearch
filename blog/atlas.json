@@ -239,7 +239,7 @@
       "evidence": [
         {"ref": "2026-10-late-highway-board-check"},
         {"ref": "2026-11-late-highway-1e8-board-check", "why": "Registered check of the earliest late-highway decade on a larger board: all but one reproduce, and the one that does not had already been flagged by an older two-board run."},
-        {"ref": "2026-12-rrrll-shifts", "why": "At first distance records the occupation bound held for all rotations in the tested window. Only RRLLR among the shifts kept the crossing inequality throughout. Its radial budget survived between records. Randomising angular order also preserved local matching in the tested panel. Low and high crossing frequencies now admit a common contraction proof. For RRLLR and RLLRR it now suffices to control independent cycles. Clockwise order still allows a square to fill when an exterior controller supplies the return trips. The blank-start bound remains open."},
+        {"ref": "2026-12-rrrll-shifts", "why": "At first distance records the occupation bound held for all rotations in the tested window. Only RRLLR among the shifts kept the crossing inequality throughout. Its radial budget survived between records. Randomising angular order also preserved local matching in the tested panel. Low and high crossing frequencies now admit a common contraction proof. For RRLLR and RLLRR it now suffices to control independent cycles. Clockwise order still allows a square to fill when an exterior controller supplies the return trips. Continuity pays for coherent passages in RRLLR. Opposing passages still prevent a general bound."},
         {"ref": "2026-11-survivor-slow-growers", "why": "Registered split of the survivors: a slow class stays slow across decades and no genuine late highway came from it, but one sampled slow rule still grew past the registered bound. A registered follow-up (A1) rejects a zero-offset power law for the slow boxes over four decades of run length, in aggregate and in an out-of-sample backcast, and finds constant increments per decade as a log law predicts. The finite fits allow saturation. External theory excludes permanent confinement and gives a matching logarithmic upper bound for RRRLL."},
         {"ref": "2026-10-highways-unresolved-rules-1e10-1e11"},
         {"ref": "2026-10-highway-decider"},
@@ -254,12 +254,12 @@
         {"ref": "2026-10-prefix-causal-horizon", "why": "Registered test: equal late onsets are board fillers sharing a fill rate, not prefix rules sharing a trajectory, so that reading in the notes is refuted."}
       ],
       "also": ["2026-10-b4-unfitted-rules", "2026-10-g1-ribbon-breakout", "2026-10-item21-slow-outliers", "2026-10-square-ring-fillers", "2026-10-rotation-boxes"],
-      "posts": ["2026-12-25-what-a-branch-can-afford.md", "2026-12-25-seven-cells-a-decade.md", "2026-10-22-half-the-late-highways-were-the-board.md", "2026-10-23-three-escapes-that-were-the-board.md", "2026-10-25-the-ant-that-fills-by-looping-in-place.md"],
+      "posts": ["2026-12-25-which-way-did-the-ant-cross.md", "2026-12-25-what-a-branch-can-afford.md", "2026-12-25-seven-cells-a-decade.md", "2026-10-22-half-the-late-highways-were-the-board.md", "2026-10-23-three-escapes-that-were-the-board.md", "2026-10-25-the-ant-that-fills-by-looping-in-place.md"],
       "open": [
         {"text": "Is the set of late highways finite, or does a fixed fraction of survivors keep escaping every decade?", "source": "notes/open-questions-hypotheses.md"},
         {"text": "Q19: does the registered prediction for the next decade hold when the survivors are run on, with the second-board check?", "source": "experiments/proposed/2026-10-late-highway-fourth-decade/README.md"},
         {"text": "What are the straight runs of RLLRRLRLR that end before the board edge, and is it the same kind of ray emitter as RLLLRLRRR?", "source": "experiments/active/2026-11-late-highway-1e8-board-check/README.md"},
-        {"text": "Can visits to one layer pay for the short cycles that RRLLR and RLLRR close beyond it?", "source": "experiments/active/2026-12-rrrll-shifts/README.md"},
+        {"text": "In RRLLR, can the ant organise opposed double passages without proportionate time on the separating layer?", "source": "experiments/active/2026-12-rrrll-shifts/README.md"},
         {"text": "Q25: why do cyclic rotations of a survivor share a bounding box though their trajectories separate early?", "source": "notes/open-questions-hypotheses.md"},
         {"text": "Q26: is the first-read time of a rule's last colour bounded for every rule, and can that be proved?", "source": "notes/open-questions-hypotheses.md"}
       ],

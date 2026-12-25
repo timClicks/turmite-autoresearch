@@ -865,3 +865,22 @@ excludes perimeter accounting under those inputs only. Can one charge
 repeated passages in the same direction to the actual exterior history
 when the charged set is just one separating layer? All four shifted
 upper bounds remain open.
+
+### 2026-12-25 · Q19/Q25 · Opposed passages in RRLLR
+
+For the blank RRLLR walk write M for pairs of left instructions at
+one site, A then E, crossing the same way on edges touching the exterior.
+The [new estimate](https://github.com/timClicks/turmite-autoresearch/blob/8105b38e2f960cdbb97532ba3e29d7f7af517280/experiments/active/2026-12-rrrll-shifts/CONTINUITY.md)
+gives F ≤ 225(B+1+M). For pairs going east on the eastern side of
+home or north on the northern side, with P exceptions, continuity
+gives F ≤ 4·10¹⁰(B+1)+40,000P. This covers unfinished excursions.
+The [exact checker](https://github.com/timClicks/turmite-autoresearch/blob/8105b38e2f960cdbb97532ba3e29d7f7af517280/experiments/active/2026-12-rrrll-shifts/scripts/check_continuity.py)
+verifies the local steps. [Recipe](../experiments/active/2026-12-rrrll-shifts/README.md).
+No additional trajectory observations.
+
+It is enough to bound the number of site-disjoint matches between
+oppositely projected pairs within the groups of cuts in the proof.
+Can clockwise order at the ends of two oppositely directed stretches
+force a cost that is invisible to their total displacement?
+The controlled rows of NR-20261225-driven-rows still have an external
+reset between passes and do not satisfy the continuity argument.

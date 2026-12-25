@@ -533,3 +533,10 @@ estimate when actual layer contacts have bounded spread.
 The locked CPU suite passed (same seeds and thread limits as the
 last session), as did both shift examples. The new checker is
 exhaustive symbolic arithmetic and has no walker or fitted statistic.
+
+### 2026-12-25 16:10 (+1300) · 8105b38 · observation
+
+The clean-kernel notebook run matched all previous stdout. At L=10^6
+the coefficient remaining after the seam term is 2131/2500. The three
+exact coefficient comparisons passed. Updated the post, homepage,
+experiment guide, atlas and notes to keep the general cycle count open.
