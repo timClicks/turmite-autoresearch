@@ -209,3 +209,16 @@ The release suite and all example checks passed. A fresh replay of the
 final binary and three analyses matched all six committed CSVs after LF
 normalisation. The executed notebook reproduced the P6–P11 tables.
 NR-20261225-rrllr-local-matching preserves the limited failures.
+
+### 2026-12-25 13:57 (+1300) · 4896eae · decision
+
+The locked CPU release suite ran with -j 2, PROPTEST_RNG_SEED=20261225,
+RAYON_NUM_THREADS=2 and RUST_TEST_THREADS=2. All three example tests
+passed separately. Clean-kernel re-execution matched saved notebook
+outputs and the four index hashes matched Git. Frozen blog rendering,
+atlas, strict production Jekyll build and check.rb with base URL
+/turmite-autoresearch passed (353 pages). The two previously unavailable
+source references remain confined to tiled-grid-backend and kappa-rule-space.
+Keep the follow-up on research/rrrll-shifts after fast-forwarding local
+main to the original study at 403e981. Prioritise a direct radial argument.
+The all-time two-hop counterexample leaves record-only matching open.
