@@ -191,3 +191,455 @@ data are inputs to the walk. The three scripts read the committed CSVs.
 retains just the three finite counterexamples. Reopen with a different
 start, a correction or a weakened inequality. See the
 [research post](../../../blog/_posts/2026-12-25-the-ant-that-crosses-too-often.md).
+
+## 2026-12-25 13:44 (+1300) · How local is the cancellation?
+
+After fast-forwarding main to 403e981, test two stronger explanations.
+The first uses every time, the second every collection of edges at a
+record. Keep the same absolute phase coordinates and face convention.
+
+At 403e98176fef4b69530d3801af6302add67a4bf4, listed the index with
+`rg --files notes/pruning-index/entries`, reviewed titles and membership
+and ran `rg -il 'RRLLR|RRRLL|phase imbalance|signed excess|crossing budget|terminal phases|layer contraction|matching radius|Hall condition' notes/pruning-index/entries`.
+NR-20261026-wall-vs-memory-no-wall-porous covers noisy longer words.
+NR-20261225-shift-crossings covers three other shifts, each at one stop.
+NR-20261022-additive-laws-order-blind covers F2 only (already checked above).
+No matching exclusion. Run literal RRLLR through 2^30 steps, RRRLL through
+2^20 as a phase-zero control. One blank north start at the origin each,
+no RNG, one CPU, no other words. The overlapping interval tests every
+prefix and new edge observables. Cross-check the old record rows.
+
+* P6. For every prefix of RRLLR and every home tail d ≥ 1 with C > 0,
+  predict both 5C ≤ 2I and 5C ≤ 2U. Record the worst signed excess and
+  earliest maximizer for each d, including d equal to the record. An
+  individual strict violation defeats the corresponding prediction.
+  No violation is possible on the control by the sitewise bound.
+* P7. At every first record of RRLLR, form the signed balance 5c−2i
+  at each site (c crossings in i reads). A positive site needs this
+  many units, a negative site can provide its absolute balance once.
+  Predict that some record fails to cover all demand at distance one
+  but every record succeeds at distance two. Distance counts hops
+  between physical sites sharing an accessible face (line graph of
+  the face lattice). Use an integral maximum flow. A single unsatisfied
+  unit means failure. Report minimum distance, or no possible matching
+  if total supply is short.
+* P8. Replace 5c−2i by 99c−40i. Predict distance one suffices at all
+  RRLLR records. This allows slightly more crossings while retaining
+  contraction since 98 < 99. The control should need no matching under
+  either rule. A positive balance can only arise at a completed pair of
+  lefts, and in P8 repeated visits eventually pay off even that debt.
+
+These bounds would explain how an excess at one site could be covered by
+other sites close by. The alternative is cancellation across a growing
+distance. Distinguish the specific radii from existence of any fixed
+radius. A finite success is no proof. An exact violation excludes only
+the corresponding stronger statement.
+
+## 2026-12-25 13:49 (+1300) · Try to break the two-hop explanation
+
+P6 and P7 held. P8 failed. Before doing the following controls, repeat the
+index search at d2a7f33ffb762c08777f40e5f0ca1aaae814e7ef with the P6
+terms plus `|parity shuffle|shell shuffle`. Same two hits and membership
+as at 403e981, index unchanged. No exclusion. A new question concerns the
+spatial arrangement conditional on the observed shells and the times
+between records. Keep the literal RRLLR origin/north blank start only.
+No rotation pooling or fitting.
+
+* P9. If a short matching reflects the geometry of actual paths, destroying
+  angular order should frequently break it. On the last eight records
+  (m = 18..25) shuffle the pairs (i,c) within groups of equal outer endpoint
+  radius and equal c mod 2, among read sites only. Use NumPy PCG64 seeds
+  2026122501..2026122532, one stream per seed in ascending record and
+  group order and first-read site order. This preserves the full field of
+  marked edges, all incident tail balances, site support and global demand.
+  These shuffled states need not be reachable. For the exact 5c−2i
+  weighting predict strictly more than half the 256 shuffled records
+  have unpaid demand at radius two. Report the per-seed fraction's mean
+  and sample SD. This measures variation of the shuffle, not of the ant.
+* P10. Test a necessary condition between records. For every prefix
+  through 2^24 moves, does each positive site have at least its own
+  demand available within two hops, ignoring competition from other
+  sites? Predict at least one strict shortfall for 5c−2i and none for
+  99c−40i. Stop searching a weighting on the first witness. This replay
+  measures a new observable, with no change to the record-only predictions.
+  Absence of a singleton obstruction does not imply a feasible flow.
+
+Budget one CPU for each of the two checks. Keep all the specified seeds
+even if an early result makes the threshold unreachable.
+
+## 2026-12-25 13:51 (+1300) · Can the control fail?
+
+P9 failed with zero shortages. Does the group structure force that?
+At 1f810a16c6a4763a76cea716cd3556fe19df134d repeated the P9 index
+query adding `|adversarial rearrangement`. Same two IDs and scope,
+index unchanged. No exclusion. Reuse the same eight records and groups,
+one deterministic optimisation per centre and weighting. No new walk.
+
+P11. Predict each record admits an allowed permutation that leaves some
+single site unable to pay its exact demand within two hops. One record
+with no such centre defeats P11. Also report the relaxed version
+descriptively. These are artificial assignments. They preserve crossing
+parity and incident shell sums, without necessarily satisfying the
+walk's chronological or directional constraints.
+
+## Follow-up results · 2026-12-25
+
+**The strongest observation is still the simplest one.** Every home tail
+of RRLLR kept 5C ≤ 2I ≤ 2U throughout the first 1,073,741,824 moves.
+This covers the intervals between first records too. It does not prove
+the inequality forever. The [matching criterion](PROOF.md#a-sufficient-condition-using-only-nearby-sites)
+would suffice for logarithmic growth even with some unmatched demand.
+
+| Prediction | Result | Evidence |
+|---|---|---|
+| P6, every prefix | Held. Largest 5C−2I and 5C−2U with C positive both −13, at d=1 and T=9. All 25 reached tails tested. | [Maxima](results/prefixes.csv) |
+| P7, exact matching | Held. One hop failed at 16 of 25 first records, two succeeded at all 25. | [Site counts](results/sites.csv), [flows](results/matching.csv) |
+| P8, relaxed matching | Failed. One hop failed at 8 of 25 records. Two sufficed in this window. | [Flows](results/matching.csv) |
+| P9, angular shuffle | Failed. All 256 shuffled cases also matched within two hops. Fraction failing across eight records per seed had mean 0 and sample SD 0 across 32 seeds. | [Shuffle](results/shuffle.csv) |
+| P10, between records | Held. An exact singleton first fails at 1113894. No relaxed singleton failure through 2^24. | [First witness](results/singleton.csv) |
+| P11, worst allowed permutation | Held. Each of eight records allows an isolated shortage under either weighting. | [Optimisation](results/adversary.csv) |
+
+One north-facing blank trajectory per word. The 25 RRLLR and 13 RRRLL
+records are nested. Between-walk SD is undefined. The RRRLL control
+had zero demand at every record. The two matching tests measure different
+units. Compare feasibility, not the magnitude of deficits across weightings.
+There is no estimator or fitted window. We used exact integer checks against
+known controls and direct counts. No new classification or harness run.
+
+### Two small obstructions
+
+At RRLLR record 10 (T=45630), site (−7,−2) has four crossings in
+nine reads. Its relaxed demand is 99·4−40·9 = 36. Its six neighbours
+together can provide only 14. This refutes P8 even before competition.
+At T=1113894 site (0,2) has 10572 crossings in 26429 reads. Its
+exact demand of two sees one unit in two hops. That time lies between
+records 14 and 15. The [independent recount](scripts/witnesses.py)
+checks both facts without a flow solver. Neither is a counterexample to
+the radial inequality. A singleton check can reject a matching but cannot
+certify one.
+
+### What the shuffles remove
+
+The shuffle preserves every terminal mark, every home-tail incident
+balance and the total number of visits. It removes angular information
+within the allowed groups. It need not preserve U, the order of visits
+or even reachability. P9 offers no evidence that the actual angular order
+is needed for two-hop matching at these sizes. P11 checks that failure was
+possible. For each candidate centre, put the largest balance of its group
+there. Within each group put the largest remaining balances in the two-hop
+neighbourhood. This simultaneously maximises demand at the centre and
+minimises available supply. The script builds and checks a permutation
+for each positive optimum. At m=25, 1532 of 2102 centres admit an exact
+shortage **under separate assignments**. The random control can miss
+a feasible failure by a wide margin.
+
+The most direct remaining question concerns the radial sums themselves.
+Can one prove 5C−2I bounded above on the incident sites of every home
+tail at record times, without pairing sites in angle? A growing matching
+radius would leave this question open. See
+[NR-20261225-rrllr-local-matching](../../../notes/pruning-index/entries/NR-20261225-rrllr-local-matching.md)
+for the limited negative results.
+
+### Reproduction for P6–P11
+
+P6–P8 registered at f68aa82, P9–P10 at 17f55e3, P11 at b3eb71e.
+Same Windows toolchain as above. Prefix source 308812f, binary SHA-256
+a9fe338db0deb895b11f584daf583c22c070178bd11809462fdf149213962281.
+Singleton source a655493, binary SHA-256
+a7caa2332146169dabc907c9e8fc6362416cc6dce4c3a9b8aa6ffd7cb952848b.
+Analysis scripts first run at d2a7f33 (matching), 1f810a1 (shuffle),
+c2d13e8 (adversary), with witnesses committed at 206900b. Reproduce
+using the [pinned version](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/scripts/matching.py) at
+206900b from the repository root. Use a fresh output directory. The first
+runs used results/ directly for new files. Scripts read committed results.
+Normalise CRLF to LF before byte comparison on Windows.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+out="$d/scratch/replay"
+mkdir -p "$out"
+uv sync --frozen
+cargo test --release --locked --example 2026-12-rrrll-shifts
+cargo build --release --locked --example 2026-12-rrrll-shifts
+target/release/examples/2026-12-rrrll-shifts --prefixes "$out/prefixes.csv" > "$out/sites.csv"
+target/release/examples/2026-12-rrrll-shifts --singleton > "$out/singleton.csv"
+for name in matching shuffle adversary; do
+    uv run --frozen "$d/scripts/$name.py" > "$out/$name.csv"
+done
+uv run --frozen "$d/scripts/witnesses.py"
+for name in prefixes sites singleton matching shuffle adversary; do
+    cmp "$out/$name.csv" "$d/results/$name.csv"
+done
+```
+
+Only a crossing can raise an excess, so the Rust counter checks all
+possible maxima by updating at crossings and keeping the first tie.
+The prefix test recomputes all counts from the sparse oracle for 65536
+steps per word. The singleton test compares with a full recount for
+4096 steps. The flow code verifies the residual cut and checks every
+2-by-3 incidence matrix at fixed capacities against exhaustive enumeration.
+The final column of matching.csv gives the deficient set at one hop
+as x:y coordinates separated by vertical bars. The shuffle uses an
+independent neighbourhood construction. The optimiser also tests a toy
+case by enumerating all allowed permutations.
+
+## 2026-12-25 14:03 (+1300) · Common contraction, all prefixes
+
+After [stating the conjecture](../../../blog/_posts/2026-12-25-five-ants-one-inequality.md)
+and before new measurements, fix d ≥ 0, T ≥ 1. Write U = H(d,T),
+V = H(d+1,T), B = U−V (visits on layer d), C = crossings incident
+to the outer tail, X = 5C−2U. Count as F the number of distinct outer
+faces reached through T, **including the landing face**. A single
+exception in any of the five words refutes the specified test.
+
+* P12. V ≤ 49 B at every prefix, the conjecture with ρ=49/50, K=0.
+* P13. F ≤ 4 B at every prefix. Each new face reached gives a new
+  opportunity for early crossings. If B can pay a bounded cost for
+  discoveries, the residence estimate handles revisits.
+* P14. X ≤ 12 B at every prefix. The crossing excess can be positive.
+  For example the existing LLRRR row at T=16, d=0 has X=33 and B=4.
+* P15. Whenever C/U ≥ 1/2 and C > 0, predict V/C ≤ 3/2. This
+  deliberately tests a stronger restriction than V ≤ U implies at
+  the threshold. It would cover only part of the crossing range.
+  Negative correlation by itself is uninformative.
+
+Maximise V/B, F/B, X/B and the conditional V/C on positive denominators,
+keeping the earliest maximisers per layer. B=0 forces V=F=C=0.
+Report absent conditional samples. All bounds concern radial tails,
+all prefixes from time zero. Failed numerical constants would leave
+the existential conjecture open.
+
+At b87d679bdd235cd7cc17735cdb493ceddf79c314 checked
+`rg --files notes/pruning-index/entries`, titles and predicates and
+`rg -il 'contraction|residence time|RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|crossing frequency|outer support|distinct sites' notes/pruning-index/entries`.
+NR-20261225-shift-crossings covers only three crossing witnesses,
+NR-20261225-rrllr-local-matching only specific matching and shuffle tests.
+The other text hits (NR-20261026-wall-vs-memory-no-wall-porous,
+NR-20261205-excursion-linear-scale, NR-20261218-seven-slow-comparisons,
+NR-20261224-contour-traffic, NR-20261224-depth-shuffle,
+NR-20261224-fixed-exit-disk, NR-20261224-later-phase,
+NR-20261224-profile-forecast, NR-20261224-shallow-score and
+NR-20261225-phase-one) concern different words or start panels.
+F2 was checked for all five at the start of this investigation.
+No exclusion. Run literal RRRLL, RRLLR, RLLRR, LLRRR, LRRRL through
+2^28 moves each, north, blank, origin, no RNG, one CPU. Reuse the
+horizon for comparison with P1. Record stops alone cannot answer these
+all-prefix questions.
+
+## 2026-12-25 · Contraction results and proof status
+
+**Open for the full range.** [The proof](CONTRACTION.md) gives one
+common bound, V ≤ (71/72)U + 7, whenever C ≤ 2U/5 or C ≥ 5U/6.
+The high-frequency case uses the order of turns, including the return
+to the same corner after three intervening lefts. The low-frequency
+case uses Miller's local residence estimate. No Lean build or formal
+verification of our derivation was performed.
+
+The conjecture is equivalent to F ≤ A B + D with fixed constants.
+Alternatively it suffices, and is necessary, to bound the number of
+incident sites with 49c ≥ 20i > 0 by A B + D, where i counts reads
+and c counts crossings at that site. Such sites have at most 147 reads.
+Neither statement follows just from the separate clock and residence
+bounds. The relaxed ray example in the proof shows why.
+
+### Every prefix through 2^28
+
+[Layer maxima](results/contraction.csv), one north-facing blank walk per
+word. These are dependent prefixes, not replicate starts. There is no
+between-start SD. The maxima in a row can occur at different times.
+
+| Word | Layers with B positive | Max V/B | Max F/B | Max X/B | Max V/C given 2C ≥ U > 0 |
+|---|---:|---:|---:|---:|---:|
+| RRRLL | 23 | 48896072/13980199 | 1/4 | −4732/58999207 | none |
+| RRLLR | 24 | 50206/14055 | 1/3 | −173/5752989 | none |
+| RLLRR | 32 | 4300/689 | 8/9 | 1542/689 | none |
+| LLRRR | 28 | 122/11 | 3 | 12 | 655/379 |
+| LRRRL | 29 | 20/3 | 11/3 | 12 | 117/71 |
+
+P12–P14 held. The largest V/U was 244/266 at LLRRR d=0, T=266.
+The largest F/B was 11/3 at LRRRL d=0, T=22. The X/B bound was
+attained at T=4, d=0 by both L-first words. The RLLRR maximum of V/B
+came much later at d=21, T=103187952. None of these observations
+establishes a time-independent bound.
+
+P15 failed. At LLRRR d=0, T=746, there were 379 crossings and 655
+outer moves, so 2C ≥ U but 2V > 3C. LRRRL also fails at d=0, T=138.
+Both words also fail at d=1. Only d=0,1,2 qualified for each of them.
+The R-first words gave no qualifying comparison, including RLLRR.
+No new highway or asymptotic classification was tested. See
+[NR-20261225-high-frequency-stays](../../../notes/pruning-index/entries/NR-20261225-high-frequency-stays.md).
+
+### Reproducing P12–P15
+
+The post at b87d679 precedes registration at 26a2ae8. Example source
+a8f45d7, data 660e87f, mathematical note 7576ed2. Same locked Windows
+toolchain as P6. SHA-256 of the release binary used here was
+068a419f2b1f8b3eb479cbbd9be470e0d1fa51ae35cd204cb89b5ececf1d34b8.
+The original stdout was saved to results/contraction.csv. Re-run in
+scratch to avoid changing evidence.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+uv sync --frozen
+cargo test --release --locked --example 2026-12-rrrll-shifts
+cargo build --release --locked --example 2026-12-rrrll-shifts
+mkdir -p "$d/scratch"
+target/release/examples/2026-12-rrrll-shifts --contraction > "$d/scratch/contraction.csv"
+cmp "$d/scratch/contraction.csv" "$d/results/contraction.csv"
+uv run --frozen "$d/scripts/check_contraction.py"
+```
+
+The grid asserts bounds. No truncation. The counter updates precisely
+d ≤ the current pre-turn radius. On an outward landing the new face
+is in all those tails and no deeper one. For each ratio use signed
+integer cross products with a strict update for the earliest tie.
+A zero denominator in the saved V/C row flags no eligible prefix.
+There are 136 boundary layers across five words and four rows per layer.
+
+All four release example tests passed. The new test compares all running
+maxima with sparse reference histograms through 16384 steps per word.
+The independent Python check uses square centres, replays all saved
+maximisers through T=2048 including the P15 counterexamples, checks
+the clock inequalities and validates the recorded ratios. These are
+exact counts without a fitted estimator or stochastic calibration.
+A second full replay produced byte-identical CSV.
+
+## 2026-12-25 14:23 (+1300) · First discoveries
+
+At 65da2be866a364491d5e782b2b441e737cc21abb listed the pruning entries,
+read titles and predicates and searched with
+`rg -il 'RRRLL|RRLLR|RLLRR|LLRRR|LRRRL|first discovery|clockwise|corner order' notes/pruning-index/entries`.
+The relevant hits NR-20261225-shift-crossings, NR-20261225-rrllr-local-matching
+and NR-20261225-high-frequency-stays cover specific inequalities or shuffles.
+Other hits (NR- prefix) 20261026-wall-vs-memory-no-wall-porous,
+20261205-excursion-linear-scale, 20261224-contour-traffic, 20261224-depth-shuffle,
+20261224-fixed-exit-disk, 20261224-later-phase, 20261224-profile-forecast,
+20261224-shallow-score and 20261225-phase-one use different words or starts.
+NR-20261022-additive-laws-order-blind covers F2 only. No matching exclusion.
+Proceed with proofs for all five literal blank starts and exact local case
+analysis. No new trajectory sweep or stochastic test. Rechecked the F2
+recipe above after frozen offline sync, factors 2,20,20 throughout.
+
+### 2026-12-25 14:37 (+1300) · 7bc76e8 · Driven RRLLR boxes
+
+At 7bc76e84b5621c7571158f091133c15667077e81 repeated the index listing
+and searched `rg -il 'RRLLR|boundary injection|driven patch|corner order|first discovery|clockwise|local potential' notes/pruning-index/entries`.
+Index and reviewed predicates unchanged since 65da2be. Hits
+NR-20261026-wall-vs-memory-no-wall-porous (noise on longer rules),
+NR-20261225-high-frequency-stays, NR-20261225-rrllr-local-matching
+and NR-20261225-shift-crossings (specific blank tests). No match.
+Check only the following deterministic construction. No new blank run.
+
+Analytic prediction before oracle check. Allow repositioning only while
+outside an n by n square of right faces. Start every site on RRLLR at
+colour zero. Prepare the bottom row by one bounce per column from below,
+then send two eastbound passes along each row except the top. Predict
+all n² faces reached with 3n + 4(n−1) exterior reads (three per bottom
+edge, two side preparations and two entries per row). Each interior
+stay follows the real rule. Check every predicted turn and pose against
+reference::Ant at n=1..32, one CPU, no random numbers. A single mismatch
+requires revisiting the construction. The proof must hold for all n.
+The drive can choose the outside face and port freely between input
+events. This changes the question and cannot refute a blank-start claim.
+
+### 2026-12-25 14:40 (+1300) · 20b302f · decision
+
+The locked CPU suite and four original shift tests passed. The first
+log redirection lacked a scratch directory, created before rerunning.
+Repeat index listing at 20b302f502c676dfd81144d7de897a060ae7ba74
+and search `rg -il 'LLRRR|boundary injection|driven patch|clockwise|time reversal|local potential' notes/pruning-index/entries`.
+Same predicates. NR-20261026-wall-vs-memory-no-wall-porous and
+NR-20261205-excursion-linear-scale have other words, NR-20261225-high-frequency-stays
+and NR-20261225-shift-crossings concern literal blank walks. No match.
+The reverse of RRLL on a completed site starts LLRR. For LLRRR predict
+two eastbound passes per row from the top down, with an immediate
+external return at each top edge on the first pass, will reach all n²
+faces with 3n outside reads. Check n=1..32 against the same oracle,
+no RNG, one CPU. Require exact agreement on every event. Only a test
+of the drive and the proof, no blank inference.
+
+### Outcome · 25 December
+
+[Branch theorem](DISCOVERY.md) · [Driven patches](DRIVE.md) ·
+[Research post](../../../blog/_posts/2026-12-25-what-a-branch-can-afford.md).
+
+For the actual blank walks, F ≤ 10⁹(B+k+1) with k the number of
+independent cycles of the simple outer crossed graph. For RRLLR and
+RLLRR this pays for trees and arbitrarily long paths joining cycles.
+It suffices to control vertices on bounded-length cycles whose faces
+all have bounded occupation. For the two L-first starts cycles are
+already forced by runs of discoveries. Dense sets of short cycles
+remain an open problem. No previously open growth classification
+has been proved.
+
+On the controlled squares both schedules work for every n by induction.
+The same release test checked both at n=1..32. The first version of
+the reverse check had inconsistent position and heading before its
+first read. Correcting the heading gave exact agreement, with no changes
+to the predicted reads or counts. These are deterministic proof checks.
+No estimator, seeds, variation across starts, or classification harness.
+The obstruction concerns arbitrary exterior inputs only, as recorded in
+[NR-20261225-driven-rows](../../../notes/pruning-index/entries/NR-20261225-driven-rows.md).
+
+Evidence 7ff2509d97f03e8087e1667ce9a066fa38f17849. Reproduce with Rust 1.99.1 from
+the root. For the full suite set PROPTEST_RNG_SEED=20261225,
+RAYON_NUM_THREADS=2 and RUST_TEST_THREADS=2.
+
+```sh
+cargo test --release --locked -j 2 --example 2026-12-rrrll-shifts-drive
+cargo test --release --locked -j 2 --example 2026-12-rrrll-shifts
+cargo test --release --locked -j 2
+```
+
+The mathematical input is Miller's local estimate as cited in
+[CONTRACTION.md](CONTRACTION.md). Reviewed the two PROOF accounts,
+the Lean search and entry statements and the window derivation.
+No Lean kernel replay or new formalisation.
+
+### 2026-12-25 15:48 (+1300) · b59d4e2 · intent
+
+Can two parallel passes be paid for by continuity alone? Keep track
+of actual displacement between inputs and the part that can be spent
+inside the charged layer. Seek a bound on the independent cycles.
+
+At b59d4e2617e1b7037cc29bb6381e197dd5741f87 listed the pruning
+entries, reviewed predicates and searched
+`rg -il 'RRLLR|return journey|directed passage|clockwise|cycle rank|continuity' notes/pruning-index/entries`.
+NR-20261225-driven-rows permits exterior resets. NR-20261225-rrllr-local-matching,
+NR-20261225-high-frequency-stays and NR-20261225-shift-crossings cover
+specific earlier inequalities. NR-20261026-wall-vs-memory-no-wall-porous
+is a different noisy panel. No exclusion. Study the continuous RRLLR
+blank walk at all layers and prefixes. No sweep. F2 checked in the
+initial discovery session.
+
+### 25 December · A partial answer from continuity
+
+For the actual blank RRLLR walk, pair each site's first and second
+left instructions within each clock cycle. Count M pairs going the
+same way at edges touching the exterior. The [proof](CONTINUITY.md)
+gives F ≤ 225(B+1+M). A second bound uses continuity to replace M by
+opposed traffic in groups of cuts. In particular, if the parallel
+pairs go east on the eastern side or north on the northern side, apart from P
+exceptions, F ≤ 4·10¹⁰(B+1) + 40,000P. See the two corollaries for
+exact direction and boundary conventions. Arbitrary counterflows
+remain uncontrolled. No new logarithmic-growth theorem or blank-run
+measurement.
+
+Evidence 8105b38e2f960cdbb97532ba3e29d7f7af517280.
+[Local checker](scripts/check_continuity.py) at bd50259, using doubled
+integer charges. The 236 one-stay transitions exhaust all even
+oriented masks and legal visible skips. The equality tests stop at
+four stays by the number of available crossing slots after setting
+aside repeated pairs and post-E reads. The exposed-port tests handle
+all larger counts analytically. No ant implementation, estimator, RNG,
+or simulation cutoff is used in these finite lemmas. No Lean replay.
+The full locked suite and both release examples passed using the
+previous seed and thread settings.
+
+```sh
+uv run --frozen experiments/active/2026-12-rrrll-shifts/scripts/check_continuity.py
+cargo test --release --locked -j 2 --example 2026-12-rrrll-shifts --example 2026-12-rrrll-shifts-drive
+cargo test --release --locked -j 2
+```
+
+[Research post](../../../blog/_posts/2026-12-25-which-way-did-the-ant-cross.md).

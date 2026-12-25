@@ -818,3 +818,73 @@ puts frequently visited faces within logarithmic distance of home.
 It leaves open a thinly visited outer region. Can the final site phases
 on RRLLR home tails bound 5C−2U above by a constant at every first record?
 For the other rotations, can shorter stays bound 50V−49U directly?
+
+### 2026-12-25 · Q19/Q25 · Radial sums survive a local failure
+
+RRLLR kept 5C ≤ 2I on every home tail at every prefix through 2^30,
+where I counts all reads touching that tail. The
+[per-tail maxima](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/results/prefixes.csv) are from one blank north start.
+A [bounded-distance matching](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/PROOF.md) at records would suffice
+for a logarithmic upper bound. Two hops covered all 25 records, but
+[all 256 shell and parity shuffles](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/results/shuffle.csv) passed too
+(32 seeds, eight nested stops, failure-fraction SD zero). A [single
+shortage](https://github.com/timClicks/turmite-autoresearch/blob/206900b41c37ee2a3900a987dab60959ca042ea4/experiments/active/2026-12-rrrll-shifts/results/singleton.csv) disproves exact two-hop matching
+at all times. See [P6–P11 and reproduction](../experiments/active/2026-12-rrrll-shifts/README.md)
+and [NR-20261225-rrllr-local-matching](pruning-index/entries/NR-20261225-rrllr-local-matching.md).
+Can the radial sums be bounded directly, allowing the cancellation
+distance within a shell to grow? No asymptotic conclusion yet.
+
+### 2026-12-25 · Q19/Q25 · The common contraction conjecture
+
+For each of the five blank rotations write U and V for pre-turn time
+at face distance at least d and d+1, respectively. Can V ≤ ρU + K
+hold with common ρ < 1 and bounded K for every prefix? The
+[partial proof](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/CONTRACTION.md) gives ρ=71/72, K=7
+when the fraction of U crossing an edge incident to the outer region
+is ≤2/5 or ≥5/6. The high end uses the forced return to a corner.
+The conjecture is equivalent to a uniform affine bound on the number
+of different outer faces reached in terms of U−V. The intermediate
+crossing range is open. The [all-prefix test](https://github.com/timClicks/turmite-autoresearch/blob/6c8b045a461a1eb4d9c489230a00e852cca946a3/experiments/active/2026-12-rrrll-shifts/README.md)
+through 2^28 per word found no V/U above 49/50, with one deterministic
+blank north start each. A stronger residence prediction failed
+([NR-20261225-high-frequency-stays](pruning-index/entries/NR-20261225-high-frequency-stays.md)).
+Can the order of corner visits limit first discoveries even in the middle
+range, where the clocks and time per crossing alone permit escape?
+
+### 2026-12-25 · Q19/Q25 · How does the second eastbound pass get there?
+
+For the five blank rotations let k count independent cycles of the
+outer graph of distinct crossed edges. The [branch proof](https://github.com/timClicks/turmite-autoresearch/blob/7ff2509d97f03e8087e1667ce9a066fa38f17849/experiments/active/2026-12-rrrll-shifts/DISCOVERY.md)
+gives F ≤ 10⁹(B+k+1) at every layer and prefix. For RRLLR and RLLRR
+a tree or a few long cycles cannot sustain a failure. It is enough to
+control bounded-length cycles on bounded-occupation faces. The L-first
+words force cycles even on initial runs of discoveries.
+
+With arbitrary exterior repositioning, [two passes per row](https://github.com/timClicks/turmite-autoresearch/blob/7ff2509d97f03e8087e1667ce9a066fa38f17849/experiments/active/2026-12-rrrll-shifts/DRIVE.md)
+cover n² squares for 7n−4 exterior reads on RRLLR and 3n on LLRRR.
+Both are proofs for driven squares. [Oracle checks and commands](../experiments/active/2026-12-rrrll-shifts/README.md)
+cover n=1..32 with no randomness.
+[NR-20261225-driven-rows](pruning-index/entries/NR-20261225-driven-rows.md)
+excludes perimeter accounting under those inputs only. Can one charge
+repeated passages in the same direction to the actual exterior history
+when the charged set is just one separating layer? All four shifted
+upper bounds remain open.
+
+### 2026-12-25 · Q19/Q25 · Opposed passages in RRLLR
+
+For the blank RRLLR walk write M for pairs of left instructions at
+one site, A then E, crossing the same way on edges touching the exterior.
+The [new estimate](https://github.com/timClicks/turmite-autoresearch/blob/8105b38e2f960cdbb97532ba3e29d7f7af517280/experiments/active/2026-12-rrrll-shifts/CONTINUITY.md)
+gives F ≤ 225(B+1+M). For pairs going east on the eastern side of
+home or north on the northern side, with P exceptions, continuity
+gives F ≤ 4·10¹⁰(B+1)+40,000P. This covers unfinished excursions.
+The [exact checker](https://github.com/timClicks/turmite-autoresearch/blob/8105b38e2f960cdbb97532ba3e29d7f7af517280/experiments/active/2026-12-rrrll-shifts/scripts/check_continuity.py)
+verifies the local steps. [Recipe](../experiments/active/2026-12-rrrll-shifts/README.md).
+No additional trajectory observations.
+
+It is enough to bound the number of site-disjoint matches between
+oppositely projected pairs within the groups of cuts in the proof.
+Can clockwise order at the ends of two oppositely directed stretches
+force a cost that is invisible to their total displacement?
+The controlled rows of NR-20261225-driven-rows still have an external
+reset between passes and do not satisfy the continuity argument.
