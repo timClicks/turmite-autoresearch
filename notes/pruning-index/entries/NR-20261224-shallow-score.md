@@ -41,4 +41,4 @@
 
 ## Amendments (append only)
 
-- 2026-12-25: This is an effect-size miss, not a negative result. The Brier gain was positive (.001873 ± .001628, 14/16 starts) and fell short of the registered .002 threshold. Do not read this entry as evidence that the shallow turn counts carry no information, or as a dead end.
+- 2026-12-25 · evidence a29b7c7 · status: active (defers identical threshold test only) · reason: This is an effect-size miss, not a negative result. The Brier gain was positive (.001873 ± .001628, 14/16 starts) and fell short of the registered .002 threshold. Do not read this entry as evidence that the shallow turn counts carry no information, or as a dead end.
