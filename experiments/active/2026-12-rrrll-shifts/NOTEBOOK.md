@@ -380,3 +380,25 @@ the coefficients in DISCOVERY.md, using 10^9 after substitution.
 Planar Euler counting reduces the question to short cycles of bounded
 occupation. L-first runs give a direct but less informative version.
 Next try to distinguish costly cycles from forced closures.
+
+### 2026-12-25 14:37 (+1300) · 7bc76e8 · decision · Driven RRLLR boxes
+
+At 7bc76e84b5621c7571158f091133c15667077e81 repeated the index listing
+and searched `rg -il 'RRLLR|boundary injection|driven patch|corner order|first discovery|clockwise|local potential' notes/pruning-index/entries`.
+Index and reviewed predicates unchanged since 65da2be. Hits
+NR-20261026-wall-vs-memory-no-wall-porous (noise on longer rules),
+NR-20261225-high-frequency-stays, NR-20261225-rrllr-local-matching
+and NR-20261225-shift-crossings (specific blank tests). No match.
+Check only the following deterministic construction. No new blank run.
+
+Analytic prediction before oracle check. Allow repositioning only while
+outside an n by n square of right faces. Start every site on RRLLR at
+colour zero. Prepare the bottom row by one bounce per column from below,
+then send two eastbound passes along each row except the top. Predict
+all n² faces reached with 3n + 4(n−1) exterior reads (three per bottom
+edge, two side preparations and two entries per row). Each interior
+stay follows the real rule. Check every predicted turn and pose against
+reference::Ant at n=1..32, one CPU, no random numbers. A single mismatch
+requires revisiting the construction. The proof must hold for all n.
+The drive can choose the outside face and port freely between input
+events. This changes the question and cannot refute a blank-start claim.
