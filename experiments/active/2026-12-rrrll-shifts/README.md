@@ -191,3 +191,46 @@ data are inputs to the walk. The three scripts read the committed CSVs.
 retains just the three finite counterexamples. Reopen with a different
 start, a correction or a weakened inequality. See the
 [research post](../../../blog/_posts/2026-12-25-the-ant-that-crosses-too-often.md).
+
+## 2026-12-25 13:44 (+1300) · How local is the cancellation?
+
+After fast-forwarding main to 403e981, test two stronger explanations.
+The first uses every time, the second every collection of edges at a
+record. Keep the same absolute phase coordinates and face convention.
+
+At 403e98176fef4b69530d3801af6302add67a4bf4, listed the index with
+`rg --files notes/pruning-index/entries`, reviewed titles and membership
+and ran `rg -il 'RRLLR|RRRLL|phase imbalance|signed excess|crossing budget|terminal phases|layer contraction|matching radius|Hall condition' notes/pruning-index/entries`.
+NR-20261026-wall-vs-memory-no-wall-porous covers noisy longer words.
+NR-20261225-shift-crossings covers three other shifts, each at one stop.
+NR-20261022-additive-laws-order-blind covers F2 only (already checked above).
+No matching exclusion. Run literal RRLLR through 2^30 steps, RRRLL through
+2^20 as a phase-zero control. One blank north start at the origin each,
+no RNG, one CPU, no other words. The overlapping interval tests every
+prefix and new edge observables. Cross-check the old record rows.
+
+* P6. For every prefix of RRLLR and every home tail d ≥ 1 with C > 0,
+  predict both 5C ≤ 2I and 5C ≤ 2U. Record the worst signed excess and
+  earliest maximizer for each d, including d equal to the record. An
+  individual strict violation defeats the corresponding prediction.
+  No violation is possible on the control by the sitewise bound.
+* P7. At every first record of RRLLR, form the signed balance 5c−2i
+  at each site (c crossings in i reads). A positive site needs this
+  many units, a negative site can provide its absolute balance once.
+  Predict that some record fails to cover all demand at distance one
+  but every record succeeds at distance two. Distance counts hops
+  between physical sites sharing an accessible face (line graph of
+  the face lattice). Use an integral maximum flow. A single unsatisfied
+  unit means failure. Report minimum distance, or no possible matching
+  if total supply is short.
+* P8. Replace 5c−2i by 99c−40i. Predict distance one suffices at all
+  RRLLR records. This allows slightly more crossings while retaining
+  contraction since 98 < 99. The control should need no matching under
+  either rule. A positive balance can only arise at a completed pair of
+  lefts, and in P8 repeated visits eventually pay off even that debt.
+
+These bounds would explain how an excess at one site could be covered by
+other sites close by. The alternative is cancellation across a growing
+distance. Distinguish the specific radii from existence of any fixed
+radius. A finite success is no proof. An exact violation excludes only
+the corresponding stronger statement.

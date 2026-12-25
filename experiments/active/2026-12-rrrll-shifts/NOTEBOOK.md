@@ -104,3 +104,20 @@ and scripts/check.rb at /turmite-autoresearch passed. The two existing
 unavailable references are in tiled-grid-backend and kappa-rule-space.
 Leave the four upper bounds open and prioritise RRLLR's signed phase
 imbalance. No push, merge or change to the interop tree.
+
+### 2026-12-25 13:44 (+1300) · 403e981 · intent
+
+Returned to Q19/Q25 after integrating the first study into local main.
+Measure all prefixes, then ask if the signed excess can be cancelled
+within a bounded distance at record times. See P6–P8 in the README.
+
+At 403e98176fef4b69530d3801af6302add67a4bf4, listed the index with
+`rg --files notes/pruning-index/entries`, reviewed titles and membership
+and ran `rg -il 'RRLLR|RRRLL|phase imbalance|signed excess|crossing budget|terminal phases|layer contraction|matching radius|Hall condition' notes/pruning-index/entries`.
+NR-20261026-wall-vs-memory-no-wall-porous covers noisy longer words.
+NR-20261225-shift-crossings covers three other shifts, each at one stop.
+NR-20261022-additive-laws-order-blind covers F2 only (already checked above).
+No matching exclusion. Run literal RRLLR through 2^30 steps, RRRLL through
+2^20 as a phase-zero control. One blank north start at the origin each,
+no RNG, one CPU, no other words. The overlapping interval tests every
+prefix and new edge observables. Cross-check the old record rows.
