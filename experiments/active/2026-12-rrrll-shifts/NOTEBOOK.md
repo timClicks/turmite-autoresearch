@@ -445,3 +445,18 @@ The added arithmetic gives coefficients 962441839, 481219400 and
 NR-20261225-driven-rows covers the controlled patches only.
 Initial experiment render saw the new signature as unavailable while
 untracked. Rebuild after committing it.
+
+### 2026-12-25 14:50 (+1300) · c0c34af · decision
+
+The final frozen blog render, atlas, strict production Jekyll build
+and check.rb at /turmite-autoresearch passed (355 pages). Inspected
+the new post path and both proof links. Only the two pre-existing
+missing references in tiled-grid-backend and kappa-rule-space remain.
+No changes to earlier results, no push or merge.
+
+The branch cost is real but cannot settle dense cycles. The two drives
+fail as blank counterexamples because neither accounts for how a
+single ant supplies the next west entry. Focus on how consecutive
+same-direction passages can be connected under the actual exterior
+history. The radial first-discovery bound is unresolved for all four
+shifts.
