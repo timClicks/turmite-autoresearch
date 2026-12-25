@@ -41,7 +41,7 @@ relative to this centre. In each interval count only the **smaller**
 of these two counts. Sum these minima to obtain N.
 
 **Theorem.** For each d,T one can choose the centre and offset with
-at most 4F/L reached vertices on the seams defined below. For **every**
+at most 4F/L reached S vertices on the seams defined below. For **every**
 such choice,
 
     F ≤ 40,000 L (B + 1) + 40,000 N.                           (2)
@@ -143,7 +143,7 @@ distinct ports subject only to vacant skips. Its 236 transitions verify
 (4) and both charge inequalities, with integers after doubling.
 This covers every reduced stay regardless of earlier visits.
 
-We also need two equality cases at a nonfinal face where no incident
+We also need two equality cases at a nonfinal face where every crossed edge has D_e=0 and no incident
 edge has more than one A. There are at most eight incident crossings,
 so at most four completed stays. A port sealed by E cannot be read
 again when every crossed edge there has D_e=0. The checker starts
@@ -393,3 +393,34 @@ cannot defeat the conclusion. A same-way pair u→v, u→v necessarily
 has an intervening continuous walk from v back to u avoiding that edge.
 It is the supply of many such detours with opposed projections that
 remains to be explained.
+
+## Two direct boundary-cost corollaries
+
+**Two directions in one quadrant.** Suppose all parallel pairs except
+P of them go east on edges with both x coordinates nonnegative or
+north on edges with both y coordinates nonnegative. Their orthogonal
+coordinate is unrestricted. Then uniformly in d and T,
+
+    F ≤ 4·10¹⁰(B+1) + 40,000 P,      k ≤ 2F.
+
+Take L=10⁶ and restrict a and b to [−L,0]. Each coordinate's seam
+probability is now at most 1/(L+1)+1/L, so a choice with the same
+seam guarantee still exists. All the specified pairs are outward,
+hence N ≤ P. Rotate the statement freely, or interchange all the
+specified directions (then the pairs are inward). For example,
+an arbitrary number of eastbound double passes east of home cannot
+by themselves give an unbounded ratio k/(B+1), even if the
+intervening return trips go far inside the charged layer.
+
+**Any two directions with a bounded spread of return points.**
+Choose any one of Φ = ±x ±y and let P count decreasing parallel pairs.
+Let W be the range of Φ at the actual departure and return points
+on layer d for completed exterior excursions (zero if none). Then
+
+    F ≤ 225 (72P + (16W+153)B + 245).
+
+Use the same proof with no seams, X ≤ 1 and 4L replaced by W in the
+excursion estimate and (6). The final displacement still uses exposed
+ports. This applies anywhere in the plane. For the home layer W=0.
+In general W can be as large as 2d, so this corollary alone gives
+no uniform result for unrestricted directions and arbitrary d.

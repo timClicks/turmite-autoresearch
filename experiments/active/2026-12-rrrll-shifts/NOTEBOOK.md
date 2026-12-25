@@ -523,3 +523,13 @@ Charge the final displacement to distinct unused or read frontier
 ports, leaving all surplus at crossed edges available. The argument
 requires a centre shift and a seam count. It does not control an
 arbitrary fixed axis. The two release examples passed (five tests).
+
+### 2026-12-25 16:08 (+1300) · aa8c410 · decision
+
+Use the restricted shift box [−L,0]² to cover eastward double
+passages east of home together with northward ones north of home,
+including the axes. Also record the unshifted linear projection
+estimate when actual layer contacts have bounded spread.
+The locked CPU suite passed (same seeds and thread limits as the
+last session), as did both shift examples. The new checker is
+exhaustive symbolic arithmetic and has no walker or fitted statistic.
