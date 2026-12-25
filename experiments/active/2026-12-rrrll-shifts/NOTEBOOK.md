@@ -135,3 +135,23 @@ positive crossings, the largest excess for both tests is −13 at d=1,
 T=9. The pre-turn convention includes that first crossing. P6 holds.
 At d=25 the incident maximum is at T=1067486946, away from first arrival.
 No test of matching yet.
+
+### 2026-12-25 13:48 (+1300) · d2a7f33 · observation
+
+After correcting a uv invocation that omitted the python command, the flow
+self-tests and matching.py completed. P7 held. One hop failed at 16 of
+25 records and two covered all. P8 failed at 8 records, first at 45630.
+The relaxed weighting still needed two hops. Both are zero-demand controls
+on all 13 RRRLL records. Record the negative result after pinning the data.
+
+### 2026-12-25 13:49 (+1300) · d2a7f33 · decision
+
+P6 and P7 held. P8 failed. Before doing the following controls, repeat the
+index search at d2a7f33ffb762c08777f40e5f0ca1aaae814e7ef with the P6
+terms plus `|parity shuffle|shell shuffle`. Same two hits and membership
+as at 403e981, index unchanged. No exclusion. A new question concerns the
+spatial arrangement conditional on the observed shells and the times
+between records. Keep the literal RRLLR origin/north blank start only.
+No rotation pooling or fitting.
+Run P9 (32 seeds on eight saved stops) and P10 (through 2^24, first
+singleton failure per weighting).

@@ -234,3 +234,35 @@ other sites close by. The alternative is cancellation across a growing
 distance. Distinguish the specific radii from existence of any fixed
 radius. A finite success is no proof. An exact violation excludes only
 the corresponding stronger statement.
+
+## 2026-12-25 13:49 (+1300) · Try to break the two-hop explanation
+
+P6 and P7 held. P8 failed. Before doing the following controls, repeat the
+index search at d2a7f33ffb762c08777f40e5f0ca1aaae814e7ef with the P6
+terms plus `|parity shuffle|shell shuffle`. Same two hits and membership
+as at 403e981, index unchanged. No exclusion. A new question concerns the
+spatial arrangement conditional on the observed shells and the times
+between records. Keep the literal RRLLR origin/north blank start only.
+No rotation pooling or fitting.
+
+* P9. If a short matching reflects the geometry of actual paths, destroying
+  angular order should frequently break it. On the last eight records
+  (m = 18..25) shuffle the pairs (i,c) within groups of equal outer endpoint
+  radius and equal c mod 2, among read sites only. Use NumPy PCG64 seeds
+  2026122501..2026122532, one stream per seed in ascending record and
+  group order and first-read site order. This preserves the full field of
+  marked edges, all incident tail balances, site support and global demand.
+  These shuffled states need not be reachable. For the exact 5c−2i
+  weighting predict strictly more than half the 256 shuffled records
+  have unpaid demand at radius two. Report the per-seed fraction's mean
+  and sample SD. This measures variation of the shuffle, not of the ant.
+* P10. Test a necessary condition between records. For every prefix
+  through 2^24 moves, does each positive site have at least its own
+  demand available within two hops, ignoring competition from other
+  sites? Predict at least one strict shortfall for 5c−2i and none for
+  99c−40i. Stop searching a weighting on the first witness. This replay
+  measures a new observable, with no change to the record-only predictions.
+  Absence of a singleton obstruction does not imply a feasible flow.
+
+Budget one CPU for each of the two checks. Keep all the specified seeds
+even if an early result makes the threshold unreachable.
