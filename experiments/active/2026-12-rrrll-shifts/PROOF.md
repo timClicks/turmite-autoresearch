@@ -77,3 +77,56 @@ occupation. The constant in K is large. A single transit only guarantees
 B(j) ≥ j, which cannot overcome it. In particular the estimate does not
 bound the largest radius of a face visited just once. It gives no classification
 of any shifted word.
+
+## A sufficient condition using only nearby sites
+
+2026-12-25, after registering P6–P8. For the literal RRLLR walk let e be
+a site, viewed as an edge between the two accessible faces. At a first
+face record, let i(e) count reads and c(e) count crossings. Put
+
+    z(e) = a c(e) − b i(e),   (a,b) = (5,2) or (99,40).
+
+Choose a nonnegative integer r. Suppose every positive z can be paid from
+negative z at line-graph distance at most r, without using any unit twice.
+Equivalently, each subset of positive sites has total demand no greater
+than the supply in its radius-r neighbourhood (capacitated Hall condition,
+or split each site into unit copies). Sites between endpoints of a payment
+need not have been read.
+
+Take **any** set S of faces excluding home, E its incident sites, and
+F the sites within r hops of E. Every payment to E comes from F. Hence
+
+    a C(S) − b I(E) = Σ_E z ≤ Σ_(F outside E) max(−z,0)
+                            ≤ b I(F outside E).
+
+Here I counts reads and C crossings. Every read at a site of F has
+pre-turn face at most r+1 steps from S. This follows by following the
+chain of shared endpoints from a face of S to the read's face. Thus
+
+    a C(S) ≤ b V(expand^(r+1) S).
+
+Apply Miller's [local_window](https://github.com/josh150/rrrll-finite-starts/blob/281f753996d91165139c4d9750fe4defdf0fe660/window/WindowLocal.lean)
+with its additive 7. The parity condition holds as above. Put L = r+1
+and q = 49b/(20a), either 49/50 or 98/99. For d ≥ L at a first record m,
+
+    H(d) ≤ q H(d−L) + 7.
+
+If r is bounded uniformly over all sufficiently large records, choose
+k = ceil(log(T)/log(1/q)). Then H(kL) ≤ 1 + 7/(1−q), and unit speed
+gives m ≤ kL + 1 + 7/(1−q). This proves the desired upper bound
+**if the uniform matching exists**. A uniformly bounded unmatched
+demand D also works by replacing 7 with 7 + 49D/(20a). Finite failure
+of one particular choice of r and D leaves the general criterion open.
+
+### Why the second weighting is different
+
+At RRLLR read counts i = 5h + s with 0 ≤ s ≤ 4, the number of crossings
+is 2h + max(0,s−2). The exact and relaxed balances by residue are
+
+    5c − 2i   = [0, −2, −4, −1, 2][s]
+    99c − 40i = [0, −40, −80, −21, 38][s] − 2h.
+
+Thus only sites with exactly 4,9,…,94 reads can need help in the relaxed
+version. In particular the proof need not explain a dense patch of sites
+ending at phase zero if they all received at least 99 reads. These
+deterministic identities are independent of any fit or stationarity claim.

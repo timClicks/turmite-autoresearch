@@ -127,3 +127,11 @@ prefix and new edge observables. Cross-check the old record rows.
 Both release example tests passed. Direct sparse reference comparisons
 check every prefix through 65536 on both starts, including the maxima
 and tie-breaking. Proceed with --prefixes.
+
+### 2026-12-25 13:46 (+1300) · 308812f · observation
+
+The --prefixes run completed. Across the 25 RRLLR home tails with
+positive crossings, the largest excess for both tests is −13 at d=1,
+T=9. The pre-turn convention includes that first crossing. P6 holds.
+At d=25 the incident maximum is at T=1067486946, away from first arrival.
+No test of matching yet.
