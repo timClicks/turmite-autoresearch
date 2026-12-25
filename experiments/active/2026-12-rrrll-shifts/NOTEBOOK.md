@@ -187,3 +187,18 @@ with no such centre defeats P11. Also report the relaxed version
 descriptively. These are artificial assignments. They preserve crossing
 parity and incident shell sums, without necessarily satisfying the
 walk's chronological or directional constraints.
+
+### 2026-12-25 13:52 (+1300) · c2d13e8 · observation
+
+P11 held on all eight records. At m=25 the exact assignment can isolate
+a demand at 1532 of 2102 read sites, each with its own permutation.
+The relaxed test gives 702. These are possible centres, not a simultaneous
+count. The shuffled null was capable of failure but detected no angular
+advantage for the observed records. Angular order alone is a weak lead.
+
+### 2026-12-25 13:52 (+1300) · c2d13e8 · observation
+
+witnesses.py replayed both failures with complex headings and direct
+site counts. At 45630 demand 36 sees 14 units in one hop. At 1113894
+demand 2 sees one in two hops. No network solver needed to refute either
+universal claim.
