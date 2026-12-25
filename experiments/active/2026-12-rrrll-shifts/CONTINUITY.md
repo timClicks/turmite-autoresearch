@@ -348,6 +348,16 @@ By (1) and X ≤ 4F/L + 1 this gives
     (1−147600/L) F ≤ 225 (72N + (64L+153)B + 245).
 
 For L ≥ 10⁶ this implies (2). None of the constants is optimised.
+The same estimates bound the number of parallel pairs itself. For
+L=10⁶, substitute X ≤ 4F/L + 1 and (2) back into the estimate on M.
+The coefficient of N is at most 72 + 656·40000/10⁶ < 100, and that
+of B is at most 64·10⁶ + 152 + 656·40000 < 10⁸. Thus
+
+    M ≤ 10⁸(B+1) + 100 N.                                     (7)
+
+Equivalently, with the cut and shift conditions above, at least
+(M−100N)/10⁸ − 1 visits to the separating layer are required.
+This conclusion concerns whole prefixes, not individual excursions.
 
 ## What the reduction does and does not imply
 

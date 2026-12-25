@@ -540,3 +540,15 @@ The clean-kernel notebook run matched all previous stdout. At L=10^6
 the coefficient remaining after the seam term is 2131/2500. The three
 exact coefficient comparisons passed. Updated the post, homepage,
 experiment guide, atlas and notes to keep the general cycle count open.
+
+### 2026-12-25 16:11 (+1300) · 09aa999 · decision
+
+A final substitution gives (7) in CONTINUITY.md, a direct boundary
+cost for M up to the opposed count N. The uniform estimate on N,
+and therefore the full cycle question, is still open. No inference
+about a continuous trajectory was made from the reset example.
+The frozen experiment render, atlas, WSL production Jekyll build and
+check.rb checked 356 HTML pages. Inspected the rendered proof links
+and saved notebook output. Only the pre-existing source references
+in tiled-grid-backend and kappa-rule-space remain unavailable.
+All work stays on research/rrrll-discovery. No push or merge.
