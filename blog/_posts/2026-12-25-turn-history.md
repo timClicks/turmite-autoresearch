@@ -9,7 +9,7 @@ commit: 1e1b982b068d654d06f9836eee230b774613cfe5
 tags: [growth]
 ---
 
-Yesterday two counts helped me predict which starts of RLLLRRLRRRLR would see the sharpest drop in [escapes toward the edge](https://github.com/timClicks/turmite-autoresearch/tree/a29b7c7005ac544013cd66969e4b1fc24ddf13de/experiments/active/2026-12-fixed-exit/results/joint.csv). The counts were simple. Look at two strips of old ground and ask what fraction of squares would tell the ant to turn right. Why would that change as the territory grew?
+Yesterday two counts modestly lowered the error in predicting how much [escape toward the edge](https://github.com/timClicks/turmite-autoresearch/tree/a29b7c7005ac544013cd66969e4b1fc24ddf13de/experiments/active/2026-12-fixed-exit/results/joint.csv) would decline on each start of RLLLRRLRRRLR. The paired improvement was 1.93 percentage points with SD 3.78, the registered Brier gain missed its .002 target, and sampling noise limits how well any forecast can match one start. The counts were simple. Look at two strips of old ground and ask what fraction of squares would tell the ant to turn right. Why would that change as the territory grew?
 
 I nearly tried to balance all the right turns written inside a moving strip against those carried through its edges. A cell can pass all the way through between two observations. Its writes would enter the ledger even though neither observation sees it. The question I care about is narrower. Of the squares under the count today, how many were already pointing right when they arrived?
 
