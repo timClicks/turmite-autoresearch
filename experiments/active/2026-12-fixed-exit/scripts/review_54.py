@@ -28,6 +28,10 @@ def compute_table() -> pl.DataFrame:
     comp = joint.filter(pl.col("rule") == COMP_RULE).sort("seed")
     if focal.height != 16 or comp.height != 16:
         raise ValueError(f"Expected 16 focal and 16 comparator starts, got {focal.height} and {comp.height}")
+    for label, sub in (("focal", focal), ("comparator", comp)):
+        bad = sub.filter((pl.col("status") != "done") | (pl.col("ok") != 1))
+        if bad.height > 0:
+            raise ValueError(f"{label} contains {bad.height} non-ok or incomplete row(s)")
 
     n = focal.height
     area_ae = focal["area_ae"].to_numpy()

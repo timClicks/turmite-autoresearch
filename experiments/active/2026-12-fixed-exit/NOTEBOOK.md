@@ -260,3 +260,6 @@ Append a dated clarification to the README for the automated review of merged #5
 
 ### 2026-12-26T09:04:54+13:00 · 50d084d · correction
 Timestamp note: the entry above (`2026-12-25T17:15:00+13:00`) carried a rounded timestamp; commit `50d084d` was authored at `2026-12-25T17:10:02+13:00`. Following the automated review of #56, committed `scripts/review_54.py` (`--check`) and `results/review_54.csv` to reproduce every clarification statistic from `joint.csv` (including excess RMS error .0595 area vs .0299 counts and the sample-covariance `t_{0.975,15}` delta-method interval .687–1.038), corrected the noise-floor wording across README, blog, homepage and notebook caption, disambiguated the two 16-start panels on the homepage, and added the required `evidence`, `status` and `reason` fields to `NR-20261224-shallow-score.md`.
+
+### 2026-12-27T09:04:17+13:00 · 6d62970 · correction
+Addressed the incremental #56 review: replaced the misleading "within about 1 point of the floor" wording with the quadrature excess-RMS summary (about 3 points of non-noise RMS error remain with the counts versus about 6 with area alone) across README, profile-forecast post, homepage and notebook caption, and added a `status == "done"` / `ok == 1` guard in `scripts/review_54.py`.
