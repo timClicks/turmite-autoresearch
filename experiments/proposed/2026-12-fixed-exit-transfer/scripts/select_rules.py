@@ -22,9 +22,17 @@ import polars as pl
 EXP_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = EXP_DIR.parent.parent.parent
 CENSUS_CSV = REPO_ROOT / 'experiments/archive/2026-10-kappa-rule-space/results/rules_census.csv'
-PRIOR_FIXED_EXIT = REPO_ROOT / 'experiments/active/2026-12-fixed-exit/rules.txt'
-PRIOR_RETURN_TRANSFER = REPO_ROOT / 'experiments/active/2026-12-return-transfer/rules.txt'
-PRIOR_LATE_HIGHWAY_CSV = REPO_ROOT / 'experiments/active/2026-11-late-highway-1e8-board-check/results/census_rows.csv'
+def resolve_exp_file(study: str, rel: str) -> Path:
+    for bucket in ('active', 'archive', 'proposed'):
+        cand = REPO_ROOT / 'experiments' / bucket / study / rel
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(f'Could not find {study}/{rel} under experiments/{{active,archive,proposed}}/')
+
+
+PRIOR_FIXED_EXIT = resolve_exp_file('2026-12-fixed-exit', 'rules.txt')
+PRIOR_RETURN_TRANSFER = resolve_exp_file('2026-12-return-transfer', 'rules.txt')
+PRIOR_LATE_HIGHWAY_CSV = resolve_exp_file('2026-11-late-highway-1e8-board-check', 'results/census_rows.csv')
 PRIOR_EXTRA = ('RLLRLRLLRLRR',)
 RULES_TXT = EXP_DIR / 'rules.txt'
 
@@ -140,13 +148,18 @@ def select_panel() -> tuple[list[dict], dict[str, int]]:
     pick('B1', 'B', 1)
     pick('B2', 'B', 1)
 
-    # Hard assertions: zero rotation/mirror collisions with prior rules or within panel
+    # Hard checks (never stripped by python -O): zero rotation/mirror collisions with prior rules or within panel
     panel_canons = [r['canon'] for r in picked]
-    assert len(panel_canons) == 6, f'Expected 6 rules, got {len(panel_canons)}'
-    assert len(set(panel_canons)) == 6, 'Equivalence-class collision within selected panel'
-    assert not (set(panel_canons) & prior_classes), 'Equivalence-class collision with prior rules'
-    assert len({r['rule'][:4] for r in picked if r['group'] == 'A'}) == 4, 'Group A 4-prefixes not distinct'
-    assert len({r['rule'][:4] for r in picked if r['group'] == 'B'}) == 2, 'Group B 4-prefixes not distinct'
+    if len(panel_canons) != 6:
+        raise RuntimeError(f'Expected 6 rules, got {len(panel_canons)}')
+    if len(set(panel_canons)) != 6:
+        raise RuntimeError('Equivalence-class collision within selected panel')
+    if set(panel_canons) & prior_classes:
+        raise RuntimeError('Equivalence-class collision with prior rules')
+    if len({r['rule'][:4] for r in picked if r['group'] == 'A'}) != 4:
+        raise RuntimeError('Group A 4-prefixes not distinct')
+    if len({r['rule'][:4] for r in picked if r['group'] == 'B'}) != 2:
+        raise RuntimeError('Group B 4-prefixes not distinct')
 
     stats = {
         'prior_exact': len(prior_exact),
