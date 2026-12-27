@@ -13,3 +13,7 @@ experiment: experiments/active/2026-12-fixed-exit
 Here are two ways to leave a square heading east. Go north, west, north. You almost closed the square, then turned away. Or go north, east, south. You never had the chance to close it. Both paths leave you two steps from the start.
 
 I want to stop the film here. Which square will have to wait longer?
+
+## A poor guess and a better question
+
+In the [fresh panel](https://github.com/timClicks/turmite-autoresearch/blob/1b10bb20a0a1ad40f603835aeafb0c881ef57945/experiments/active/2026-12-fixed-exit/results/turn_test.csv), picking the near miss hardly changed my odds. Yet the same turn improved a forecast that knew whether the square was on the edge and how long ago it was first visited. The puzzling cases are LLR and RLR. One misses a chance, the other never has one. They end in the same two turns and every one of those squares came back into play before the long deadline on RLLLRRLRRRLR. I picked them with the answers in front of me. Time for fresh starts.
