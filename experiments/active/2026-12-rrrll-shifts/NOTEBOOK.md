@@ -574,3 +574,10 @@ Pruning preflight at fb1722a460fa04a988c7a52662780556dff8cb53, 31 entries. Query
 NR-20261225-driven-rows covers discovery counts on the driven squares, not the
 crossing excess. Other hits concern blank prefixes, matching or unrelated panels.
 No exclusion. Registered D1 and D2 in the README.
+
+### 2026-12-28 09:02 (+1300) · 6dd1c96 · deviation
+
+Corrects the three entries stamped 09:03 above and the README heading
+"2026-12-28 09:03 (+1300)". The registration commit 6dd1c96 has committer time
+09:01:55 (+1300), so those entries were written at about 09:01, not 09:03. The
+registration was pushed alone at 6dd1c96 before the enumeration script was written.
