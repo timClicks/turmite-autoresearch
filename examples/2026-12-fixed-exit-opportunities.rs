@@ -28,6 +28,8 @@ struct Wait {
     hit: u32,
     misses: Vec<u32>,
     adjacent: u32,
+    stratum: usize,
+    triple: u8,
 }
 
 struct Run {
@@ -54,6 +56,9 @@ fn walk<const EARLY: u32, const LATE: u32>(
     let (mut x, mut y, mut h) = (0i64, 0i64, 0u8);
     let mut time = 0;
     let mut stop = NEVER;
+    // Each departure is followed for just three turns to label its forecast.
+    let mut recent = [0usize; 4];
+    let mut turns = 0u8;
     let status = loop {
         let half = side as i64 / 2;
         if x.abs().max(y.abs()) >= half - 2 {
@@ -85,10 +90,24 @@ fn walk<const EARLY: u32, const LATE: u32>(
             break "cap";
         }
         time += 1;
+        recent[time as usize % 4] = 0;
         c.departures = c.departures.saturating_add(1);
         if c.departures == 2 {
             if let Some(band) = bands.iter().position(|&(l, r)| (l..r).contains(&area)) {
+                let (lo, hi) = bands[band];
+                let quarter = 4 * (area - lo) / (hi - lo);
+                let interior = [i - 1, i + 1, i - side, i + side]
+                    .iter()
+                    .all(|&j| rank[j] != 0);
+                let age = match time - 1 - c.born {
+                    0..=4 => 0,
+                    5..=64 => 1,
+                    _ => 2,
+                };
+                let stratum = (quarter * 2 + usize::from(interior)) * 3 + age;
                 waits.push(Wait {
+                    stratum,
+                    triple: 8,
                     cell: rank[i],
                     band,
                     start: time,
@@ -97,16 +116,25 @@ fn walk<const EARLY: u32, const LATE: u32>(
                     adjacent: 0,
                 });
                 c.waiting = waits.len();
+                recent[time as usize % 4] = c.waiting;
             }
         }
+        let previous = h;
         ant.step(&mut c.phase, &mut h);
+        turns = ((turns << 1) | u8::from(h == (previous + 1) % 4)) & 7;
+        let due = recent[(time as usize + 1) % 4];
+        if due != 0 {
+            waits[due - 1].triple = turns;
+        }
         // Count all four directions independently of which turn was made.
-        for j in [i - 1, i + 1, i - side, i + side] {
-            let k = cells[rank[j]].waiting;
-            if k != 0 {
-                let w = &mut waits[k - 1];
-                if time > w.start + EARLY && time <= w.start + LATE {
-                    w.adjacent += 1;
+        if EARLY < LATE {
+            for j in [i - 1, i + 1, i - side, i + side] {
+                let k = cells[rank[j]].waiting;
+                if k != 0 {
+                    let w = &mut waits[k - 1];
+                    if time > w.start + EARLY && time <= w.start + LATE {
+                        w.adjacent += 1;
+                    }
                 }
             }
         }
@@ -266,9 +294,81 @@ fn sample(dir: &Path, word: &str, seed: u64) -> String {
     rows
 }
 
+fn forecast(dir: &Path, word: &str, seed: u64) {
+    let dest = dir.join(format!("{word}_{seed}.done"));
+    if dest.exists() {
+        return;
+    }
+    let r = walk::<LONG, LONG>(word, seed, 4096, BANDS, 1 << 29);
+    let mut counts = [[[[0u32; 6]; 8]; 24]; 2];
+    let mut out = String::from(
+        "rule,seed,status,steps,area,band,stratum,turns,n,w64,short,long,one_short,one_long\n",
+    );
+    if r.status == "done" {
+        for w in &r.waits {
+            assert!(w.start + LONG <= r.time);
+            assert_eq!(w.hit == w.start + 3, matches!(w.triple, 0 | 7));
+            assert_eq!(
+                w.misses.first() == Some(&(w.start + 3)),
+                matches!(w.triple, 1 | 6)
+            );
+            let b = &mut counts[w.band][w.stratum][w.triple as usize];
+            b[0] += 1;
+            for (j, lag) in [64, 1 << 20, LONG].into_iter().enumerate() {
+                if w.hit > w.start + lag {
+                    b[j + 1] += 1;
+                    if j > 0 && w.misses.partition_point(|&m| m <= w.start + lag) == 1 {
+                        b[j + 3] += 1;
+                    }
+                }
+            }
+        }
+    }
+    for (band, group) in counts.iter().enumerate() {
+        for (key, table) in group.iter().enumerate() {
+            for (k, row) in table.iter().enumerate() {
+                if row[0] == 0 && (r.status == "done" || key != 0 || k != 0) {
+                    continue;
+                }
+                let turns = ["LLL", "LLR", "LRL", "LRR", "RLL", "RLR", "RRL", "RRR"][k];
+                write!(
+                    out,
+                    "{word},{seed},{},{},{},{band},{key},{turns}",
+                    r.status,
+                    r.time,
+                    r.cells.len() - 1
+                )
+                .unwrap();
+                for n in row {
+                    write!(out, ",{n}").unwrap();
+                }
+                out.push('\n');
+            }
+        }
+    }
+    let tmp = dest.with_extension("tmp");
+    fs::write(&tmp, out).unwrap();
+    fs::rename(tmp, dest).unwrap();
+}
+
 fn main() {
     let root = std::env::args().nth(1).unwrap();
     let root = Path::new(&root);
+    if let Some(stage) = std::env::args().nth(2) {
+        let first = match stage.as_str() {
+            "train" => 202612280101u64,
+            "test" => 202612280201,
+            _ => panic!("expected train or test"),
+        };
+        let dir = root.join("scratch/turns").join(stage);
+        fs::create_dir_all(&dir).unwrap();
+        let jobs: Vec<_> = WORDS
+            .into_iter()
+            .flat_map(|r| (first..first + 16).map(move |s| (r, s)))
+            .collect();
+        jobs.par_iter().for_each(|&(r, s)| forecast(&dir, r, s));
+        return;
+    }
     let dir = root.join("scratch/adjacent");
     fs::create_dir_all(&dir).unwrap();
     let jobs: Vec<_> = WORDS
@@ -312,6 +412,8 @@ mod tests {
     fn deadlines() {
         let w = Wait {
             cell: 1,
+            stratum: 0,
+            triple: 0,
             band: 0,
             start: 10,
             hit: 30,
@@ -372,7 +474,25 @@ mod tests {
                                  else {y==pos.1 && (x-pos.0).abs()==1};
                     if eligible && path[j+1]!=pos {misses.push(j as u32+1);}
                 }
-                expected.push(Wait{cell,band,start:t as u32+1,hit,misses,adjacent});
+                let triple=if t+4<path.len(){
+                    let mut bits=0;
+                    for j in t+1..=t+3{
+                        let (x,y)=path[j];
+                        let (u,v)=path[j-1];
+                        let (p,q)=path[j+1];
+                        bits=bits*2+u8::from((x-u)*(q-y)>(y-v)*(p-x));
+                    }
+                    let (x,y)=path[t+4];
+                    let dist=(x-pos.0).abs()+(y-pos.1).abs();
+                    prop_assert_eq!(dist,match bits {0|7=>0,2|5=>4,_=>2});
+                    prop_assert_eq!(matches!(bits,1|6),misses.first()==Some(&(t as u32+4)));
+                    bits
+                }else{8};
+                let (lo,width)=if band==0{(1,24)}else{(30,4970)};
+                let inside=DIRS.iter().all(|&(x,y)|path[..=t].contains(&(pos.0+x,pos.1+y)));
+                let age=t-visits[0];
+                let stratum=(area[t]-lo)*4/width*6+3*usize::from(inside)+usize::from(age>4)+usize::from(age>64);
+                expected.push(Wait{cell,band,start:t as u32+1,hit,misses,adjacent,stratum,triple});
             }
             expected.sort_by_key(|w|w.start);
             prop_assert_eq!(&r.waits,&expected);
