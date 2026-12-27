@@ -13,3 +13,7 @@ experiment: experiments/active/2026-12-fixed-exit
 Pause the ant as it stands about to turn left. The colour under its feet tells us that much. Look one square to its left. If that square says right, we already know the next two turns. We can pick these cases without seeing the future.
 
 Those two squares deserve their own test. If the other colours help, I want to know whether their locations matter too. Would a bag containing the same colours tell us just as much?
+
+## How much can the ant do inside a picture?
+
+The [forecast scores](https://github.com/timClicks/turmite-autoresearch/blob/657ce211e28c5bbf8567c53fb8b5bed4ff5145d4/experiments/active/2026-12-fixed-exit/results/colour_scores.csv) surprised me. Keeping only the next instruction on each surrounding square worked nearly as well as keeping the whole colour. Perhaps the model is learning the first few steps. If the ant can get home before it leaves the picture, I can check that directly.
