@@ -48,6 +48,10 @@ No 18 December wrap-up was written; the 25 December note covers 11–25 December
      colours read.
   2. A colour-exact certificate with a phase-dependent finite exception list.
   3. The `RRLLR` crossing bound: bound `5C − 2U` above by a constant, which would give a logarithmic upper bound.
+     On 28 December the driven RRLLR squares were shown to end with `5C − 2U = 4n² − 6n − 2`, so a proof of the
+     constant bound for blank RRLLR must use a property the drive lacks, such as continuity. The weaker
+     `5C − 2U ≤ K B + A` already suffices for logarithmic growth. The blank-start bound is still open.
+     [Note](../experiments/active/2026-12-rrrll-shifts/DRIVEN_EXCESS.md).
   4. A depth-before-third-write follow-up on the fixed-exit study, or a Q15/Q36 question.
 
   Nothing is registered yet. Do not run the census, open reserved inputs or run a confirmation without a new
