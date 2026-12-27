@@ -264,3 +264,6 @@ Use fixed time to separate opportunity and choice, with a depth sensitivity reta
 
 ### 2026-12-28T06:13:42+13:00 · 0fc4fb0 · observation
 F2 repeated, consistent with the geometric parity argument. Release sampler SHA256 E563A36315D100EECF8D58D321B611F03B2E159F303CF831E223A7AE63BAD5FD. With PROPTEST_RNG_SEED=20261228 both tests passed, including 32 sparse reference paths, diamond checks and synthetic deadline ties. Spec checked against registration, no changes.
+
+### 2026-12-28T06:14:26+13:00 · dfc494d · observation
+Started 06:14:01 NZDT clean, panel exit 0 at 06:14:14, all 32 complete, SHA256 7D0BED57A4653C26CE03C132A57147DDE8858A49499EEFD34E23D390BC89C186. Polars display failed on cp1252 before scores, unchanged scorer succeeded after setting PYTHONUTF8=1. Focal long wait increased 43.79755 ± 6.25808 points, with only 0.45241 ± 0.23378 from repeated misses (1.03% of mean change, prediction failed). Exactly one miss contributed 41.51237 ± 6.04318. Comparator .28009% still waiting in large. Depth 25 has 15.90% pending in focal large, so keep that conditional. Short clock already has many waiting with one miss. Did the same cells wait through both deadlines?
