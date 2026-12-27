@@ -300,9 +300,9 @@ fn forecast(dir: &Path, word: &str, seed: u64) {
         return;
     }
     let r = walk::<LONG, LONG>(word, seed, 4096, BANDS, 1 << 29);
-    let mut counts = [[[[0u32; 6]; 8]; 24]; 2];
+    let mut counts = [[[[0u32; 7]; 8]; 24]; 2];
     let mut out = String::from(
-        "rule,seed,status,steps,area,band,stratum,turns,n,w64,short,long,one_short,one_long\n",
+        "rule,seed,status,steps,area,band,stratum,turns,n,w64,short,long,one_short,one_long,max_hit\n",
     );
     if r.status == "done" {
         for w in &r.waits {
@@ -314,6 +314,10 @@ fn forecast(dir: &Path, word: &str, seed: u64) {
             );
             let b = &mut counts[w.band][w.stratum][w.triple as usize];
             b[0] += 1;
+            // Right-censored waits contribute no completed arrival lag.
+            if w.hit <= w.start + LONG {
+                b[6] = b[6].max(w.hit - w.start);
+            }
             for (j, lag) in [64, 1 << 20, LONG].into_iter().enumerate() {
                 if w.hit > w.start + lag {
                     b[j + 1] += 1;
@@ -358,7 +362,8 @@ fn main() {
         let first = match stage.as_str() {
             "train" => 202612280101u64,
             "test" => 202612280201,
-            _ => panic!("expected train or test"),
+            "suffix" => 202612280301,
+            _ => panic!("expected train, test or suffix"),
         };
         let dir = root.join("scratch/turns").join(stage);
         fs::create_dir_all(&dir).unwrap();

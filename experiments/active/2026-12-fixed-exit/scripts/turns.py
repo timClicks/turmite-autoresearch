@@ -14,7 +14,7 @@ ALL = OPEN + ("LLL", "RRR")
 
 
 def read(stage):
-    first = {"train": 202612280101, "test": 202612280201}[stage]
+    first = {"train": 202612280101, "test": 202612280201, "suffix": 202612280301}[stage]
     groups = {}
     for word in WORDS:
         for seed in range(first, first + 16):
