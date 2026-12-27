@@ -339,3 +339,6 @@ Training launched clean 08:12:04, exit 0 at 08:12:19 NZDT. Reproduced old counts
 
 ### 2026-12-28T08:14:06+13:00 · b6f6e93 · decision
 Local training checks FE9825199179841C9900DBB61976873262B360CCCA6EA7DE1F6A03E066D3C2AD. Include the landing (forward one, left one), remaining inner field jointly with landing, and disjoint outer ring. Rechecked 401..416 on both words, four workers, no substitutions. Run the registered holdout.
+
+### 2026-12-28T08:15:25+13:00 · 36acf19 · observation
+Clean holdout launched 08:14:21 NZDT, all 32 complete (08:14:32). Primary scores exit 0 08:15:08 SHA256 0368709AC5CCB7DB889728B66BB033D88F29C5CB53ABB2D71535040E05DC1D28, local exit 0 08:15:24 SHA256 87ED6D55A2E002165FEBBBAC65813EACFD9FD840C744EEEAEC7BA669E73DDA0E. Training checksums matched on refit. Large focal n=15331, late=1477. C improves B on 16/16 but .00178305 ± .00078204 misses .002. C improves Q .00119081 ± .00068475 on all 16, passes .001. T within .00005805 ± .00044992 of C. Large focal short gain .01824672 ± .00223996. Landing / inner / ring losses .083043 / .082434 / .082548 compared with C .081993. Is the model simply reading a short forced return?
