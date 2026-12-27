@@ -353,3 +353,6 @@ Local replay 08:16:34–50 NZDT, exit 0, SHA256 3115D8BBAA319171377B6CED998AEA07
 
 ### 2026-12-28T08:19:55+13:00 · 7c270b6 · interpretation
 Executed the notebook against the committed inputs and inspected the plot. The bottom/top quintile split exists already with B (2.53% vs 18.90%) and widens for C (1.25% vs 20.45%). Paired score gains on the same cells are the appropriate comparison. The early-clock signal is stronger. Counts discard useful position information, and the positioned immediate instructions nearly matched full colours here. Recorded P1's finite threshold miss in NR-20261228-colour-gain. No evidence that individual colour changes cause the delay.
+
+### 2026-12-28T08:20:53+13:00 · 5158380 · decision
+Atlas validation, eight atlas tests and two page generator tests passed via uv run --frozen --offline --group blog and blog/scripts/{atlas.py --check,test_atlas.py,test_experiments.py}. Rendered with jupyter nbconvert --to html --template classic under the same group. Verified the pre-L section and copied the final embedded notebook plot unchanged into scratch/pre-lr-forecast.png. Updated the local post and homepage. Next question concerns what the exit position and direction predict. No publication or causal claim.
