@@ -643,3 +643,58 @@ cargo test --release --locked -j 2
 ```
 
 [Research post](../../../blog/_posts/2026-12-25-which-way-did-the-ant-cross.md).
+
+## 2026-12-28 09:03 (+1300) · Registration: crossing excess on the driven RRLLR squares
+
+Base fb1722a4, branch `proof/rrllr-driven-crossing-excess`. Q19/Q25, option 3 of
+`notes/ACTIVE.md`: bound `5C − 2U` above by a constant on blank RRLLR home tails.
+This registration asks a narrower question about proof methods. It adds no blank run.
+
+**Disclosure of prior inspection.** Before this registration, on 28 December between
+about 08:57 and 09:01 (+1300), I read the final-colour assertions in the committed
+drive checker `examples/2026-12-rrrll-shifts-drive.rs` and derived, on paper, that the
+driven RRLLR square should end with `5C − 2I = 4n² − 6n − 2`. I also ran the existing
+release test `cargo test --release --locked --example 2026-12-rrrll-shifts-drive`
+(passed, n = 1..32) and, while orienting, counted read-site residues over all sites in
+the committed `results/sites.csv` at the RRLLR record m = 25. That residue count is
+exploratory, is not evidence here, and is not reported as a result. So the prediction
+below was drafted after seeing the checker's assertions; it is committed before the
+enumeration script runs. No new trajectory was simulated.
+
+**Setting.** Use the driven RRLLR squares of [DRIVE.md](DRIVE.md): an n by n square Q
+of right faces, every site at colour zero, exterior repositioning allowed, every read
+executing the ordinary rule. Let S be the faces of Q. Every read in the schedule is at
+a port of Q, so every read is incident to S, and each such read is based in Q or on a
+face adjacent to Q. Hence I = U and `5C − 2U = 5C − 2I`. By the weight identity,
+`5C − 2I = Σ (2 − W(f_e))` over read sites e touching S, with W = (0,2,4,6,3) and
+f_e the final absolute phase, which for RRLLR equals the final colour.
+
+* D1. Predict that the final colours asserted by the checker give
+  `5C − 2U = 4n² − 6n − 2` for every n ≥ 1, hence `5C − 2U > 0` for n ≥ 2 and
+  unbounded as n grows. Also predict `5C − 2U > 7n − 4`, the exterior read count,
+  for every n ≥ 3.
+* D2. Predict that the same enumeration finds no read site outside the ports of Q
+  when the schedule is replayed symbolically from the checker's read list, so the
+  port census covers every read site.
+
+One mismatch fails the corresponding prediction. The check enumerates the final
+colours that the existing reference test asserts; it does not re-simulate the ant.
+The oracle for those colours is the existing test, rerun at the registration commit.
+
+**Consequence sought.** If D1 holds, no argument that bounds `5C − 2U` above by an
+affine function of the exterior reads, the perimeter and the reset count, and that is
+valid for these driven squares, can prove the constant bound. Such an argument would
+have to use the continuity of the single blank walk. This concerns driven inputs only
+and does not refute the blank-start bound.
+
+**Pruning preflight.** At fb1722a460fa04a988c7a52662780556dff8cb53, 31 entries.
+Listed `rg --files notes/pruning-index/entries`, read titles and membership predicates,
+and ran `rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'terminal phase' -e 'exterior read' notes/pruning-index/entries`.
+Hits: NR-20261225-driven-rows (driven squares, but for discovery counts and perimeter
+budgets, not the crossing excess), NR-20261225-shift-crossings (blank prefixes of three
+other shifts), NR-20261225-rrllr-local-matching (blank RRLLR matching and shuffles),
+NR-20261225-high-frequency-stays (blank prefixes), NR-20261026-wall-vs-memory-no-wall-porous
+(noisy longer words), and unrelated hits on the words "driven" or "excess". No signature
+covers the crossing excess on driven squares. Decision: proceed. No sweep, no seeds,
+one CPU. Budget: one symbolic enumeration for n = 1..64 and one rerun of the existing
+drive test.

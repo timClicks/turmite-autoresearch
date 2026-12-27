@@ -552,3 +552,25 @@ check.rb checked 356 HTML pages. Inspected the rendered proof links
 and saved notebook output. Only the pre-existing source references
 in tiled-grid-backend and kappa-rule-space remain unavailable.
 All work stays on research/rrrll-discovery. No push or merge.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · intent
+
+Daily run. #57 waits on Tim, so take ACTIVE.md option 3, the RRLLR crossing bound.
+Ask whether the driven RRLLR squares of DRIVE.md already make 5C−2U large. If so,
+any proof of a constant bound must use blank-walk continuity.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · deviation
+
+Before registering, I read the final-colour assertions in
+examples/2026-12-rrrll-shifts-drive.rs and derived 5C−2I = 4n²−6n−2 on paper.
+I ran the existing drive release test (passed) and counted residues of all read
+sites in results/sites.csv at RRLLR m=25 while orienting. The residue count is
+exploratory and not used as evidence. Registration follows before the enumeration.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · decision
+
+Pruning preflight at fb1722a460fa04a988c7a52662780556dff8cb53, 31 entries. Query
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'terminal phase' -e 'exterior read' notes/pruning-index/entries`.
+NR-20261225-driven-rows covers discovery counts on the driven squares, not the
+crossing excess. Other hits concern blank prefixes, matching or unrelated panels.
+No exclusion. Registered D1 and D2 in the README.
