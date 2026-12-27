@@ -162,4 +162,3 @@ if __name__ == "__main__":
             summary(evaluate(read("test"), models))
     else:
         assert sys.argv[1] == "check"
-

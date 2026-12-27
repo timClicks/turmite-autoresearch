@@ -320,3 +320,6 @@ Full release suite for suffix stage passed 237 tests. Built the separate referen
 
 ### 2026-12-28T06:41:52+13:00 · 3af780c · interpretation
 Executed the notebook with both forecast tables and both witnesses. Inspected the paired plot and verified the conditional and marginal contrasts. The two ways of missing behave very differently. The conditional score gains on LR and other cells are both positive in mean. The two exceptions defeat the zero prediction, and the threshold on the ratio of gains narrowly missed. Registered NR-20261228-early-miss and NR-20261228-lr-deadline, scoped to the respective panels. Leave the phase or growth-stage explanation open.
+
+### 2026-12-28T06:42:58+13:00 · a35f31c · decision
+Restored a single trailing newline in both scorers, reran them against the frozen outputs. Both matched. Atlas validation, eight atlas tests and two page tests passed with uv run --frozen --offline --group blog blog/scripts/{atlas.py --check,test_atlas.py,test_experiments.py}. Rendered the executed notebook with jupyter nbconvert --to html --template classic under the same group and verified the forecast section. Updated the post and homepage locally. No external publication or growth claim.

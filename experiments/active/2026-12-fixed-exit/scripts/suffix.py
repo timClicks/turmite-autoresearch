@@ -99,4 +99,3 @@ if __name__ == "__main__":
         describe(results)
     else:
         assert sys.argv[1]=="train"
-
