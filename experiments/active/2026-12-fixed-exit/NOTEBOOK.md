@@ -308,3 +308,6 @@ Use the exact same settings, strata, support, deadline, scoring and gates as the
 
 ### 2026-12-28T06:36:03+13:00 · 0bc699c · observation
 Original release suite passed 237 tests. Both updated example tests passed. Fresh build SHA256 701678AF1D1E1B1997A3AF8162E1E64A96CD79B65D1AA5F17F730DAE99A19109. Suffix scoring reproduced the earlier training checks and all original weights. Known two-group mixture gave suffix loss .0625 and .09375 full gain contribution from LR. Suffix weights trained only on 101..116, SHA256 878DC9F195F67C65D678A8A678BEC322C221289FBD99D56EEA1C35984E5CF417 before the new starts.
+
+### 2026-12-28T06:36:56+13:00 · 81382b1 · surprise
+Clean starts launched at 06:36:24 NZDT, exit 0 with score at 06:36:43. SHA256 41F4BC2381CBF0E04EA8746818B5DB4B4DEC9717CBA1AB26E52918233177F5C9. All 32 complete. Large focal S1 false by two cells. One of 11760 LLR (seed 202612280314), one of 4556 RLR (202612280307). Minimum per start 428 and 218. S2 narrowly failed, .00371509 / .00745755 = .498165. Full-model gains directly on LR cells .00384634, on other cells .00361121. H gain .00376243. Suffix alone differs from assigning full-model gains to those cells. Verify both rare waits directly and see when they end.
