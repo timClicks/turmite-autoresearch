@@ -30,7 +30,7 @@ def main():
     assert data.height == data.unique(["rule", "seed", "band", "clock"]).height == 192
     for word in WORDS:
         rows = data.filter(pl.col("rule") == word)
-        print(word, rows.select("seed", "status", "steps", "area").unique().sort("seed"))
+        print(word, rows.select("seed", "status", "steps", "area").unique().sort("seed").rows())
         assert sorted(rows["seed"].unique()) == list(range(202612280101,202612280117))
         supported = rows.group_by("seed").agg(
             ((pl.col("status") == "done") & (pl.col("n") >= 1000)).all().alias("ok")
@@ -58,6 +58,28 @@ def main():
                       sum(x > 0 for x in diff))
             if changes["wait"] > 0:
                 print("repeated share", changes["repeated"]/changes["wait"])
+
+    keys = ["rule", "seed", "band"]
+    joint = pl.read_csv(P / "results/adjacent.csv")
+    assert joint.height == joint.unique(keys).height == 64
+    for clock in ["short", "long"]:
+        left = data.filter(pl.col("clock")==clock).select(*keys, pl.col("w1").alias(clock))
+        joint = joint.join(left, on=keys, validate="1:1")
+    assert joint.height == 64
+    assert (joint["both"] <= joint["long"]).all()
+    assert (joint["both"] + joint["returned"] <= joint["short"]).all()
+    assert (joint["departures"] >= joint["both"] - joint["quiet"]).all()
+    for word in WORDS:
+        for band in [0, 1]:
+            t = joint.filter((pl.col("rule")==word) & (pl.col("band")==band))
+            print(word, band, "total both, quiet, departures, min both",
+                  t["both"].sum(), t["quiet"].sum(), t["departures"].sum(), t["both"].min())
+            t = t.filter(pl.col("both") >= 100)
+            print("supported", t.height)
+            if t.height >= 12:
+                for k, x in [("both/long",t["both"]/t["long"]), ("quiet/both",t["quiet"]/t["both"]),
+                             ("median delay",t["twice_median"]/2), ("returned/short",t["returned"]/t["short"])]:
+                    print(k, x.mean(), x.std(), x.min(), x.max())
 
 
 if __name__ == "__main__":

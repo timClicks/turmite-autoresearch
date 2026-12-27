@@ -27,6 +27,7 @@ struct Wait {
     start: u32,
     hit: u32,
     misses: Vec<u32>,
+    adjacent: u32,
 }
 
 struct Run {
@@ -38,7 +39,13 @@ struct Run {
     status: &'static str,
 }
 
-fn walk(word: &str, seed: u64, side: usize, bands: [(usize, usize); 2], cap: u32) -> Run {
+fn walk<const EARLY: u32, const LATE: u32>(
+    word: &str,
+    seed: u64,
+    side: usize,
+    bands: [(usize, usize); 2],
+    cap: u32,
+) -> Run {
     let rule: Rule = word.parse().unwrap();
     let mut ant = PatchedAnt::new(&rule, seed, 2);
     let mut cells = vec![Cell::default()];
@@ -87,11 +94,22 @@ fn walk(word: &str, seed: u64, side: usize, bands: [(usize, usize); 2], cap: u32
                     start: time,
                     hit: NEVER,
                     misses: vec![],
+                    adjacent: 0,
                 });
                 c.waiting = waits.len();
             }
         }
         ant.step(&mut c.phase, &mut h);
+        // Count all four directions independently of which turn was made.
+        for j in [i - 1, i + 1, i - side, i + side] {
+            let k = cells[rank[j]].waiting;
+            if k != 0 {
+                let w = &mut waits[k - 1];
+                if time > w.start + EARLY && time <= w.start + LATE {
+                    w.adjacent += 1;
+                }
+            }
+        }
         let (dx, dy) = DIRS[h as usize];
         let other = (i as i64 - dx as i64 - dy as i64 * side as i64) as usize;
         let w = cells[rank[other]].waiting;
@@ -172,7 +190,7 @@ fn sample(dir: &Path, word: &str, seed: u64) -> String {
     if done.exists() {
         return fs::read_to_string(done).unwrap();
     }
-    let run = walk(word, seed, 4096, BANDS, 1 << 29);
+    let run = walk::<{ 1 << 20 }, LONG>(word, seed, 4096, BANDS, 1 << 29);
     let depth = run.depth_time(25);
     let mut rows = String::new();
     for band in 0..2 {
@@ -209,6 +227,39 @@ fn sample(dir: &Path, word: &str, seed: u64) -> String {
             rows.push('\n');
         }
     }
+    assert_eq!(run.status, "done");
+    for band in 0..2 {
+        let mut delays = vec![];
+        let (mut quiet, mut total, mut returned) = (0, 0u64, 0);
+        for w in run.waits.iter().filter(|w| w.band == band) {
+            let one =
+                |h| w.hit > w.start + h && w.misses.partition_point(|&t| t <= w.start + h) == 1;
+            if !one(1 << 20) {
+                continue;
+            }
+            if w.hit <= w.start + LONG {
+                returned += 1;
+            }
+            if one(LONG) {
+                delays.push(w.misses[0] - w.start);
+                quiet += usize::from(w.adjacent == 0);
+                total += w.adjacent as u64;
+            }
+        }
+        delays.sort_unstable();
+        let n = delays.len();
+        // Twice the median avoids rounding even-sized samples.
+        let twice = if n == 0 {
+            String::new()
+        } else {
+            (delays[(n - 1) / 2] + delays[n / 2]).to_string()
+        };
+        writeln!(
+            rows,
+            "+{word},{seed},{band},{n},{quiet},{total},{twice},{returned}"
+        )
+        .unwrap();
+    }
     let tmp = path.with_extension("tmp");
     fs::write(&tmp, &rows).unwrap();
     fs::rename(tmp, done).unwrap();
@@ -218,7 +269,7 @@ fn sample(dir: &Path, word: &str, seed: u64) -> String {
 fn main() {
     let root = std::env::args().nth(1).unwrap();
     let root = Path::new(&root);
-    let dir = root.join("scratch/opportunities");
+    let dir = root.join("scratch/adjacent");
     fs::create_dir_all(&dir).unwrap();
     let jobs: Vec<_> = WORDS
         .into_iter()
@@ -228,8 +279,22 @@ fn main() {
         .par_iter()
         .map(|&(word, seed)| sample(&dir, word, seed))
         .collect();
-    let dest = root.join("results/opportunities.csv");
-    let out = HEADER.to_owned() + &rows.concat();
+    let mut original = HEADER.to_string();
+    let mut adjacent = String::from("rule,seed,band,both,quiet,departures,twice_median,returned\n");
+    for block in rows {
+        for line in block.lines() {
+            if let Some(s) = line.strip_prefix('+') {
+                writeln!(adjacent, "{s}").unwrap();
+            } else {
+                writeln!(original, "{line}").unwrap();
+            }
+        }
+    }
+    save(root, "opportunities", original);
+    save(root, "adjacent", adjacent);
+}
+fn save(root: &Path, name: &str, out: String) {
+    let dest = root.join(format!("results/{name}.csv"));
     if dest.exists() {
         assert_eq!(fs::read_to_string(dest).unwrap().replace("\r\n", "\n"), out);
     } else {
@@ -250,6 +315,7 @@ mod tests {
             band: 0,
             start: 10,
             hit: 30,
+            adjacent: 0,
             misses: vec![11, 14, 20, 25],
         };
         let mut b = Bin::default();
@@ -267,7 +333,7 @@ mod tests {
         fn compare_trace(seed in any::<u64>(),rule in 0..2usize,cap in 500..4000u32){
             let word=WORDS[rule];
             let side=256;
-            let r=walk(word,seed,side,[(1,25),(30,5000)],cap);
+            let r=walk::<8,128>(word,seed,side,[(1,25),(30,5000)],cap);
             let mut a=Ant::new(word.parse().unwrap());
             let patch=PatchedAnt::new(&a.rule,seed,2);
             for x in -2..=2 {for y in -2..=2{
@@ -295,16 +361,18 @@ mod tests {
                 let band=match area[t] {1..=24=>0,30..=4999=>1,_=>continue};
                 let hit=visits.get(2).map_or(NEVER,|&j|j as u32);
                 let mut misses=vec![];
+                let mut adjacent=0;
                 // Infer the approach axis from the previous arrival,
                 // independently of the simulated heading or turn table.
                 let vertical=path[t-1].0==pos.0;
                 for j in t+1..(hit.min(cap) as usize) {
                     let (x,y)=path[j];
+                    if (x-pos.0).abs()+(y-pos.1).abs()==1 && (t+9..=t+128).contains(&j) {adjacent+=1;}
                     let eligible=if vertical {x==pos.0 && (y-pos.1).abs()==1}
                                  else {y==pos.1 && (x-pos.0).abs()==1};
                     if eligible && path[j+1]!=pos {misses.push(j as u32+1);}
                 }
-                expected.push(Wait{cell,band,start:t as u32+1,hit,misses});
+                expected.push(Wait{cell,band,start:t as u32+1,hit,misses,adjacent});
             }
             expected.sort_by_key(|w|w.start);
             prop_assert_eq!(&r.waits,&expected);
