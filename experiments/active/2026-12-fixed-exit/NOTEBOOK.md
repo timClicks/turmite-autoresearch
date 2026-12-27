@@ -281,3 +281,6 @@ Clean two-worker replay launched 06:16:56, exit 0 at 06:17:33 NZDT. All old cell
 
 ### 2026-12-28T06:20:12+13:00 · fcd3d90 · interpretation
 Executed the notebook against committed tables, inspected the plot and checked the single-miss share 0.947824. Full locked CPU release suite passed 237 tests. The all-neighbour count supports a long local absence among the selected cells. The median lag fits a three-sided unit square with a final turn away. It would be circular to infer predictive power without also keeping early misses followed by prompt returns. Record the failed primary attribution in NR-20261228-repeated-misses.
+
+### 2026-12-28T06:22:35+13:00 · f6c81a0 · decision
+Atlas validation, eight atlas tests and two experiment page tests passed with uv run --frozen --offline --group blog and blog/scripts/{atlas.py --check,test_atlas.py,test_experiments.py}. Rendered the executed notebook to scratch/notebook.html with jupyter nbconvert --to html --template classic under the same group. Updated homepage and post. Leave the early-miss forecast open. No classification, growth fit, independent confirmation of the joint follow-up or publication.
