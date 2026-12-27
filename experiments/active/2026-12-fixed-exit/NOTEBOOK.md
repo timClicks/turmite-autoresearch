@@ -350,3 +350,6 @@ Post hoc diagnostic after seeing gains. Replay each snapshot using only its 25 c
 
 ### 2026-12-28T08:17:12+13:00 · 2adf9a0 · observation
 Local replay 08:16:34–50 NZDT, exit 0, SHA256 3115D8BBAA319171377B6CED998AEA0703D3EF4CD28A236F290E9A8275BD41D6. Training digests and every start's original B and C losses reproduced. Of 15331 cases 2282 returned inside, 13049 exited first, none undecided at lag 64. At 2^20 exits contributed .00102292 ± .00075527 (57.37% of overall gain), passing the diagnostic, compared with 39.90% at 2^16. Cases waiting beyond 64 supplied 59.16% at 2^20. At 2^23 all large focal LR cases had returned. This is finite and consistent with earlier rare exceptions. Full locked release suite passed 237 tests.
+
+### 2026-12-28T08:19:55+13:00 · 7c270b6 · interpretation
+Executed the notebook against the committed inputs and inspected the plot. The bottom/top quintile split exists already with B (2.53% vs 18.90%) and widens for C (1.25% vs 20.45%). Paired score gains on the same cells are the appropriate comparison. The early-clock signal is stronger. Counts discard useful position information, and the positioned immediate instructions nearly matched full colours here. Recorded P1's finite threshold miss in NR-20261228-colour-gain. No evidence that individual colour changes cause the delay.

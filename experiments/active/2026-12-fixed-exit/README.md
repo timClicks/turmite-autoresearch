@@ -760,3 +760,63 @@ Additional descriptive comparisons before the test run, after seeing training co
 At 657ce211e28c5bbf8567c53fb8b5bed4ff5145d4 checked the same 34 predicates and searched `rg -il 'RLLLRRLRRRLR|2026122804|local replay|forced return|third arrival|neighbou?ring colou?r' notes/pruning-index/entries`. NR-20261022-additive-laws-order-blind is for shorter words. NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} use other passage designs. NR-20261225-{boundary-counts,first-contact,phase-one} and NR-20261228-{early-miss,lr-deadline,repeated-misses} concern previous cohorts and scores. Reanalyse all 16 focal large starts 401..416, original training and frozen B and C only, no exclusion or reopening.
 
 Post hoc diagnostic after seeing gains. Replay each snapshot using only its 25 colours until third arrival, first exit or lag 64 from second departure, whichever comes first. Assert exact return time if reached, and no earlier return through the visible path otherwise. Compare each full-panel loss with the saved score. Predict >50% of the **unconditional** mean B minus C gain at 2^20 comes from cells that left the patch before returning by the local cutoff. Also split by whether the actual return occurred within 64 anywhere. Report contributions for both clocks, sample SD and fractions. No retraining on these cases. Conditional exclusions describe where the forecast worked, not a new prospective forecast.
+
+### 28 December · Spatial information survives the two LR colours
+
+All 32 fresh starts completed. Primary RLLLRRLRRRLR, large band, 15,331 LR events across 16 starts. Of these 1,477 still awaited a third arrival at 1,048,576 moves. None did at 8,388,608, unlike the two previous exceptions. These data cannot resolve differences within that rare tail. The primary target varies at the earlier deadline. Each start contributes equally to estimates below. ± is paired between-start sample SD. Positive gain means lower Brier loss than B.
+
+| Inputs at the snapshot | Mean loss | Gain over B |
+|---|---:|---:|
+| Always predict return | .096071 | |
+| A · first turn, area, time, age and interior flag | .084341 | |
+| V · A plus visited flags | .084328 | |
+| B · V plus both LR driver colours | .083776 | 0 |
+| B plus colour on next landing after R | .083043 | .000734 ± .000325 |
+| B plus seven inner colours | .082434 | .001342 ± .000552 |
+| B plus sixteen outer colours | .082548 | .001228 ± .000747 |
+| Q · B plus surrounding histogram | .083184 | .000592 |
+| T · B plus 23 immediate turn instructions in position | .082052 | .001725 |
+| C · B plus 23 colours in position | .081993 | .001783 ± .000782 |
+
+[Paired scores](results/colour_scores.csv) · [Local subsets](results/colour_local.csv) · [Notebook](notebook.ipynb).
+
+**P1 missed, P2 passed.** C improved B on all 16 starts, falling below the .002 target ([scope](../../../notes/pruning-index/entries/NR-20261228-colour-gain.md)). Against Q the gain was .001191 ± .000685, positive on all 16. The colour layout carries information that its histogram loses. Against T the difference was .000058 ± .000450, nine wins. In this forecast, the arrangement of the next turns recovered about 97% of the mean gain. These comparisons do not establish equivalence. Both the inner patch and outer ring improved B separately on all starts. Their gains overlap.
+
+For each start, rank all eligible squares by predicted chance of waiting, using equal tails of floor(n/5), ties in enrolment order. Under C the observed waiting fractions were 1.25 ± 0.75% and 20.45 ± 1.98% in the bottom and top fifths. Under B they were already 2.53 ± 1.45% and 18.90 ± 3.24%. These are different selected groups. The incremental claim rests on paired prediction errors. Among 11,106 LLR cells, 891 were late, C improved B by .001647 ± .000957 (15 wins). Among 4,225 RLR cells, 586 were late, gain .002146 ± .001833 (14 wins). Both groups supported on every start.
+
+At 65,536 moves 5,815 were late. C improved B by .018247 ± .002240 (16 wins). The smaller focal band gave .015519 ± .002942 then, but −.000026 ± .000491 by 2^20. For RLRLLLLLLRLR in the large band the corresponding gains were .001673 ± .002014 and −.000335 ± .001650. Small comparator at 2^16 gave −.002360 ± .004643, with only 55 sampled training positives at 2^20 so no fit there. Rule and window generalisation remain open. The comparator sampling rate also changes training support. The held-out starts share the rule and overlap in seed labels between words. Cells within a trajectory are correlated.
+
+**Post hoc [local replay](results/colour_replay.csv).** From the observed field, 2,282 cases reached the original square before leaving the picture, 13,049 left first and none remained undecided by lag 64. From the 2^20 gain, .000760 ± .000133 came from the former and .001023 ± .000755 from the latter, 57.37% from exits as predicted. At 2^16 the exit share was 39.90%. Separately, 3,785 returned within 64 moves anywhere. The 11,546 waiting beyond 64 supplied 59.16% of the 2^20 gain. These partitions use the full start denominator. An exit may precede a swift return. The analysis keeps the original forecasts and attributes their realised gains. It cannot demonstrate a causal mechanism for the subsequent trip.
+
+### Reproduce the colour forecasts
+
+[Sampler](../../../examples/2026-12-fixed-exit-colours.rs), [models and checks](scripts/colours.py), [local subsets](scripts/local_colours.py), [replay](scripts/colour_replay.py). Registrations b55fd8d and b6f6e93, sampler 01d51a2, frozen models b6f6e93 and 36acf19, test 657ce21. Replay plan 11bcde2 after scoring, code 2adf9a0, evidence 7c270b6. Windows, Rust 1.99.1, uv 0.9.0, scikit-learn 1.9.1, NumPy 2.5.4, Polars 2.0.0. Fresh build SHA256 4504C16FCC949C94A0ACFED616BC76265589119C5A198C0FC2E941CFED8730C3. No dependency changes. From root use a fresh target and empty scratch/colours. Per-start .done tables resume the same spec. Existing results are compared on rerun. Release suite 237 passed with two workers, plus 32 sparse reference cases in the example. Controls checked known Brier values .25 and .0625, a planted outer-colour signal and a constant baseline. No growth estimator.
+
+~~~powershell
+$p='experiments/active/2026-12-fixed-exit'
+$env:PROPTEST_RNG_SEED=20261228
+$env:RUST_TEST_THREADS=2
+$env:RAYON_NUM_THREADS=2
+$env:PYTHONUTF8=1
+$env:OMP_NUM_THREADS=1
+$env:OPENBLAS_NUM_THREADS=1
+$env:MKL_NUM_THREADS=1
+$env:POLARS_MAX_THREADS=1
+cargo test --release --locked -j 2
+$env:RAYON_NUM_THREADS=4
+$env:CARGO_TARGET_DIR='target/pre-lr-colours'
+cargo test --release --locked -j 2 --example 2026-12-fixed-exit-colours
+cargo build --release --locked -j 2 --example 2026-12-fixed-exit-colours
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-colours.exe"
+Get-FileHash $exe
+& $exe $p train
+uv run --frozen --offline --group blog "$p/scripts/colours.py" train
+uv run --frozen --offline --group blog "$p/scripts/local_colours.py" train
+& $exe $p test
+uv run --frozen --offline --group blog "$p/scripts/colours.py" test
+uv run --frozen --offline --group blog "$p/scripts/local_colours.py" test
+uv run --frozen --offline --group blog "$p/scripts/colour_replay.py"
+uv run --frozen --offline --group blog "$p/scripts/notebook.py"
+~~~
+
+[Training](results/colour_train.csv) and [test](results/colour_test.csv) contain unsampled counts, first 0 for LLR and 1 for RLR, w columns for waiting (w64 at 64, others at powers of two). Band 0 small and 1 large. All earlier training memberships, times and waits at 64, 2^20 and 2^23 matched the old tables. [Manifest](results/colour_manifest.csv) and [local manifest](results/colour_local_manifest.csv) hash little-endian float64 predictions on training rows in seed and enrolment order. Empty digest means insufficient samples. Training hashes matched exactly during scoring. One row per supported model set, start and group in scores (groups of 5–99 retained for inspection only), losses and observed tail fractions. The patch is row-major with the ant facing up at index 12, left at 11 and next landing at 6. Low four bits are colour, bit four is visited. Age counts moves between first and second arrivals. The recorded departure clock ends on the step away. Local replay compares mean losses to 1e−12 and asserts every visible arrival and non-arrival.

@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence 3af780c64165a08322f67d9bb2d4332996d774cf')
+print('Evidence 7c270b68ab83908aa34fa76fc90b2999fc41536d')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -365,6 +365,74 @@ md("""Each dot is one start of RLLLRRLRRRLR in the large window. Diamonds are me
 ])
 
 
+book.cells.extend([
+md("""## Before the left turn
+Freeze a 5×5 picture with the ant at its centre facing up. This is one move after departure two. The square underneath says L and the one to its left says R. We can therefore select both LLR and RLR without observing any future move. What do the remaining 23 colours tell us about a third arrival?
+
+Training starts were 202612280201–216 and 301–316 on RLLLRRLRRRLR and 201–216 on RLRLLLLLLRLR. Test starts were 401–416 on each. Same patched radius, area bands and stop as above. All focal cases, one in 32 in enrolment order within each comparator band and start for scoring. Target 1 means still waiting at lag 2²⁰ from departure two. Lag 2¹⁶ is secondary. The longest horizon is reported as counts only. See registrations b55fd8d, b6f6e93 and 11bcde2 and the README for commands, settings and gates.
+
+Each model sees first turn, area, age, time and boundary status (A). V adds which cells were visited. B adds the two colours ordering LR. Starting from B the variants see the remaining next turns T, the histogram Q, or colours in place C. Brier loss is the mean squared error of the predicted probability. Smaller is better."""),
+code("""coverage=read("colour_test")
+scores=read("colour_scores")
+assert coverage.height==128 and (coverage["status"]=="done").all()
+assert read("colour_train").height==192
+print("Training gate failures",read("colour_manifest").filter(pl.col("digest")=="").select("rule","band","power").unique().rows())
+print("All focal cells by deadline")
+print(coverage.filter((pl.col("rule")==focal)&(pl.col("band")==1)).select("n","w64","w16","w20","w23").sum())
+def colour_scores(h,band=1,group="all",word=focal):
+    return scores.filter((pl.col("rule")==word)&(pl.col("band")==band)&(pl.col("power")==h)&(pl.col("group")==group)&(pl.col("n")>=100)).sort("seed")
+def delta(t,k1,k2):
+    d=t[k1]-t[k2]
+    return round(d.mean(),8),round(d.std(),8),int((d>0).sum())
+for w0 in sorted(scores["rule"].unique()):
+    for band0 in (0,1):
+        for h in (16,20):
+            t=colour_scores(h,band0,word=w0)
+            if t.height>=12:
+                print(w0,band0,h,t.height,"B−C",delta(t,"B","C"),"Q−C",delta(t,"Q","C"))
+t=colour_scores(20)
+assert t["seed"].to_list()==list(range(202612280401,202612280417))
+for k in ("C_low","C_high","B_low","B_high"):
+    print(k,stats(t[k].to_list()))
+for g in ("LLR","RLR"):
+    sub=colour_scores(20,group=g)
+    print(g,sub["n"].sum(),sub["late"].sum(),delta(sub,"B","C"))
+local=read("colour_local")
+for h in (16,20):
+    q=colour_scores(h).join(local.filter(pl.col("power")==h),on=["seed","n","power"],validate="1:1")
+    assert q.height==16
+    print(h,"B minus each forecast, mean, sample SD, wins")
+    for k in ["landing","inner","ring","T","Q","C"]:
+        print(k,delta(q,"B",k))
+    print("T minus C",delta(q,"T","C"))"""),
+md("""On the primary panel C beat B on all starts but by .001783 on average, below the registered .002. The gain over colour counts was .001191, above .001. At the shorter deadline B minus C was .018247. Scores for T were close to C. The comparisons cannot establish equivalence. On the smaller focal window and large comparator at lag 2²⁰ there was no average improvement over B."""),
+code("""fig,axes=plt.subplots(1,2,figsize=(9.4,3.7))
+a=axes[0]
+for j,k in enumerate(["Q","T","C"]):
+    v=(t["B"]-t[k])*1000
+    a.scatter(v,[j+(i-7.5)*.029 for i in range(16)],s=14,color="#256b8e",alpha=.65)
+    a.scatter(v.mean(),j,s=28,color="#1c2934",marker="D")
+a.axvline(0,color="0.5",lw=.8)
+a.set(yticks=[0,1,2],yticklabels=["Counts","Turns","Colours"],ylim=(-.5,2.5),title="Gain over the two LR colours",xlabel="Reduction in Brier loss × 1,000")
+a=axes[1]
+for row in t.iter_rows(named=True):
+    a.plot([0,1],[row["C_low"]*100,row["C_high"]*100],"o-",color="#b84c1b",ms=3,alpha=.55)
+a.set(xlim=(-.2,1.2),xticks=[0,1],xticklabels=["Lowest fifth","Highest fifth"],ylim=(0,None),ylabel="Still waiting (%)",title="Risk groups from the full model",xlabel="Predicted chance of waiting")
+fig.tight_layout()
+plt.show()
+re=read("colour_replay")
+for h in (16,20):
+    q=re.filter(pl.col("power")==h).sort("seed")
+    assert (q["hit"]+q["exit"]+q["pending"]==q["n"]).all()
+    assert (q["gain_hit"]+q["gain_exit"]+q["gain_pending"]-q["gain"]).abs().max()<1e-12
+    assert (q["gain_quick"]+q["gain_later"]-q["gain"]).abs().max()<1e-12
+    print(h, q["hit"].sum(), q["exit"].sum(), q["pending"].sum(), "exit share", q["gain_exit"].mean()/q["gain"].mean())"""),
+md("""Left, one dot per start with the mean shown as a diamond. Right, within each start the highest and lowest fifths are selected using all the model inputs. The separation is not attributable to surrounding colours alone.
+
+The local replay was designed after scoring. For 2,282 cases the recorded patch sufficed to reach the square again before leaving. On the remaining 13,049 cases the ant left first. These contributed 57.37% of the primary gain. The larger question is why the local instructions forecast later behaviour even after an exit. No intervention was made. The data cannot tell us whether the ant is about to continue a larger circuit or whether the patch merely marks its stage of growth.""")
+])
+
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
@@ -380,6 +448,7 @@ descriptions = [
     "The one-miss contribution dominates. In all sixteen starts fewer cells with one early miss returned by the later deadline in the larger band.",
 ]
 descriptions.append("The two LR endings have much lower waiting fractions than the other four open turn triples in both large focal panels.")
+descriptions.append("Colour positions and next instructions have similar gains. The highest risk fifth waits more often than the lowest on each test start.")
 for output, description in zip(figures, descriptions, strict=True):
     output.metadata.setdefault("image/png", {})["alt"] = description
 nb.validate(book)
