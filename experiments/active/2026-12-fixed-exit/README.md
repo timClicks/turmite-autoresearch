@@ -675,3 +675,66 @@ Use the exact same settings, strata, support, deadline, scoring and gates as the
 ### 28 December 2026 · 06:37 NZDT · Two exceptional waits
 
 At c4ef29e9dcc6c26464ee75b6e93dce0e60fe9fb8 same 32 predicates, `rg -il 'RLLLRRLRRRLR|202612280307|202612280314|third arrival|LR suffix|opportunit' notes/pruning-index/entries` found NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} and NR-20261225-{boundary-counts,first-contact,phase-one}, all on other starts. NR-20261228-repeated-misses concerns attribution on the training panel. No exclusion or reopening. Replay both exceptional RLLLRRLRRRLR starts (202612280307, 314), selected on outcome. Use reference::Ant with identical initial patches and no finite edge. Require exact agreement for all large-band LLR and RLR totals and the unique overdue cell per start. Record coordinates, first arrival, second departure, turn sequence, eligible neighbour departures (misses) through 2^23 and third arrival. Predict both will return within 2^25 moves of departure two. If either is still absent retain as censored. One serial CPU job. Only a witness check and selected extension.
+
+### 28 December · The two ways to miss have different endings
+
+All 32 training starts and both 32-start tests finished. The primary contrasts use 16 starts each for RLLLRRLRRRLR in the large area band. Means weight starts equally. ± is between-start sample SD. The unit for a wait is one cell still waiting at lag three. The long deadline includes the move at lag 8,388,608 after departure two. [First test](results/turn_test.csv), [weights](results/turn_weights.csv), [executed notebook](notebook.ipynb).
+
+| Large band · first test | Cells | Waiting at 64 | Waiting at 2^20 | Waiting at 2^23 |
+|---|---:|---:|---:|---:|
+| Earliest miss H | 804,791 | 99.08% | 94.39% | 65.62% |
+| No chance D+F | 895,316 | 99.22% | 93.75% | 64.98% |
+| Distance two D | 860,809 | 99.35% | 94.81% | 65.84% |
+| Distance four F | 34,507 | 95.94% | 66.55% | 42.41% |
+
+LLL and RRR returned at lag three (55 and 51,600). H minus D+F was 0.64 ± 0.69 percentage points, H minus D −0.22 ± 0.53. Both [predicted margins failed](../../../notes/pruning-index/entries/NR-20261228-early-miss.md). In the small band the differences were 0.14 ± 0.67 and −0.13 ± 0.56. On RLRLLLLLLRLR large they were −0.47 ± 0.10 and −0.58 ± 0.13.
+
+P3 passed. Mean large focal Brier losses (lower is better) were .226693 constant, .215361 baseline, .211217 adding the miss, .207275 using the triple. Improvement from the miss .004144 ± .001181, positive in all 16. Full improvement .008086 ± .002042. Small focal miss gain .000441 ± .000248. Large comparator gain .000025 ± .000009. A flag can improve a conditional forecast while having a tiny marginal contrast. LLR and RRL are both misses. The former had zero overdue cells among 11,737, the latter 528,036 among 793,054. RLR also had zero among 4,388. The shared LR ending was selected on this test.
+
+**Fresh suffix check.** [Test starts](results/suffix_test.csv) · [new weights](results/suffix_weights.csv). All six open triples had at least 100 cells per start in the large focal band. Entries count completed third arrivals through the deadline for the maximum lag. No imputation for waits beyond it.
+
+| Triple | Overdue / enrolled | Mean waiting % ± SD | Latest completed lag |
+|---|---:|---:|---:|
+| LLR | 1 / 11,760 | 0.0068 ± 0.0271 | 7,468,359 |
+| RLR | 1 / 4,556 | 0.0287 ± 0.1147 | 7,171,719 |
+| LRL | 14,064 / 29,643 | 47.53 ± 6.26 | 8,387,175 |
+| RLL | 24,276 / 41,995 | 58.08 ± 6.94 | 8,388,479 |
+| LRR | 518,055 / 819,076 | 63.23 ± 6.69 | 8,388,511 |
+| RRL | 507,744 / 796,438 | 63.71 ± 6.67 | 8,388,451 |
+
+S1 failed. At 2^20 the LLR and RLR waiting means were still 8.15% and 13.72%. In small focal data there were zero overdue among 5,982 and 2,111 respectively (one start has only 95 RLR). In large comparator data 32 of 161,183 and 238 of 22,782 were overdue. The signature does not establish a general constraint.
+
+S2 also [missed](../../../notes/pruning-index/entries/NR-20261228-lr-deadline.md). Suffix gain .003715 ± .000909 recovered **49.82%** of full gain .007458 ± .001815. The 50% cut is a decision threshold. The difference is tiny relative to variation between starts. By contrast, keeping the full predictor and counting its gains on LR alone gives .003846 ± .000815, with .003611 ± .001527 on the rest. The miss flag gained .003762 ± .001024, of which .002141 ± .000563 was on LR and .001621 ± .000815 elsewhere. The full and reduced predictions differ on both groups.
+
+**[Independent checks](results/turn_witness.csv).** On seed 202612280307 the RLR cell (−161,170) saw one neighbouring departure, ineligible, before the deadline. It returned after 8,401,919 moves. On 202612280314 the LLR cell (−244,67) had four neighbouring departures, including misses at 3 and 3,191,459. It returned after 8,475,123. Both met the selected extension prediction and both were within the original simulation length. Only the per-cell deadline had cut them off. This says nothing about unbounded waits elsewhere. The difference between LLR and RRL could reflect different local phases or stages of growth. We have no intervention identifying the cause.
+
+### Reproduce the turn forecasts
+
+Rust 1.99.1 Windows, uv 0.9.0, locked dependencies. Registrations bc065d8, 0bc699c and 8f8e9e4. Training d9ca91b and frozen weights 73ddbb3, first test 1b10bb2, suffix weights 81382b1 and test c4ef29e, sparse check 7e180d5 and results 3af780c. [Sampler](../../../examples/2026-12-fixed-exit-opportunities.rs), [forecast](scripts/turns.py), [suffix](scripts/suffix.py), [witness](../../../examples/2026-12-fixed-exit-witness.rs). From root with a fresh target and empty scratch/turns (individual .done files resume each sample). The final sampler includes max_hit in all raw files. The original training and first test did not require that column. Existing result tables are compared, never replaced.
+
+~~~powershell
+$p='experiments/active/2026-12-fixed-exit'
+$env:PROPTEST_RNG_SEED=20261228
+$env:RAYON_NUM_THREADS=4
+$env:RUST_TEST_THREADS=2
+$env:PYTHONUTF8=1
+cargo test --release --locked -j 2
+$env:CARGO_TARGET_DIR='target/turn-reproduction'
+cargo test --release --locked -j 2 --example 2026-12-fixed-exit-opportunities
+cargo build --release --locked -j 2 --example 2026-12-fixed-exit-opportunities --example 2026-12-fixed-exit-witness
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-opportunities.exe"
+Get-FileHash $exe
+& $exe $p train
+uv run --frozen --offline --group blog "$p/scripts/turns.py" train
+& $exe $p test
+uv run --frozen --offline --group blog "$p/scripts/turns.py" test
+uv run --frozen --offline --group blog "$p/scripts/suffix.py" train
+& $exe $p suffix
+uv run --frozen --offline --group blog "$p/scripts/suffix.py" suffix
+& "$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-witness.exe" $p
+uv run --frozen --offline --group blog "$p/scripts/notebook.py"
+~~~
+
+Binary SHA256 first 2D27137079FC72800424817E92BB3938E8734F29BF641D38630106EB1A1B726B, suffix 701678AF1D1E1B1997A3AF8162E1E64A96CD79B65D1AA5F17F730DAE99A19109, witness 9335574974E6DC7EF7B01FB380203BFA285D19E6D061CFC4DAFEA21AF83E525A. Both sampler builds passed the two release tests (including 32 direct sparse traces). Both suites passed 237 tests with two workers. Training reproduced both previous deadline counts, including the one-miss group, for every start-band pair. Synthetic baseline .25 and split .0625, null .25 for both.
+
+Band 0 small, 1 large. Stratum = 6 × zero-based area quarter + 3 × interior indicator + zero-based age bin. Test columns n, w64, short, long are total and still waiting at each deadline. max is zero if no completed arrival. rate, baseline, miss, full, suffix in test files are Brier losses, in weight files predictions (p for suffix). Gain components ending _lr and _other use the whole open cohort denominator. Witness times are absolute except miss and return lags from second departure.

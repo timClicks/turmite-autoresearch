@@ -317,3 +317,6 @@ At c4ef29e9dcc6c26464ee75b6e93dce0e60fe9fb8 same 32 predicates, `rg -il 'RLLLRRL
 
 ### 2026-12-28T06:39:38+13:00 · 7e180d5 · observation
 Full release suite for suffix stage passed 237 tests. Built the separate reference replay on 7e180d5 (fresh target, SHA256 9335574974E6DC7EF7B01FB380203BFA285D19E6D061CFC4DAFEA21AF83E525A), ran 06:39:08–37 NZDT, exit 0. Both starts reproduced the exact counts and unique overdue square. RLR (−161,170) had no eligible opportunity in 2^23 moves and returned after 8401919. LLR (−244,67) missed at 3 and 3191459 before returning after 8475123. Both returns precede even the original trajectories’ stop times, so extending the per-cell clock sufficed. Selected cases, no new cutoff proposed.
+
+### 2026-12-28T06:41:52+13:00 · 3af780c · interpretation
+Executed the notebook with both forecast tables and both witnesses. Inspected the paired plot and verified the conditional and marginal contrasts. The two ways of missing behave very differently. The conditional score gains on LR and other cells are both positive in mean. The two exceptions defeat the zero prediction, and the threshold on the ratio of gains narrowly missed. Registered NR-20261228-early-miss and NR-20261228-lr-deadline, scoped to the respective panels. Leave the phase or growth-stage explanation open.

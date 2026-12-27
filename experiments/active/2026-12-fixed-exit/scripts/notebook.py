@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence fcd3d90000c63f8e5f0c303e2e9322280623b833')
+print('Evidence 3af780c64165a08322f67d9bb2d4332996d774cf')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -307,6 +307,64 @@ plt.show()"""),
 md("""Left shows means and between-start sample SD for RLLLRRLRRRLR. Right connects the two bands within a start. In the larger band 93.43% of long one-miss cells were already waiting with one miss at the short deadline. Of the intersection 91.73% had no adjacent departure in the interval. Every large-band start had a median delay of three moves to that miss. The intersection is selected on future absence. To learn whether such an early turn predicts an absence, enrol at the turn itself and retain prompt returns.""")
 ])
 
+book.cells.extend([
+md("""## Can the turn predict the ending?
+We originally selected long waits. Now start at every second departure in the same two area bands, and record the next three turns. LLL and RRR return on move three. Among cells still waiting at that point, LLR and RRL missed, LRR and RLL got equally far (two lattice steps) without an opportunity, and alternating turns took the ant four steps away. Include all later returns.
+
+The first panel trains on 202612280101–116 and tests on 201–216. A separate check uses 301–316. Both use radius-two PatchedAnt, the same two rules and areas, a 2²³ deadline from second departure, and the original stop and guards. Compare squared probability error (Brier loss, lower is better) against forecasts based on area quartile, boundary membership and age since discovery. See README for frozen smoothing, support and the separate registrations bc065d8 and 0bc699c."""),
+code("""first=read("turn_test")
+second=read("suffix_test")
+h=["LLR","RRL"]
+d=["LRR","RLL"]
+far=["LRL","RLR"]
+def total(t,g,key):
+    return sum(t[k+"_"+key] for k in g)
+def prob(t,g,key="long"):
+    return total(t,g,key)/total(t,g,"n")
+def large(t):
+    return t.filter((pl.col("rule")==focal)&(pl.col("band")==1)).sort("seed")
+assert read("turn_weights").height==576 and read("suffix_weights").height==192
+for panel in (first,second):
+    assert panel.height==64 and (panel["status"]=="done").all()
+    assert total(panel,h+d+far,"n").min()>=1000
+a=large(first)
+b=large(second)
+for data,start in [(a,202612280201),(b,202612280301)]:
+    assert data["seed"].to_list()==list(range(start,start+16))
+    assert all(data[x+"_n"].min()>=100 for x in h+d+far)
+for g in (d+far,d):
+    print("Miss minus",g,"(points)",stats(((prob(a,h)-prob(a,g))*100).to_list()))
+for t in (a,b):
+    for k in ("miss","full"):
+        print("Brier gain",k,stats((t["baseline"]-t[k]).to_list()))
+for k in ("full","miss"):
+    assert (b["baseline"]-b[k]-b[k+"_lr"]-b[k+"_other"]).abs().max()<1e-12
+print("Suffix gain / full gain",(b["baseline"]-b["suffix"]).mean()/(b["baseline"]-b["full"]).mean())"""),
+md("""In the larger focal window, an early miss increased the wait probability by just 0.64 points against all other open paths. Against the distance-two controls the difference went negative. Both registered margins failed. Adding the miss to a forecast already using other information improved Brier loss on all 16 starts. A small marginal contrast can hide information within groups.
+
+The two rare triples ending LR had no overdue cells on this first test. We chose that suffix after seeing these results. Only the second test below checks the fresh prediction of zero exceptions."""),
+code("""fig,axes=plt.subplots(1,2,figsize=(9.5,3.6),sharex=True,sharey=True)
+order=["LLR","RLR","LRL","RLL","LRR","RRL"]
+for ax,t,title in zip(axes,[a,b],["First test","Fresh suffix test"]):
+    for j,key in enumerate(order):
+        points=prob(t,[key])*100
+        print(title,key,t[key+"_long"].sum(),"of",t[key+"_n"].sum(),stats(points.to_list()))
+        ax.scatter(points.to_list(),[j+(i-7.5)*.027 for i in range(16)],s=12,color="#b84c1b" if key.endswith("LR") else "#296496",alpha=.62)
+        ax.scatter(points.mean(),j,marker="D",color="#1c2934",s=23)
+    ax.set(title=title,xlabel="Still waiting after 8,388,608 moves (%)",yticks=range(6),yticklabels=order,xlim=(-4,87))
+    ax.grid(axis="x",alpha=.2)
+axes[0].invert_yaxis()
+fig.tight_layout()
+plt.show()
+w=read("turn_witness")
+assert total(b,["LLR","RLR"],"long").sum()==w.height==2
+for r0 in w.iter_rows(named=True):
+    assert r0["third"]-r0["departure"]==r0["lag"]
+    print(r0["seed"],r0["turns"],r0["misses"],"misses, late by",r0["lag"]-2**23)"""),
+md("""Each dot is one start of RLLLRRLRRRLR in the large window. Diamonds are means. Orange marks endings in LR. On the fresh test two of 16,316 such cells missed the deadline, one for each triple. The sparse ant confirmed both. One missed two chances, the other had none. The suffix forecast recovered 49.82% of the full gain, just below the 50% threshold. Neither prediction passed. Comparable paths can have very different return times. Do the two rare sequences mark a particular stage of boundary growth? This observation cannot establish a guaranteed return, a causal effect or a growth law.""")
+])
+
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
@@ -321,6 +379,7 @@ descriptions = [
     "The third-write difference widens when time is equalised. Across a new panel the increase in cells with two total writes tracks the increase with fewer than three interior writes.",
     "The one-miss contribution dominates. In all sixteen starts fewer cells with one early miss returned by the later deadline in the larger band.",
 ]
+descriptions.append("The two LR endings have much lower waiting fractions than the other four open turn triples in both large focal panels.")
 for output, description in zip(figures, descriptions, strict=True):
     output.metadata.setdefault("image/png", {})["alt"] = description
 nb.validate(book)
