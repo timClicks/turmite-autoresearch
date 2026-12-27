@@ -297,3 +297,6 @@ Fresh build SHA256 2D27137079FC72800424817E92BB3938E8734F29BF641D38630106EB1A1B7
 
 ### 2026-12-28T06:32:51+13:00 · d9ca91b · observation
 Clean training run began at 06:32:33 NZDT, both stages exit 0. Matched all 64 start-band enrolments, steps, areas, waiting and one-miss counts at both deadlines. Frozen turn_weights.csv SHA256 E6A308B94FB863991F0579461310FA7B14CB0A1E35ECAB91C329AE0E0E3A1002. No test trajectories run.
+
+### 2026-12-28T06:33:30+13:00 · 73ddbb3 · observation
+Clean fresh run started 06:33:10 NZDT, sampler and analysis exit 0, turn_test.csv SHA256 F9C6A7669A4C38F075E8640A5BEB076EC366732B2643E108894BD1866864C3B6. All 32 starts complete. Large focal H 65.622%, D+F 64.978%, D 65.844%. P1 and P2 missed (0.644 ± 0.688, −0.222 ± 0.532 points), yet P3 passed (Brier gain .004144 ± .001182, 16 wins). Full gain .008086 ± .002042. Among 11737 LLR and 4388 RLR in this band, no long waits. Both end LR. RRL, the much more common miss, has 66.59% waiting. The suffix contrast is exploratory.
