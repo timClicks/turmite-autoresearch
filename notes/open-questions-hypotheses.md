@@ -888,3 +888,16 @@ Can clockwise order at the ends of two oppositely directed stretches
 force a cost that is invisible to their total displacement?
 The controlled rows of NR-20261225-driven-rows still have an external
 reset between passes and do not satisfy the continuity argument.
+
+### 2026-12-28 · Q19/Q25 · Driven squares and the RRLLR crossing excess
+
+The driven RRLLR squares of DRIVE.md end with `5C − 2U = 4n² − 6n − 2`, from
+their final port colours. So a constant upper bound on `5C − 2U` for blank
+RRLLR cannot come from an argument that also holds for those squares and
+charges only exterior reads, perimeter and resets. It needs a property such
+as continuity of one blank walk. The registered claim that the excess exceeds
+the exterior reads from n = 3 failed at n = 3 (16 against 17) and holds from
+n = 4. A weaker bound `5C − 2U ≤ K B + A` already suffices for logarithmic
+growth. [Proof and checks](../experiments/active/2026-12-rrrll-shifts/DRIVEN_EXCESS.md),
+[NR-20261228-driven-crossing-excess](pruning-index/entries/NR-20261228-driven-crossing-excess.md).
+The blank-start bound remains open.

@@ -552,3 +552,49 @@ check.rb checked 356 HTML pages. Inspected the rendered proof links
 and saved notebook output. Only the pre-existing source references
 in tiled-grid-backend and kappa-rule-space remain unavailable.
 All work stays on research/rrrll-discovery. No push or merge.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · intent
+
+Daily run. #57 waits on Tim, so take ACTIVE.md option 3, the RRLLR crossing bound.
+Ask whether the driven RRLLR squares of DRIVE.md already make 5C−2U large. If so,
+any proof of a constant bound must use blank-walk continuity.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · deviation
+
+Before registering, I read the final-colour assertions in
+examples/2026-12-rrrll-shifts-drive.rs and derived 5C−2I = 4n²−6n−2 on paper.
+I ran the existing drive release test (passed) and counted residues of all read
+sites in results/sites.csv at RRLLR m=25 while orienting. The residue count is
+exploratory and not used as evidence. Registration follows before the enumeration.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · decision
+
+Pruning preflight at fb1722a460fa04a988c7a52662780556dff8cb53, 31 entries. Query
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'terminal phase' -e 'exterior read' notes/pruning-index/entries`.
+NR-20261225-driven-rows covers discovery counts on the driven squares, not the
+crossing excess. Other hits concern blank prefixes, matching or unrelated panels.
+No exclusion. Registered D1 and D2 in the README.
+
+### 2026-12-28 09:02 (+1300) · 6dd1c96 · deviation
+
+Corrects the three entries stamped 09:03 above and the README heading
+"2026-12-28 09:03 (+1300)". The registration commit 6dd1c96 has committer time
+09:01:55 (+1300), so those entries were written at about 09:01, not 09:03. The
+registration was pushed alone at 6dd1c96 before the enumeration script was written.
+
+### 2026-12-28 09:04 (+1300) · d7d8f31 · observation
+
+Ran `uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_excess.py 64`.
+`uv run --frozen` refused because a PEP 723 script has no lockfile; reran without
+`--frozen`. No colour mismatches, no read sites off the square, excess equal to
+4n²−6n−2 for n=1..64. D2 held. The excess exceeds 7n−4 for n ≥ 4 but not at
+n = 3 (16 against 17), so the last clause of D1 failed. Reran the drive release
+test: passed. A second enumeration was byte-identical.
+
+### 2026-12-28 09:05 (+1300) · d7d8f31 · interpretation
+
+DRIVEN_EXCESS.md proves the formula from the asserted final colours. Driven
+inputs make 5C−2U quadratic while exterior reads, perimeter and resets are
+linear. A constant bound for blank RRLLR therefore needs a property missing
+from the drive, such as continuity. Also, 5C−2U ≤ KB+A already suffices for
+logarithmic growth. The blank-start question stays open.
