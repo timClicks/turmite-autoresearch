@@ -698,3 +698,41 @@ NR-20261225-high-frequency-stays (blank prefixes), NR-20261026-wall-vs-memory-no
 covers the crossing excess on driven squares. Decision: proceed. No sweep, no seeds,
 one CPU. Budget: one symbolic enumeration for n = 1..64 and one rerun of the existing
 drive test.
+
+### 2026-12-28 · Driven squares and the crossing excess
+
+**D1 held in its main part and failed in its last clause. D2 held.**
+The [driven RRLLR squares](DRIVEN_EXCESS.md) end with
+`5C − 2U = 5C − 2I = 4n² − 6n − 2`. The symbolic replay of the checker's
+schedule matched the asserted final colours for n = 1..64, found no read site
+outside the ports of the square, and matched the formula in every row
+([table](results/driven_excess.csv)). The excess is positive from n = 2 and
+unbounded. The last clause of D1 predicted that the excess exceeds the
+7n − 4 exterior reads for every n ≥ 3. It fails at n = 3, where the excess is
+16 and there are 17 exterior reads. It holds for n ≥ 4.
+
+So no argument that bounds `5C − 2U` by an affine function of exterior reads,
+perimeter and resets, and that applies to these driven squares, can prove the
+constant bound. A proof for blank RRLLR must use something the driven squares
+lack, such as continuity of one walk. This says nothing against the blank-start
+bound itself.
+
+The note also records that a weaker bound, `5C − 2U ≤ K B + A`, already gives
+the logarithmic upper bound, because Miller's local estimate then gives
+V = O(B + 1). Since `5C − 2U ≤ 4F` for RRLLR, an affine discovery bound would
+give it too.
+
+Disclosure: the final-colour assertions were read and the formula derived
+before registration 6dd1c96. See the registration and the notebook correction.
+
+Reproduction, from the repository root. The script has a PEP 723 header with no
+dependencies, so `uv run` is used without `--frozen`, which needs a script lock.
+
+```sh
+uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_excess.py 64
+cargo test --release --locked --example 2026-12-rrrll-shifts-drive
+```
+
+Linux, Rust 1.98.1, uv 0.13.8. Script SHA-256
+482016872762209eb2d1cdd65dd13e5ac1c24cf6314aacc990d0c6c642ea24cc, result SHA-256
+abefc7a521be354170b45b2edc0d533fe5ef3f0fe01f69b4325cfc8078d18f25.

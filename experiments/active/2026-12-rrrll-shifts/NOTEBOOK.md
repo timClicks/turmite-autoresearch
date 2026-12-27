@@ -581,3 +581,20 @@ Corrects the three entries stamped 09:03 above and the README heading
 "2026-12-28 09:03 (+1300)". The registration commit 6dd1c96 has committer time
 09:01:55 (+1300), so those entries were written at about 09:01, not 09:03. The
 registration was pushed alone at 6dd1c96 before the enumeration script was written.
+
+### 2026-12-28 09:04 (+1300) · d7d8f31 · observation
+
+Ran `uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_excess.py 64`.
+`uv run --frozen` refused because a PEP 723 script has no lockfile; reran without
+`--frozen`. No colour mismatches, no read sites off the square, excess equal to
+4n²−6n−2 for n=1..64. D2 held. The excess exceeds 7n−4 for n ≥ 4 but not at
+n = 3 (16 against 17), so the last clause of D1 failed. Reran the drive release
+test: passed. A second enumeration was byte-identical.
+
+### 2026-12-28 09:05 (+1300) · d7d8f31 · interpretation
+
+DRIVEN_EXCESS.md proves the formula from the asserted final colours. Driven
+inputs make 5C−2U quadratic while exterior reads, perimeter and resets are
+linear. A constant bound for blank RRLLR therefore needs a property missing
+from the drive, such as continuity. Also, 5C−2U ≤ KB+A already suffices for
+logarithmic growth. The blank-start question stays open.
