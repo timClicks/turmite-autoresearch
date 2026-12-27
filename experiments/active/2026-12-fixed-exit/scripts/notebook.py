@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence 6faa6d2d6332f09f914a4ae7d19d010db68070f7')
+print('Evidence fcd3d90000c63f8e5f0c303e2e9322280623b833')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -250,6 +250,63 @@ plt.show()"""),
 md("""Each dot is a patch of RLLLRRLRRRLR. The diamonds on the left show means. The second panel attributes 95.3% of the mean increase to exactly two total writes. The conditional test missed 90% for one interior write in the small window. The mean phase distance exceeded .025 in the large window. The comparator had no low group here. These observations select cells that remained in the strip. Do cells reach a third departure later, or do some stay at two while the boundary recedes?""")
 ])
 
+book.cells.extend([
+md("""## Did the ant have a chance to enter?
+Follow every cell from its second departure. Its checkerboard colour fixes its arrival axis because the heading changes axis every step. A choice at either eligible neighbour ends in a return or a missed turn. Count the former at arrival. The area at departure determines the band, [49152,98304) or [110592,221184). No later strip selection. PatchedAnt radius 2, seeds 202612280101–116 per word, 4096 square. Stop 2²³ moves after area 221184, with edge and 2²⁹ guards. Registrations 0fc4fb0 and aac347e. See README for gates and commands.
+
+First compare fractions of **all** enrolled cells still awaiting return after 2²³ moves. Differences are large minus small in percentage points. Every start counts equally."""),
+code("""o=read("opportunities")
+j=read("adjacent")
+assert o.height==192 and j.height==64 and (o["status"]=="done").all()
+assert o["n"].min()>=1000
+def band(r,b,clock="long"):
+    t=o.filter((pl.col("rule")==r)&(pl.col("band")==b)&(pl.col("clock")==clock)).sort("seed")
+    assert t.height==16 and t["seed"].to_list()==list(range(202612280101,202612280117))
+    assert (sum(t[k] for k in "w0 w1 w23 w4 h0 h1 h23 h4 already pending".split())==t["n"]).all()
+    return t
+def shares(t):
+    n=t["n"]-t["pending"]-t["already"]
+    z=t["w0"]/n
+    one=t["w1"]/n
+    many=(t["w23"]+t["w4"])/n
+    return [z,one,many,z+one+many]
+for r0 in sorted(o["rule"].unique()):
+    for clock in ["long","short","depth"]:
+        a,b=[band(r0,i,clock) for i in (0,1)]
+        print(r0,clock,"pending",a["pending"].sum(),b["pending"].sum())
+        for label,x,y in zip(["zero","one","multiple","waiting"],shares(a),shares(b)):
+            print(label,round(x.mean()*100,3),round(y.mean()*100,3),stats(((y-x)*100).to_list()))
+s,l=[shares(band(focal,i)) for i in (0,1)]
+print("Repeated share", (l[2]-s[2]).mean()/(l[3]-s[3]).mean())
+print("Single share", (l[1]-s[1]).mean()/(l[3]-s[3]).mean())"""),
+md("""Only 1.03% of the 43.80-point increase came from repeated missed turns. The prediction was at least half. One miss supplied 94.8%. At the shorter deadline the zero and single terms are similar. Depth 25 counts only cells reaching it after enrolment and by the stop, with 15.90% pending in the large focal window. None of those clocks describes permanent abandonment.
+
+### Did the same squares stay at one?
+This follow-up uses the same trajectories after inspecting the marginal counts. For a cell still waiting at both deadlines with one miss at each, no eligible approach occurred between them. Count departures from all four neighbours in those 7,340,032 moves. The comparison word lacks 100 cells per start in the intersection."""),
+code("""fig,ax=plt.subplots(1,2,figsize=(9,3.6))
+for i,(x,y,c) in enumerate(zip(s[:3],l[:3],["#426487","#b84c1b","#38776a"])):
+    d=(y-x)*100
+    ax[0].barh(i,d.mean(),xerr=d.std(),color=c,capsize=3)
+ax[0].set(yticks=[0,1,2],yticklabels=["None","One","Two or more"],xlabel="Change in share of all cells (points)",title="Misses among cells still waiting")
+ax[0].axvline(0,color="0.3",lw=.75)
+for i in (0,1):
+    t=j.filter((pl.col("rule")==focal)&(pl.col("band")==i)).sort("seed")
+    a,b=band(focal,i,"short"),band(focal,i)
+    assert t["seed"].equals(b["seed"]) and t["both"].min()>=100
+    print("Band",i,"both",t["both"].sum(),"quiet",t["quiet"].sum())
+    for key,x in [("both / long",t["both"]/b["w1"]), ("quiet / both",t["quiet"]/t["both"]),
+                  ("median delay",t["twice_median"]/2), ("returned / short",t["returned"]/a["w1"])]:
+        print(key,stats(x.to_list()))
+    y=t["returned"]/a["w1"]*100
+    if i==0: before=y
+for x,y in zip(before,y):
+    ax[1].plot([0,1],[x,y],"o-",ms=3,color="#296496",alpha=.65)
+ax[1].set(xticks=[0,1],xticklabels=["Small","Large"],xlim=(-.2,1.2),ylim=(0,100),ylabel="Returned by the later deadline (%)",title="One miss at the early deadline")
+fig.tight_layout()
+plt.show()"""),
+md("""Left shows means and between-start sample SD for RLLLRRLRRRLR. Right connects the two bands within a start. In the larger band 93.43% of long one-miss cells were already waiting with one miss at the short deadline. Of the intersection 91.73% had no adjacent departure in the interval. Every large-band start had a median delay of three moves to that miss. The intersection is selected on future absence. To learn whether such an early turn predicts an absence, enrol at the turn itself and retain prompt returns.""")
+])
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
@@ -262,6 +319,7 @@ descriptions = [
     "The shallow intervention recovers most of the edited effect. Absolute decline errors often fall with the two added turn counts.",
     "The mean right-turn gap rises from near zero at depth 1 to 12 points by depth 25. The contribution from the three-write split tracks the gap across 16 fresh starts.",
     "The third-write difference widens when time is equalised. Across a new panel the increase in cells with two total writes tracks the increase with fewer than three interior writes.",
+    "The one-miss contribution dominates. In all sixteen starts fewer cells with one early miss returned by the later deadline in the larger band.",
 ]
 for output, description in zip(figures, descriptions, strict=True):
     output.metadata.setdefault("image/png", {})["alt"] = description

@@ -609,3 +609,49 @@ Before scoring require synthetic timing and partition checks and property tests 
 At e70ec40304c889a8993685da121993135492eacb repeated the initial pruning query adding `|adjacent visits`, same nine matches NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} and NR-20261225-{boundary-counts,first-contact,phase-one}. Same predicates, no joint timing test. Include all prior starts for deliberate replay and a new observable, no exclusions or reopening. The failed repeated-miss prediction at dfc494d is already decided.
 
 Follow-up after seeing marginal counts. On each rule and band count cells still waiting with exactly one miss at **both** 2^20 and 2^23. By monotonicity these have no eligible approaches in between. Check the two other neighbours too. Count departures from any adjacent square in moves 2^20+1 through 2^23 after enrolment. Predict on focal large ≥80% of the long one-miss group are in both, and ≥75% of that intersection have zero adjacent departures during the gap. Require ≥100 intersection cells per start and ≥12 of 16 qualifying starts for those predictions. Also report median first miss delay in the intersection, and fraction of short one-miss cells returned by long. Equal starts, between-start SD. Comparator counts descriptive if sparse. Use two workers, compare the old columns byte for byte and check adjacency against direct traces first. Same trajectories, no independent replication.
+
+### 28 December · One missed turn and a long absence
+
+All 16 starts per rule finished with complete fixed clocks. In [opportunities.csv](results/opportunities.csv) band 0 is small and 1 large. The focal cohorts have 776,132 and 1,751,534 cells, the comparator 780,567 and 1,760,107. Minimum 48,216 per start and band across both rules. Each cell enters once. Each start supplies one fraction per band. Differences below are percentage points ± paired sample SD across starts.
+
+| Still waiting after 8,388,608 moves on RLLLRRLRRRLR | Small | Large | Large minus small |
+|---|---:|---:|---:|
+| No opportunity | 1.14% | 2.97% | 1.83 ± 0.51 |
+| Exactly one miss | 16.79% | 58.30% | 41.51 ± 6.04 |
+| At least two misses | 0.93% | 1.38% | 0.45 ± 0.23 |
+| All waiting | 18.86% | 62.66% | 43.80 ± 6.26 |
+
+All 16 focal increases were positive. Repeated misses supplied only 1.03% of the mean increase, missing the 50% prediction ([finite miss](../../../notes/pruning-index/entries/NR-20261228-repeated-misses.md)). Exactly one supplied 94.78%. Comparator RLRLLLLLLRLR waiting rose from 0.004% to 0.280% (0.276 ± 0.057 points), below focal in the large band as predicted. Of those with an opportunity the first one succeeded on 6.20% → 4.72% of focal cells and 78.56% → 78.53% of comparator cells. The first-turn contrast is already large in the smaller band. The mean total missed turns per enrolled focal cell actually fell from 1.864 to 1.333 (−0.531 ± 0.081), including misses on the way to a successful return.
+
+**Deadline matters.** At 2^20 the focal waiting increase was 9.58 ± 2.90 points, split into 5.20 ± 1.49 with no chance, 5.12 ± 3.69 with one miss and −0.74 ± 0.45 with repeated misses. At depth 25, among cells crossing after enrolment and by stop, focal waiting rose from 37.89% to 53.84% (15.94 ± 9.77 points). Already deep at enrolment 5,825 and 16,224, still short of depth 25 at stop 0 and 278,418 (15.90 ± 6.13% of large by start). Comparator already deep 0 in both, pending 0 and 463,131, no waiting among crossers. The depth estimand conditions on a later event. It excludes pending cells even if they have returned. The clocks measure third arrivals, whereas the earlier retrospective sample counted departures.
+
+**[Joint follow-up](results/adjacent.csv).** Two workers reproduced the original CSV exactly. In the large focal band, 93.43 ± 2.13% of those waiting with one miss at 2^23 were already in that state at 2^20. Among these 953,161 cells, 91.73 ± 2.50% saw no departure from any of their four neighbours in the intervening 7,340,032 moves. Both thresholds passed. Equal-start means differ from pooled ratios. The small band had 128,906 such cells with 98.72 ± 1.12% overlap relative to long one-miss cells and 95.88 ± 1.94% quiet. Comparator intersections contained only 4 and 285 cells, no supported starts. Among all short one-miss cells 76.80 ± 6.18% versus 30.59 ± 4.36% returned by the long deadline on the focal word.
+
+The median first miss delay among those waiting with one miss at both deadlines was three moves in all 16 large focal starts (small mean of medians 133, SD 520, one start at 2083 and the rest at three). Three is the earliest possible. After leaving east the next two steps must go sideways then west to reach an eligible neighbour. The next turn either closes a unit square or continues away. The latter gives RRL or LLR in the three turns **after** departure. This geometry follows from quarter turns. The timing was observed in a group selected for a long absence. Whether an early miss forecasts an absence in a prospective cohort remains open. No causal, permanent avoidance or exponent conclusion.
+
+### Reproduce the opportunity counts
+
+Registration 0fc4fb0, [first run](https://github.com/timClicks/turmite-autoresearch/blob/e70ec40304c889a8993685da121993135492eacb/experiments/active/2026-12-fixed-exit/results/opportunities.csv) from dfc494d, follow-up aac347e, [joint counts](https://github.com/timClicks/turmite-autoresearch/blob/fcd3d90000c63f8e5f0c303e2e9322280623b833/experiments/active/2026-12-fixed-exit/results/adjacent.csv) from 8b0e1f9. Windows Rust 1.99.1, uv 0.9.0. [Final sampler](../../../examples/2026-12-fixed-exit-opportunities.rs), [scorer](scripts/opportunities.py). In a fresh checkout at the final revision run the following. The sampler compares existing CSVs, creating missing ones. Use a fresh build directory and empty scratch/adjacent for independent runs. Per-start .done files contain complete rows for resumption. To reproduce the first pass alone use dfc494d, scratch/opportunities, a separate fresh build directory, four workers and omit the notebook step.
+
+~~~powershell
+$p='experiments/active/2026-12-fixed-exit'
+$env:PROPTEST_RNG_SEED='20261228'
+$env:RAYON_NUM_THREADS='2'
+$env:RUST_TEST_THREADS='2'
+$env:PYTHONUTF8='1'
+uv sync --frozen
+uv run --frozen experiments/_lib/lawmod.py RLLLRRLRRRLR RLRLLLLLLRLR --family F2
+cargo test --release --locked -j 2
+$env:CARGO_TARGET_DIR='target/third-adjacent'
+cargo test --release --locked -j 2 --example 2026-12-fixed-exit-opportunities
+cargo build --release --locked -j 2 --example 2026-12-fixed-exit-opportunities
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-opportunities.exe"
+Get-FileHash $exe
+& $exe $p
+uv run --frozen --offline "$p/scripts/opportunities.py"
+uv run --frozen --offline "$p/scripts/notebook.py"
+~~~
+
+Binary SHA256 E563A36315D100EECF8D58D321B611F03B2E159F303CF831E223A7AE63BAD5FD first, AF543E3B3B76AFB7CA12AE283E393E9661FD1472BFA8F6FF847A74EFEEBADFD3 replay. Both versions passed deadline fixtures and 32 direct reference path comparisons, including miss times and depth balls. The second added direct four-neighbour checks. The first score display required UTF-8 on Windows. No estimator fit or change to the walker.
+
+CSV key rule, seed, band, clock (short, long, depth). w and h denote waiting and hit by the deadline. Suffixes 0, 1, 23, 4 denote zero, one, two to three, and at least four misses respectively. miss_wait and miss_hit are exact aggregate misses. already and pending are disjoint exclusions from n. In adjacent.csv both is the intersection of the two w1 groups, quiet its subset with zero neighbouring departures, departures their sum over both, twice_median twice the median first miss lag within both (empty if absent), returned counts short w1 cells with a hit by long.

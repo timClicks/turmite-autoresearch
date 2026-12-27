@@ -278,3 +278,6 @@ Fresh build SHA256 AF543E3B3B76AFB7CA12AE283E393E9661FD1472BFA8F6FF847A74EFEEBAD
 
 ### 2026-12-28T06:17:51+13:00 · 8b0e1f9 · observation
 Clean two-worker replay launched 06:16:56, exit 0 at 06:17:33 NZDT. All old cells matched the LF CSV. New adjacent.csv SHA256 561203385D020E95D24489DC909C2F1CAD71AC4B87B7F5EFA68B49152C29B300. Large focal intersection 953161 cells, per-start mean 93.43 ± 2.13% of long one-miss cells. Quiet 91.73 ± 2.50% of intersection, both predictions passed. Comparator only 285 in large intersection, none of its starts pass support. Of short one-miss cells 76.80 ± 6.18% returned by long in small versus 30.59 ± 4.36% in large. Median miss delay in large intersection was three moves for all 16 starts. This selects on future absence and cannot tell us whether the earliest possible miss predicts it.
+
+### 2026-12-28T06:20:12+13:00 · fcd3d90 · interpretation
+Executed the notebook against committed tables, inspected the plot and checked the single-miss share 0.947824. Full locked CPU release suite passed 237 tests. The all-neighbour count supports a long local absence among the selected cells. The median lag fits a three-sided unit square with a final turn away. It would be circular to infer predictive power without also keeping early misses followed by prompt returns. Record the failed primary attribution in NR-20261228-repeated-misses.
