@@ -284,3 +284,10 @@ Executed the notebook against committed tables, inspected the plot and checked t
 
 ### 2026-12-28T06:22:35+13:00 · f6c81a0 · decision
 Atlas validation, eight atlas tests and two experiment page tests passed with uv run --frozen --offline --group blog and blog/scripts/{atlas.py --check,test_atlas.py,test_experiments.py}. Rendered the executed notebook to scratch/notebook.html with jupyter nbconvert --to html --template classic under the same group. Updated homepage and post. Leave the early-miss forecast open. No classification, growth fit, independent confirmation of the joint follow-up or publication.
+
+### 2026-12-28T06:28:54+13:00 · a628b31 · intent
+Test a prospective forecast on fresh starts. Count every earliest miss, including prompt subsequent returns. Compare with cells still waiting at the same lag that had no opportunity. Investigate whether the turn adds information beyond when and where a square was last visited. No new trajectories yet.
+
+### 2026-12-28T06:29:35+13:00 · a628b31 · decision
+At a628b313eea696e5ecb08ff607bf95347fb4bcb2 listed all 32 pruning records, reviewed predicates and searched `rg -il 'RLLLRRLRRRLR|RLRLLLLLLRLR|202612280[23]|RRL or LLR|early miss|third visit|three.sided|opportunit|forecast' notes/pruning-index/entries`. NR-20261218-interior-area-spread tests area adjustment on other words. NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} concern passage clocks or edited exit forecasts. NR-20261225-{boundary-counts,first-contact,phase-one} select later strip members. NR-20261228-repeated-misses rejects an attribution threshold on the training panel only. No 202612280[23] match in experiment Markdown/CSV. Keep all prior cases for training and replay checks, no exclusions or reopening, no retest of the failed threshold. Same two literal rules and earlier F2 parity check.
+Use a lag-three comparison with a separate distance-two control. Freeze forecast strata and cutoffs before replaying training starts. Compare all held-out second departures still waiting at lag three.
