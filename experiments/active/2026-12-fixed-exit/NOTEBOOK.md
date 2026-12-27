@@ -294,3 +294,6 @@ Use a lag-three comparison with a separate distance-two control. Freeze forecast
 
 ### 2026-12-28T06:32:20+13:00 · bc065d8 · observation
 Fresh build SHA256 2D27137079FC72800424817E92BB3938E8734F29BF641D38630106EB1A1B726B. Both release tests passed including 32 reference paths with turns from successive displacements and strata from direct visit histories. Synthetic score check gave 0.25 baseline, 0.0625 split, 0.25 for both under the null. No new fit of a growth statistic. Training and test seeds match registration.
+
+### 2026-12-28T06:32:51+13:00 · d9ca91b · observation
+Clean training run began at 06:32:33 NZDT, both stages exit 0. Matched all 64 start-band enrolments, steps, areas, waiting and one-miss counts at both deadlines. Frozen turn_weights.csv SHA256 E6A308B94FB863991F0579461310FA7B14CB0A1E35ECAB91C329AE0E0E3A1002. No test trajectories run.
