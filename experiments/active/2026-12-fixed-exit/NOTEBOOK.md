@@ -254,3 +254,10 @@ At 6faa6d2 two-worker boundary replay matched all 64 files and the CSV byte for 
 
 ### 2026-12-25T12:32:12.3551870+13:00 · 6faa6d2 · decision
 Closed the two panels on research/third-visit. Updated guide, homepage and blog. Atlas validation, eight atlas tests and two page generation tests passed. Saved classic HTML in scratch for review. The next cohort should start on the second departure rather than conditioning on membership at 25–32. No classification or growth exponent claim.
+
+### 2026-12-28T06:10:07+13:00 · 635c118 · intent
+Follow cells from departure two. Does the ant fail to reach the two neighbours from which it can turn into a waiting cell, or does it get there and turn away? Keep the unfinished waits. Initial orientation and parity checked in reference.rs and the previous F2 output for both words. No new trajectories yet.
+
+### 2026-12-28T06:11:00+13:00 · 635c118 · decision
+At 635c1182387e1b2f95c8b9ebbdae8721e030f8c1 reviewed the 31 pruning titles and predicates and searched `rg -il 'RLLLRRLRRRLR|RLRLLLLLLRLR|2026122801|third visit|third write|eligible neighbou?r|opportunit' notes/pruning-index/entries`. Hits NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} concern other seeds and passage or replay objectives. NR-20261225-{boundary-counts,first-contact,phase-one} use retrospective membership and different seeds, with no opportunity counts. No 2026122801 match in experiment Markdown or CSV. Run both literal words, no exclusions or reopening. F2 checked with `uv run --frozen experiments/_lib/lawmod.py RLLLRRLRRRLR RLRLLLLLLRLR --family F2`.
+Use fixed time to separate opportunity and choice, with a depth sensitivity retaining unresolved waits. Register before building the sampler.
