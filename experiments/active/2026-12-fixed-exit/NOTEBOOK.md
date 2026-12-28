@@ -408,3 +408,12 @@ All 48 training starts completed. Old training data available for comparison.
 
 ### 2026-12-29T06:53:36+13:00 · 4b1d3ae · observation
 Analytic and planted controls passed. Exact rows and replay stops agreed. All eight fits supported on 27,681 focal exits. On 5,471 comparator exits only 68, 37 and 16 survived past powers 12, 16 and 20. Withhold those scores and the eight-horizon comparator average. Freeze hashes before collecting the fresh sample.
+
+### 2026-12-29T06:54:05+13:00 · bced97b · observation
+The fresh sampler finished. Compare the refit hashes and test replay stops, then read the paired scores.
+
+### 2026-12-29T06:54:13+13:00 · bced97b · observation
+Locked CPU release suite passed 237 tests with seed 20261229 and two workers.
+
+### 2026-12-29T06:54:39+13:00 · bced97b · observation
+Refit digests and all replay stops matched. 13,448 focal exits, 5,499 comparator, 16 starts each, all supported by test counts. Focal eight-deadline gain .00560865 ± .00104692 (16 wins), within .00503731 ± .00099940 (16), at 65,536 .00125263 ± .00066797 (15), both predictions passed. Comparator gains negative for 16, 64, 256 and unsupported later. The first two deadlines contribute heavily. Only 174/1,481 focal target waits at 2^20 were still on their first outside trip.
