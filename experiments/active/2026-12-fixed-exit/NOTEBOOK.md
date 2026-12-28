@@ -402,3 +402,9 @@ Time the first uninterrupted outside excursion. Predict ≥.001 mean Brier gain 
 
 ### 2026-12-29T06:52:28+13:00 · b572382 · observation
 The release example snapshot property passed against the sparse ant and a literal first-inside scan (32 cases). Fresh release hash 86D2995BFE863BC8AE435CCC6B6C4154DB04A9233A2FD095004B1261AA9D7993. Collect the old training events with an outside time clipped at 2^20+1.
+
+### 2026-12-29T06:53:03+13:00 · 4b1d3ae · observation
+All 48 training starts completed. Old training data available for comparison.
+
+### 2026-12-29T06:53:36+13:00 · 4b1d3ae · observation
+Analytic and planted controls passed. Exact rows and replay stops agreed. All eight fits supported on 27,681 focal exits. On 5,471 comparator exits only 68, 37 and 16 survived past powers 12, 16 and 20. Withhold those scores and the eight-horizon comparator average. Freeze hashes before collecting the fresh sample.
