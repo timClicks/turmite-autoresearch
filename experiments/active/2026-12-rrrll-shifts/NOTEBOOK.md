@@ -598,3 +598,46 @@ inputs make 5C−2U quadratic while exterior reads, perimeter and resets are
 linear. A constant bound for blank RRLLR therefore needs a property missing
 from the drive, such as continuity. Also, 5C−2U ≤ KB+A already suffices for
 logarithmic growth. The blank-start question stays open.
+
+### 2026-12-29 08:48 (+1300) · 5bb9d76 · intent
+
+Session start. Daily run after the merge of #58. Chose the follow-up named in
+NR-20261228-driven-crossing-excess: does the weaker sufficient bound
+5C − 2U ≤ KB + A also fail on the driven RRLLR squares? Read DRIVE.md,
+DRIVEN_EXCESS.md, the drive checker and driven_excess.py; derived on paper that
+exterior reads are based on faces adjacent to Q, so B = 7n − 4. No script run.
+
+### 2026-12-29 08:50 (+1300) · 5bb9d76 · decision
+
+Pruning preflight at 5bb9d76c815394e5b94321d708c6b95d2f9eec30, 32 entries. Query
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'weaker bound' -e 'K B' -e 'layer' notes/pruning-index/entries`.
+NR-20261228-driven-crossing-excess names this test as its next step.
+NR-20261225-driven-rows covers discovery counts. No exclusion. Registered W1–W3
+in the README before writing the check.
+
+### 2026-12-29 08:51 (+1300) · 24970a8 · deviation
+
+The registration heading and the two entries above say 08:50 and 08:48. The
+registration commit 24970a8 has committer time 08:49:46 (+1300), so they were
+written at about 08:49, not 08:50. The registration was pushed alone at 24970a8
+before either check was written. CI runs for that push: Rust correctness
+52372460554, CUDA compilation 52372460577, Simulator checks 52372460537,
+Small reproducibility checks 52372460649.
+
+### 2026-12-29 08:52 (+1300) · 24970a8 · observation
+
+Ran `uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_layer.py 64`
+and the instrumented reference copy
+`cargo test --release --locked --example 2026-12-rrrll-shifts-drive-layer`.
+Symbolic: n = 1..64, no exterior read off the layer, B = 7n − 4, excess and
+difference match the formulas. Oracle: n = 1..32, both tests pass, the base face
+from the reference ant equals the scheduled face every time, no exterior read off
+the layer. Oracle and symbolic rows agree for n = 1..32; symbolic rows agree with
+committed driven_excess.csv. Reruns byte-identical. W1, W2, W3 held. The
+difference is not positive at n = 1, 2, 3, as W2 stated (positive from n = 4).
+
+### 2026-12-29 08:52 (+1300) · 24970a8 · interpretation
+
+DRIVEN_LAYER.md: the driven squares have 5C − 2U − B = 4n² − 13n + 2, so the
+weaker bound 5C − 2U ≤ KB + A fails on them too. Arguments valid for the drive
+cannot prove it without a property such as continuity. Blank-start bounds open.
