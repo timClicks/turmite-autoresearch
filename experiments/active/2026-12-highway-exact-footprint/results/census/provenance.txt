@@ -1,0 +1,34 @@
+start_utc 2026-12-28T22:39:15.077586+00:00
+head 6f759250aeb24a17778167f110caa722431287b6
+python 3.12.11 (main, Oct  7 2025, 15:33:03) [MSC v.1944 64 bit (AMD64)] uv 0.9.0 (39b688653 2025-10-07) rustc 1.99.1 (58cf8f9c3 2026-10-13)
+uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/census.py highway_decider_dump.exe --workers 3
+cache 0bb96923b48e10913fbb36921be4a4b14df5b6991a4ee1f4e1729b24eec2ab93 existing markers 0
+3e60c6bf241ea60a4bdbec8c2b4e49699bf4e79e2b133c9e62c032464c6724d8 experiments/archive/2026-10-census-sweeps/results/confirmed_v2.csv
+d8eff1e3c6a121441f6a64b46062673ca2ad4fa45f395a31e9160c3c9423ccb2 experiments/archive/2026-10-highway-decider/results/decide_all.csv
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7 experiments/archive/2026-10-highway-decider/scripts/decide.py
+0a4614a4a02514c57263837bf027e58a5b89eddb6996663e85ef153a03194827 examples/highway_decider_dump.rs
+0ded29a05be45c87659ad4d4ab751a529564fd5620c9105d25cc0031d865a0c1 experiments/active/2026-12-highway-exact-footprint/scripts/census.py
+301ed6fec6d99b3866d4ebe5865157f5b4987da2fc906ed8bc8c19b496e5ffb5 experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+7b39570b0bfb328e795a536f75742bc8ddc8d6d4978caf4be187bb7689844004 experiments/active/2026-12-highway-exact-footprint/scripts/check_exceptions.py
+34f42cfe62dfd4346cd2263a74f23f1f16513d9864ac41c744af5c070f7e2de5 experiments/active/2026-12-highway-exact-footprint/scripts/colour_exceptions.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1 experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+e96cc0c1b1e2e0b7565226e1ccd0b55ac13f44eb65767eb563a3b59db528a839 experiments/active/2026-12-highway-exact-footprint/scripts/transfer.py
+c2cde8d60b652b2dddc8487d7d8be0fb59c50fa5ef8613727553943d2be42e7a highway_decider_dump.exe
+git status --porcelain --untracked-files=all
+
+controls {'rl_exceptions': 0, 'lift_exceptions': 11, 'parity_rejected': True, 'edited_sites': 40, 'multiply_read_sites': 34, 'replay_periods': 32, 'distant_extra_reads': [[999999999999, 32, 2], [999999999999, 36, 3], [999999999999, 40, 0], [1000000000000, 0, 1], [1000000000000, 20, 2]]}
+transfer passed {'rule': 'RRLLRRLLLRLR', 'n': 12, 'colours': 12, 'period': 118, 'dx': 1, 'dy': -1, 'onset': 38953220, 'positions_K': 0, 'pose_K': 1, 'strict_K': 37, 'strip_K': 38, 'pose_gain': 37, 'strict_gain': 1, 'exceptions': 6} 2026-12-28T22:39:50.705913+00:00
+completed 100 2026-12-28T22:40:22.937432+00:00
+completed 200 2026-12-28T22:40:51.293388+00:00
+completed 300 2026-12-28T22:41:14.534000+00:00
+completed 400 2026-12-28T22:41:48.926999+00:00
+completed 500 2026-12-28T22:42:21.097307+00:00
+results {'all': {'rules': 571, 'earlier_pose': 53, 'strict_at_first': 49, 'exceptions_at_first': 4, 'earlier_strict': 50, 'pose_periods': 102, 'strict_periods': 63}, 'excluding_transfer': {'rules': 570, 'earlier_pose': 52, 'strict_at_first': 49, 'exceptions_at_first': 3, 'earlier_strict': 49, 'pose_periods': 65, 'strict_periods': 62}, 'P1': True, 'P2': True, 'method_b': 587, 'checked': 2324}
+2000d3abaa05c1f9fccad3298f8b421925da13b1b373af620192a6cbb2c6e16e exceptions.csv
+57d2b47456f296e15e508495637c397b615634fa66c24c3a6d56fa92e65446bd manifest.csv
+fadb89218366aeead7db05fabdfd655ffbff6ac4827c94db8697b192ec00d758 paired.csv
+970d67b84d04d1e2b98278a9f0bbcc5e7adee3a3c58bfeecd764f812e6711136 rules.csv
+3c7b554c0b8fc05c718d3ab58a3a4b56899fb12f442f6d8609762f6bf17f8737 steps.csv
+17534a961e34f1dd84f4b1aa90a1f55dba4b166e32fba61f20dd5ed207962dbb strata.csv
+c8077ec5d18b61f4919a75ef45fd8cf992e2ccc2830f1a6a222ab46d033b94a6 summary.json
+exit_status 0 2026-12-28T22:42:41.352997+00:00

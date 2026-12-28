@@ -1,0 +1,24 @@
+{
+  "all": {
+    "rules": 571,
+    "earlier_pose": 53,
+    "strict_at_first": 49,
+    "exceptions_at_first": 4,
+    "earlier_strict": 50,
+    "pose_periods": 102,
+    "strict_periods": 63
+  },
+  "excluding_transfer": {
+    "rules": 570,
+    "earlier_pose": 52,
+    "strict_at_first": 49,
+    "exceptions_at_first": 3,
+    "earlier_strict": 49,
+    "pose_periods": 65,
+    "strict_periods": 62
+  },
+  "P1": true,
+  "P2": true,
+  "method_b": 587,
+  "checked": 2324
+}

@@ -792,3 +792,36 @@ strip-certified suffix. It validates each saved transition against
 the next dump and the archived one-period oracle. Method B uses the
 local first word, so a turn-preserving substitution in that period
 still precludes strict repetition. No new trajectory has run yet.
+
+### 2026-12-29 11:40 (+1300) · 6f75925 · observation
+
+Started 11:39:15 NZDT with no cached markers. RL/RLRL and edit controls
+passed. Known transfer passed at 11:39:50. The per-period scan gives
+K=0 for positions, 1 for pose, 37 for strict colour and 38 for rectangle.
+This changes the comparison origin, preserving the pilot's 38−3 gain.
+Proceeding automatically under the registered gates. Full commands
+in the README, logs under scratch/census pending completion.
+
+### 2026-12-29 11:42:49 (+1300) · 6f75925 · observation
+
+Driver finished 11:42:41, exit 0. All 571 rules, 2324 tested checkpoints,
+587 Method B checks, no disagreements. All position K=0, all pose K=1.
+At K=1, 53 rectangle refusals, 49 strict and four with exceptions.
+P1 and P2 held on the other 570 (52 winners, 49 strict at first pose).
+Inspected paired.csv, strata.csv, exceptions.csv and grouped rules by
+the four first K columns. RLRLLLRLL, RRLLRRRLRLL and RRRRRLLRLLRL
+have one exception each. The old transfer contributes six reads but
+36 of the 39 pose-only refusal checkpoints. Separate rules from pairs.
+No added runs or exclusions.
+
+### 2026-12-29 11:43 (+1300) · 6f75925 · observation
+
+Reassembled manifest and outputs with census.manifest and census.publish
+in a temporary directory from the ordered 571 .done records, asserting
+each file is byte-identical to the driver output. Copied that output
+unchanged to results/census. This tests checkpoint aggregation without
+repeating the simulations. The three old K=3 refusals pass first at
+4, 7 and 38. All four exception rules read every colour, but so do 351
+others. Total 49 of 355 full and 4 of 216 partial gain a pose certificate.
+The release suite passed 237 tests with PROPTEST_RNG_SEED=20261229,
+RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2, cargo test --release --locked -j 2.

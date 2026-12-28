@@ -774,3 +774,127 @@ gate, missing dump, disagreement or timeout, never silently drop a row.
 Three CPU workers at most, 30 minutes excluding build, each rule
 checkpointed with a .done marker, deterministic input order. No new
 controls selected from the outcomes. Stop with this table.
+
+### Census reproduction
+
+Registration [c62d62b](https://github.com/timClicks/turmite-autoresearch/commit/c62d62b5460b0b30a2bd47432eb4b0c933659a48)
+was committed at 11:36:39 NZDT on 29 December. Input inspection followed.
+The first execution began at 11:39:15 NZDT with a clean tree at
+[6f75925](https://github.com/timClicks/turmite-autoresearch/commit/6f759250aeb24a17778167f110caa722431287b6).
+From the repository root, set CARGO_TARGET_DIR to a fresh build directory.
+On Windows the executable ends in .exe.
+
+```sh
+uv sync --frozen
+cargo build --release --locked -j 2 --example highway_decider_dump
+E=experiments/active/2026-12-highway-exact-footprint
+uv run --frozen "$E/scripts/census.py" "$CARGO_TARGET_DIR/release/examples/highway_decider_dump" --workers 3
+```
+
+The [driver](scripts/census.py) prints a cache key made from input,
+program and binary hashes. Compare the CSV and JSON files in
+`$E/scratch/census/<key>/output/` byte for byte with
+[results/census](results/census/). Restart with the same command to
+reuse completed per-rule markers. Changing a worker count preserves
+row order. UTC timestamps, Git status and local tooling in
+[provenance.txt](results/census/provenance.txt) describe this run only.
+Dumps are temporary. Per-rule calls use
+`highway_decider_dump RULE TIMES P 8192 DIR` with comma-separated update
+times. Include every integer K through the first archived acceptance,
+capped at 38 for the known transfer. Analyse through the first success
+or K=3, whichever is later.
+
+**Why the scan can stop.** At a rectangle success, all later laps
+are translates of this lap, including its reads and its rectangle.
+The overlap and leading edge conditions translate too. A future strip
+cell outside the next rectangle cannot have been written in any earlier
+lap, since the translates containing a given point form an interval
+of epochs. Thus the strip remains clear. The scan does not assume
+that a failure persists until the next archived grid point.
+
+**Independent check.** Align each earlier lap with the certified tail
+by subtracting the known drift per lap. From K onward, all positions
+agree exactly when all remaining aligned positions agree. Require the
+incoming headings too for a pose certificate. With matching poses,
+list every read differing from the terminal word. Nothing after the
+terminal lap can add another discrepancy. This checks the generator
+without its visit-rank calculation. Strict means pose with zero
+discrepancies. In particular the word inferred from the first lap
+alone can fail. The number of colours is the cardinality of the
+eventual word's alphabet, excluding exceptional reads.
+
+The archived checker compares the configuration after P moves with
+Rust reference::Ant from each dump by pose, nonzero count and hash.
+The Python replay also compares the entire next board with the next
+dump wherever available. These checks condition on the original
+blank-start simulator. They do not independently replay every prefix
+from zero on the sparse ant or attack any claim about other starts.
+
+### Census results
+
+**53 of 571 rules gained an earlier pose certificate.** Of these 53,
+49 already repeated the exact colours. Four needed finite exceptions
+to describe all reads at that same checkpoint. Requiring strict
+colours still beat the rectangle on 50 rules, since the original
+transfer becomes strict one checkpoint before its rectangle passes.
+
+[Same-K comparison](results/census/paired.csv) on the
+[fixed panel](results/census/manifest.csv). K counts complete periods
+after the recorded onset. The last three columns partition refusals.
+
+| K | Tested | Rectangle refused | Strict already | Pose with exceptions | No repeating pose |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 571 | 571 | 0 | 0 | 571 |
+| 1 | 571 | 53 | 49 | 4 | 0 |
+| 2 | 571 | 9 | 8 | 1 | 0 |
+| 3 | 571 | 3 | 2 | 1 | 0 |
+| All checked pairs | 2324 | 673 | 63 | 39 | 571 |
+
+At K=0 **positions alone already repeat for all 571**. The heading
+entering the first square differs. This is why Method B refuses that
+pose. One move later the incoming heading is fixed by the preceding
+displacement, so the actual pose delay is one move. K=1 is simply the
+first positive whole-period checkpoint. The 571 clause-a refusals
+should never be counted as dirty strips. Among the 102 remaining
+refusals (clauses b–d), every pose was certified. Counts by K above 3
+can be reconstructed from [the per-checkpoint rows](results/census/steps.csv).
+
+[Registered predictions](results/census/summary.json), excluding the
+known transfer only here. **P1 held** with 52/570 earlier poses.
+**P2 held** with 49/52 already strict at their first pose checkpoint.
+The 52 gains total 65 periods. Adding the known transfer adds 37 more,
+giving 102 periods across 53 rules. A period has a different length
+on different rules. These totals count refused checkpoints, not time
+saved by computation or independent replicates.
+
+[All substitutions](results/census/exceptions.csv) use zero-based
+phase and K relative to the archived onset. For the three new cases
+one read in the first complete lap starting at K=1 is exceptional.
+Each becomes strict at K=2 when the rectangle also passes.
+
+| Rule | P | K and phase | Stable → actual | First strip K |
+|---|---:|---|---|---:|
+| RLRLLLRLL | 172 | 1 at 159 | 4 → 5 | 2 |
+| RRLLRRRLRLL | 62 | 1 at 0 | 0 → 1 | 2 |
+| RRRRRLLRLLRL | 110 | 1 at 3 | 3 → 4 | 2 |
+| RRLLRRLLLRLR | 118 | 19, 24, 26, 27, 35, 36 at 94 | 0 → 1 | 38 |
+
+The last rule alone accounts for 36 of the 39 refused checkpoints
+with nonempty lists. Its first strict K is 37. The previous gain
+of 35 periods was measured from K=3. The other two K=3 refusals,
+RRLLLRRLRLRR and RLRLRLLRLLLR, pass the rectangle at K=4 and 7
+respectively, both strict from K=1. See [all four clocks](results/census/rules.csv).
+
+**Colour coverage.** Among plans reading all n colours, 49/355 gained
+earlier poses and four needed exceptions. Among plans reading fewer
+than n, 4/216 gained earlier poses and none needed exceptions. The
+[breakdown](results/census/strata.csv) includes exact colours read
+and the joint split by n. No wins among the 131 plans reading six
+colours. Shared prefixes, length and shape could account for the
+contrast. No causal or family-wide claim.
+
+All 2324 oracle checks passed, including agreement with the archived
+K=3 clauses. No disagreement with direct reconstruction or in 587
+additional Method B checks. No incomplete rows or new fit. Exact
+enumeration of this selected panel gives no between-seed uncertainty
+estimate. These counts do not extend to later panels or other seeds.
