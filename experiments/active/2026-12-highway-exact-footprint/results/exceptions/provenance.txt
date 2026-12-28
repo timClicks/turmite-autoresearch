@@ -1,0 +1,22 @@
+start_utc 2026-12-28T17:55:53.142161+00:00
+head b4bf7e3955eaaf3062e5b5f3e1e36e79a7fd4404
+python 3.12.11 (main, Oct  7 2025, 15:33:03) [MSC v.1944 64 bit (AMD64)] uv 0.9.0 (39b688653 2025-10-07) rustc 1.99.1 (58cf8f9c3 2026-10-13)
+7b39570b0bfb328e795a536f75742bc8ddc8d6d4978caf4be187bb7689844004 experiments/active/2026-12-highway-exact-footprint/scripts/check_exceptions.py
+34f42cfe62dfd4346cd2263a74f23f1f16513d9864ac41c744af5c070f7e2de5 experiments/active/2026-12-highway-exact-footprint/scripts/colour_exceptions.py
+40cc36ca029a580e93636852f548d92af562e39c3acd0d516bb9d62aab94a5b1 experiments/active/2026-12-highway-exact-footprint/scripts/hwy.py
+301ed6fec6d99b3866d4ebe5865157f5b4987da2fc906ed8bc8c19b496e5ffb5 experiments/active/2026-12-highway-exact-footprint/scripts/anchor.py
+e96cc0c1b1e2e0b7565226e1ccd0b55ac13f44eb65767eb563a3b59db528a839 experiments/active/2026-12-highway-exact-footprint/scripts/transfer.py
+0a4614a4a02514c57263837bf027e58a5b89eddb6996663e85ef153a03194827 examples/highway_decider_dump.rs
+c3fd076900bf4229eb3213c41674a98a1141a5b9c449fc4c41cb3c44973f36a7 experiments/archive/2026-10-highway-decider/scripts/decide.py
+3135d1ad423d310e5610d0e1ac164e2e878938d68577cb86f91785453bb2bfa3 highway_decider_dump.exe
+git status --porcelain --untracked-files=all
+?? experiments/active/2026-12-fixed-exit/results/colour_entry_conditional.csv
+?? experiments/active/2026-12-fixed-exit/scripts/entry_conditional.py
+gate passed {'rl_exceptions': 0, 'lift_exceptions': 11, 'parity_rejected': True, 'edited_sites': 40, 'multiply_read_sites': 34, 'replay_periods': 32, 'distant_extra_reads': [[999999999999, 32, 2], [999999999999, 36, 3], [999999999999, 40, 0], [1000000000000, 0, 1], [1000000000000, 20, 2]]}
+highway_decider_dump.exe RRLLRRLLLRLR 38953574,38965020 118 8192 SCRATCH
+dump_exit 0
+ad39b3b99c552250dc76b21e546ce4786dc1388e45ec49758d1609bcd768f885 dump_38953574.txt
+4213ce00e7538887b6ece986d2f7be6ff9ddae3cc682f35b1726051caa6ae47e dump_38965020.txt
+8e9fbdb08a0de7ba90ec51a2a427a4f1a844908abed893e41f6b2efb91b561b6 certificate.json
+exit_status 0
+end_utc 2026-12-28T17:55:59.540445+00:00

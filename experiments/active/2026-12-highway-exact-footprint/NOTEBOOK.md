@@ -699,3 +699,25 @@ drive because checkout storage is tight. cargo build --release --locked
 3135d1ad423d310e5610d0e1ac164e2e878938d68577cb86f91785453bb2bfa3.
 The generator ranks visits within each coset of the drift. Verification
 uses the earlier threshold code on an ideal board. No data run yet.
+
+### 2026-12-29 06:56 (+1300) · b4bf7e3 · observation
+
+Ran check_exceptions.py with uv run --frozen at 17:55:53 UTC 28 Dec
+(06:55:53 local 29 Dec), after registration and code commits. Exit 0.
+Ke RL had no substitutions. Its literal lift to four colours had 11.
+All 40 single edits matched 32 periods of plain replay and a strict
+tail, including 34 sites with multiple visits. The distant +2 edit
+produced five extra reads, three in the preceding period. Parity
+change refused. Both archival dump hashes matched. The six expected
+triples were the whole list, ten forgeries refused, 97 periods matched
+through the full K=100 board and strict tail. Copied the new JSON and
+provenance to results/exceptions without changing the old receipts.
+Unrelated fixed-exit work appears in the status capture.
+
+### 2026-12-29 06:56 (+1300) · b4bf7e3 · interpretation
+
+Last mismatch 33 × 118 + 94 = 3988. The read there differs from
+its successor at lag 118, so the exact P-periodic suffix begins at
+38953574 + 3989 = 38957563. This is conditional on the specified
+checkpoint. T2 still failed. No reason to exclude a family or launch
+a census.

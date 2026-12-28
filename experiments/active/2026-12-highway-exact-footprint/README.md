@@ -657,3 +657,54 @@ for an empty list, otherwise one past the final exceptional read. That
 last read disagrees with the read P steps later and every subsequent
 read agrees with its own successor at lag P. This gives no earlier
 pose onset or minimal period.
+
+### Replay and outcome · 29 December 2026
+
+Registration [3efeb2b](https://github.com/timClicks/turmite-autoresearch/commit/3efeb2b7f87ec8ae6601e9a76ed0477b55c1bb5d)
+preceded implementation. The [first run](results/exceptions/provenance.txt)
+used b4bf7e3955eaaf3062e5b5f3e1e36e79a7fd4404. From the repository
+root with a fresh CARGO_TARGET_DIR, run the following (Windows adds
+.exe to the binary name). The runner uses a temporary dump directory
+and writes only to scratch/exceptions. Compare certificate.json with
+[the saved result](results/exceptions/certificate.json). The log includes
+machine details, UTC times, file hashes and worktree status.
+
+```sh
+uv sync --frozen
+cargo build --release --locked -j 2 --example highway_decider_dump
+E=experiments/active/2026-12-highway-exact-footprint
+uv run --frozen "$E/scripts/check_exceptions.py" "$CARGO_TARGET_DIR/release/examples/highway_decider_dump"
+cmp "$E/scratch/exceptions/certificate.json" "$E/results/exceptions/certificate.json"
+```
+
+The [runner](scripts/check_exceptions.py) invokes
+`highway_decider_dump RRLLRRLLLRLR 38953574,38965020 118 8192 SCRATCH`
+only after the controls pass. To verify a saved certificate separately,
+load the matching sparse board from the first dump with
+`anchor.load_decide().load(path)["cells"]`. With the scripts directory
+on the import path and t equal to the JSON transfer object, call
+`colour_exceptions.verify(t["rule"], board, t["pose"], t["period"], t["drift"], t["certificate"])`.
+This checks the supplied claim against that board. Establishing the
+board's origin separately requires the blank-start replay.
+
+* **Gate passed.** Ke's two-colour port required zero exceptions.
+  Keeping the same literal seed colours **at 182** under RLRL required
+  eleven. All 40 single-site edits agreed with direct simulation through
+  32 periods and a strict tail check. Of those cells, 34 were visited
+  more than once. The changed parity was rejected. At the distant edit,
+  three of the five additional reads actually occur one epoch before
+  the targeted phase-zero visit. This last control was arithmetic only.
+* **Transfer passed.** Both dump hashes matched the pilot. From K=3,
+  pose (−89, −181, south), drift (1, −1), all six exceptions are 1 for
+  0 at phase 94 (both R), epochs 16, 21, 23, 24, 32 and 33. All ten
+  corrupt certificates were rejected. Ordinary replay matched all
+  11,446 poses and reads, the full K=100 board and end pose, and the
+  eventual word checked strictly there. Last exception at offset
+  33 × 118 + 94 = 3,988, so the strict 118-step read suffix starts at
+  **38,957,563** updates, counting the initial read as time zero.
+
+One deterministic archival case, selected for a known discrepancy.
+No sampling uncertainty or prevalence estimate. T2 still fails for the
+unmodified word. The extra information is an exhaustive certificate for
+the intervening reads, without requiring a later snapshot to generate it.
+No falsification-harness run or inference about other starts.
