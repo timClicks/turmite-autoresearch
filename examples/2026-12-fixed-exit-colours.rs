@@ -29,6 +29,8 @@ struct Event {
     right: bool,
     field: [u8; 25],
     lag: u32,
+    // Actual path for validation only, relative to the pre-L heading.
+    stop: Option<(u32, i32, i32, u8)>,
 }
 
 struct Run {
@@ -38,12 +40,19 @@ struct Run {
     area: usize,
 }
 
-fn sample(word: &str, seed: u64, side: usize, bands: [(usize, usize); 2], cap: u32) -> Run {
+fn sample<const TRACE: bool>(
+    word: &str,
+    seed: u64,
+    side: usize,
+    bands: [(usize, usize); 2],
+    cap: u32,
+) -> Run {
     let rule: Rule = word.parse().unwrap();
     let mut ant = PatchedAnt::new(&rule, seed, 2);
     let mut rank = vec![0u32; side * side];
     let mut sites = vec![Site::default()];
     let mut events: Vec<Event> = vec![];
+    let mut active: Vec<(usize, i64, i64, u8)> = vec![];
     let mut due = [None; 2];
     let (mut x, mut y, mut h) = (0i64, 0i64, 0u8);
     let (mut time, mut stop, mut previous_right) = (0u32, NEVER, false);
@@ -101,8 +110,12 @@ fn sample(word: &str, seed: u64, side: usize, bands: [(usize, usize); 2], cap: u
                     right: previous_right,
                     field,
                     lag: NEVER,
+                    stop: None,
                 });
                 sites[target].open = events.len();
+                if TRACE {
+                    active.push((events.len() - 1, x, y, h));
+                }
             }
         }
         if time == stop {
@@ -129,6 +142,25 @@ fn sample(word: &str, seed: u64, side: usize, bands: [(usize, usize); 2], cap: u
         x += dx as i64;
         y += dy as i64;
         time += 1;
+        if TRACE && !active.is_empty() {
+            active.retain(|&(j, cx, cy, heading)| {
+                let event = &mut events[j];
+                let (mut u, mut v) = ((x - cx) as i32, (y - cy) as i32);
+                for _ in 0..heading {
+                    (u, v) = (v, -u);
+                }
+                let lag = time - event.end;
+                if u.abs().max(v.abs()) > 2
+                    || (u, v) == (if event.right { 1 } else { -1 }, 1)
+                    || lag == 64
+                {
+                    event.stop = Some((lag, u, v, (h + 4 - heading) % 4));
+                    false
+                } else {
+                    true
+                }
+            });
+        }
     };
     Run {
         events,
@@ -138,13 +170,51 @@ fn sample(word: &str, seed: u64, side: usize, bands: [(usize, usize); 2], cap: u
     }
 }
 
-fn emit(dir: &Path, word: &str, seed: u64) {
+fn emit<const TRACE: bool>(dir: &Path, word: &str, seed: u64) {
     let path = dir.join(format!("{word}_{seed}"));
     let done = path.with_extension("done");
     if done.exists() {
         return;
     }
-    let run = sample(word, seed, 4096, BANDS, 1 << 29);
+    let run = sample::<TRACE>(word, seed, 4096, BANDS, 1 << 29);
+    if TRACE {
+        let mut raw = String::from("first,area,end,age,inside,lag,stop,u,v,h");
+        for j in 0..25 {
+            write!(raw, ",p{j}").unwrap();
+        }
+        raw.push('\n');
+        let stride = if word == WORDS[0] { 1 } else { 32 };
+        for event in run.events.iter().filter(|e| e.band == 1).step_by(stride) {
+            if run.status != "done" {
+                break;
+            }
+            let (stop, u, v, h) = event.stop.unwrap();
+            write!(
+                raw,
+                "{},{},{},{},{},{},{stop},{u},{v},{h}",
+                u8::from(event.right),
+                event.area,
+                event.end,
+                event.age,
+                u8::from(event.inside),
+                event.lag.min(LONG + 1)
+            )
+            .unwrap();
+            for n in event.field {
+                write!(raw, ",{n}").unwrap();
+            }
+            raw.push('\n');
+        }
+        fs::write(path.with_extension("csv"), raw).unwrap();
+        let tmp = path.with_extension("tmp");
+        fs::write(
+            &tmp,
+            format!("{word},{seed},{},{},{}", run.status, run.time, run.area),
+        )
+        .unwrap();
+        fs::rename(tmp, done).unwrap();
+        return;
+    }
     let mut meta = String::from("rule,seed,status,steps,final_area,band,first,n,w64,w16,w20,w23\n");
     let mut raw = String::from("band,first,area,end,age,inside,lag");
     for j in 0..25 {
@@ -207,6 +277,22 @@ fn main() {
     let dir = Path::new(&root).join("scratch/colours").join(&stage);
     fs::create_dir_all(&dir).unwrap();
     let mut jobs = vec![];
+    if matches!(stage.as_str(), "exit-check" | "exit-fresh") {
+        if stage == "exit-check" {
+            for seed in 202612280401..=202612280416 {
+                jobs.push((WORDS[0], seed));
+            }
+        } else {
+            for word in WORDS {
+                for seed in 202612290101..=202612290116 {
+                    jobs.push((word, seed));
+                }
+            }
+        }
+        jobs.par_iter()
+            .for_each(|&(word, seed)| emit::<true>(&dir, word, seed));
+        return;
+    }
     for word in WORDS {
         let blocks = match stage.as_str() {
             "train" if word == WORDS[0] => vec![2, 3],
@@ -221,7 +307,7 @@ fn main() {
         }
     }
     jobs.par_iter()
-        .for_each(|&(word, seed)| emit(&dir, word, seed));
+        .for_each(|&(word, seed)| emit::<false>(&dir, word, seed));
 }
 #[cfg(test)]
 mod tests {
@@ -248,7 +334,7 @@ mod tests {
                 turns.push((a.heading+4-old)%4);
                 path.push(a.pos);
             }
-            let run=sample(word,seed,256,[(1,30),(35,5000)],cap);
+            let run=sample::<true>(word,seed,256,[(1,30),(35,5000)],cap);
             prop_assert_eq!(run.time,cap);
             let mut expected=vec![];
             let mut visited=HashSet::new();
@@ -273,7 +359,18 @@ mod tests {
                     *v=((initial as usize+writes)%12) as u8+16*u8::from(writes>0||p==centre);
                 }
                 let lag=path[t+1..=cap as usize].iter().position(|&x|x==pos).map_or(NEVER,|n|n as u32);
-                expected.push(Event{band,area,end:t as u32+1,age:(t-arrivals[0]) as u32,inside,right:turns[t+1]==1,field,lag});
+                let mut stop=None;
+                for j in t+3..=(cap as usize).min(t+65){
+                    let delta=(path[j].0-centre.0,path[j].1-centre.1);
+                    if delta.0.abs().max(delta.1.abs())>2 || path[j]==pos || j==t+65 {
+                        let project=|p:(i32,i32)|(p.1*forward.0-p.0*forward.1,-p.0*forward.0-p.1*forward.1);
+                        let (u,v)=project(delta);
+                        let d=project((path[j].0-path[j-1].0,path[j].1-path[j-1].1));
+                        stop=Some(((j-t-1) as u32,u,v,DIRS.iter().position(|&z|z==d).unwrap() as u8));
+                        break;
+                    }
+                }
+                expected.push(Event{band,area,end:t as u32+1,age:(t-arrivals[0]) as u32,inside,right:turns[t+1]==1,field,lag,stop});
             }
             prop_assert_eq!(run.events,expected);
         }
