@@ -708,3 +708,69 @@ No sampling uncertainty or prevalence estimate. T2 still fails for the
 unmodified word. The extra information is an exhaustive certificate for
 the intervening reads, without requiring a later snapshot to generate it.
 No falsification-harness run or inference about other starts.
+
+## Census comparison registration
+
+Drafted 2026-12-29 11:36 NZDT after reading the old decider README and
+code, before inspecting census rows or executing this extension. Commit
+time governs. The user requested the next step in notes/ACTIVE.md.
+The earlier archive reported 568/571 rectangle passes at K=3, two more
+by 10 and the last by 100. The transfer and its gain of 35 are known.
+These are calibration facts, never new predictions.
+
+Pruning preflight at 1533c445f0ad9df7df4472f76e591773f5267311.
+Read notes/pruning-index/README.md, listed entries and checked titles and
+membership predicates, including the two new driven-square exclusions.
+`rg -il 'RRLLRRLLLRLR|colour.exact|exact footprint|strip refusal|highway persistence|confirmed_v2|confirmed_1B|translated.cycler|census highway' notes/pruning-index/entries`
+gave no matches, hence no candidate IDs. The broad bounded-passage and
+positive-speed exclusions concern nonperiodic escapes. The additive-law,
+forced-row, growth and forecast tests do not address persistence from
+these specific boards. Run every confirmed_v2 highway in the archived
+decider frame, no equivalence or outcome filter. The unconfirmed rows,
+separate 1B and later panels are outside that frame.
+
+**Fixed panel.** Reproduce [the archived comparison population](../../archive/2026-10-highway-decider/README.md)
+at 1533c44. Use every literal confirmed=true row in
+experiments/archive/2026-10-census-sweeps/results/confirmed_v2.csv
+(expected 571 unique rules), blank north at the origin, y down, archived
+P, drift and onset, no random seeds. Save the input manifest and reasons.
+Check the rule set and parameters against the archived decide_all.csv.
+No new search, reserved inputs, model fit, perturbed start or harness claim.
+
+**Comparison.** At t = onset + K P check K = 0,1,2,3 for every rule and
+continue in unit steps through the first rectangle success if later.
+Use the first known passing K in the archive only as an upper bound
+(38 suffices for the previously scanned transfer). No interpolation
+between sparse checkpoints. The rectangle theorem propagates a success.
+Primary per-rule measure is first rectangle K minus first translated
+pose K. Also report the gain for strict reads. For every refused K
+separate (i) already strict, (ii) pose with nonempty finite exceptions,
+(iii) no pose certificate. A pose includes incoming heading, as in
+Method B. Also count literal translated positions without requiring
+the first heading. Give same-K counts for 0 through 3, all refusal
+pairs and distinct rules. Report by number of distinct colours in the
+eventual period, including full versus partial alphabet and the joint
+table with rule length. Epochs on the same rule are dependent.
+
+**Predictions.** A strip may be dirty where the ant never reads,
+especially at the first complete lap. On the 570 other rules, excluding
+only RRLLRRLLLRLR from these predictions, I expect (P1) at least one
+strict gain in the sense of earlier pose acceptance, and (P2) more than
+half of the pose winners to have an empty exception list at their first
+pose K. No winners makes P2 uninformative. Report exact counts, no
+sampling errors or population extrapolation. A failure is specific to
+this finite comparison. The number of other exception cases is open.
+
+**Gates and budget.** First repeat the existing controls and the known
+transfer (six phase-94 substitutions from K=3, old first K=38). Use
+the existing release highway_decider_dump, grid 8192, oracle after P
+on every checked snapshot via the unchanged archived decider. Check
+successive boards and poses by direct replay. Compare the finite
+exception generator against a separate all-future argument, namely
+ordinary replay to the first passing rectangle and translation from
+then on. Check Method B on early refused poses with P ≤ 512. Require
+agreement and archive K=3 reproduction. Stop and investigate on a failed
+gate, missing dump, disagreement or timeout, never silently drop a row.
+Three CPU workers at most, 30 minutes excluding build, each rule
+checkpointed with a .done marker, deterministic input order. No new
+controls selected from the outcomes. Stop with this table.

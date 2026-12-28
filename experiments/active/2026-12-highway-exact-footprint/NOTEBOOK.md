@@ -744,3 +744,32 @@ remain in the tiled-grid and kappa-rule-space records. Production
 Jekyll with --strict_front_matter built successfully and scripts/check.rb
 passed. Checked the rendered post and notebook section. No census,
 reserved inputs, confirmation or new pruning signature.
+
+### 2026-12-29 11:35 (+1300) · 1533c44 · intent
+
+The user requests registration and execution of the comparison in
+notes/ACTIVE.md. First establish the archived population and a feasible
+exact per-K comparison from the documentation and existing code. No
+census data opened or run in this session yet. Keep all starts and
+stopping conditions explicit, report gaps and distinguish pose from
+strict colour and finite exceptions. No reserved starts.
+
+### 2026-12-29 11:36 (+1300) · 1533c44 · decision
+
+Pruning preflight at 1533c445f0ad9df7df4472f76e591773f5267311.
+Read notes/pruning-index/README.md, listed entries and checked titles and
+membership predicates, including the two new driven-square exclusions.
+`rg -il 'RRLLRRLLLRLR|colour.exact|exact footprint|strip refusal|highway persistence|confirmed_v2|confirmed_1B|translated.cycler|census highway' notes/pruning-index/entries`
+gave no matches, hence no candidate IDs. The broad bounded-passage and
+positive-speed exclusions concern nonperiodic escapes. The additive-law,
+forced-row, growth and forecast tests do not address persistence from
+these specific boards. Run every confirmed_v2 highway in the archived
+decider frame, no equivalence or outcome filter. The unconfirmed rows,
+separate 1B and later panels are outside that frame.
+
+Register the comparison before opening the CSVs. The panel is the 571
+archived decider rules. Include K=0 to expose heading mismatches and K=1
+to avoid saturation at K=3. The earlier README already gives coarse
+acceptance counts. Exclude the known transfer only from P1 and P2.
+Require per-K scans, oracle agreement and a proof back from the first
+successful rectangle.
