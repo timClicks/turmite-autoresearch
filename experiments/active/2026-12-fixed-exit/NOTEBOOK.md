@@ -395,3 +395,7 @@ Executed notebook from committed CSVs, validated group identities and inspected 
 
 ### 2026-12-29T06:47:48+13:00 · 4dce4bd · decision
 Atlas check, eight atlas tests and two experiment tests passed. Notebook rendered to HTML. Close this comparison with weak recovery at the later deadline and a small earlier benefit. The next question is time to first re-entry, separating travel outside from any further reads inside. No new re-entry measurement here.
+
+### 2026-12-29T06:50:20+13:00 · ac0e793 · intent
+At ac0e793eb72fad78e5466a62dc701c7cac802387 listed 36 records and checked titles and membership. Searched `rg -il 'RLLLRRLRRRLR|RLRLLLLLLRLR|2026122902|re-entry|reentry|third arrival|LR suffix|local replay|forecast' notes/pruning-index/entries`. NR-20261218-interior-area-spread uses another panel. NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} address depth passages, NR-20261225-{boundary-counts,first-contact,phase-one} address strip members, NR-20261228-{colour-gain,early-miss,lr-deadline,repeated-misses} and NR-20261229-lr-crossing address third visits. None tests first re-entry into the snapshot. No 2026122902 in experiment Markdown or CSV. Run both words, no skips or reopening. Same F2 checks as above.
+Time the first uninterrupted outside excursion. Predict ≥.001 mean Brier gain across eight deadlines and a positive 2^16 gain, each winning ≥75% of starts. The edge landing ends the clock. Check overlapping patches against full paths.
