@@ -836,3 +836,57 @@ Primary RLLLRRLRRRLR, still waiting at 2^20 from departure two. Let G = mean los
 Pruning index unchanged from 5c7e912 through 3b9222e. Searched `rg -il 'RLLLRRLRRRLR|2026122901|within.tile|within.exit|third arrival|paired forecast|exit heading|LR suffix' notes/pruning-index/entries`. Same NR-20261224, NR-20261225 and NR-20261228 IDs listed above, no within-exit comparison. Run the diagnostic, no reopening.
 
 This is exploratory, prompted by the scores at e7dd234. On the same focal starts at 2^20, decompose the E−CE difference within each start into variation within groups and differences between group means. Group by exact tile and LLR/RLR, then also by exit lag. Repeat among lag-64 survivors. For each model average squared deviations of forecast errors from their group means, weighting events equally within a start. The remainder is mean squared group error. A forecast advantage purely between groups vanishes in the within component. Expect positive mean within-group savings even at fixed exit lag. No new parameter fits or deployable use of group outcomes.
+
+### 29 December 2026 · What the exit predicts
+
+[Primary evidence](results/colour_exit_scores.csv) at e7dd234. All 16 starts per rule passed. The pre-L patch alone reproduced the complete path's first stopping time, site and heading on the earlier 15,331 focal examples and both fresh panels. Focal 16,277 cases, 2,386 returned inside, 13,891 exited, none pending. Comparator 5,741 sampled, 233 returned inside, 5,508 exited, none pending. Of the exits, 1,636 and 291 respectively waited beyond 2^20. At least 634 focal and 331 comparator exits per start.
+
+Paired Brier loss reductions, mean ± between-start sample SD, then starts improved out of 16. Each column gives the first model's loss less the second's. Positive favours the second. All fits restricted to the row's cohort.
+
+| Rule and deadline | B−C colours | B−E crossing | H−E position given side | E−CE colours given crossing |
+|---|---|---|---|---|
+| Focal 2^20 | .001054 ± .000747 (16) | .000043 ± .000232 (8) | .000006 ± .000191 (9) | .001124 ± .000824 (15) |
+| Focal 2^16 | .006714 ± .001484 (16) | .001096 ± .001407 (14) | .000362 ± .000865 (12) | .006635 ± .001770 (16) |
+| Focal past 64, 2^20 | .000808 ± .000791 (13) | −.000032 ± .000170 (8) | — | .000812 ± .000806 (13) |
+| Focal past 64, 2^16 | .004060 ± .001520 (16) | .000411 ± .000803 (12) | — | .003817 ± .001800 (16) |
+| Comparator 2^20 | .000982 ± .001818 (11) | .000205 ± .000659 (10) | .000111 ± .000580 (9) | .000848 ± .001920 (10) |
+| Comparator 2^16 | .003325 ± .001645 (16) | .000624 ± .001296 (11) | −.000183 ± .000940 (7) | .002699 ± .002007 (16) |
+
+All three primary predictions failed. The crossing recovered 4.06% of G and won half the starts. Colours given the crossing still gained 106.7% of G. These are ratios of separate model comparisons, so they need not sum to 100%. Position beyond heading missed .0002 by a wide margin. Heading alone gained .000037 ± .000193 (9). Exit lag gained .000160 ± .000299 (11), with crossing adding .000039 ± .000227 (10). The old all-case forecasts B0 and C0 restricted to these same exits still gave .001172 ± .000945 (14). At 2^16 the crossing recovered 16.32% of G. It helps more at that deadline, though the change in outcome prevalence also changes the loss scale.
+
+For a descriptive example, after LLR, the two upper crossings (−1,−3) and (1,−3) gave 335/2,928 and 241/2,464 still waiting at 2^20. The same crossings after RLR gave 173/1,102 and 130/903. These pooled rates mix starts and context. For every observed crossing, including rare ones, see the notebook and [counts by start and triple](results/colour_exit_tiles.csv).
+
+[Exploratory decomposition](results/colour_exit_matched.csv) specified at cebc851 after the primary results. Within start, triple and tile, E−CE still saved .001115 ± .000822 (14). Adding exact exit lag to the grouping left .000950 ± .000774 (14). Of 13,891 trips, 293 were singletons under this last grouping. They contribute zero within-group variation and stay in the denominator. For the 12,301 still waiting at 64, corresponding gains were .000782 ± .000777 (13) and .000639 ± .000700 (13), with 286 singletons for the latter. Every split recovered the original loss to 1e−12. These are descriptive partitions of test errors. They cannot assign causal shares. Which colours are reread on re-entry, and which predict what lies outside?
+
+### Reproduce the crossing forecasts
+
+Registered db5972d, sampler 1a09108, models and training predictions 3b9222e. Use the locked environment above on Windows, Rust 1.99.1, uv 0.9.0. Same thread settings as the colour recipe except PROPTEST_RNG_SEED=20261229. Two Rayon workers for the full release suite (237 passed), four for the example, one numerical thread. The example reference test now checks the rotated coordinates and heading by differencing consecutive reference positions. Known Brier values, a constant baseline and a planted outer-colour control also passed. No change to walkers or growth fits. Fresh example SHA256 6dfe6c172d1571eba2401a38727fdc907b5655dcee67ea7ca05d8d3483626aa1.
+
+~~~powershell
+$ErrorActionPreference='Stop'
+$env:PROPTEST_RNG_SEED=20261229
+$env:RAYON_NUM_THREADS=4
+$env:RUST_TEST_THREADS=2
+$env:PYTHONUTF8=1
+$env:OMP_NUM_THREADS=1
+$env:OPENBLAS_NUM_THREADS=1
+$env:MKL_NUM_THREADS=1
+$env:POLARS_MAX_THREADS=1
+$env:CARGO_TARGET_DIR='target/lr-exits'
+$p='experiments/active/2026-12-fixed-exit'
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-colours.exe"
+cargo test --release --locked -j 2 --example 2026-12-fixed-exit-colours
+cargo build --release --locked -j 2 --example 2026-12-fixed-exit-colours
+Get-FileHash $exe
+& $exe $p train
+& $exe $p test
+& $exe $p exit-check
+uv run --frozen --offline --group blog "$p/scripts/exit_forecast.py" train
+& $exe $p exit-fresh
+uv run --frozen --offline --group blog "$p/scripts/exit_forecast.py" test
+uv run --frozen --offline --group blog "$p/scripts/exit_forecast.py" report
+uv run --frozen --offline --group blog "$p/scripts/exit_matched.py"
+uv run --frozen --offline --group blog "$p/scripts/notebook.py"
+~~~
+
+Start with an empty scratch/colours or reuse the unchanged train and test files as here. Each sampler stage skips completed seeds. [Analysis](scripts/exit_forecast.py) checks the original prediction hashes and the [new manifest](results/colour_exit_manifest.csv) before scoring. Report reads only [runs](results/colour_exit_runs.csv), [squared probability losses](results/colour_exit_scores.csv) and [crossings](results/colour_exit_tiles.csv). Equal weight per start for loss differences. Tile counts pooled for descriptive fractions only. First 0/1 denotes LLR/RLR. Frame origin at the ant before L, u right and v down, h clockwise from up = 0. Times measured from second departure throughout. The four trace fields from the full walk are checked then overwritten by replay. The return lag enters only the validation, outcome and lag-64 filter.
