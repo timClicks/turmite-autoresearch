@@ -381,3 +381,8 @@ Locked release suite finished successfully, 237 passed, two test threads and two
 
 ### 2026-12-29T06:43:16+13:00 · 3b9222e · observation
 Refit digests matched and all direct paths agreed. All 16 starts per rule supported. Focal 13,891 exits, 1,636 waits at 2^20. B−C .00105350 (SD .00074701, 16 wins), B−E .00004282 (.00023203, 8), E−CE .00112413 (.00082411, 15), H−E .00000628 (.00019073, 9). All three predictions failed. Among 12,301 lag-64 survivors B−E was negative on average. Shorter horizon and comparator show somewhat larger exit gains, still well below the respective colour gains.
+
+### 2026-12-29T06:43:41+13:00 · e7dd234 · decision
+Pruning index unchanged from 5c7e912 through 3b9222e. Searched `rg -il 'RLLLRRLRRRLR|2026122901|within.tile|within.exit|third arrival|paired forecast|exit heading|LR suffix' notes/pruning-index/entries`. Same NR-20261224, NR-20261225 and NR-20261228 IDs listed above, no within-exit comparison. Run the diagnostic, no reopening.
+
+This is exploratory, prompted by the scores at e7dd234. On the same focal starts at 2^20, decompose the E−CE difference within each start into variation within groups and differences between group means. Group by exact tile and LLR/RLR, then also by exit lag. Repeat among lag-64 survivors. For each model average squared deviations of forecast errors from their group means, weighting events equally within a start. The remainder is mean squared group error. A forecast advantage purely between groups vanishes in the within component. Expect positive mean within-group savings even at fixed exit lag. No new parameter fits or deployable use of group outcomes.
