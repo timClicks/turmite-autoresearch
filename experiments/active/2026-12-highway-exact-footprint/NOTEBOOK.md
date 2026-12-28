@@ -773,3 +773,22 @@ to avoid saturation at K=3. The earlier README already gives coarse
 acceptance counts. Exclude the known transfer only from P1 and P2.
 Require per-K scans, oracle agreement and a proof back from the first
 successful rectangle.
+
+### 2026-12-29 11:36:55 (+1300) · c62d62b · observation
+
+Registration committed 11:36:39 NZDT before reading the CSVs. Get-FileHash
+matches the original confirmed_v2 SHA-256. Import-Csv, Group-Object and
+Measure-Object give 571 true and five false rows, maximum P 4970.
+Total onset work 3,044,959,172 steps. No replay yet. Use a fresh target
+on F: given just over 1 GB free in the checkout. No competing sweeps seen.
+
+### 2026-12-29 11:38 (+1300) · c62d62b · decision
+
+Fresh CARGO_TARGET_DIR on F:, cargo build --release --locked -j 2
+--example highway_decider_dump exited 0, binary SHA-256
+c2cde8d60b652b2dddc8487d7d8be0fb59c50fa5ef8613727553943d2be42e7a.
+The driver uses separate coset generation and comparison with the
+strip-certified suffix. It validates each saved transition against
+the next dump and the archived one-period oracle. Method B uses the
+local first word, so a turn-preserving substitution in that period
+still precludes strict repetition. No new trajectory has run yet.
