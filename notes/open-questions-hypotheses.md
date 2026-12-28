@@ -901,3 +901,15 @@ n = 4. A weaker bound `5C − 2U ≤ K B + A` already suffices for logarithmic
 growth. [Proof and checks](../experiments/active/2026-12-rrrll-shifts/DRIVEN_EXCESS.md),
 [NR-20261228-driven-crossing-excess](pruning-index/entries/NR-20261228-driven-crossing-excess.md).
 The blank-start bound remains open.
+
+### 2026-12-29 · Q19/Q25 · Driven squares and the weaker RRLLR crossing bound
+
+On the driven RRLLR squares every exterior read is based on a face sharing an edge
+with the square, so the layer time is `B = 7n − 4`. With the excess
+`4n² − 6n − 2`, `5C − 2U − B = 4n² − 13n + 2`, positive from n = 4. So the
+weaker sufficient bound `5C − 2U ≤ K B + A` fails on these squares for every
+fixed K and A, and an argument for it that is valid for the drive must use a
+property such as continuity, as for the constant bound. Registered W1–W3 held.
+[Proof and checks](../experiments/active/2026-12-rrrll-shifts/DRIVEN_LAYER.md),
+[NR-20261229-driven-layer-excess](pruning-index/entries/NR-20261229-driven-layer-excess.md).
+The blank-start bounds remain open.
