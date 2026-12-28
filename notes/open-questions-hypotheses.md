@@ -968,3 +968,27 @@ would change what we know or can check.
   area-doubling interval. [A sufficient pair of bounds](cube-root-hypothesis.md#29-december-2026--a-ceiling-on-width)
   would allow highly visited cells while controlling the total cost.
   A width theorem would also require a geometric bound.
+
+## 2026-12-29 · Q24 · How long does the rectangle lag?
+
+In the [paired scan](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#census-results), K=1 had 53
+rectangle refusals in 571 recorded blank starts. The poses of all
+53 already repeated. Of these, 49 also repeated the full colour
+word and four needed a finite list of exceptions. At K=3 only
+three rectangles still failed. [Reproduction](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#census-reproduction)
+uses scripts/census.py with highway_decider_dump. These are
+configuration checks, with no inference about perturbed starts
+or extension to spirals.
+
+Can a blank start have a turn-neutral exception at or after K=1
+when its eventual word omits a colour? All four cases here use
+every colour, versus zero exceptions in [216 partial plans](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/paired.csv).
+There is a local constraint worth separating from entry. By the
+[visit-order proof](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#why-a-finite-list-suffices),
+a group of m phases equal modulo integer drift multiples reads ranks
+0 through m−1 modulo n on fresh cells. Thus partial coverage means
+every group has size less than n. At a cell with just the last r
+visits still to come, a different initial colour can preserve the
+path only if its next r cyclic turns match the r turns starting at
+rank m−r. This condition can be tested on the word. It says nothing
+about whether a blank-start prefix can supply that colour.

@@ -825,3 +825,32 @@ repeating the simulations. The three old K=3 refusals pass first at
 others. Total 49 of 355 full and 4 of 216 partial gain a pose certificate.
 The release suite passed 237 tests with PROPTEST_RNG_SEED=20261229,
 RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2, cargo test --release --locked -j 2.
+
+### 2026-12-29 11:44 (+1300) · a290612 · observation
+
+Added the census section to build_notebook.py and the saved notebook.
+Executed top to bottom with nbclient in a clean kernel under uv run
+--frozen. The hash, onset, per-K monotonicity, exception, denominator
+and paired-count checks passed. Counts in the notebook agree with
+the tables. K=0's missing heading lasts just one move, by the unit
+step geometry once all translated positions agree.
+
+### 2026-12-29 11:48 (+1300) · a290612 · observation
+
+Ubuntu atlas check and generation, experiment rendering and strict
+production Jekyll build with /turmite-autoresearch passed. Site checker
+verified 365 HTML pages, 128 redirects. The two previous unrelated
+unavailable sources remain in tiled-grid and kappa-rule-space.
+Inspection showed that stdout split the count 571 from the rest of the
+line into a separate output block. Re-executed the notebook with
+nbclient coalesce_streams=True. All checks passed again. No measurement
+changed. Added the local visit-rank constraint and open question to Q24.
+
+### 2026-12-29 11:48:44 (+1300) · a290612 · decision
+
+Compared the final notebook HTML in memory with the notebook included
+in the checked build using the basic nbconvert exporter. Text and links
+match, and the count now renders in one block. Close the registered
+comparison. Both predictions held. No negative family signature or
+additional panel is justified. The four full-alphabet examples motivate
+the open question in ACTIVE and Q24, without a new registration.

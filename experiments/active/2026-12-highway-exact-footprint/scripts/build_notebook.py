@@ -138,6 +138,72 @@ print("Extra visits at the distant edit", report["controls"]["distant_extra_read
 md("""All six substitutions preserve a right turn. The last one disagrees with the same phase one period later. From the very next move the colours repeat at lag 118. This checks the whole earlier colour trace while leaving T2 failed.
 
 The four-colour control is a useful warning. One edit on the phase-zero ray changed five reads, three in the previous period. Counting edited sites would miss those visits. These are deterministic regression tests on known inputs. They cannot tell us how often the phenomenon occurs."""),
+md("""## 29 December 2026 · All 571 archived highways
+
+How often was the rectangle too conservative? At each K whole periods after the recorded onset, first check the positions, then include the direction the ant faced, then require every colour to repeat too. The rectangle is a sufficient condition for all three.
+
+The [registered plan](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#census-comparison-registration) includes every confirmed row of confirmed_v2 and separates out the earlier transfer for prediction scoring. All runs are deterministic from blank, north. The [driver](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/scripts/census.py) tested every K from zero through at least 3 and the first rectangle success. Rebuild the counts here from its [saved evidence](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/provenance.txt)."""),
+code("""import csv
+from collections import Counter, defaultdict
+C = R / "census"
+print("Run", (C / "provenance.txt").read_text().splitlines()[1])
+for file in sorted(C.glob("*.csv")):
+    digest = hashlib.sha256(file.read_bytes()).hexdigest()
+    assert digest in (C / "provenance.txt").read_text()
+    print(file.name, digest[:16])
+
+def table(name):
+    with (C / (name + ".csv")).open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+panel = {row["rule"]: row for row in table("rules")}
+assert len(panel) == 571
+assert set(panel) == {r["rule"] for r in table("manifest") if r["decision"] == "include"}
+laps = defaultdict(list)
+for row in table("steps"):
+    assert row["oracle"] == "1"
+    laps[row["rule"]].append(row)
+assert set(laps) == set(panel)
+for rule, seq in laps.items():
+    r = panel[rule]
+    assert [int(s["K"]) for s in seq] == list(range(max(3, int(r["strip_K"])) + 1))
+    for s in seq:
+        k = int(s["K"])
+        assert int(s["t"]) == int(r["onset"]) + k * int(r["period"])
+        assert (s["clause"] == "pass") == (k >= int(r["strip_K"]))
+        for label in ("positions", "pose", "strict"):
+            assert (s[label] == "1") == (k >= int(r[label + "_K"]))
+edits = Counter()
+for e in table("exceptions"):
+    rule = e["rule"]
+    assert e["actual"] != e["stable"] and rule[int(e["actual"])] == rule[int(e["stable"])]
+    edits[rule] += 1
+assert all(edits[r] == int(panel[r]["exceptions"]) for r in panel)
+print(len(laps), "rules,", sum(map(len, laps.values())), "checked checkpoints")"""),
+code("""print("K | refusals | strict | needs exceptions | no pose | positions without pose")
+for row in table("paired"):
+    if row["alphabet"] != "all":
+        continue
+    refused = [s for seq in laps.values() for s in seq
+               if s["clause"] != "pass" and row["K"] in ("all", s["K"])]
+    counts = (len(refused), sum(int(s["strict"]) for s in refused),
+              sum(int(s["pose"]) - int(s["strict"]) for s in refused),
+              sum(1 - int(s["pose"]) for s in refused),
+              sum(int(s["positions"]) - int(s["pose"]) for s in refused))
+    assert counts == tuple(int(row[k]) for k in ("refused", "strict", "finite", "no_pose", "positions_only"))
+    print(row["K"], *counts, sep=" | ")
+
+print("Colours read | rules | earlier pose | strict then | exceptions then")
+for row in table("strata"):
+    if row["n"] == "all":
+        print(*(row[k] for k in ("colours", "rules", "earlier_pose", "strict_at_first", "exceptions_at_first")), sep=" | ")
+wins = [r for rule, r in panel.items() if rule != "RRLLRRLLLRLR" and int(r["pose_K"]) < int(r["strip_K"])]
+clean = sum(r["strict_K"] == r["pose_K"] for r in wins)
+print("Excluding the transfer:", len(wins), "earlier poses,", clean, "already strict")
+print("P1", bool(wins), "P2", 2 * clean > len(wins) if wins else None)"""),
+md("""At K=0 all 571 paths already repeat in position. Only the incoming heading is wrong, and one step fixes it. At K=1, 53 earlier pose certificates split into 49 strict and four with exceptions. Both predictions held without the known transfer. That single case accounts for 36 of the 39 checkpoints needing exceptions, so counting checkpoints gives a very different impression from counting rules.
+
+All four cases use the full alphabet, but we cannot separate colour coverage from related rules or path geometry here. Compare the [joint table by length and colours read](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/strata.csv). These are complete counts for this archive only. The next question is whether partial coverage is compatible with a turn-neutral exceptional read on a blank-start highway."""),
 ]
 nb = nbf.v4.new_notebook()
 nb.cells = cells

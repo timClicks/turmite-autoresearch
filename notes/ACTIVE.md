@@ -1,6 +1,6 @@
 # Active work and open items
 
-Living index, last updated 2026-12-29 (finite colour exceptions and driven-square check of the weaker RRLLR bound; phase priorities unchanged), previously 2026-12-25 (weekly wrap-up; phase priorities unchanged), previously 2026-12-25 (slow-growth bounds); before that 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+Living index, last updated 2026-12-29 (highway census, finite colour exceptions and driven-square check of the weaker RRLLR bound; phase priorities unchanged), previously 2026-12-25 (weekly wrap-up; phase priorities unchanged), previously 2026-12-25 (slow-growth bounds); before that 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
 `ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The current phase decision below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
@@ -42,10 +42,10 @@ No 18 December wrap-up was written; the 25 December note covers 11–25 December
   return-transfer and depth-return studies, the turn-history and third-visit panels, and the RRRLL shift study
   (see the 2026-12-25 section above). No pull requests or issues are open. Details are in the
   [25 December wrap-up](summary-2026-12-25.md).
-- **Next concrete step, if extending highway persistence:** register a census-wide comparison
-  of strip refusals with motion and strict colour certificates at the same K. Count cases
-  requiring [finite colour exceptions](highway-persistence-priority-2026-12-04.md#2026-12-29--when-the-motion-repeats-before-the-colours)
-  separately. Compare against a per-K scan and stratify by colours read.
+- **Highway persistence, open question.** Can a blank-start highway whose eventual
+  lap leaves a colour unused still need a turn-preserving colour exception one
+  period after position onset? See the [paired census and scope](highway-persistence-priority-2026-12-04.md#2026-12-29--the-571-paired-highway-checks).
+  No further run registered.
 - **Other open directions**
   1. The `RRLLR` crossing bound: bound `5C − 2U` above by a constant, which would give a logarithmic upper bound.
      On 28 December the driven RRLLR squares were shown to end with `5C − 2U = 4n² − 6n − 2`, so a proof of the
@@ -58,8 +58,7 @@ No 18 December wrap-up was written; the 25 December note covers 11–25 December
      [Note](../experiments/active/2026-12-rrrll-shifts/DRIVEN_LAYER.md).
   2. A depth-before-third-write follow-up on the fixed-exit study, or a Q15/Q36 question.
 
-  The census remains unregistered. Do not run it, open reserved inputs or run a
-  confirmation without a new registration.
+  Do not open reserved inputs or run a confirmation without a new registration.
 - **Publication and design queue:** The [board-size note #45](https://github.com/timClicks/turmite-autoresearch/pull/45)
   (merged 15 December) and [blank-start update #51](https://github.com/timClicks/turmite-autoresearch/pull/51) are working notes, not submitted
   or peer-reviewed papers. [#31](https://github.com/timClicks/turmite-autoresearch/pull/31) was merged on 18 December as an unrun Q33 proposal;
@@ -104,8 +103,7 @@ Stop at the reference port, controls and one archived rule; no new census or bro
 search. This is planning, not registration or a new result.
 Pilot registered and run 2026-12-04 (PR #46; registration `55f37e5`): anchor and controls C0-C3 pass (C3 shows a gain
 over the strip checker); the one archival case `RRLLRRLLLRLR` failed its registered prediction (the blocking cell is read,
-turn-neutrally: motion certified from K = 3, colour word not). Stopped as registered; any census-wide use needs a new
-registration. `experiments/active/2026-12-highway-exact-footprint/`.
+turn-neutrally: motion certified from K = 3, colour word not). The later census has its own [registration and results](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#census-comparison-registration).
 
 **Ant Escape is a separate, deferred track.** Revisit after the contest and
 public release of attributable grids. No solver, search or entry work now.

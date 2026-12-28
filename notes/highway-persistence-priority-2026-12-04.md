@@ -198,3 +198,30 @@ This is a fixed-board check, with no harness claim for perturbed starts
 or estimate of frequency. The [recipe and controls](https://github.com/timClicks/turmite-autoresearch/blob/ff3f7c1e6f0ddc01e1b58753cd2d55e9101110e3/experiments/active/2026-12-highway-exact-footprint/README.md#replay-and-outcome--29-december-2026)
 use `uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/check_exceptions.py "$CARGO_TARGET_DIR/release/examples/highway_decider_dump"`.
 The census remains unregistered.
+
+## 2026-12-29 · The 571 paired highway checks
+
+The later [registration](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#census-comparison-registration)
+and [execution](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/provenance.txt) cover every
+confirmed_v2 highway from the old rectangle study. For the full
+[recipe](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/README.md#census-reproduction), use a fresh release build
+of highway_decider_dump and run
+`uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/census.py "$CARGO_TARGET_DIR/release/examples/highway_decider_dump" --workers 3`.
+
+At the recorded onset all 571 position sequences repeat under
+translation, with a different initial heading. The first move fixes
+that mismatch. One period later, the [paired counts](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/paired.csv)
+give 53 rectangle refusals, all certified in pose. Of these, 49 already
+repeat the colours. Four need [exceptions](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/exceptions.csv).
+All but the original transfer become strict by the second checkpoint.
+The transfer contributes 36 of the 39 exception-bearing refusal pairs.
+The 35-period pilot gain from K=3 and the 37-period gain from K=1 are
+consistent. Both predictions held without this transfer. See the
+[per-rule checks](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/rules.csv).
+
+All four exceptional plans read their entire alphabet. The
+[joint table](https://github.com/timClicks/turmite-autoresearch/blob/a290612a8f8a143c3f76a8cc344c2e7cd9aef31d/experiments/active/2026-12-highway-exact-footprint/results/census/strata.csv) also has 351 full-alphabet
+plans with no such exceptions, and correlated rule lengths and coverage.
+Can a partial-alphabet blank-start highway need a turn-preserving
+exception at K=1? This remains open. No classifications across starts,
+harness runs, further registrations or exclusions.
