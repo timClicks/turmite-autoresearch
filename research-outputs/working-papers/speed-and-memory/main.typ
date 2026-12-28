@@ -1,11 +1,12 @@
 #import "../editorial.typ": editorial, margin-note
 #import "../../press.typ": ink, red, label
 #import "figures.typ": row-plate, clock-plate
-#set document(date: datetime(year: 2026, month: 12, day: 18))
+#set document(date: datetime(year: 2026, month: 12, day: 29))
 #let base = "https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/"
 #let records = base + "active/2026-12-record-speed/PROOF.md"
 #let port = base + "archive/2026-12-05-llrlrl-highway/"
-#let review = "https://github.com/timClicks/turmite-autoresearch/blob/8985b5e416229f401492283c2b1c7d4b02ab658d/experiments/active/2026-12-record-speed/REFEREES.md"
+#let review = "https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay"
+#let steady = "https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean"
 #let source(url, body) = link(url, text(fill: red, underline(body)))
 
 #show: editorial.with(
@@ -69,5 +70,5 @@ At every sufficiently late step the number of live writes grows on the scale of 
 #block(width: 100%, stroke: (top: .7pt + ink), inset: (top: 7pt))[
   #set text(size: 9pt)
   #set par(leading: .42em)
-  *Evidence for review*   See the #source(records)[record proof and row counts], the independent #source(port+"FORWARD-SPEED.md")[tilted-cut argument] and the #source(review)[AI referee reports]. Lean checks the underlying sweep and selected lemmas. The speed and memory arguments are hand proofs awaiting human review. Sublinear escape for `LLRLRL` remains open.
+  *Proofs · 29 December 2026*   Oliver Boersma #source(steady)[formalised T. S. McNamara’s speed theorem in Lean]. See the #source(review)[replay and review], #source(records)[record argument and row counts] and #source(port+"FORWARD-SPEED.md")[tilted-cut proof]. Lean also checks the underlying sweep. The live-write estimate remains a hand proof. Sublinear escape for `LLRLRL` remains open.
 ]

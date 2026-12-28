@@ -1,6 +1,6 @@
 # Focused research papers
 
-Six working papers, revised 18 December 2026. The illustrations use archived results and exact formulas.
+Six working papers. [Issue 06](speed-and-memory/README.md) was revised on 29 December 2026 to acknowledge Oliver Boersma’s [Lean proof](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean). The illustrations use archived results and exact formulas.
 
 Each draft folder has a `CITATION.bib` with an `@unpublished` entry. Issues 04 and 05 retain their Markdown originals alongside the new Typst editions.
 

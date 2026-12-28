@@ -1,5 +1,12 @@
 # Escape without repetition
 
+**29 December 2026 revision.** Oliver Boersma’s [Lean formalisation](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean)
+credits T. S. McNamara for the speed theorem and its proof idea.
+Even a positive limsup of displacement divided by time forces a
+highway. [Our replay and running-maximum corollary](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay)
+check the connection to the paper. The uniform period bound, strip
+estimate and live-write calculation remain separate hand arguments.
+
 [Fieldnotes 06 · PDF](main.pdf) · [Typeset source](main.typ) · [Illustrations](figures.typ) · [BibTeX](CITATION.bib)
 
 This AI-assisted working paper explains two arguments for review. The complete [record proof and sweeper calculation](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/active/2026-12-record-speed/PROOF.md) give the depth inequality in §2, the prepared RLRLLL seed and clock in §5 and the live columns in §8. See also the [independent tilted-cut argument](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/archive/2026-12-05-llrlrl-highway/FORWARD-SPEED.md), the [short LLRLRL switch](https://github.com/timClicks/turmite-autoresearch/blob/a0a2fb728da55bb8eeaf0fd5943293493ce16589/experiments/archive/2026-12-05-llrlrl-highway/SCATTERING.md) and [scope of the referee checks](https://github.com/timClicks/turmite-autoresearch/blob/8985b5e416229f401492283c2b1c7d4b02ab658d/experiments/active/2026-12-record-speed/REFEREES.md).

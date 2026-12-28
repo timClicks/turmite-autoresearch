@@ -1,6 +1,6 @@
 {
   "typst": "typst 0.15.1 (unknown commit)",
-  "git_commit_at_build": "936f46ee25772fd6737f5d72037c53c7b1db359d",
+  "git_commit_at_build": "30d5b4c089c6920c792343a62fd3c00f849d7e11",
   "note": "Sources may be uncommitted; content hashes identify actual inputs.",
   "papers": {
     "speed-and-memory": {
@@ -18,7 +18,7 @@
         "research-outputs/press.typ": "4b95d17d9ac756d67135e30883b14da3115d80e7a7a8db57f712ce0161ef70b6",
         "research-outputs/working-papers/editorial.typ": "a1bfe9dcbd88f51e7e19cb4cdbca6564a92b51f466523ec4db4071996e8e4f7c",
         "research-outputs/working-papers/speed-and-memory/figures.typ": "c11daee113aea7f8dd80caf8facec6ba62bf65421dc6f9485f155e6eceee5064",
-        "research-outputs/working-papers/speed-and-memory/main.typ": "5d2aa8c7141223c1ff63fc14c29f5b5badef6c900772b682821e23c5a0835a8d"
+        "research-outputs/working-papers/speed-and-memory/main.typ": "d4c888ff826d4fb093229adee057a874d92a41cdf4141a52ec73b71b480f495d"
       },
       "lato_fonts_sha256": {
         "Lato-Black.ttf": "4ed66fa3928ae769205635c916b4f9e6a63f6a77f5d9693ac31a83d0d96ae1ef",
@@ -40,7 +40,7 @@
         "Lato-Thin.ttf": "11b51a8bb6361be3e4642de40b49c210ecb4a19b8bf630f3335ff07813726f3b",
         "Lato-ThinItalic.ttf": "c8ad5351e800f8286890a4c8a57d849207cb930287caeb40c4ffbe538f2f3e0e"
       },
-      "pdf_sha256": "cbf8c7277db1cbb9cdbb7a0bea88d2c41f1eb81a113e62d8f0127ab520f9ff92",
+      "pdf_sha256": "df95830554162aef5650bb3fd72af3ebe750ed21dc77d23a25e4f2b93cdeb6e1",
       "diagnostics": ""
     }
   }
