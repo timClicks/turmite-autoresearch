@@ -356,3 +356,10 @@ Executed the notebook against the committed inputs and inspected the plot. The b
 
 ### 2026-12-28T08:20:53+13:00 · 5158380 · decision
 Atlas validation, eight atlas tests and two page generator tests passed via uv run --frozen --offline --group blog and blog/scripts/{atlas.py --check,test_atlas.py,test_experiments.py}. Rendered with jupyter nbconvert --to html --template classic under the same group. Verified the pre-L section and copied the final embedded notebook plot unchanged into scratch/pre-lr-forecast.png. Updated the local post and homepage. Next question concerns what the exit position and direction predict. No publication or causal claim.
+
+### 2026-12-29T06:35:24+13:00 · 5c7e912 · intent
+Does the first exit from the pre-L 5×5 field explain the later return forecast? Separate the ability to decide a local return from prediction among actual exits. Compare the heading alone, exact exit and the residual contribution of colours on fresh starts. No measurement yet.
+
+### 2026-12-29T06:36:17+13:00 · 5c7e912 · decision
+At 5c7e9129488005e71b1f53590cfda8cc24f2a8c7 listed the 35 pruning records and checked titles and predicates. Searched `rg -il 'RLLLRRLRRRLR|RLRLLLLLLRLR|2026122901|exit position|exit heading|third arrival|LR suffix|local replay|forecast' notes/pruning-index/entries`. NR-20261218-interior-area-spread is another panel. NR-20261224-{contour-traffic,depth-shuffle,fixed-exit-disk,later-phase,profile-forecast,shallow-score} concern depth passages and exit forecasts. NR-20261225-{boundary-counts,first-contact,phase-one} select later strip members. NR-20261228-{early-miss,lr-deadline,repeated-misses,colour-gain} concern other cohorts or the earlier marginal forecasts. No comparison on first exits of the pre-L picture. No 2026122901 hit in experiment Markdown or CSV. Run both literal rules, no pruning or reopening. Prior F2 parity checks apply.
+Separate original gains restricted to exits, refits among exits, and refits among waits surviving 64. Frozen comparisons, seeds and gates in README before measurement.
