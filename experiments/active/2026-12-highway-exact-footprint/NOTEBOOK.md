@@ -690,3 +690,12 @@ Freeze the RL and RLRL calibration and single-case replay in the README.
 Six known mismatches are regression targets. The new test is completeness
 including multiplicity and distant edits, with a verifier independent of
 the generator. The old transfer result stands. No execution yet.
+
+### 2026-12-29 06:55 (+1300) · 29743c3 · observation
+
+Registration committed at 3efeb2b before code. Fresh target on a second
+drive because checkout storage is tight. cargo build --release --locked
+-j 2 --example highway_decider_dump succeeded, rustc 1.99.1, SHA-256
+3135d1ad423d310e5610d0e1ac164e2e878938d68577cb86f91785453bb2bfa3.
+The generator ranks visits within each coset of the drift. Verification
+uses the earlier threshold code on an ideal board. No data run yet.

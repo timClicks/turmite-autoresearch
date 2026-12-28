@@ -612,3 +612,48 @@ NR-20261022-additive-laws-order-blind concerns additive invariants,
 NR-20261028-wall-vs-memory-bounded-random-fresh-compact concerns random
 fresh turns (timing amendment only). Neither covers exact deterministic
 reads. Run all listed cases, exclude none. No family pruning.
+
+### Why a finite list suffices
+
+Fix a starting pose, period P, nonzero drift v and a finite-support
+board on a blank plane. Suppose the poses repeat up to translation
+from this checkpoint, including the heading at the join. For a fixed
+P and checkpoint the colour sequence has a unique representation by
+an eventual word and a finite list of substitutions at individual reads.
+
+Group the P read positions modulo **integer multiples of v**. In one
+group write each position as b + mᵢv, with a common representative b.
+At b + sv phase i occurs once, at epoch k = s − mᵢ, provided k ≥ 0.
+Thus the chronological visit list there is the list sorted by (−mᵢ, i)
+with a prefix removed. Beyond the largest mᵢ no prefix is removed.
+Beyond the finite board support the initial colour is zero too.
+Hence the eventual colour at phase i is its zero-based rank in the
+full list modulo the number of colours. Every phase occurs infinitely
+often, so no other eventual word can work.
+
+[Generation](scripts/colour_exceptions.py) needs only the first P moves.
+Check the rank colours give those same turns, then inspect the short
+range from the smallest mᵢ up to but excluding the largest, and each
+initially marked site in the group. Record the actual colour on every
+discrepant visit. If even one turn differs, reject the pose plan.
+Otherwise induction on updates gives the proposed path and colours.
+The work does not scale with the distance to an isolated mark.
+
+For a second construction, put the length of the removed prefix modulo
+the colour count at every site with a nonempty shortened list. This
+finite board realizes the rank word from the outset. The verifier
+instead obtains that board via Method B's prior-visit thresholds and
+checks the strict word on it. It rebuilds the geometry from the supplied
+word and checks closure and drift. On any other board, each cell's
+initial colour difference persists modulo n through **all** its reads
+as long as the turns agree. Solve for every hit of every changed cell
+on the proposed rays, reject a changed turn and compare the sorted
+triples exactly. This proves sufficiency by induction and necessity
+by the first disagreement. At most P reads per changed cell can occur.
+Infinite support or zero drift would defeat the finiteness argument.
+
+For the fixed P, the first offset of a strictly periodic suffix is zero
+for an empty list, otherwise one past the final exceptional read. That
+last read disagrees with the read P steps later and every subsequent
+read agrees with its own successor at lag P. This gives no earlier
+pose onset or minimal period.
