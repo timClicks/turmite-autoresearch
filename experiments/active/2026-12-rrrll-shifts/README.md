@@ -736,3 +736,62 @@ cargo test --release --locked --example 2026-12-rrrll-shifts-drive
 Linux, Rust 1.98.1, uv 0.13.8. Script SHA-256
 482016872762209eb2d1cdd65dd13e5ac1c24cf6314aacc990d0c6c642ea24cc, result SHA-256
 abefc7a521be354170b45b2edc0d533fe5ef3f0fe01f69b4325cfc8078d18f25.
+
+## 2026-12-29 08:50 (+1300) · Registration: layer time on the driven RRLLR squares
+
+Base 5bb9d76c (merge of #58), branch `proof/rrllr-driven-layer-excess`. Q19/Q25,
+option 3 of `notes/ACTIVE.md`. #58 showed that the driven RRLLR squares end with
+`5C − 2U = 4n² − 6n − 2`, which rules out arguments for a constant bound on
+`5C − 2U` that also hold for the drive. [DRIVEN_EXCESS.md](DRIVEN_EXCESS.md) also
+records that the weaker bound `5C − 2U ≤ K B + A`, with B the pre-turn time on the
+separating layer, already suffices for logarithmic growth. This registration asks
+whether the same driven squares also obstruct that weaker bound. It adds no blank run.
+
+**Disclosure of prior inspection.** Before this registration, on 29 December between
+about 08:47 and 08:50 (+1300), I read DRIVE.md, DRIVEN_EXCESS.md, the drive checker
+`examples/2026-12-rrrll-shifts-drive.rs` and the committed
+`scripts/driven_excess.py`, and derived on paper that every exterior read of the
+schedule is based on a face adjacent to Q, so that B = 7n − 4 and
+`5C − 2U − B = 4n² − 13n + 2`. The committed `results/driven_excess.csv` already
+lists `excess_minus_outside`, which equals `5C − 2U − (7n − 4)`; I saw that column
+header and its definition but did not compute from it. No new script was run and no
+trajectory was simulated. So the predictions below were drafted after reading the
+schedule; they are committed before the new check runs.
+
+**Setting.** The driven RRLLR squares of [DRIVE.md](DRIVE.md), as in the
+28 December registration. S is the set of faces of Q. Take the separating layer to
+be the faces outside Q that share an edge with Q, and let B be the number of reads
+based on that layer. Reads based inside Q are not in B. This is the driven analogue
+of B = U − V on a home tail, where the layer is the faces at distance d.
+
+* W1. Predict that every read based outside Q is based on a face sharing an edge
+  with Q, so B equals the exterior read count 7n − 4, for every n ≥ 1.
+* W2. Predict `5C − 2U − B = 4n² − 13n + 2` for every n ≥ 1, using the excess
+  `4n² − 6n − 2` proved in DRIVEN_EXCESS.md. Hence `5C − 2U > B` for n ≥ 4, and
+  `(5C − 2U)/B` is unbounded as n grows. At n = 3 the difference is −1.
+* W3. Predict that the base face of each read, computed from the reference ant's
+  position and heading in an instrumented copy of the drive checker, agrees with
+  the scheduled face (x, y), and that the instrumented copy reproduces the
+  checker's final-colour assertions and exterior counts for n = 1..32.
+
+One mismatch fails the corresponding prediction. W3 is the oracle check: the
+symbolic replay trusts that the scheduled face is the face the ant stands on.
+
+**Consequence sought.** If W1 and W2 hold, then for every fixed K and A some driven
+square has `5C − 2U > K B + A`. So no argument that proves `5C − 2U ≤ K B + A` and
+is valid for these driven squares can establish the weaker bound either; it must use
+a property the drive lacks, such as continuity. This concerns driven inputs only and
+does not refute the blank-start bounds.
+
+**Pruning preflight.** At 5bb9d76c815394e5b94321d708c6b95d2f9eec30, 32 entries.
+Listed `rg --files notes/pruning-index/entries`, read titles and membership
+predicates, and ran
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'weaker bound' -e 'K B' -e 'layer' notes/pruning-index/entries`.
+Hits: NR-20261228-driven-crossing-excess (same squares, constant or exterior-read
+bounds; its "discriminating next test" names the weaker bound, and it excludes
+bounds that use continuity), NR-20261225-driven-rows (same squares, discovery
+counts), NR-20261225-shift-crossings, NR-20261225-rrllr-local-matching and
+NR-20261225-high-frequency-stays (blank prefixes), and unrelated hits on "layer".
+No signature covers the layer time B on the driven squares. Decision: proceed.
+No sweep, no seeds, one CPU. Budget: one symbolic enumeration for n = 1..64 and one
+instrumented reference replay for n = 1..32.

@@ -598,3 +598,19 @@ inputs make 5C−2U quadratic while exterior reads, perimeter and resets are
 linear. A constant bound for blank RRLLR therefore needs a property missing
 from the drive, such as continuity. Also, 5C−2U ≤ KB+A already suffices for
 logarithmic growth. The blank-start question stays open.
+
+### 2026-12-29 08:48 (+1300) · 5bb9d76 · intent
+
+Session start. Daily run after the merge of #58. Chose the follow-up named in
+NR-20261228-driven-crossing-excess: does the weaker sufficient bound
+5C − 2U ≤ KB + A also fail on the driven RRLLR squares? Read DRIVE.md,
+DRIVEN_EXCESS.md, the drive checker and driven_excess.py; derived on paper that
+exterior reads are based on faces adjacent to Q, so B = 7n − 4. No script run.
+
+### 2026-12-29 08:50 (+1300) · 5bb9d76 · decision
+
+Pruning preflight at 5bb9d76c815394e5b94321d708c6b95d2f9eec30, 32 entries. Query
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'weaker bound' -e 'K B' -e 'layer' notes/pruning-index/entries`.
+NR-20261228-driven-crossing-excess names this test as its next step.
+NR-20261225-driven-rows covers discovery counts. No exclusion. Registered W1–W3
+in the README before writing the check.
