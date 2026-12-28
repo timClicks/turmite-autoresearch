@@ -552,3 +552,92 @@ check.rb checked 356 HTML pages. Inspected the rendered proof links
 and saved notebook output. Only the pre-existing source references
 in tiled-grid-backend and kappa-rule-space remain unavailable.
 All work stays on research/rrrll-discovery. No push or merge.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · intent
+
+Daily run. #57 waits on Tim, so take ACTIVE.md option 3, the RRLLR crossing bound.
+Ask whether the driven RRLLR squares of DRIVE.md already make 5C−2U large. If so,
+any proof of a constant bound must use blank-walk continuity.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · deviation
+
+Before registering, I read the final-colour assertions in
+examples/2026-12-rrrll-shifts-drive.rs and derived 5C−2I = 4n²−6n−2 on paper.
+I ran the existing drive release test (passed) and counted residues of all read
+sites in results/sites.csv at RRLLR m=25 while orienting. The residue count is
+exploratory and not used as evidence. Registration follows before the enumeration.
+
+### 2026-12-28 09:03 (+1300) · fb1722a · decision
+
+Pruning preflight at fb1722a460fa04a988c7a52662780556dff8cb53, 31 entries. Query
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'terminal phase' -e 'exterior read' notes/pruning-index/entries`.
+NR-20261225-driven-rows covers discovery counts on the driven squares, not the
+crossing excess. Other hits concern blank prefixes, matching or unrelated panels.
+No exclusion. Registered D1 and D2 in the README.
+
+### 2026-12-28 09:02 (+1300) · 6dd1c96 · deviation
+
+Corrects the three entries stamped 09:03 above and the README heading
+"2026-12-28 09:03 (+1300)". The registration commit 6dd1c96 has committer time
+09:01:55 (+1300), so those entries were written at about 09:01, not 09:03. The
+registration was pushed alone at 6dd1c96 before the enumeration script was written.
+
+### 2026-12-28 09:04 (+1300) · d7d8f31 · observation
+
+Ran `uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_excess.py 64`.
+`uv run --frozen` refused because a PEP 723 script has no lockfile; reran without
+`--frozen`. No colour mismatches, no read sites off the square, excess equal to
+4n²−6n−2 for n=1..64. D2 held. The excess exceeds 7n−4 for n ≥ 4 but not at
+n = 3 (16 against 17), so the last clause of D1 failed. Reran the drive release
+test: passed. A second enumeration was byte-identical.
+
+### 2026-12-28 09:05 (+1300) · d7d8f31 · interpretation
+
+DRIVEN_EXCESS.md proves the formula from the asserted final colours. Driven
+inputs make 5C−2U quadratic while exterior reads, perimeter and resets are
+linear. A constant bound for blank RRLLR therefore needs a property missing
+from the drive, such as continuity. Also, 5C−2U ≤ KB+A already suffices for
+logarithmic growth. The blank-start question stays open.
+
+### 2026-12-29 08:48 (+1300) · 5bb9d76 · intent
+
+Session start. Daily run after the merge of #58. Chose the follow-up named in
+NR-20261228-driven-crossing-excess: does the weaker sufficient bound
+5C − 2U ≤ KB + A also fail on the driven RRLLR squares? Read DRIVE.md,
+DRIVEN_EXCESS.md, the drive checker and driven_excess.py; derived on paper that
+exterior reads are based on faces adjacent to Q, so B = 7n − 4. No script run.
+
+### 2026-12-29 08:50 (+1300) · 5bb9d76 · decision
+
+Pruning preflight at 5bb9d76c815394e5b94321d708c6b95d2f9eec30, 32 entries. Query
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'weaker bound' -e 'K B' -e 'layer' notes/pruning-index/entries`.
+NR-20261228-driven-crossing-excess names this test as its next step.
+NR-20261225-driven-rows covers discovery counts. No exclusion. Registered W1–W3
+in the README before writing the check.
+
+### 2026-12-29 08:51 (+1300) · 24970a8 · deviation
+
+The registration heading and the two entries above say 08:50 and 08:48. The
+registration commit 24970a8 has committer time 08:49:46 (+1300), so they were
+written at about 08:49, not 08:50. The registration was pushed alone at 24970a8
+before either check was written. CI runs for that push: Rust correctness
+52372460554, CUDA compilation 52372460577, Simulator checks 52372460537,
+Small reproducibility checks 52372460649.
+
+### 2026-12-29 08:52 (+1300) · 24970a8 · observation
+
+Ran `uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_layer.py 64`
+and the instrumented reference copy
+`cargo test --release --locked --example 2026-12-rrrll-shifts-drive-layer`.
+Symbolic: n = 1..64, no exterior read off the layer, B = 7n − 4, excess and
+difference match the formulas. Oracle: n = 1..32, both tests pass, the base face
+from the reference ant equals the scheduled face every time, no exterior read off
+the layer. Oracle and symbolic rows agree for n = 1..32; symbolic rows agree with
+committed driven_excess.csv. Reruns byte-identical. W1, W2, W3 held. The
+difference is not positive at n = 1, 2, 3, as W2 stated (positive from n = 4).
+
+### 2026-12-29 08:52 (+1300) · 24970a8 · interpretation
+
+DRIVEN_LAYER.md: the driven squares have 5C − 2U − B = 4n² − 13n + 2, so the
+weaker bound 5C − 2U ≤ KB + A fails on them too. Arguments valid for the drive
+cannot prove it without a property such as continuity. Blank-start bounds open.

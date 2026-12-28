@@ -1,0 +1,7 @@
+# start_utc 2026-12-28T19:50:41Z head 24970a810b8292c09b91a12ec6d458563a2f8f34
+# git status --porcelain:
+#   ?? examples/2026-12-rrrll-shifts-drive-layer.rs
+#   ?? experiments/active/2026-12-rrrll-shifts/results/driven_layer.provenance.txt
+#   ?? experiments/active/2026-12-rrrll-shifts/scripts/driven_layer.py
+# sha256 driven_layer.py a47ede2d9afc5d200474e81837a3f46178509fbd69a440db7d205afef9620db8
+# sha256 drive-layer example 256a63b5a65424cbd5b9d8743a996711311fe7fd763a4423b643bed8226d1be5

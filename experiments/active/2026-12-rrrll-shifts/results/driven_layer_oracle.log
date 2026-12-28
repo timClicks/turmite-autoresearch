@@ -1,0 +1,11 @@
+   Compiling turmite v0.1.0 (/workspace/turmite-autoresearch)
+    Finished `release` profile [optimized] target(s) in 0.56s
+     Running unittests examples/2026-12-rrrll-shifts-drive-layer.rs (target/release/examples/2026_12_rrrll_shifts_drive_layer-06877ee697881a39)
+
+running 2 tests
+test exterior_reads_stand_on_the_layer ... ok
+test driven_boxes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+test exit 0

@@ -643,3 +643,186 @@ cargo test --release --locked -j 2
 ```
 
 [Research post](../../../blog/_posts/2026-12-25-which-way-did-the-ant-cross.md).
+
+## 2026-12-28 09:03 (+1300) · Registration: crossing excess on the driven RRLLR squares
+
+Base fb1722a4, branch `proof/rrllr-driven-crossing-excess`. Q19/Q25, option 3 of
+`notes/ACTIVE.md`: bound `5C − 2U` above by a constant on blank RRLLR home tails.
+This registration asks a narrower question about proof methods. It adds no blank run.
+
+**Disclosure of prior inspection.** Before this registration, on 28 December between
+about 08:57 and 09:01 (+1300), I read the final-colour assertions in the committed
+drive checker `examples/2026-12-rrrll-shifts-drive.rs` and derived, on paper, that the
+driven RRLLR square should end with `5C − 2I = 4n² − 6n − 2`. I also ran the existing
+release test `cargo test --release --locked --example 2026-12-rrrll-shifts-drive`
+(passed, n = 1..32) and, while orienting, counted read-site residues over all sites in
+the committed `results/sites.csv` at the RRLLR record m = 25. That residue count is
+exploratory, is not evidence here, and is not reported as a result. So the prediction
+below was drafted after seeing the checker's assertions; it is committed before the
+enumeration script runs. No new trajectory was simulated.
+
+**Setting.** Use the driven RRLLR squares of [DRIVE.md](DRIVE.md): an n by n square Q
+of right faces, every site at colour zero, exterior repositioning allowed, every read
+executing the ordinary rule. Let S be the faces of Q. Every read in the schedule is at
+a port of Q, so every read is incident to S, and each such read is based in Q or on a
+face adjacent to Q. Hence I = U and `5C − 2U = 5C − 2I`. By the weight identity,
+`5C − 2I = Σ (2 − W(f_e))` over read sites e touching S, with W = (0,2,4,6,3) and
+f_e the final absolute phase, which for RRLLR equals the final colour.
+
+* D1. Predict that the final colours asserted by the checker give
+  `5C − 2U = 4n² − 6n − 2` for every n ≥ 1, hence `5C − 2U > 0` for n ≥ 2 and
+  unbounded as n grows. Also predict `5C − 2U > 7n − 4`, the exterior read count,
+  for every n ≥ 3.
+* D2. Predict that the same enumeration finds no read site outside the ports of Q
+  when the schedule is replayed symbolically from the checker's read list, so the
+  port census covers every read site.
+
+One mismatch fails the corresponding prediction. The check enumerates the final
+colours that the existing reference test asserts; it does not re-simulate the ant.
+The oracle for those colours is the existing test, rerun at the registration commit.
+
+**Consequence sought.** If D1 holds, no argument that bounds `5C − 2U` above by an
+affine function of the exterior reads, the perimeter and the reset count, and that is
+valid for these driven squares, can prove the constant bound. Such an argument would
+have to use the continuity of the single blank walk. This concerns driven inputs only
+and does not refute the blank-start bound.
+
+**Pruning preflight.** At fb1722a460fa04a988c7a52662780556dff8cb53, 31 entries.
+Listed `rg --files notes/pruning-index/entries`, read titles and membership predicates,
+and ran `rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'terminal phase' -e 'exterior read' notes/pruning-index/entries`.
+Hits: NR-20261225-driven-rows (driven squares, but for discovery counts and perimeter
+budgets, not the crossing excess), NR-20261225-shift-crossings (blank prefixes of three
+other shifts), NR-20261225-rrllr-local-matching (blank RRLLR matching and shuffles),
+NR-20261225-high-frequency-stays (blank prefixes), NR-20261026-wall-vs-memory-no-wall-porous
+(noisy longer words), and unrelated hits on the words "driven" or "excess". No signature
+covers the crossing excess on driven squares. Decision: proceed. No sweep, no seeds,
+one CPU. Budget: one symbolic enumeration for n = 1..64 and one rerun of the existing
+drive test.
+
+### 2026-12-28 · Driven squares and the crossing excess
+
+**D1 held in its main part and failed in its last clause. D2 held.**
+The [driven RRLLR squares](DRIVEN_EXCESS.md) end with
+`5C − 2U = 5C − 2I = 4n² − 6n − 2`. The symbolic replay of the checker's
+schedule matched the asserted final colours for n = 1..64, found no read site
+outside the ports of the square, and matched the formula in every row
+([table](results/driven_excess.csv)). The excess is positive from n = 2 and
+unbounded. The last clause of D1 predicted that the excess exceeds the
+7n − 4 exterior reads for every n ≥ 3. It fails at n = 3, where the excess is
+16 and there are 17 exterior reads. It holds for n ≥ 4.
+
+So no argument that bounds `5C − 2U` by an affine function of exterior reads,
+perimeter and resets, and that applies to these driven squares, can prove the
+constant bound. A proof for blank RRLLR must use something the driven squares
+lack, such as continuity of one walk. This says nothing against the blank-start
+bound itself.
+
+The note also records that a weaker bound, `5C − 2U ≤ K B + A`, already gives
+the logarithmic upper bound, because Miller's local estimate then gives
+V = O(B + 1). Since `5C − 2U ≤ 4F` for RRLLR, an affine discovery bound would
+give it too.
+
+Disclosure: the final-colour assertions were read and the formula derived
+before registration 6dd1c96. See the registration and the notebook correction.
+
+Reproduction, from the repository root. The script has a PEP 723 header with no
+dependencies, so `uv run` is used without `--frozen`, which needs a script lock.
+
+```sh
+uv run experiments/active/2026-12-rrrll-shifts/scripts/driven_excess.py 64
+cargo test --release --locked --example 2026-12-rrrll-shifts-drive
+```
+
+Linux, Rust 1.98.1, uv 0.13.8. Script SHA-256
+482016872762209eb2d1cdd65dd13e5ac1c24cf6314aacc990d0c6c642ea24cc, result SHA-256
+abefc7a521be354170b45b2edc0d533fe5ef3f0fe01f69b4325cfc8078d18f25.
+
+## 2026-12-29 08:50 (+1300) · Registration: layer time on the driven RRLLR squares
+
+Base 5bb9d76c (merge of #58), branch `proof/rrllr-driven-layer-excess`. Q19/Q25,
+option 3 of `notes/ACTIVE.md`. #58 showed that the driven RRLLR squares end with
+`5C − 2U = 4n² − 6n − 2`, which rules out arguments for a constant bound on
+`5C − 2U` that also hold for the drive. [DRIVEN_EXCESS.md](DRIVEN_EXCESS.md) also
+records that the weaker bound `5C − 2U ≤ K B + A`, with B the pre-turn time on the
+separating layer, already suffices for logarithmic growth. This registration asks
+whether the same driven squares also obstruct that weaker bound. It adds no blank run.
+
+**Disclosure of prior inspection.** Before this registration, on 29 December between
+about 08:47 and 08:50 (+1300), I read DRIVE.md, DRIVEN_EXCESS.md, the drive checker
+`examples/2026-12-rrrll-shifts-drive.rs` and the committed
+`scripts/driven_excess.py`, and derived on paper that every exterior read of the
+schedule is based on a face adjacent to Q, so that B = 7n − 4 and
+`5C − 2U − B = 4n² − 13n + 2`. The committed `results/driven_excess.csv` already
+lists `excess_minus_outside`, which equals `5C − 2U − (7n − 4)`; I saw that column
+header and its definition but did not compute from it. No new script was run and no
+trajectory was simulated. So the predictions below were drafted after reading the
+schedule; they are committed before the new check runs.
+
+**Setting.** The driven RRLLR squares of [DRIVE.md](DRIVE.md), as in the
+28 December registration. S is the set of faces of Q. Take the separating layer to
+be the faces outside Q that share an edge with Q, and let B be the number of reads
+based on that layer. Reads based inside Q are not in B. This is the driven analogue
+of B = U − V on a home tail, where the layer is the faces at distance d.
+
+* W1. Predict that every read based outside Q is based on a face sharing an edge
+  with Q, so B equals the exterior read count 7n − 4, for every n ≥ 1.
+* W2. Predict `5C − 2U − B = 4n² − 13n + 2` for every n ≥ 1, using the excess
+  `4n² − 6n − 2` proved in DRIVEN_EXCESS.md. Hence `5C − 2U > B` for n ≥ 4, and
+  `(5C − 2U)/B` is unbounded as n grows. At n = 3 the difference is −1.
+* W3. Predict that the base face of each read, computed from the reference ant's
+  position and heading in an instrumented copy of the drive checker, agrees with
+  the scheduled face (x, y), and that the instrumented copy reproduces the
+  checker's final-colour assertions and exterior counts for n = 1..32.
+
+One mismatch fails the corresponding prediction. W3 is the oracle check: the
+symbolic replay trusts that the scheduled face is the face the ant stands on.
+
+**Consequence sought.** If W1 and W2 hold, then for every fixed K and A some driven
+square has `5C − 2U > K B + A`. So no argument that proves `5C − 2U ≤ K B + A` and
+is valid for these driven squares can establish the weaker bound either; it must use
+a property the drive lacks, such as continuity. This concerns driven inputs only and
+does not refute the blank-start bounds.
+
+**Pruning preflight.** At 5bb9d76c815394e5b94321d708c6b95d2f9eec30, 32 entries.
+Listed `rg --files notes/pruning-index/entries`, read titles and membership
+predicates, and ran
+`rg -n -i -e 'RRLLR' -e 'driven' -e 'crossing excess' -e 'signed excess' -e 'weaker bound' -e 'K B' -e 'layer' notes/pruning-index/entries`.
+Hits: NR-20261228-driven-crossing-excess (same squares, constant or exterior-read
+bounds; its "discriminating next test" names the weaker bound, and it excludes
+bounds that use continuity), NR-20261225-driven-rows (same squares, discovery
+counts), NR-20261225-shift-crossings, NR-20261225-rrllr-local-matching and
+NR-20261225-high-frequency-stays (blank prefixes), and unrelated hits on "layer".
+No signature covers the layer time B on the driven squares. Decision: proceed.
+No sweep, no seeds, one CPU. Budget: one symbolic enumeration for n = 1..64 and one
+instrumented reference replay for n = 1..32.
+
+### 2026-12-29 · Layer time on the driven squares
+
+W1, W2 and W3 held. Every exterior read of the driven RRLLR square is based on
+a face sharing an edge with Q, so the layer time is B = 7n − 4, and
+`5C − 2U − B = 4n² − 13n + 2`. The difference is −7, −8, −1 at n = 1, 2, 3 and
+positive from n = 4. So `(5C − 2U)/B` is unbounded on the driven squares, and
+for every fixed K and A some square has `5C − 2U > K B + A`.
+[Proof and limits](DRIVEN_LAYER.md). [Symbolic table](results/driven_layer.csv),
+[reference-ant table](results/driven_layer_oracle.csv).
+
+Consequence: an argument for the weaker bound `5C − 2U ≤ K B + A` that is valid
+for the driven squares cannot succeed either. Like the constant bound, it needs
+a property the drive lacks, such as continuity. The blank-start bounds stay open.
+
+Reproduction, from the repository root (Linux, Rust 1.98.1, uv 0.13.8). The
+checks ran with HEAD at the registration 24970a81 and the new scripts untracked;
+see [provenance](results/driven_layer.provenance.txt). No seeds.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+uv run "$d/scripts/driven_layer.py" 64 > "$d/scratch/driven_layer.csv"
+cmp "$d/scratch/driven_layer.csv" "$d/results/driven_layer.csv"
+cargo test --release --locked --example 2026-12-rrrll-shifts-drive-layer
+cargo build --release --locked --example 2026-12-rrrll-shifts-drive-layer
+target/release/examples/2026-12-rrrll-shifts-drive-layer > "$d/scratch/driven_layer_oracle.csv"
+cmp "$d/scratch/driven_layer_oracle.csv" "$d/results/driven_layer_oracle.csv"
+```
+
+`uv run --frozen` refuses this PEP 723 script because it has no lockfile, as on
+28 December; it uses only the standard library.
