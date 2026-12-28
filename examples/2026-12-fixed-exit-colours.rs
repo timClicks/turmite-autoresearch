@@ -1,6 +1,6 @@
 //! Third-arrival forecasts using the field *before* the L in an LR pair.
 use rayon::prelude::*;
-use std::{fmt::Write, fs, path::Path};
+use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
 use turmite::{
     DIRS, Rule, Turn,
     walkers::{PatchedAnt, Walker},
@@ -31,6 +31,7 @@ struct Event {
     lag: u32,
     // Actual path for validation only, relative to the pre-L heading.
     stop: Option<(u32, i32, i32, u8)>,
+    outside: u32,
 }
 
 struct Run {
@@ -53,6 +54,10 @@ fn sample<const TRACE: bool>(
     let mut sites = vec![Site::default()];
     let mut events: Vec<Event> = vec![];
     let mut active: Vec<(usize, i64, i64, u8)> = vec![];
+    // A nearest-neighbour path must cross one of the 16 perimeter sites.
+    // Multiple overlapping excursions may finish on the same step.
+    let mut watched = vec![false; if TRACE { side * side } else { 0 }];
+    let mut pending: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     let mut due = [None; 2];
     let (mut x, mut y, mut h) = (0i64, 0i64, 0u8);
     let (mut time, mut stop, mut previous_right) = (0u32, NEVER, false);
@@ -111,6 +116,7 @@ fn sample<const TRACE: bool>(
                     field,
                     lag: NEVER,
                     stop: None,
+                    outside: NEVER,
                 });
                 sites[target].open = events.len();
                 if TRACE {
@@ -142,6 +148,18 @@ fn sample<const TRACE: bool>(
         x += dx as i64;
         y += dy as i64;
         time += 1;
+        if TRACE && watched[index(x, y)] {
+            let at = index(x, y);
+            watched[at] = false;
+            for j in pending.remove(&at).unwrap() {
+                let event = &mut events[j];
+                // Stale registrations from the other sides are harmless.
+                if event.outside == NEVER {
+                    event.outside = time - event.end - event.stop.unwrap().0;
+                    assert!(event.outside >= 2);
+                }
+            }
+        }
         if TRACE && !active.is_empty() {
             active.retain(|&(j, cx, cy, heading)| {
                 let event = &mut events[j];
@@ -154,6 +172,17 @@ fn sample<const TRACE: bool>(
                     || (u, v) == (if event.right { 1 } else { -1 }, 1)
                     || lag == 64
                 {
+                    if u.abs().max(v.abs()) > 2 {
+                        for a in -2i64..=2 {
+                            for b in -2i64..=2 {
+                                if a.abs().max(b.abs()) == 2 {
+                                    let at = index(cx + a, cy + b);
+                                    watched[at] = true;
+                                    pending.entry(at).or_default().push(j);
+                                }
+                            }
+                        }
+                    }
                     event.stop = Some((lag, u, v, (h + 4 - heading) % 4));
                     false
                 } else {
@@ -178,7 +207,11 @@ fn emit<const TRACE: bool>(dir: &Path, word: &str, seed: u64) {
     }
     let run = sample::<TRACE>(word, seed, 4096, BANDS, 1 << 29);
     if TRACE {
+        let entry = dir.ends_with("entry-train") || dir.ends_with("entry-test");
         let mut raw = String::from("first,area,end,age,inside,lag,stop,u,v,h");
+        if entry {
+            raw.push_str(",outside");
+        }
         for j in 0..25 {
             write!(raw, ",p{j}").unwrap();
         }
@@ -200,6 +233,10 @@ fn emit<const TRACE: bool>(dir: &Path, word: &str, seed: u64) {
                 event.lag.min(LONG + 1)
             )
             .unwrap();
+            if entry {
+                assert!(run.time >= event.end + stop + (1 << 20));
+                write!(raw, ",{}", event.outside.min((1 << 20) + 1)).unwrap();
+            }
             for n in event.field {
                 write!(raw, ",{n}").unwrap();
             }
@@ -277,6 +314,25 @@ fn main() {
     let dir = Path::new(&root).join("scratch/colours").join(&stage);
     fs::create_dir_all(&dir).unwrap();
     let mut jobs = vec![];
+    if matches!(stage.as_str(), "entry-train" | "entry-test") {
+        for word in WORDS {
+            let mut starts = vec![202612290201u64];
+            if stage == "entry-train" {
+                starts = vec![202612280201];
+                if word == WORDS[0] {
+                    starts.push(202612280301);
+                }
+            }
+            for first in starts {
+                for seed in first..first + 16 {
+                    jobs.push((word, seed));
+                }
+            }
+        }
+        jobs.par_iter()
+            .for_each(|&(word, seed)| emit::<true>(&dir, word, seed));
+        return;
+    }
     if matches!(stage.as_str(), "exit-check" | "exit-fresh") {
         if stage == "exit-check" {
             for seed in 202612280401..=202612280416 {
@@ -370,7 +426,16 @@ mod tests {
                         break;
                     }
                 }
-                expected.push(Event{band,area,end:t as u32+1,age:(t-arrivals[0]) as u32,inside,right:turns[t+1]==1,field,lag,stop});
+                let mut outside=NEVER;
+                if let Some((s,u,v,_))=stop {
+                    if u.abs().max(v.abs())>2 {
+                        let exit=t+1+s as usize;
+                        outside=path[exit+1..].iter().position(|p|
+                            (p.0-centre.0).abs()<=2 && (p.1-centre.1).abs()<=2
+                        ).map_or(NEVER, |i| i as u32+1);
+                    }
+                }
+                expected.push(Event{band,area,end:t as u32+1,age:(t-arrivals[0]) as u32,inside,right:turns[t+1]==1,field,lag,stop,outside});
             }
             prop_assert_eq!(run.events,expected);
         }
