@@ -363,3 +363,21 @@ events and only departure 16 is compulsory at S. Even all original
 read colours allow one visit. Independent branching reproduced the
 fixed-read counts. Hand check for the sweeper from departure 10
 reduces the last approach to three orders of two south and one north.
+
+2026-12-29 06:42 NZDT · 3b9222e · intent. Compare Oliver Boersma’s
+[Steady.lean](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean)
+with §§1–2, check which conclusions it covers and identify further
+proof obligations. No simulations or changes to the registrations.
+
+2026-12-29 06:44 NZDT · cebc851 · observation. Verified Git blob
+4222b98c0a8e6dd9df3f23b5cbc180d3b25520e0 at Oliver’s revision above.
+`lean +leanprover/lean4:v4.35.0 target/steady/Steady.lean` exited 0.
+All five axiom reports list propext, Classical.choice and Quot.sound.
+The formal bound is on current coordinates. Check the conversion to
+the largest displacement from the initial position through time t.
+
+2026-12-29 06:45 NZDT · cebc851 · observation. Compiled the same source
+to Steady.olean and checked [SteadyRadius.lean](scripts/SteadyRadius.lean)
+with Lean 4.35.0, using the [replay recipe](REFEREES.md#lean-replay).
+`steadyRadius` passed with the same three axioms. This closes the
+change of observable for arbitrary initial positions.

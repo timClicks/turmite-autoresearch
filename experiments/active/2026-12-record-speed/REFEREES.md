@@ -114,3 +114,40 @@ Lean sources to a fresh scratch directory. It checks their build and
 axioms without overwriting archived output. The reduction of the
 dynamics to these lemmas, the asymptotic memory arguments and both
 speed theorems remain hand proofs.
+
+## Lean replay
+
+**29 December 2026.** The last sentence above records the position on
+18 December. Oliver Boersma has since formalised the general speed
+theorem in [Steady.lean](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean).
+He credits T. S. McNamara for the theorem and the record and retreat
+argument in [§§1–2](https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/experiments/active/2026-12-record-speed/PROOF.md).
+The [independent replay report](https://github.com/nasqret/langton/issues/1#issuecomment-8133209858)
+describes a check with Lean 4.37.1 by Bartosz Naskręcki’s agent.
+
+We checked the pinned Git blob locally with Lean 4.35.0. To reproduce
+from the repository root with that toolchain installed, fetch the
+source into an empty build directory and check its identity before use.
+
+```sh
+set -e
+mkdir -p target/steady
+curl -fsSL https://raw.githubusercontent.com/oliverboersma/langtons-ant-4x4/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean -o target/steady/Steady.lean
+test "$(git hash-object --no-filters target/steady/Steady.lean)" = 4222b98c0a8e6dd9df3f23b5cbc180d3b25520e0
+export LEAN_PATH=target/steady
+lean +leanprover/lean4:v4.35.0 -o target/steady/Steady.olean target/steady/Steady.lean
+lean +leanprover/lean4:v4.35.0 experiments/active/2026-12-record-speed/scripts/SteadyRadius.lean
+```
+
+Both files passed. The five upstream axiom reports and our
+[`steadyRadius`](scripts/SteadyRadius.lean) list only `propext`,
+`Classical.choice` and `Quot.sound`. Boersma's `steady` bounds each
+current coordinate in absolute value. Our corollary bounds *every*
+displacement from the initial position at times s ≤ t by t/C for all
+sufficiently large t, for each positive integer C. Apply the pointwise
+bound with 2C and absorb both the fixed offset and the finite early
+prefix into the threshold.
+
+The particular constants in the depth inequality, the fast-trace list,
+the strip bound, the tilted-cut proof and the sweeper memory estimates
+remain separate arguments. A Lean replay is distinct from human peer review.

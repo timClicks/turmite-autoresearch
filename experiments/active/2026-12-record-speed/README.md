@@ -1,5 +1,14 @@
 # Can a finite ant sustain aperiodic drift?
 
+**29 December 2026.** Oliver Boersma formalised the positive-speed
+theorem in [Steady.lean](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean).
+It takes only a positive limsup of displacement divided by time to
+force a highway. His proof also gives a rational limiting velocity
+for every finite start. [Replay directions and scope](REFEREES.md#lean-replay)
+cover our Lean check and the passage to the running maximum in
+[the original argument](PROOF.md). The questions below were registered
+before this formalisation.
+
 Started 2026-12-18 19:49 NZDT at 68aaee2e, including 39bad77b.
 Deductive target, before measuring anything on traces. Prove that
 positive limsup displacement divided by elapsed time forces an eventual

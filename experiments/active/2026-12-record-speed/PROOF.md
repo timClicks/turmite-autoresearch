@@ -5,6 +5,14 @@ initial head. A highway means eventual repetition of the state, read
 and move sequences, translating the path by a fixed nonzero vector per
 period. Old tape left behind need never repeat.
 
+**29 December 2026 · formalisation.** Oliver Boersma’s
+[Steady.lean](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean) proves the
+dichotomy and velocity conclusion below, crediting T. S. McNamara for
+the theorem and the idea of §§1–2. It allows steps of at most one in
+each coordinate, including diagonals. [Local replay and scope](REFEREES.md#lean-replay)
+include a [corollary](scripts/SteadyRadius.lean) for the running maximum
+used here. The later bounds and sweeper calculations have separate proofs.
+
 **Theorem.** Let one deterministic finite-state head read and rewrite
 only its current site on an otherwise passive finite-alphabet lattice
 Z^d, then move by a unit coordinate step (stays allowed). Its transition
