@@ -904,3 +904,60 @@ Check within-start variation in errors after grouping by LLR/RLR, exact exit and
 ### 29 December 2026 · 06:55 NZDT · Do early turnarounds account for the gain?
 
 After seeing the main scores (29743c30a6101fa013501226b1604489cc0f77f5), searched `rg -il 'RLLLRRLRRRLR|re-entry|outside at|survivor forecast|2026122902' notes/pruning-index/entries`. Same NR-20261224, NR-20261225, NR-20261228 and NR-20261229 IDs as in the re-entry registration. No outside survival landmark. Run without reopening. Refit ED and CED on the same focal training starts restricted to first trips still outside at 2 and separately 64. Reuse the same test starts restricted likewise. Compare Brier loss at 65,536 and 1,048,576 moves from exit, same gates and settings. Expect a smaller but positive gain at 65,536 after conditioning at 64. This asks if the early decisions account for the association. It is exploratory and selection changes the outcome prevalence.
+
+### 29 December 2026 · First re-entry results
+
+Frozen models bced97b, primary evidence 29743c3. Complete tests 16/16 per word, no pending cases. RLLLRRLRRRLR supplied 15,859 LR cases, including 2,411 third arrivals inside and 13,448 first exits (minimum 617 per start). RLRLLLLLLRLR supplied 5,744 sampled, 245 inside and 5,499 exits (minimum 337). Every replay agreed with the direct stop. All training rows matched the earlier sampler, all frozen hashes matched on refit. Known Brier losses and planted feature passed. Locked release suite 237 tests passed.
+
+**Both registered focal predictions passed.** Across the eight deadlines mean Brier loss fell from .156119 to .150510, a saving of .005609 ± .001047 with 16 wins. Within groups matched on start, triple, tile and exact exit lag, the saving was .005037 ± .000999 (16). At 65,536 the corresponding gains were .001253 ± .000668 (15) and .000999 ± .000579 (15). All ± denote between-start sample SD. The eight deadlines use the same trips. Each gets equal weight within a start and each start gets equal weight.
+
+| Moves from exit | Still on first trip, % | No third visit, % | Brier gain ± SD | Wins / 16 |
+|---:|---:|---:|---:|---:|
+| 2 | 62.24 | 100.00 | .011921 ± .002488 | 16 |
+| 4 | 58.73 | 99.87 | .012225 ± .002604 | 16 |
+| 16 | 39.99 | 95.41 | .008019 ± .002073 | 16 |
+| 64 | 28.78 | 86.98 | .005358 ± .001373 | 16 |
+| 256 | 21.23 | 76.29 | .003696 ± .001210 | 16 |
+| 4,096 | 13.75 | 58.89 | .002339 ± .001049 | 16 |
+| 65,536 | 9.35 | 44.53 | .001253 ± .000668 | 15 |
+| 1,048,576 | 1.28 | 11.01 | .000060 ± .000070 | 12 |
+
+At the last deadline only 174 of 1,481 pooled target waits were still first outside trips. The other 1,307 had already crossed back inside at least once. They might have gone out again. These counts use the exit clock for both events. They cannot be read as the share of the earlier third-visit forecast gain explained by the first trip.
+
+On the comparator gains at 2 and 4 were .003838 ± .005766 (12) and .004267 ± .005504 (14). At 16, 64 and 256 they were −.000582 ± .003378 (7), −.000553 ± .001469 (5) and −.000313 ± .001267 (5). Training positives fell to 68, 37 and 16 at the last three deadlines. No scores there or overall comparator verdict. Retain the mixed secondary results. Neither a general failure nor a new exclusion follows.
+
+[Exploratory refits](results/colour_entry_conditional.csv), specified b9880d1 after scoring. Among 8,363 trips still outside at 2, gains at 65,536 and 1,048,576 were .001350 ± .001211 (14) and .000071 ± .000169 (11). Among 3,865 still outside at 64 (minimum 175 per start) they were .001721 ± .003051 (11) and .000126 ± .000774 (10). The mean at 65,536 was positive but larger than expected, and wins less consistent. These tests reuse the starts and change prevalence. The result for prolonged trips is tentative.
+
+Once outside, the route to the next inside tile is determined by the exit state and exterior field alone. Any extra predictive power is indirect. The baseline may miss aspects of local history associated with the exterior. Nothing here identifies a particular feature of the outside field or shows that changing the inside after exit can affect this trip.
+
+### Reproduce the re-entry forecasts
+
+Registration b572382, sampler 4b1d3ae. Same locked environment as the crossing study, Rust 1.99.1, uv 0.9.0. Fresh release executable SHA256 86D2995BFE863BC8AE435CCC6B6C4154DB04A9233A2FD095004B1261AA9D7993. The train stage of the original sampler can be skipped if already present, as here. Per-seed .done markers allow resumption. Run from the repository root.
+
+~~~powershell
+$ErrorActionPreference='Stop'
+$env:PROPTEST_RNG_SEED=20261229
+$env:RAYON_NUM_THREADS=4
+$env:RUST_TEST_THREADS=2
+$env:PYTHONUTF8=1
+$env:OMP_NUM_THREADS=1
+$env:OPENBLAS_NUM_THREADS=1
+$env:MKL_NUM_THREADS=1
+$env:POLARS_MAX_THREADS=1
+$env:CARGO_TARGET_DIR='target/lr-entry'
+$p='experiments/active/2026-12-fixed-exit'
+$exe="$env:CARGO_TARGET_DIR/release/examples/2026-12-fixed-exit-colours.exe"
+cargo test --release --locked -j 2 --example 2026-12-fixed-exit-colours
+cargo build --release --locked -j 2 --example 2026-12-fixed-exit-colours
+Get-FileHash $exe
+& $exe $p train
+& $exe $p entry-train
+uv run --frozen --offline --group blog "$p/scripts/entry.py" train
+& $exe $p entry-test
+uv run --frozen --offline --group blog "$p/scripts/entry.py" test
+uv run --frozen --offline --group blog "$p/scripts/entry.py" report
+uv run --frozen --offline --group blog "$p/scripts/entry_conditional.py"
+uv run --frozen --offline --group blog "$p/scripts/notebook.py"
+~~~
+
+[Sampler](../../../examples/2026-12-fixed-exit-colours.rs) registers each excursion on all 16 perimeter sites. The first subsequent contact ends it. Independent sparse paths were scanned directly in 32 property cases. The raw outside duration clips at 1,048,577 and is only used on exits. This is right censoring beyond the last deadline. No mean of clipped durations. [Forecast code](scripts/entry.py) uses the same settings as before. For each word, power and model [manifest](results/colour_entry_manifest.csv) records the count still outside and the SHA256 of the vector of little-endian double training probabilities. Empty digest denotes an unsupported fit. Training and testing compare existing files on rerun. [Training coverage](results/colour_entry_train.csv), [test coverage](results/colour_entry_runs.csv), [per-start results](results/colour_entry_scores.csv). In the last table outside means still on the first trip, target means no third visit yet, both at 2^power moves from exit. ED and CED are mean squared probability errors. The within columns centre errors in each start, triple, tile and exit lag group as above.
