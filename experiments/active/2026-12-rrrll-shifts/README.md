@@ -795,3 +795,34 @@ NR-20261225-high-frequency-stays (blank prefixes), and unrelated hits on "layer"
 No signature covers the layer time B on the driven squares. Decision: proceed.
 No sweep, no seeds, one CPU. Budget: one symbolic enumeration for n = 1..64 and one
 instrumented reference replay for n = 1..32.
+
+### 2026-12-29 · Layer time on the driven squares
+
+W1, W2 and W3 held. Every exterior read of the driven RRLLR square is based on
+a face sharing an edge with Q, so the layer time is B = 7n − 4, and
+`5C − 2U − B = 4n² − 13n + 2`. The difference is −7, −8, −1 at n = 1, 2, 3 and
+positive from n = 4. So `(5C − 2U)/B` is unbounded on the driven squares, and
+for every fixed K and A some square has `5C − 2U > K B + A`.
+[Proof and limits](DRIVEN_LAYER.md). [Symbolic table](results/driven_layer.csv),
+[reference-ant table](results/driven_layer_oracle.csv).
+
+Consequence: an argument for the weaker bound `5C − 2U ≤ K B + A` that is valid
+for the driven squares cannot succeed either. Like the constant bound, it needs
+a property the drive lacks, such as continuity. The blank-start bounds stay open.
+
+Reproduction, from the repository root (Linux, Rust 1.98.1, uv 0.13.8). The
+checks ran with HEAD at the registration 24970a81 and the new scripts untracked;
+see [provenance](results/driven_layer.provenance.txt). No seeds.
+
+```sh
+d=experiments/active/2026-12-rrrll-shifts
+uv run "$d/scripts/driven_layer.py" 64 > "$d/scratch/driven_layer.csv"
+cmp "$d/scratch/driven_layer.csv" "$d/results/driven_layer.csv"
+cargo test --release --locked --example 2026-12-rrrll-shifts-drive-layer
+cargo build --release --locked --example 2026-12-rrrll-shifts-drive-layer
+target/release/examples/2026-12-rrrll-shifts-drive-layer > "$d/scratch/driven_layer_oracle.csv"
+cmp "$d/scratch/driven_layer_oracle.csv" "$d/results/driven_layer_oracle.csv"
+```
+
+`uv run --frozen` refuses this PEP 723 script because it has no lockfile, as on
+28 December; it uses only the standard library.
