@@ -179,3 +179,22 @@ zero exactly in the absence of a highway.
 and [external replay](https://github.com/nasqret/langton/issues/1#issuecomment-8133209858).
 The proof gives no onset time for a particular seed. See the
 [next proof targets](open-questions-hypotheses.md#proof-priorities).
+
+## 2026-12-29 · When the motion repeats before the colours
+
+The [finite exception check](https://github.com/timClicks/turmite-autoresearch/blob/ff3f7c1e6f0ddc01e1b58753cd2d55e9101110e3/experiments/active/2026-12-highway-exact-footprint/README.md#why-a-finite-list-suffices)
+answers the second follow-up from ACTIVE. On a finite-support board,
+group the visits in one period by offsets differing by whole drift
+vectors. Far along each group every new cell receives the full ordered
+list of visits. Its read colours are the ranks modulo the number of
+colours. Nearer cells may begin with a shorter list or with old marks.
+Checking the turn at every substitution certifies all reads.
+
+For the single RRLLRRLLLRLR transfer from K=3, the
+[certificate](https://github.com/timClicks/turmite-autoresearch/blob/ff3f7c1e6f0ddc01e1b58753cd2d55e9101110e3/experiments/active/2026-12-highway-exact-footprint/results/exceptions/certificate.json)
+gives six substitutions at phase 94. The last occurs at update 38,957,562
+and the strict lag-118 read suffix starts one move later. T2 still fails.
+This is a fixed-board check, with no harness claim for perturbed starts
+or estimate of frequency. The [recipe and controls](https://github.com/timClicks/turmite-autoresearch/blob/ff3f7c1e6f0ddc01e1b58753cd2d55e9101110e3/experiments/active/2026-12-highway-exact-footprint/README.md#replay-and-outcome--29-december-2026)
+use `uv run --frozen experiments/active/2026-12-highway-exact-footprint/scripts/check_exceptions.py "$CARGO_TARGET_DIR/release/examples/highway_decider_dump"`.
+The census remains unregistered.

@@ -117,6 +117,27 @@ md("""## 25 December 2026 · Shared RL certificates
 Two external regressions supplement the pilot. The [nine certificates](https://github.com/barislabs/langtons-ant-highway-certificates/blob/6fc0e69b4950975d86c39873eecfaa5653de3b6c/window/interop-24/samples.json) each give the first repeating pose. Positions already repeat one move earlier, as they do on blank. The checker also accepts later certificate times and recovers both onsets.
 
 [Peiyuan Cai's spiral](https://github.com/Peiyuan-Cai/langton-ant-spiral-12/tree/b0007b39cd980a59b46b1d0194fa29df2045ddce) supplies a different test. A single translation cannot describe the growing laps. The finite fold calculation matched every label and found no discrepancy whose forward images reached the initial footprint. See the experiment README for the induction and pinned tests `test_rl_certificate.py` and `check_cai_fold.py`. These deterministic checks use published examples. They do not estimate prevalence or replay Lean."""),
+md("""## 29 December 2026 · The last exceptional read
+
+Can the earlier checkpoint tell us the exact colours even while the repeated word fails? Group phases whose sites differ by multiples of the drift. Far enough along the path, each new cell starts blank and sees the full list of visits in the same order. A phase's rank in that list gives its eventual colour modulo twelve. Near the start a list can be shorter, and old marks can change colours. Every replacement must still produce the planned turn.
+
+The [registered check and proof](https://github.com/timClicks/turmite-autoresearch/blob/ff3f7c1e6f0ddc01e1b58753cd2d55e9101110e3/experiments/active/2026-12-highway-exact-footprint/README.md#why-a-finite-list-suffices) use one period from the K=3 board. The later snapshot is an oracle. The [run log](https://github.com/timClicks/turmite-autoresearch/blob/ff3f7c1e6f0ddc01e1b58753cd2d55e9101110e3/experiments/active/2026-12-highway-exact-footprint/results/exceptions/provenance.txt) pins the binary, inputs and implementation. Epochs and phases count from zero."""),
+code("""raw = (R / "exceptions" / "certificate.json").read_bytes()
+print("SHA-256", hashlib.sha256(raw).hexdigest())
+report = json.loads(raw)
+t = report["transfer"]
+word, changes = (t["certificate"][key] for key in ("word", "exceptions"))
+assert len(word) == t["period"]
+for k, i, c in changes:
+    assert c != word[i] and t["rule"][c] == t["rule"][word[i]]
+    print(k, i, word[i], "->", c, t["rule"][c])
+last = max(k * len(word) + i for k, i, _ in changes)
+assert last + 1 == t["strict_from_offset"]
+print("Strict suffix begins at", t["time"] + last + 1)
+print("Extra visits at the distant edit", report["controls"]["distant_extra_reads"])"""),
+md("""All six substitutions preserve a right turn. The last one disagrees with the same phase one period later. From the very next move the colours repeat at lag 118. This checks the whole earlier colour trace while leaving T2 failed.
+
+The four-colour control is a useful warning. One edit on the phase-zero ray changed five reads, three in the previous period. Counting edited sites would miss those visits. These are deterministic regression tests on known inputs. They cannot tell us how often the phenomenon occurs."""),
 ]
 nb = nbf.v4.new_notebook()
 nb.cells = cells

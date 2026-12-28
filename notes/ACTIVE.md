@@ -1,6 +1,6 @@
 # Active work and open items
 
-Living index, last updated 2026-12-25 (slow-growth bounds), previously 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+Living index, last updated 2026-12-29 (finite colour exceptions), previously 2026-12-25 (slow-growth bounds), previously 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
 `ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The current phase decision below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
@@ -41,16 +41,12 @@ Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11
   board** (the transfer case). Separately, [#48](https://github.com/timClicks/turmite-autoresearch/pull/48) (merged 12-06;
   exploratory, not registered) certified the blank-start `LLRLRL` period-220 highway and a sharp six-cell half-plane
   port (`experiments/archive/2026-12-05-llrlrl-highway/`). It does not complete or change the pilot's transfer case.
-- **Next concrete step:** [#49](https://github.com/timClicks/turmite-autoresearch/pull/49) adds Liam Welsh's
-  two external onset regression fixtures to #46. They do not change the registered transfer verdict. If wanted,
-  register *one* follow-up:
-  1. A census-wide count of strip-refused highways that the position-only test certifies at the same K, against those
-     that need a colour-exact distinction. Compare against a per-K scan, not the archived K grid, and stratify by
-     colours read.
-  2. A colour-exact certificate with a phase-dependent finite exception list.
-
-  Nothing is registered yet. Do not run the census, open reserved inputs or run a confirmation without a new
-  registration.
+- **Next concrete step, if extending highway persistence:** register a census-wide comparison
+  of strip refusals with motion and strict colour certificates at the same K. Count cases
+  requiring [finite colour exceptions](highway-persistence-priority-2026-12-04.md#2026-12-29--when-the-motion-repeats-before-the-colours)
+  separately. Compare against a per-K scan and stratify by colours read.
+  The census remains unregistered. Do not run it, open reserved inputs or run a
+  confirmation without a new registration.
 - **Publication and design queue:** The [board-size note #45](https://github.com/timClicks/turmite-autoresearch/pull/45)
   and [blank-start update #51](https://github.com/timClicks/turmite-autoresearch/pull/51) are working notes, not submitted
   or peer-reviewed papers. [#31](https://github.com/timClicks/turmite-autoresearch/pull/31) is an unrun Q33 proposal;

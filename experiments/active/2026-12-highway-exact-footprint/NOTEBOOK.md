@@ -721,3 +721,26 @@ its successor at lag 118, so the exact P-periodic suffix begins at
 38953574 + 3989 = 38957563. This is conditional on the specified
 checkpoint. T2 still failed. No reason to exclude a family or launch
 a census.
+
+### 2026-12-29 06:58 (+1300) · 5158826 · observation
+
+cargo test --release --locked -j 2 passed (PROPTEST_RNG_SEED=20261229,
+RAYON_NUM_THREADS=2, RUST_TEST_THREADS=2). Updated the notebook builder
+and appended three cells to the saved notebook. A local execution helper
+initially passed JSON line arrays to nbclient and failed before the first
+cell. Loading via nbformat.reads fixed it. The whole notebook executed
+in a clean kernel under uv run --frozen with nbclient from repo root.
+Retained old cell metadata and outputs. New cell reproduced the committed
+JSON hash, substitutions and time 38957563.
+
+### 2026-12-29 07:02 (+1300) · 5158826 · decision
+
+Close the registered follow-up here. Updated ACTIVE, the persistence
+note, notebook, homepage and the post “Five reads of one square”.
+Under Ubuntu with the blog README environment and base URL
+/turmite-autoresearch, atlas.py --check and experiments.py (uv run
+--frozen --only-group blog) passed. The two old missing source references
+remain in the tiled-grid and kappa-rule-space records. Production
+Jekyll with --strict_front_matter built successfully and scripts/check.rb
+passed. Checked the rendered post and notebook section. No census,
+reserved inputs, confirmation or new pruning signature.
