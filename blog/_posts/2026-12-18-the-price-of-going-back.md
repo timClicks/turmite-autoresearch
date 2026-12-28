@@ -113,3 +113,12 @@ gives a way to bound the list. I wouldn't try to enumerate it with
 those bounds. I'd like to know whether the particular turns of LLRLRL
 could replace that tower of exponentials with something small enough
 to search.
+
+### 29 December · The speed theorem in Lean
+
+Oliver Boersma [formalised the record argument](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean).
+He also proved that the limiting velocity always exists and has
+rational coordinates. [Our replay](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay)
+includes the step from current position to the farthest point reached
+so far. The bound on the number of fast traces above remains a separate
+hand argument.

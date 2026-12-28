@@ -78,3 +78,10 @@ and [referee record](https://github.com/timClicks/turmite-autoresearch/blob/8985
 separate the Lean checks from the hand proofs awaiting human review.
 Both [figures](https://github.com/timClicks/turmite-autoresearch/blob/f7424c27cc72ff149f6a711d0ed35e416ebd9bfa/research-outputs/working-papers/speed-and-memory/README.md) use exact formulas for this seed. [The experiment]({{ '/experiments/2026-12-record-speed/' | relative_url }})
 also shows what a finite trace can establish.
+
+### 29 December · Which part is now formal?
+
+Oliver Boersma’s [Lean proof](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean) establishes the
+general speed theorem. It leaves room for this slow escape. Counting
+the marks the sweeper will read again still needs the row argument
+above. [Replay and scope](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay).

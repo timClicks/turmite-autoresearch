@@ -11,6 +11,7 @@ papers:
   - number: "06"
     title: Escape without repetition
     slug: speed-and-memory
+    revision: 4dce4bd5491db4053544fe90203396768fdebda7
     experiment: 2026-12-record-speed
 earlier:
   - slug: growth-census
@@ -68,9 +69,9 @@ questions:
   - paper: "06"
     id: positive-speed
     question: Can a finite seed produce positive speed without a repeating highway?
-    answer: No, according to our proof for review. Start one deterministic ant on a blank plane with finitely many coloured squares. If its distance from the start exceeds a fixed positive fraction of elapsed time at arbitrarily late steps, its moves and colour reads eventually repeat with a nonzero shift. A fast run of any finite length alone cannot establish that condition.
-    evidence: experiments/active/2026-12-record-speed/PROOF.md
-    label: Record argument and assumptions
+    answer: No. Suppose that at arbitrarily late steps the distance from home divided by elapsed time exceeds some fixed positive threshold. The ant’s state and colour reads must eventually repeat with a fixed nonzero shift in position each period. Oliver Boersma formalised T. S. McNamara’s theorem in Lean for every left/right rule. A single fast stretch cannot establish the premise.
+    citation: https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean#L627-L655
+    label: Oliver Boersma’s Lean proof
   - paper: "06"
     id: programmed-switches
     question: How can a line of switches give LLRLRL an irregular speed?
@@ -92,6 +93,6 @@ questions:
   - paper: "06"
     id: proof-status
     question: Which parts have been machine checked?
-    answer: Lean checks the underlying RLRLLL sweep and selected facts about its timing, position and rows. The general speed arguments and the deductions about memory are hand proofs. Independent AI research agents challenged them and prompted revisions. Human peer review is outstanding.
-    evidence: experiments/active/2026-12-record-speed/REFEREES.md
-    label: Referee findings and revisions
+    answer: We replayed Oliver Boersma’s proof of the speed theorem and checked the extension to the greatest distance reached so far. Lean also checks the underlying RLRLLL sweep and selected facts about its timing, position and rows. The bound on fast periods, the strip estimate and the count of marks still in use remain hand proofs.
+    citation: https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay
+    label: Replay the Lean checks and see their scope
