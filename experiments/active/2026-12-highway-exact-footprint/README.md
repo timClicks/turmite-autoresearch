@@ -565,3 +565,50 @@ suffice, since both phases advance by the same count mod n. This is stronger tha
 of turns when several phases turn alike. A candidate fold for the two observed octagonal
 spirals would have to handle the diagonal runs, seams and all phases of the revolution clock.
 Neither a timing fit nor a high fraction of matching band cells establishes those conditions.
+
+## Finite colour exceptions · registration 29 December 2026, 06:52 NZDT
+
+Separate instrument check following notes/ACTIVE.md, drafted before code
+and execution. The six differences in results/posthoc_transfer.txt are
+known targets. This cannot rescue T2 or count as independent confirmation.
+
+Given a finite board, pose and P, infer the eventual word from the
+geometry of the first P moves alone. Predict that every translated pose
+plan with nonzero drift on a finite-support board admits exactly one
+eventual colour per phase and only finitely many exceptional (epoch,
+phase, actual colour) triples. Require the same turn even at an exception.
+Verify the proposed certificate independently by constructing the board
+required by the unmodified word, then accounting for every visit to
+every initially different cell. Reject any incomplete or inaccurate list.
+
+1. Gate on Ke's RL board at 182 (embedded seed, east, y down, P=104).
+   Expect zero exceptions. Also lift its colours literally to RLRL.
+   Adding two modulo four preserves every turn, even on revisits.
+   Test all distinct first-period read cells individually with this edit.
+   Require at least one multiply read edit and exact agreement on every
+   exception with plain replay over 32 periods, then strict Method B at
+   that boundary. A changed parity at the starting cell must invalidate
+   the original plan. Include a +2 edit on phase zero's ray at epoch
+   10^12, verified by translation arithmetic without long replay.
+2. Only after the gate, regenerate the two original RRLLRRLLLRLR dumps
+   from blank north, grid 8192, times 38953574 and 38965020, P=118.
+   Require original SHA-256s. Generate from K=3 without K=100 input.
+   Expect drift (1,-1), eventual word equal to K=100, exceptions only at
+   phase 94, epochs 16,21,23,24,32,33, reading 1 instead of 0. Compare
+   every read and pose over 97 periods with ordinary replay, the whole
+   ending board and pose with K=100, then check strict periodicity there.
+   Reject deleting any triple, substituting a wrong colour, adding a
+   spurious triple, duplicating one or changing the eventual word.
+   Derive the first offset after which the P-shifted reads always agree.
+
+Stop at a failed gate or this one transfer. Deterministic, no sampling,
+no census, new starts or classification. One CPU run, 900 seconds for
+the dumper and 300 for Python checks, excluding build. No new fit.
+
+Pruning index at b57238262f8128e2b80f03a9d81a8bd6370bbee1, files and
+membership predicates reviewed. Ran `rg -il 'RRLLRRLLLRLR|colour.exact|exact footprint|highway persistence|phase.dependent exception' notes/pruning-index/entries`
+(no matches), then added `|\bRLRL\b|\bRL\b` for controls.
+NR-20261022-additive-laws-order-blind concerns additive invariants,
+NR-20261028-wall-vs-memory-bounded-random-fresh-compact concerns random
+fresh turns (timing amendment only). Neither covers exact deterministic
+reads. Run all listed cases, exclude none. No family pruning.

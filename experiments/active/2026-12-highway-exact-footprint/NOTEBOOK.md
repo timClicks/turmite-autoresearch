@@ -667,3 +667,26 @@ remain unavailable in the tiled-grid and kappa-rule-space pages. No new sweep or
 The individual CLI replay of the nested stride-18-exception certificate printed
 `P104 position=87518 pose=87519` with the README command. The Git blobs for
 fixtures/seed.json and fixtures/samples.json match the pinned upstream inputs exactly.
+
+### 2026-12-29 06:50 (+1300) · ac0e793 · intent
+
+Take the second of the two optional follow-ups under Current focus in
+notes/ACTIVE.md. Can a finite list of exceptional reads certify all colours
+from a fixed checkpoint? Keep to the existing transfer and controls, with no
+census, reserved starts or confirmation. Inspect the previous definitions and
+receipts before registering a separate test. No runs yet.
+
+### 2026-12-29 06:52 (+1300) · b572382 · decision
+
+Pruning index at b57238262f8128e2b80f03a9d81a8bd6370bbee1, files and
+membership predicates reviewed. Ran `rg -il 'RRLLRRLLLRLR|colour.exact|exact footprint|highway persistence|phase.dependent exception' notes/pruning-index/entries`
+(no matches), then added `|\bRLRL\b|\bRL\b` for controls.
+NR-20261022-additive-laws-order-blind concerns additive invariants,
+NR-20261028-wall-vs-memory-bounded-random-fresh-compact concerns random
+fresh turns (timing amendment only). Neither covers exact deterministic
+reads. Run all listed cases, exclude none. No family pruning.
+
+Freeze the RL and RLRL calibration and single-case replay in the README.
+Six known mismatches are regression targets. The new test is completeness
+including multiplicity and distant edits, with a verifier independent of
+the generator. The old transfer result stands. No execution yet.
