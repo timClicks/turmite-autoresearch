@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence 7c270b68ab83908aa34fa76fc90b2999fc41536d')
+print('Evidence 9d72a578d9128ea27c37e86d0ad611de8015102e')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -433,6 +433,70 @@ The local replay was designed after scoring. For 2,282 cases the recorded patch 
 ])
 
 
+book.cells.extend([
+md("""## Can the first crossing replace the colours?
+
+Take the large window again. Reuse the 28 December training starts. Hold back 202612290101 through 116 for each rule. Replay the rotated 5×5 from before L. The first outside tile gives both position and heading. Read no colours beyond the edge. Exclude a return inside or no decision by lag 64. Direct paths agreed for every test example.
+
+We fit on exits. B knows timing, area, interior status, LLR or RLR, visited sites and the two LR colours. Give it heading (H), the precise exit (E), the other 23 colours (C), both colours and exit (CE), time to exit (D) or time and exit (ED). Compare squared probability error within each start. Predictions in the README precede fresh testing."""),
+code("""runs = read('colour_exit_runs')
+cross = read('colour_exit_scores')
+tiles = read('colour_exit_tiles')
+matched = read('colour_exit_matched')
+assert runs.height==32 and set(runs['status'])=={'done'}
+print(runs.group_by('rule').agg(pl.col('n','hit','exit','pending','surviving').sum()).sort('rule'))
+for key,sample in cross.partition_by(['rule','group','power'],as_dict=True).items():
+    assert sample.height==16 and sample['n'].min()>=100
+    print(key,'cases, late',sample['n'].sum(),sample['late'].sum())
+    pairs=['B-C','B-E','E-CE','C-CE']
+    if key[1]=='exit':
+        pairs.extend(['B0-C0','B-H','H-E','B-D','D-ED','E-ED'])
+    for pair in pairs:
+        a,b=pair.split('-')
+        print(pair,stats(sample[a]-sample[b]))
+    print('relative to B-C',[(sample[a]-sample[b]).mean()/(sample['B']-sample['C']).mean()
+                             for a,b in [('B','E'),('E','CE')]])"""),
+code("""# Descriptive pooling across starts. Report even very thin cells.
+for word in sorted(tiles['rule'].unique()):
+    print(word, 'first u v h n p(wait past 64) p(wait past 65536) p(wait past 1048576)')
+    grid=(tiles.filter(pl.col('rule')==word).group_by('first','u','v','h')
+          .agg(pl.col('n','w64','w16','w20').sum()).sort('first','u','v'))
+    assert grid['n'].sum()==runs.filter(pl.col('rule')==word)['exit'].sum()
+    for first,u,v,h,n,*counts in grid.rows():
+        print(['LLR','RLR'][first],u,v,h,n,*(round(k/n,4) for k in counts))"""),
+md("""At 1,048,576 moves, the exact crossing recovered just 4.06% of the colour gain and improved eight starts. The targets were 75% of the gain and at least twelve starts. Position added .000006 over heading, short of .0002. Colours after the crossing gained 106.7% of the original improvement, above the predicted ceiling of 25%. Ratios compare separately fitted models and can exceed one.
+
+**Exploratory check after scoring**. Is the remaining gain visible between trips using the very same exit? Within each start group by turn triple and crossing, then add the exact exit lag. Centre each model's errors in each group. The average squared error splits into within-group variation and squared group means. A lone trip counts towards the denominator and contributes zero variation. This uses outcomes for accounting only."""),
+code("""import numpy as np
+primary=cross.filter((pl.col('rule')==focal)&(pl.col('power')==20))
+for (group,timed),m in matched.partition_by(['group','timed'],as_dict=True).items():
+    t=primary.filter(pl.col('group')==group).sort('seed')
+    m=m.sort('seed')
+    assert t['seed'].equals(m['seed'])
+    for k in ('E','CE'):
+        assert (m['within_'+k]+m['between_'+k]-t[k]).abs().max()<1e-12
+    print(group,timed,m['singletons'].sum(),stats(m['within_E']-m['within_CE']))
+fig,axes=plt.subplots(1,2,figsize=(10,3.4),sharey=True,layout='constrained')
+for ax,h in zip(axes,[16,20]):
+    r0=cross.filter((pl.col('rule')==focal)&(pl.col('power')==h)&(pl.col('group')=='exit'))
+    ax.axvline(0,color='#8b979f',lw=1)
+    for j,(a,b) in enumerate([('B','H'),('B','E'),('B','C'),('E','CE')]):
+        values=(r0[a]-r0[b]).to_numpy()*1000
+        col='#146f79' if j<2 else '#b54821'
+        ax.scatter(values,j+np.linspace(-.19,.19,16),s=18,color=col,alpha=.6)
+        ax.scatter(values.mean(),j,marker='D',s=60,color=col,edgecolor='white',zorder=3)
+    ax.set_title(f'{2**h:,} moves',loc='left')
+    ax.set_xlabel('Reduction in Brier loss × 1,000')
+    ax.set_yticks(range(4),['Heading','Exact exit','Colours','Colours given exit'])
+    ax.spines[['top','right','left']].set_visible(False)
+    ax.tick_params(axis='y',length=0)
+axes[0].invert_yaxis()
+plt.show()"""),
+md("""Each dot is one RLLLRRLRRRLR start. Diamonds show means. The horizontal scales differ. The first three comparisons add to B. The last adds colours to E. Greater savings lie to the right.
+
+Even matching the exit time, the within-group advantage at the later deadline was positive on 14 starts. Among trips still waiting at 64 the count was 13. These are the same test starts used to suggest the check. The crossing is a poor summary here. The surrounding colours could predict the field outside, or matter when the ant comes back into the patch. Which happens first, a change in route outside or a consequential reread inside?""")
+])
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
@@ -449,6 +513,7 @@ descriptions = [
 ]
 descriptions.append("The two LR endings have much lower waiting fractions than the other four open turn triples in both large focal panels.")
 descriptions.append("Colour positions and next instructions have similar gains. The highest risk fifth waits more often than the lowest on each test start.")
+descriptions.append("The crossing improves predictions a little at 65,536 moves and barely at a million. Colours still help given the crossing at both deadlines.")
 for output, description in zip(figures, descriptions, strict=True):
     output.metadata.setdefault("image/png", {})["alt"] = description
 nb.validate(book)

@@ -389,3 +389,9 @@ This is exploratory, prompted by the scores at e7dd234. On the same focal starts
 
 ### 2026-12-29T06:44:32+13:00 · cebc851 · observation
 Known within-only and between-only errors passed, as did training hashes and every test loss identity. Within triple and tile .001115 ± .000822 (14/16), additionally matching lag .000950 ± .000774 (14/16). On lag-64 survivors .000782 ± .000777 (13/16), then .000639 ± .000700 (13/16). Exploratory, same starts.
+
+### 2026-12-29T06:46:03+13:00 · 9d72a57 · observation
+Executed notebook from committed CSVs, validated group identities and inspected the two deadline plots. Record NR-20261229-lr-crossing for this panel only. Keep the short-horizon association and the question of the first outside interval open.
+
+### 2026-12-29T06:47:48+13:00 · 4dce4bd · decision
+Atlas check, eight atlas tests and two experiment tests passed. Notebook rendered to HTML. Close this comparison with weak recovery at the later deadline and a small earlier benefit. The next question is time to first re-entry, separating travel outside from any further reads inside. No new re-entry measurement here.
