@@ -158,3 +158,24 @@ A generic direction chosen for all finite restarts keeps distant marks from
 interrupting a long excursion along a cut. No new measurement is involved.
 Can LLRLRL retrieve increasingly old writes during sublinear escape?
 See [the exclusion](pruning-index/entries/NR-20261218-positive-speed-retrieval.md).
+
+## 2026-12-29 · Oliver Boersma’s formalisation
+
+Oliver Boersma [proved the speed dichotomy in Lean](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean#L627-L655),
+crediting T. S. McNamara for the theorem and the idea of the
+[record proof](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/PROOF.md). This is a second implementation
+of the record argument. The tilted-cut proof above takes a different route.
+
+One deterministic finite-state head reads and rewrites its current
+site on a finite-alphabet grid of fixed finite dimension. The starting
+field is constant outside a finite set. Each coordinate changes by at
+most one per step. Positive limsup displacement/time forces eventual
+repetition of the state and read symbol with a fixed nonzero translation
+of the head each period. The whole wake need never repeat. The
+[velocity theorem](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean#L686-L695) gives a rational limit,
+zero exactly in the absence of a highway.
+
+[Local replay and running-radius corollary](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay)
+and [external replay](https://github.com/nasqret/langton/issues/1#issuecomment-8133209858).
+The proof gives no onset time for a particular seed. See the
+[next proof targets](open-questions-hypotheses.md#proof-priorities).

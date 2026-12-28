@@ -381,3 +381,12 @@ to Steady.olean and checked [SteadyRadius.lean](scripts/SteadyRadius.lean)
 with Lean 4.35.0, using the [replay recipe](REFEREES.md#lean-replay).
 `steadyRadius` passed with the same three axioms. This closes the
 change of observable for arbitrary initial positions.
+
+2026-12-29 06:49 NZDT · 94d9809 · decision. Prioritise the strip
+entry-list proof because the last-entry equality can feed Boersma’s
+`certificate` directly. The uniform period bound needs witnesses
+retained inside one record block. The memory profile needs the
+intermediate tile states. Recorded these distinctions and the separate
+open problems in [proof priorities](../../../notes/open-questions-hypotheses.md#proof-priorities).
+No new measurements. The locked release suite passed with
+`PROPTEST_RNG_SEED=20261229 RAYON_NUM_THREADS=2 cargo test --release --locked -j 2`.

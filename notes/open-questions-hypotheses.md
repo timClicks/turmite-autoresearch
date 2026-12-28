@@ -888,3 +888,58 @@ Can clockwise order at the ends of two oppositely directed stretches
 force a cost that is invisible to their total displacement?
 The controlled rows of NR-20261225-driven-rows still have an external
 reset between passes and do not satisfy the continuity argument.
+
+## Proof priorities
+
+**29 December 2026.** Oliver Boersma’s [Lean formalisation](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean)
+settles the positive-speed implication for finite seeds. His proof
+credits T. S. McNamara for the theorem and the record argument. See
+[the replay and precise scope](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/REFEREES.md#lean-replay).
+Sublinear motion can still be unbounded. Here is where another proof
+would change what we know or can check.
+
+### Written proofs to formalise
+
+1. **How slow must a strip walker be?** Start with
+   [§3](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/PROOF.md#3-a-stronger-bound-in-a-strip).
+   Beyond the seed, record each entrance through a cut by state and
+   height relative to its first entrance. Prove that equal lists at
+   two cuts reconstruct translated forward boards at their last entries,
+   even if the absences lasted different times. Then apply Boersma’s
+   [certificate](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean#L269-L278). Distinct lists give an
+   Ω(N log N) cost for N new levels without a highway when entry-height
+   ranges are uniformly bounded. This is the shortest route to a
+   quantitative strengthening.
+2. **How many fast highways can one machine support?** Preserve the two
+   record times in [`match_highway`](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean#L409-L443).
+   [§2](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/PROOF.md#finitely-many-fast-highways-with-an-effective-bound)
+   needs a certificate *inside* a short block beyond the seed. Prove
+   a bound on primitive period uniform over finite starts at each fixed
+   positive speed floor. The existing existential highway conclusion
+   loses the block length. The transient can still be arbitrarily long.
+3. **Which marks remain live between sweeps?** For the prepared RLRLLL
+   seed, connect the [tile lemmas](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/scripts/RecordJoins.lean)
+   to the [row table](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/PROOF.md#8-how-memory-varies-within-a-sweep).
+   Prove that a write and its next read are at most 16 cycles apart,
+   then certify the two, four and two live cells per ordinary row.
+   This would check the square-root count even inside a sweep. It says
+   nothing about the number of bits needed to describe those marks.
+
+### Open mathematics
+
+* **RRLLR, Q19/Q25.** For the blank north start, bound the number of
+  site-disjoint opposed matches by O(B+1) for an admissible choice of
+  grouped cuts at each layer and prefix, where B counts time on that
+  layer. [The reduction](https://github.com/timClicks/turmite-autoresearch/blob/db176360351b0722d6922646db16947050eacfba/experiments/active/2026-12-rrrll-shifts/CONTINUITY.md)
+  explains why charging the return detours would suffice. A proof must
+  use continuity, since external resets can supply repeated crossings.
+* **Expanding spirals, Q23/Q24.** Begin with the [two-phase clock of
+  RLLLRLRLLL](https://github.com/timClicks/turmite-autoresearch/blob/7ee107391a15b6ab7bdd7b28ebbfd3288c4457c0/experiments/archive/2026-10-sweeper-generalisation/README.md).
+  Define a circuit map that inserts straight runs and preserves the
+  order of reads at each corner. Prove closure over both phases and
+  exclude all earlier discrepancies from future reads. Entry from blank
+  needs its own certificate. The finite clock alone proves neither.
+* **Cube-root growth.** Try bounding the ranked departure counts in an
+  area-doubling interval. [A sufficient pair of bounds](cube-root-hypothesis.md#29-december-2026--a-ceiling-on-width)
+  would allow highly visited cells while controlling the total cost.
+  A width theorem would also require a geometric bound.

@@ -132,3 +132,32 @@ of a few cells per leak is absorbed by the growing compact territory, unless lea
 porous structure collectively. Whether that is a sharp transition (late curves cross near EF 0.6, post hoc) or a
 crossover still drifting at 2^29 is open (Q40). The c·kappa identity cannot tell the phases apart: its drift
 2a - 1 - a beta is about 0 in both. The original predictions above stand unchanged.
+
+## 29 December 2026 · A ceiling on width
+
+Oliver Boersma’s [Lean proof of McNamara’s speed theorem](https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean)
+and the [running-radius corollary](https://github.com/timClicks/turmite-autoresearch/blob/30d5b4c089c6920c792343a62fd3c00f849d7e11/experiments/active/2026-12-record-speed/scripts/SteadyRadius.lean)
+put one constraint on the exponent question. For a finite seed without
+a highway, write R(t) for the greatest sup-norm displacement through
+time t. The side of the visited box is at most 2R(t)+1, hence o(t).
+Even t/log t satisfies that bound. The theorem leaves the cube-root
+mechanism open.
+
+One possible proof target is a bound on local times, with no assumption
+of uniform mixing. Let τ(A) be the first time A distinct cells have
+been visited. In [τ(A), τ(2A)) count departures separately at each
+cell. For a specified unbounded walk and all large dyadic A, it would
+suffice to establish both of the following.
+
+* At least δA cells receive at least c√A departures each.
+* The j-th largest count is at most C√A (A/j)^p for 1 ≤ j ≤ 2A,
+  with fixed 0 ≤ p < 1.
+
+Here δ, c and C are fixed positive constants. Summing the lower bound
+and the integrable upper envelope gives Θ(A^(3/2)) steps in each band.
+Summing the geometric series and using monotonicity gives area
+Θ(t^(2/3)). Width still needs a separate bound O(√A) on box side
+at area A. The reverse inequality follows by packing. These are
+sufficient conditions only. Neither local-time bound has been
+established for a candidate ant. The upper bound deliberately allows
+a few cells to be visited much more often than the median.
