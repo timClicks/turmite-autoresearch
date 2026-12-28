@@ -372,3 +372,12 @@ Completed exit-check for the earlier starts. Require exact match on their input 
 
 ### 2026-12-29T06:42:02+13:00 · 1a09108 · observation
 Known losses and planted signal passed. All 15,331 old focal rows and all direct stops agreed, including 2,282 hits, 13,049 exits, zero pending. Original training predictions matched. Focal exits 27,681 of 32,441 with 24,473 waiting at 64. Comparator exits 5,471 of 5,713. All outcomes supported. Freeze the training digests and score on 202612290101..116.
+
+### 2026-12-29T06:42:30+13:00 · 3b9222e · observation
+exit-fresh finished for both rules. Found 32 completion files. Scoring will recheck the manifest before comparing with the new paths.
+
+### 2026-12-29T06:42:34+13:00 · 3b9222e · observation
+Locked release suite finished successfully, 237 passed, two test threads and two Rayon workers.
+
+### 2026-12-29T06:43:16+13:00 · 3b9222e · observation
+Refit digests matched and all direct paths agreed. All 16 starts per rule supported. Focal 13,891 exits, 1,636 waits at 2^20. B−C .00105350 (SD .00074701, 16 wins), B−E .00004282 (.00023203, 8), E−CE .00112413 (.00082411, 15), H−E .00000628 (.00019073, 9). All three predictions failed. Among 12,301 lag-64 survivors B−E was negative on average. Shorter horizon and comparator show somewhat larger exit gains, still well below the respective colour gains.
