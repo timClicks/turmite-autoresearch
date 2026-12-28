@@ -76,12 +76,14 @@ def features(t, word):
             "Q":np.column_stack([base,hist])}
 
 
-def fit(x,y,key):
+def fit(x,y,key, *, numeric_last=False):
     categorical = np.zeros(x.shape[1],dtype=bool)
     if key not in "AV":
         categorical[30:32] = True
     if key=="C":
         categorical[32:] = True
+    if numeric_last:
+        categorical[-1] = False
     return HistGradientBoostingClassifier(
         max_iter=80, learning_rate=.06, max_leaf_nodes=7,
         min_samples_leaf=50, l2_regularization=2, early_stopping=False,

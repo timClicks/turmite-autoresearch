@@ -366,3 +366,9 @@ Separate original gains restricted to exits, refits among exits, and refits amon
 
 ### 2026-12-29T06:38:46+13:00 · db5972d · observation
 Added direct stops and compared against reference paths in the snapshots property test. Release example test passed (seed 20261229), fresh release executable SHA256 6dfe6c172d1571eba2401a38727fdc907b5655dcee67ea7ca05d8d3483626aa1. Next validate on the previous focal panel.
+
+### 2026-12-29T06:39:50+13:00 · 1a09108 · observation
+Completed exit-check for the earlier starts. Require exact match on their input rows, lags and per-start counts and compare every replay with the actual path before fitting.
+
+### 2026-12-29T06:42:02+13:00 · 1a09108 · observation
+Known losses and planted signal passed. All 15,331 old focal rows and all direct stops agreed, including 2,282 hits, 13,049 exits, zero pending. Original training predictions matched. Focal exits 27,681 of 32,441 with 24,473 waiting at 64. Comparator exits 5,471 of 5,713. All outcomes supported. Freeze the training digests and score on 202612290101..116.
