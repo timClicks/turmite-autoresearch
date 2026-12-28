@@ -22,7 +22,7 @@ import polars as pl
 random.seed(20261224)
 root=next(x for x in [Path.cwd(),*Path.cwd().parents] if (x/'Cargo.toml').is_file())
 r=root/'experiments/active/2026-12-fixed-exit/results'
-print('Evidence 9d72a578d9128ea27c37e86d0ad611de8015102e')
+print('Evidence f82b430ea7e1199c2104c379bf67075c571118fe')
 for f in sorted(r.glob('*.csv')):
     print(f.name, hashlib.sha256(f.read_bytes().replace(bytes([13,10]),bytes([10]))).hexdigest())
 read=lambda name: pl.read_csv(r/(name+'.csv'),infer_schema_length=None)
@@ -497,6 +497,70 @@ md("""Each dot is one RLLLRRLRRRLR start. Diamonds show means. The horizontal sc
 Even matching the exit time, the within-group advantage at the later deadline was positive on 14 starts. Among trips still waiting at 64 the count was 13. These are the same test starts used to suggest the check. The crossing is a poor summary here. The surrounding colours could predict the field outside, or matter when the ant comes back into the patch. Which happens first, a change in route outside or a consequential reread inside?""")
 ])
 
+book.cells.extend([
+md("""## How long until the ant first steps back inside?
+
+Keep the same patch, even if the ant travels far away. Start on the first outside tile. The first step from it is parallel to the side, so two moves is the earliest re-entry. Stop on landing anywhere inside, before reading the tile. This makes the first outside leg special. During it, nothing inside the patch can directly steer the ant.
+
+Train as for the exit forecasts. Use fresh seeds 202612290201 through 216 on each word. Predict the probability of still being outside at eight deadlines, with one fit per deadline. ED knows the baseline context, visited mask, two LR colours, precise crossing (including heading) and exit lag. CED adds the remaining colours from before L. Compare on the same trips. The primary forecast required a mean reduction of at least .001 in squared error on RLLLRRLRRRLR and wins on at least three quarters of starts. At 65,536 we predicted a positive mean with as many wins."""),
+code("""entry=read('colour_entry_scores').with_columns(
+    outside_rate=pl.col('outside')/pl.col('n'), target_rate=pl.col('target')/pl.col('n'),
+    gain=pl.col('ED')-pl.col('CED'), within=pl.col('within_ED')-pl.col('within_CED'))
+runs=read('colour_entry_runs')
+print(runs.group_by('rule').agg(pl.col('n','hit','exits','pending').sum()).sort('rule'))
+assert (entry['n']>=100).all() and (entry['outside']<=entry['target']).all()
+for (word,seed),t in entry.partition_by(['rule','seed'],as_dict=True).items():
+    t=t.sort('power')
+    assert t['power'].to_list()==[1,2,4,6,8,12,16,20]
+    assert t['outside'].is_sorted(descending=True) and t['target'].is_sorted(descending=True)
+    assert t['n'].unique().item()==runs.filter((pl.col('rule')==word)&(pl.col('seed')==seed))['exits'].item()
+for (word,k),t in entry.sort(['rule','power','seed']).partition_by(['rule','power'],as_dict=True).items():
+    print(word,2**k,'outside',t['outside'].sum(),'target',t['target'].sum(),
+          'gain and within (mean, SD, wins)',(stats(t['gain']),stats(t['within'])) if t['gain'].count() else 'low training support')
+f=entry.filter(pl.col('rule')==focal)
+overall=f.group_by('seed').agg(pl.col('gain','within').mean()).sort('seed')
+assert f['gain'].count()==16*8
+print('Eight horizons',stats(overall['gain']),stats(overall['within']))"""),
+code("""q=f.group_by('power').agg(pl.col('outside_rate','target_rate','gain').mean(),
+                         pl.col('gain').std().alias('sd')).sort('power')
+ks=q['power'].to_numpy()
+fig,axes=plt.subplots(1,2,figsize=(11,3.7),layout='constrained')
+ax=axes[0]
+for name,label,colour in [('target_rate','Still waiting for original square','#65518b'),
+                          ('outside_rate','Still on first trip outside','#08746d')]:
+    ax.plot(ks,q[name].to_numpy()*100,'o-',lw=2,ms=5,label=label,color=colour)
+ax.set_ylim(-3,104)
+ax.set_ylabel('Mean across starts (%)')
+ax.set_title('Two different waits',loc='left')
+ax.legend(frameon=False,fontsize=9)
+ax=axes[1]
+ax.axhline(0,lw=1,color='#849797')
+ax.errorbar(ks,q['gain'].to_numpy()*1000,yerr=q['sd'].to_numpy()*1000,
+            fmt='o-',color='#b44926',capsize=4,lw=1.7,ms=5)
+ax.set_title('What the colours add',loc='left')
+ax.set_ylabel('Brier loss reduction × 1,000')
+for ax in axes:
+    ax.set_xticks(ks,['2','4','16','64','256','4,096','65,536','1,048,576'],rotation=40,ha='right')
+    ax.set_xlabel('Moves since first exit')
+    ax.spines[['top','right']].set_visible(False)
+    ax.grid(axis='y',alpha=.18)
+plt.show()"""),
+md("""Both predictions passed. The left panel uses the same exit clock for two events. At the last deadline only 174 of the 1,481 pooled waits for the original square were still on the initial outside trip. The right panel shows the mean reduction from adding the 23 colours, with between-start sample SD. Points are separate forecasts. When late trips are rare, even a constant probability can have small squared error.
+
+On RLRLLLLLLRLR the picture helped at 2 and 4 moves. At 16 through 256 moves the mean gain was negative. There were too few training positives to score longer horizons on that word.
+
+**Exploratory check after scoring**. Could recognising the quickest turnarounds explain the long-deadline result? Refit on trips surviving 2 or 64 moves outside, keeping deadlines measured from exit."""),
+code("""conditional=read('colour_entry_conditional')
+for (cutoff,k),t in conditional.partition_by(['cutoff','power'],as_dict=True).items():
+    assert t.height==16 and t['n'].min()>=100
+    assert t['n'].sum()==f.filter(2**pl.col('power')==cutoff)['outside'].sum()
+    assert t['late'].sum()==f.filter(pl.col('power')==k)['outside'].sum()
+    print('past',cutoff,'deadline',2**k,t['n'].sum(),stats(t['ED']-t['CED']))"""),
+md("""After 64 the gain at 65,536 was positive on eleven starts. Its mean rose, against the exploratory expectation, but varied widely. Evidence for timing among prolonged trips is weaker. No independent panel was used for this check.
+
+Colours inside cannot directly change this leg once the ant exits. They may tell us about the surrounding field through the history of the walk. Which exterior tiles make the two-move returns predictable?""")
+])
+
 for i,c in enumerate(book.cells):
     c.id=f"exit-{i}"
 NotebookClient(book,timeout=90,kernel_name="python3").execute(cwd=str(p))
@@ -514,6 +578,7 @@ descriptions = [
 descriptions.append("The two LR endings have much lower waiting fractions than the other four open turn triples in both large focal panels.")
 descriptions.append("Colour positions and next instructions have similar gains. The highest risk fifth waits more often than the lowest on each test start.")
 descriptions.append("The crossing improves predictions a little at 65,536 moves and barely at a million. Colours still help given the crossing at both deadlines.")
+descriptions.append("The share still on the first trip outside drops faster than the share waiting for the original square. Adding colours helps most at two and four moves.")
 for output, description in zip(figures, descriptions, strict=True):
     output.metadata.setdefault("image/png", {})["alt"] = description
 nb.validate(book)

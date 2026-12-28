@@ -423,3 +423,9 @@ After seeing the main scores (29743c30a6101fa013501226b1604489cc0f77f5), searche
 
 ### 2026-12-29T06:55:38+13:00 · b9880d1 · observation
 Conditional counts matched both horizons per start, all groups supported. After 2 moves, 65,536 gain .001350 ± .001211 (14/16). After 64, .001721 ± .003051 (11/16). The latter mean rose despite fewer wins, contrary to the expected decrease. Different prevalence and few events limit interpretation, especially at a million. Retain as exploratory. Primary predictions passed. Comparator mixed with no registered rejection criterion. No exclusion.
+
+### 2026-12-29T06:56:43+13:00 · f82b430 · observation
+Executed the notebook, checked the two clocks, paired losses and conditional denominators, and inspected the plot. A return to the perimeter can substantially precede a visit to the target.
+
+### 2026-12-29T06:57:50+13:00 · ff3f7c1 · decision
+Atlas validation, eight atlas tests, two experiment tests and HTML conversion passed. Retain the evidence of predictive information before any interior reread. The outside turns and later passages through the patch remain open.
