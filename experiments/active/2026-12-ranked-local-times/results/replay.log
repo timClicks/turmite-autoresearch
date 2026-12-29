@@ -1,0 +1,18 @@
+start_utc 2026-12-29T19:57:18.360420+00:00
+head 682494bf8911069b9169d60b9d10876a117bcfd6
+RAYON_NUM_THREADS=1
+command uv run --frozen --offline experiments/active/2026-12-ranked-local-times/scripts/replay.py
+script sha256 e8c73e17f75911ff52019e8636ee68bb308a6bcd7960c63be9f9f14c2903844f
+git status --porcelain --untracked-files=all:
+?? experiments/active/2026-12-ranked-local-times/results/replay.log
+identical calibration/rotor_20261230101.csv sha256 93a1852f4a080c48eca522c6c5186c6d85c2b4182fd5959dcba6454f9aba7e8e
+identical calibration/rw_20261230101.csv sha256 9562c6c3b49edf8ccb457944de5e8b44849119f05357d3d62d199f7afd716c64
+identical target/RLLLLRLLRLRL_20261230201.csv sha256 72c3296eb54c0f0c87367374340d977330abf91986e855cd735c19955773afa0
+identical target/RLLLRRLRRRLR_20261230201.csv sha256 32e20245de75020d296aff5cbcb73fd06bf5f4839c36101927fe78822dedaf0c
+identical target/RLLRRLLLLLLL_20261230201.csv sha256 236badca59fc5c60e94cbaa87451859b0d2b972f79f907627d70163650c50cf0
+identical target/RLRLLLLLLRLR_20261230201.csv sha256 028fc7a83079c3505477e42b9f92cc232ea525b81308a7a142ea2e46d1d15ae4
+identical target/RLRLRLLL_20261230201.csv sha256 d791256bb7b7303f9814acdf2dabac58b54fee853d21837365f92364bee25256
+identical target/RLRLRRL_20261230201.csv sha256 109141a77b74998858ec727c4c80c6d8119ebc2c8540b552dba6afb3afb8c12d
+identical target/blank-RL_0.csv sha256 af93c57ea14c9c8555b901a6a8dbcec2a3a71dbe395a25d0fc8befd6c810a7cc
+end_utc 2026-12-29T19:57:22.472719+00:00
+exit_status 0

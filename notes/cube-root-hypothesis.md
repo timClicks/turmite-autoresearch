@@ -161,3 +161,17 @@ at area A. The reverse inequality follows by packing. These are
 sufficient conditions only. Neither local-time bound has been
 established for a candidate ant. The upper bound deliberately allows
 a few cells to be visited much more often than the median.
+
+## 30 December 2026 · Ranked departures in finite doubling windows
+
+[Registered test](../experiments/active/2026-12-ranked-local-times/README.md#completed-study--30-december-2026),
+[evidence](https://github.com/timClicks/turmite-autoresearch/tree/682494bf8911069b9169d60b9d10876a117bcfd6/experiments/active/2026-12-ranked-local-times/results/target_verdicts.csv). After calibration on rotor and random-walk controls,
+six rules with six fresh patched starts each were compared between area-doubling bands starting at
+4096 and 131072 cells. Each of the four registered predictions passed on five of six rules.
+Five rules continued to revisit their oldest cells. RLRLRLLL missed the bulk and total-duration
+stability thresholds. RLLRRLLLLLLL missed the old-cell prediction; post hoc, three of its six starts
+abandoned the oldest quarter in the final band. Its mean-based bulk test nevertheless passed,
+while none of its individual starts met that test.
+These observations are compatible with a uniform upper envelope over the measured windows,
+but prove neither sufficient bound. See
+[NR-20261230-ranked-local-times](pruning-index/entries/NR-20261230-ranked-local-times.md).
