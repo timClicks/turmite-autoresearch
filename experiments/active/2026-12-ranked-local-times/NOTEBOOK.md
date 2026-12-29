@@ -22,3 +22,9 @@ abandonment of the old interior. No implementation or measurement yet.
 Visited area counts every cell on its first arrival, including initially coloured
 patch cells. Departures are reads. Compare per-cell counts with an independent
 reference reconstruction. Status: untested.
+
+### 2026-12-30 08:55:09 (+1300) · 89b488f3 · intent
+
+Registration was pushed as 89b488f3. Implemented the tiled sampler, reference
+comparisons and analysis driver. Committing implementation before oracle tests
+and calibration. Pruning revision and decision remain those recorded above.
