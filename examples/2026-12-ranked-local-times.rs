@@ -12,7 +12,10 @@ const HEADER: &str = "walker,seed,a,tau_start,tau_end,duration,b,u0,u25,u50,u75,
 
 #[derive(Clone)]
 struct Cell {
+    // Coordinates let the oracle check the final colour at every discovered cell.
+    #[cfg_attr(not(test), allow(dead_code))]
     x: i32,
+    #[cfg_attr(not(test), allow(dead_code))]
     y: i32,
     colour: u8,
     count: u32,

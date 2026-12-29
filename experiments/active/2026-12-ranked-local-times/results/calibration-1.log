@@ -1,0 +1,51 @@
+start_utc 2026-12-29T19:56:05.549527+00:00
+head 19755cc62d0fbbe0170bb51622b865d569c5820c
+$ cargo test --release --locked -j 4 --example 2026-12-ranked-local-times
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests examples/2026-12-ranked-local-times.rs (target/release/examples/2026_12_ranked_local_times-8b41c9d6e855b64e)
+
+running 4 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2026-12-ranked-local-times
+   Compiling turmite v0.1.0 (/workspace/turmite-autoresearch)
+warning: fields `x` and `y` are never read
+  --> examples/2026-12-ranked-local-times.rs:15:5
+   |
+14 | struct Cell {
+   |        ---- fields in this struct
+15 |     x: i32,
+   |     ^
+16 |     y: i32,
+   |     ^
+   |
+   = note: `Cell` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `turmite` (example "2026-12-ranked-local-times") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.51s
+exit 0
+binary sha256 a8f20ab717dd9141ffd18430a994a59c3e05a0c1f90ed0d51f1ae976ca183020
+$ target/release/examples/2026-12-ranked-local-times experiments/active/2026-12-ranked-local-times calibration
+rotor_20261230101: 8 bands, 9548850 steps
+rotor_20261230102: 8 bands, 9740800 steps
+rotor_20261230103: 8 bands, 10289781 steps
+rotor_20261230104: 8 bands, 9904433 steps
+rotor_20261230105: 8 bands, 9420915 steps
+rotor_20261230106: 8 bands, 9935853 steps
+rw_20261230101: 8 bands, 1205879 steps
+rw_20261230102: 8 bands, 1277766 steps
+rw_20261230103: 8 bands, 1549850 steps
+rw_20261230104: 8 bands, 1309322 steps
+rw_20261230105: 8 bands, 1358476 steps
+rw_20261230106: 8 bands, 1656646 steps
+exit 0
+end_utc 2026-12-29T19:56:06.485397+00:00
+head 19755cc62d0fbbe0170bb51622b865d569c5820c
+exit_status 0

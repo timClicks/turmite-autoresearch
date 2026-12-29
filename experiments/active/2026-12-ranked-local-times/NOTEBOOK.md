@@ -42,3 +42,14 @@ metadata; the driver now uses the locked project dependencies.
 oracle-2 passed all four tests: ant and control trajectories match the sparse
 references step for step, departure maps reconstruct the same statistics,
 synthetic profiles and capped-run retention pass. Starting control calibration.
+
+### 2026-12-30 08:56:19 (+1300) · 19755cc6 · observation
+
+calibration-1: all six rotor and six random-walk runs completed. Gate passed:
+results/calibration_gate.txt. Rotor effective area exponent was 0.712764
+(between-seed SD 0.01461), bias +0.046097 from 2/3; see calibration_verdicts.csv.
+Rotor normalized bulk decreased over this finite window but remained within
+the registered range. The random walk also passes the one-sided P2 because its
+normalized maximum decreases; P2 alone cannot establish cube-root scaling.
+No thresholds changed. Added non-functional attributes for coordinates read
+only by oracle tests. Proceeding to the frozen target panel.
