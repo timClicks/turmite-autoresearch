@@ -36,3 +36,9 @@ when the ant remained at the starting area after beginning the band. Fixed it
 to apply only before the first band. No calibration or target run had started.
 Two earlier driver invocations failed before execution because of script
 metadata; the driver now uses the locked project dependencies.
+
+### 2026-12-30 08:56:05 (+1300) · 89c0f9a3 · observation
+
+oracle-2 passed all four tests: ant and control trajectories match the sparse
+references step for step, departure maps reconstruct the same statistics,
+synthetic profiles and capped-run retention pass. Starting control calibration.
