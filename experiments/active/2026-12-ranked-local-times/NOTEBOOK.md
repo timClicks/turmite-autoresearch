@@ -28,3 +28,11 @@ reference reconstruction. Status: untested.
 Registration was pushed as 89b488f3. Implemented the tiled sampler, reference
 comparisons and analysis driver. Committing implementation before oracle tests
 and calibration. Pruning revision and decision remain those recorded above.
+
+### 2026-12-30 08:56:00 (+1300) · f838e5da · deviation
+
+The first oracle log (oracle-1) failed: the initial-band condition also fired
+when the ant remained at the starting area after beginning the band. Fixed it
+to apply only before the first band. No calibration or target run had started.
+Two earlier driver invocations failed before execution because of script
+metadata; the driver now uses the locked project dependencies.

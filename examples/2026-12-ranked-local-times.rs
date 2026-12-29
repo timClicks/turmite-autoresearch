@@ -198,7 +198,7 @@ fn run<W: Walker>(
     let mut began = false;
     loop {
         let area = board.cells.len();
-        if area == a || (began && area == 2 * a) {
+        if (!began && area == a) || (began && area == 2 * a) {
             if began {
                 let counts: Vec<u32> = board.cells.iter().map(|c| c.count).collect();
                 let s = stats(&counts);

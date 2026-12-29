@@ -1,0 +1,41 @@
+start_utc 2026-12-29T19:55:29.343539+00:00
+head f838e5da8c4c31637543bb18101fb765d4e0f79e
+$ cargo test --release --locked -j 4 --example 2026-12-ranked-local-times
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests examples/2026-12-ranked-local-times.rs (target/release/examples/2026_12_ranked_local_times-8b41c9d6e855b64e)
+
+running 4 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::synthetic_profiles ... ok
+test tests::ants_match_reference_step_for_step ... FAILED
+test tests::control_walkers_match_reference_step_for_step ... FAILED
+
+failures:
+
+---- tests::ants_match_reference_step_for_step stdout ----
+
+thread 'tests::ants_match_reference_step_for_step' (165711) panicked at examples/2026-12-ranked-local-times.rs:322:13:
+assertion `left == right` failed
+  left: 16
+ right: 32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::control_walkers_match_reference_step_for_step stdout ----
+
+thread 'tests::control_walkers_match_reference_step_for_step' (165713) panicked at examples/2026-12-ranked-local-times.rs:322:13:
+assertion `left == right` failed
+  left: 32
+ right: 64
+
+
+failures:
+    tests::ants_match_reference_step_for_step
+    tests::control_walkers_match_reference_step_for_step
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--example 2026-12-ranked-local-times`
+exit 101
+end_utc 2026-12-29T19:55:29.444357+00:00
+head f838e5da8c4c31637543bb18101fb765d4e0f79e
+exit_status 101
