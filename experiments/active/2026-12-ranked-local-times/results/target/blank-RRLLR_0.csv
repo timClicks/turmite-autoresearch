@@ -1,0 +1,2 @@
+walker,seed,a,tau_start,tau_end,duration,b,u0,u25,u50,u75,g,o,z,n,top,box
+# status=capped,steps=536870912,area=1945,cap=536870912,first=1024,last=131072

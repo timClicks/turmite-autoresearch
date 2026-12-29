@@ -1,0 +1,19 @@
+start_utc 2026-12-29T19:56:00.246050+00:00
+head 89c0f9a3ec8968511c2e4eafbe93e7a2a7f5e076
+$ cargo test --release --locked -j 4 --example 2026-12-ranked-local-times
+   Compiling turmite v0.1.0 (/workspace/turmite-autoresearch)
+    Finished `release` profile [optimized] target(s) in 0.55s
+     Running unittests examples/2026-12-ranked-local-times.rs (target/release/examples/2026_12_ranked_local_times-8b41c9d6e855b64e)
+
+running 4 tests
+test tests::synthetic_profiles ... ok
+test tests::capped_run_retains_completed_bands ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit 0
+end_utc 2026-12-29T19:56:00.865861+00:00
+head 89c0f9a3ec8968511c2e4eafbe93e7a2a7f5e076
+exit_status 0

@@ -1,0 +1,16 @@
+start_utc 2026-12-29T19:55:29.343539+00:00
+head f838e5da8c4c31637543bb18101fb765d4e0f79e
+command uv run --frozen --offline experiments/active/2026-12-ranked-local-times/scripts/study.py oracle
+script study.py
+sha256sum 883d05a7242fac89e2338da12d695b9d45eb08f533838f20b0791c4ae12b7d99
+sha256 754da25f41fb6757fdc20ef520a884c4ec9c15771c16a54c1193b8affe8ccdcb examples/2026-12-ranked-local-times.rs
+sha256 728af9237e62dcfb187d2546af1c2cfefaa00dab723c71f6d6c51b69c35a418e experiments/active/2026-12-ranked-local-times/specs.csv
+sha256 718e5ba667b3004da23e22518dd88bfc3051acfbda905fb14fe4dfaa000725e0 Cargo.lock
+sha256 b0af85354a09d06121fe92cd60978a9ba038c689b033be366796ebb83a0be142 uv.lock
+environment RAYON_NUM_THREADS=4 RUST_TEST_THREADS=4 PROPTEST_RNG_SEED=20261230 POLARS_MAX_THREADS=1
+parameters cap=2^29 first_A=2^10 last_A=2^17
+git status --porcelain (including untracked):
+experiment status:
+?? experiments/active/2026-12-ranked-local-times/results/oracle-1.provenance.txt
+end_utc 2026-12-29T19:55:29.444357+00:00
+exit_status 101

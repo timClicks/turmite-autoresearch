@@ -992,3 +992,8 @@ visits still to come, a different initial colour can preserve the
 path only if its next r cyclic turns match the r turns starting at
 rank m−r. This condition can be tested on the word. It says nothing
 about whether a blank-start prefix can supply that colour.
+
+Recorded 30 December 2026: the
+[finite ranked-departure test](../experiments/active/2026-12-ranked-local-times/README.md#completed-study--30-december-2026)
+found no growth of the normalized maximum across the two main windows of six rules.
+The bounds remain unproved. A per-start test is needed for the mixed behaviour of RLLRRLLLLLLL.

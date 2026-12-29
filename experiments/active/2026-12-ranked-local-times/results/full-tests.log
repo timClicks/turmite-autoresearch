@@ -1,0 +1,113 @@
+start_utc unknown (full-suite start not separately recorded)
+recorded_utc 2026-12-29T19:59:40Z
+head 682494bf8911069b9169d60b9d10876a117bcfd6
+command PROPTEST_RNG_SEED=20261230 RAYON_NUM_THREADS=4 cargo test --release --locked -j 4
+    Finished `release` profile [optimized] target(s) in 1.12s
+     Running unittests src/lib.rs (target/release/deps/turmite-d8754d0405ed6ffb)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+     Running unittests src/bin/colourstats.rs (target/release/deps/colourstats-c50c338aa3c3fe12)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/confirm.rs (target/release/deps/confirm-b9c10a1cc5bdc69d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ext.rs (target/release/deps/ext-210cf254d1d87986)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/falsify.rs (target/release/deps/falsify-8b401f26f7e5d8f3)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/falsify_search.rs (target/release/deps/falsify_search-dcdda4e6b45c1ccc)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/growth.rs (target/release/deps/growth-483fc8bc73d2d3dc)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/invariants.rs (target/release/deps/invariants-40502ce7f3178b3c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/probe.rs (target/release/deps/probe-4828973302c2312a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sweep.rs (target/release/deps/sweep-b6017f5f9b3ea61a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sweep_lean.rs (target/release/deps/sweep_lean-daacdef8865e9e8e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/ant.rs (target/release/deps/ant-e65951b6fb138bb3)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+     Running tests/biased_rotor.rs (target/release/deps/biased_rotor-3bc04d2f01bc134a)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.75s
+     Running tests/boundary_excursions_escape.rs (target/release/deps/boundary_excursions_escape-a964f9d5a3788c77)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+     Running tests/colourflux.rs (target/release/deps/colourflux-9c0be725a6d903a4)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running tests/colours.rs (target/release/deps/colours-c3b250596c6caa6f)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+     Running tests/edge_renewal.rs (target/release/deps/edge_renewal-56742475ef0c181f)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/edge_trace.rs (target/release/deps/edge_trace-2ddf47b5523dd578)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+     Running tests/equiv.rs (target/release/deps/equiv-59504f76e13037c8)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/excursions.rs (target/release/deps/excursions-1ffc1790f4fa76b2)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+     Running tests/ext.rs (target/release/deps/ext-feb304e7dabca154)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+     Running tests/falsify.rs (target/release/deps/falsify-0ad7fcf26ccfe9ee)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+     Running tests/field_age.rs (target/release/deps/field_age-c804f8b2aa0bfff7)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+     Running tests/first_passage.rs (target/release/deps/first_passage-78ea9748b380296f)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+     Running tests/fixed_area.rs (target/release/deps/fixed_area-5eeffa14950b1b08)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+     Running tests/fresh_set.rs (target/release/deps/fresh_set-0f9134bf25b752ca)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running tests/fresh_turn.rs (target/release/deps/fresh_turn-f58ef96fad35d677)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running tests/gpu.rs (target/release/deps/gpu-b60de8fae700b7d9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/gpu_probe.rs (target/release/deps/gpu_probe-cd56eb43647a2d39)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/hybrid_walker.rs (target/release/deps/hybrid_walker-29438c2e748e2ce4)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running tests/invariants.rs (target/release/deps/invariants-c9775a3c34e89ab0)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/kappa_first_passage.rs (target/release/deps/kappa_first_passage-c02641ed07d76a73)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/kappa_rs_bulk.rs (target/release/deps/kappa_rs_bulk-91cbe80b63c93eb6)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+     Running tests/kappa_square_loop.rs (target/release/deps/kappa_square_loop-5228c6d30eebd9e0)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.84s
+     Running tests/lattice_probe.rs (target/release/deps/lattice_probe-29df22b27468437e)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/lattice_trace.rs (target/release/deps/lattice_trace-37d591fe706d4804)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running tests/leak_walker.rs (target/release/deps/leak_walker-63f2dd0368fa1663)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running tests/lean.rs (target/release/deps/lean-b60d64d9af1ea9f5)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running tests/lean_ckpt.rs (target/release/deps/lean_ckpt-325e129cf6fe43d2)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+     Running tests/local_memory.rs (target/release/deps/local_memory-e68771d40157fc10)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running tests/memory_walkers.rs (target/release/deps/memory_walkers-f8b5868f5d5428a1)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/onset.rs (target/release/deps/onset-9b99f63ec6388d4e)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+     Running tests/portable_gpu.rs (target/release/deps/portable_gpu-081c795bbc67554b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/prefix_exposure.rs (target/release/deps/prefix_exposure-db34f0fd8611c0f8)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.98s
+     Running tests/prefix_horizon.rs (target/release/deps/prefix_horizon-77ae70fbac33e9d9)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.64s
+     Running tests/probe.rs (target/release/deps/probe-637260771bd49c5b)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+     Running tests/replica_depth.rs (target/release/deps/replica_depth-190e1403e8fbf3ab)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/return_gates.rs (target/release/deps/return_gates-7d7a03374b994040)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+     Running tests/sectors.rs (target/release/deps/sectors-81f60bca2cae44e3)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+     Running tests/seed.rs (target/release/deps/seed-9372a08023120f19)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+     Running tests/sparse_bg.rs (target/release/deps/sparse_bg-e401fec8847d7c2c)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.43s
+     Running tests/tiled.rs (target/release/deps/tiled-4f40c23deb7f0bcb)
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.64s
+     Running tests/turmite_walker.rs (target/release/deps/turmite_walker-d20c27c77326b11f)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit_status 0
