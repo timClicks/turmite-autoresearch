@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["polars", "numpy"]
-# ///
 """Run and score the registered ranked local-time study.
 
 Usage: uv run --frozen --offline experiments/active/2026-12-ranked-local-times/scripts/study.py oracle|calibration|target
