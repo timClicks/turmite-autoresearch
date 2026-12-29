@@ -1,0 +1,24 @@
+# Lab notebook: ranked departure counts across area doublings
+
+Append-only. Newest entry last.
+
+### 2026-12-30 08:53:22+13:00 · 6c0d87c9 · intent
+
+Session start, before the first experiment command. Registered a test of the
+29 December local-time bounds, with competing hypotheses about hotspots and
+abandonment of the old interior. No implementation or measurement yet.
+
+### 2026-12-30 08:53:22+13:00 · 6c0d87c9 · decision
+
+- Index revision and search commands: `6c0d87c942c51828ff31647ab75e5a8447cfa66f`; listed all 38 entries and inspected titles and membership predicates. Query: `rg -l -i -e 'RLLLLRLLRLRL|RLLLRRLRRRLR|RLLRRLLLLLLL|RLRLLLLLLRLR|RLRLRLLL|RLRLRRL|RRLLR|ranked|local.time|departure counts|rotor|20261230' notes/pruning-index/entries`. A broader query adding `RL$` was discarded because it matched short substrings broadly. No hits for `20261230` in experiments, notes or blog.
+- Candidate signature IDs: NR-20261025-kappa-exposure-classes-exposed-edge,NR-20261026-wall-vs-memory-no-wall-porous,NR-20261028-excursion-score-compact-d-calibrators,NR-20261218-interior-area-spread,NR-20261224-contour-traffic,NR-20261224-depth-shuffle,NR-20261224-fixed-exit-direction,NR-20261224-fixed-exit-disk,NR-20261224-later-phase,NR-20261224-profile-forecast,NR-20261224-shallow-score,NR-20261225-boundary-counts,NR-20261225-driven-rows,NR-20261225-first-contact,NR-20261225-high-frequency-stays,NR-20261225-phase-one,NR-20261225-rrllr-local-matching,NR-20261225-shift-crossings,NR-20261228-colour-gain,NR-20261228-driven-crossing-excess,NR-20261228-early-miss,NR-20261228-lr-deadline,NR-20261228-repeated-misses,NR-20261229-driven-layer-excess,NR-20261229-lr-crossing.
+- Scope comparison: these records concern boundary exposure, perturbed fresh-ground turns, excursion scores, interior-area spread, fixed-exit forecasts and writes, or RRLLR crossing bounds. Their membership is limited to specified panels or driven constructions. None measures ranked departures across area-doubling intervals. The seeds here are new. RL is a blank-start highway control; no blanket exclusion of RL was found.
+- Decision: run all specs; skip none; reopen none.
+- Run spec and exclusions: [specs.csv](specs.csv). Included: six previously studied fixed-exit rules, with fresh radius-two patches, and controls. Excluded before any run: the six fresh rules and seeds reserved by open PR #57, and other reserved confirmation cohorts. These exclusions protect reserved inputs; they are not pruning-index exclusions.
+- Compute/stopping budget: 50 runs, at most 2^29 steps each, four worker threads; stop at 262,144 discovered cells or the cap. Target runs only after every calibration gate passes. No replacements, no extension or tuning after seeing target data. Stop after scoring this single panel.
+
+### 2026-12-30 08:53:22+13:00 · 6c0d87c9 · assumption
+
+Visited area counts every cell on its first arrival, including initially coloured
+patch cells. Departures are reads. Compare per-cell counts with an independent
+reference reconstruction. Status: untested.
