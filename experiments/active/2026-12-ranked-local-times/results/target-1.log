@@ -1,0 +1,64 @@
+start_utc 2026-12-29T19:56:22.616269+00:00
+head 2c97845a01a7ce911ebab9410a89f378b2c89aa4
+$ cargo test --release --locked -j 4 --example 2026-12-ranked-local-times
+   Compiling turmite v0.1.0 (/workspace/turmite-autoresearch)
+    Finished `release` profile [optimized] target(s) in 0.50s
+     Running unittests examples/2026-12-ranked-local-times.rs (target/release/examples/2026_12_ranked_local_times-8b41c9d6e855b64e)
+
+running 4 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2026-12-ranked-local-times
+   Compiling turmite v0.1.0 (/workspace/turmite-autoresearch)
+    Finished `release` profile [optimized] target(s) in 0.51s
+exit 0
+binary sha256 5b853607b9fa2717580a92ff993e590b21df435c088206e24f842172d80204d1
+$ target/release/examples/2026-12-ranked-local-times experiments/active/2026-12-ranked-local-times target
+RLLLLRLLRLRL_20261230201: 8 bands, 59264139 steps
+RLLLLRLLRLRL_20261230202: 8 bands, 58487137 steps
+RLLLLRLLRLRL_20261230203: 8 bands, 60146941 steps
+RLLLLRLLRLRL_20261230204: 8 bands, 56541674 steps
+RLLLLRLLRLRL_20261230205: 8 bands, 57781533 steps
+RLLLLRLLRLRL_20261230206: 8 bands, 59400987 steps
+RLLLRRLRRRLR_20261230201: 8 bands, 56983274 steps
+RLLLRRLRRRLR_20261230202: 8 bands, 56724090 steps
+RLLLRRLRRRLR_20261230203: 8 bands, 53471004 steps
+RLLLRRLRRRLR_20261230204: 8 bands, 57958173 steps
+RLLLRRLRRRLR_20261230205: 8 bands, 66846786 steps
+RLLLRRLRRRLR_20261230206: 8 bands, 58581457 steps
+RLLRRLLLLLLL_20261230201: 8 bands, 627275 steps
+RLLRRLLLLLLL_20261230202: 8 bands, 9151035 steps
+RLLRRLLLLLLL_20261230203: 8 bands, 49655939 steps
+RLLRRLLLLLLL_20261230204: 8 bands, 3680490 steps
+RLLRRLLLLLLL_20261230205: 8 bands, 45065212 steps
+RLLRRLLLLLLL_20261230206: 8 bands, 56849347 steps
+RLRLLLLLLRLR_20261230201: 8 bands, 142801131 steps
+RLRLLLLLLRLR_20261230202: 8 bands, 141820648 steps
+RLRLLLLLLRLR_20261230203: 8 bands, 135250114 steps
+RLRLLLLLLRLR_20261230204: 8 bands, 137235403 steps
+RLRLLLLLLRLR_20261230205: 8 bands, 139750578 steps
+RLRLLLLLLRLR_20261230206: 8 bands, 134537441 steps
+RLRLRLLL_20261230201: 8 bands, 18639652 steps
+RLRLRLLL_20261230202: 8 bands, 19089060 steps
+RLRLRLLL_20261230203: 8 bands, 17473819 steps
+RLRLRLLL_20261230204: 8 bands, 17622530 steps
+RLRLRLLL_20261230205: 8 bands, 19581423 steps
+RLRLRLLL_20261230206: 8 bands, 18232899 steps
+RLRLRRL_20261230201: 8 bands, 38362538 steps
+RLRLRRL_20261230202: 8 bands, 40686010 steps
+RLRLRRL_20261230203: 8 bands, 40247509 steps
+RLRLRRL_20261230204: 8 bands, 39101472 steps
+RLRLRRL_20261230205: 8 bands, 40317038 steps
+RLRLRRL_20261230206: 8 bands, 43344019 steps
+blank-RL_0: 8 bands, 1242703 steps
+blank-RRLLR_0: 0 bands, 536870912 steps
+exit 0
+end_utc 2026-12-29T19:56:37.082719+00:00
+head 2c97845a01a7ce911ebab9410a89f378b2c89aa4
+exit_status 0
