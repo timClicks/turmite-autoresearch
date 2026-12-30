@@ -34,3 +34,7 @@ oracle-1 passed: four Rust reference/synthetic tests and all analytic slope and 
 ### 2026-12-31T08:54:13+13:00 · 905662b7 · deviation
 
 An accidental second oracle invocation (oracle-2) ran after committing the first. Both logs are retained. No calibration or target measurement was involved.
+
+### 2026-12-31T08:54:33+13:00 · ab9af33b · observation
+
+calibration-1: all six rotor and six random-walk runs completed; gate PASS. Late G slopes: rotor -0.02363 (individual SD 0.01098), random walk -0.44367 (individual SD 0.04032). Rotor effective area exponent 0.68074, bias +0.01408 from 2/3 (between-seed SD 0.00488). No thresholds changed. Committing calibration before the frozen target panel.

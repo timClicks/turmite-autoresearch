@@ -1,0 +1,45 @@
+start_utc 2026-12-30T19:54:13.503989+00:00
+head ab9af33be18cb7f05dc4585c34777893a8bdfef7
+constant: slope=0.000000000000 category=flattened
+power: slope=-0.125000000000 category=steep continuing decline
+random-walk-like: slope=-0.400000000000 category=steep continuing decline
+inverse logarithm: slope=-0.076171225650 category=slowing decline
+forecast fixture flat: flat=0.000000 power=0.204103 log=0.113458 correction=0.120687
+forecast fixture power: flat=0.204103 power=0.000000 log=0.091718 correction=0.083518
+forecast fixture log: flat=0.113458 power=0.091718 log=0.000000 correction=0.014057
+forecast fixture correction: flat=0.120687 power=0.083518 log=0.014057 correction=0.000000
+$ cargo test --release --locked -j 4 --example 2026-12-rlrlrlll-large-area
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests examples/2026-12-rlrlrlll-large-area.rs (target/release/examples/2026_12_rlrlrlll_large_area-f92ab291d7efad6a)
+
+running 4 tests
+test tests::synthetic_profiles ... ok
+test tests::capped_run_retains_completed_bands ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2026-12-rlrlrlll-large-area
+   Compiling turmite v0.1.0 (/workspace/turmite-autoresearch)
+    Finished `release` profile [optimized] target(s) in 0.56s
+exit 0
+binary sha256 70bbf9bc59860a2c3a26044df9720c9f28716958642474fd5b69c768969d24be
+$ target/release/examples/2026-12-rlrlrlll-large-area experiments/active/2026-12-rlrlrlll-large-area calibration
+rotor_20261231101: 12 bands, 593559786 steps
+rotor_20261231102: 12 bands, 590757660 steps
+rotor_20261231103: 12 bands, 587531214 steps
+rotor_20261231104: 12 bands, 592412343 steps
+rotor_20261231105: 12 bands, 594046272 steps
+rotor_20261231106: 12 bands, 586568241 steps
+rw_20261231101: 12 bands, 24830341 steps
+rw_20261231102: 12 bands, 25106925 steps
+rw_20261231103: 12 bands, 27497073 steps
+rw_20261231104: 12 bands, 27036649 steps
+rw_20261231105: 12 bands, 24538798 steps
+rw_20261231106: 12 bands, 25564452 steps
+exit 0
+end_utc 2026-12-30T19:54:28.206921+00:00
+head ab9af33be18cb7f05dc4585c34777893a8bdfef7
+exit_status 0
