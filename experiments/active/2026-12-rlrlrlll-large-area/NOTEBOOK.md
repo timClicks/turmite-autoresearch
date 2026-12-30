@@ -26,3 +26,7 @@ experiment to active and implemented the sampler and analysis. The driver uses
 full-precision versions of the frozen coefficients; the descriptive correction
 coefficients in the registration were rounded to seven decimal places.
 No change to pruning scope. Committing implementation before oracle checks.
+
+### 2026-12-31T08:54:07+13:00 · 17e58d82 · observation
+
+oracle-1 passed: four Rust reference/synthetic tests and all analytic slope and forecast fixtures passed. See results/oracle-1.log. Starting control calibration.
