@@ -30,3 +30,7 @@ No change to pruning scope. Committing implementation before oracle checks.
 ### 2026-12-31T08:54:07+13:00 · 17e58d82 · observation
 
 oracle-1 passed: four Rust reference/synthetic tests and all analytic slope and forecast fixtures passed. See results/oracle-1.log. Starting control calibration.
+
+### 2026-12-31T08:54:13+13:00 · 905662b7 · deviation
+
+An accidental second oracle invocation (oracle-2) ran after committing the first. Both logs are retained. No calibration or target measurement was involved.

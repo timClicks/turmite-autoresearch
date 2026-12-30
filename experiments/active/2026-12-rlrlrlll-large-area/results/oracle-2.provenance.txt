@@ -1,0 +1,17 @@
+start_utc 2026-12-30T19:54:08.094539+00:00
+head 905662b7b2a7a6ba3b0e290148a944015c0031e5
+command uv run --frozen --offline experiments/active/2026-12-rlrlrlll-large-area/scripts/study.py oracle
+script study.py
+sha256sum c4e46484fb28fe168368f90a303288587d274b0ab454dec39936ab12c87862e0
+sha256 8ec9da1e757d857cfee625a3162b19f23ca096ef4d4195782272d2097fd6c6ee examples/2026-12-rlrlrlll-large-area.rs
+sha256 9b6cdddbdfbd433f13ef106df9ac7c5f10672968201ad5885dd48d24f879bbf6 experiments/active/2026-12-rlrlrlll-large-area/specs.csv
+sha256 7f567c9cf4ce36bf41a3dafd723e1a124dc5ace18311a304f3b2a65d5b8be6bf experiments/active/2026-12-ranked-local-times/results/target_summary.csv
+sha256 718e5ba667b3004da23e22518dd88bfc3051acfbda905fb14fe4dfaa000725e0 Cargo.lock
+sha256 b0af85354a09d06121fe92cd60978a9ba038c689b033be366796ebb83a0be142 uv.lock
+environment RAYON_NUM_THREADS=4 RUST_TEST_THREADS=4 PROPTEST_RNG_SEED=20261231 POLARS_MAX_THREADS=1
+parameters cap=4000000000 first_A=2^10 last_A=2^21
+git status --porcelain (including untracked):
+experiment status:
+?? experiments/active/2026-12-rlrlrlll-large-area/results/oracle-2.provenance.txt
+end_utc 2026-12-30T19:54:08.239938+00:00
+exit_status 0
