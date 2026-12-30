@@ -18,3 +18,11 @@ Session start, before the first experiment command. Chose the RLRLRLLL drift que
 ### 2026-12-31T08:52:42+13:00 · 17547617 · assumption
 
 Extending the previous sampler to larger areas does not change its accounting. Per-cell departure counts fit in u32 because the run cap is below 2^32. Check with oracle tests and by asserting durations. Status: untested.
+
+### 2026-12-31T08:54:01+13:00 · 972294d9 · intent
+
+Registration was committed and pushed as 972294d9 at 08:52:52 NZDT. Moved the
+experiment to active and implemented the sampler and analysis. The driver uses
+full-precision versions of the frozen coefficients; the descriptive correction
+coefficients in the registration were rounded to seven decimal places.
+No change to pruning scope. Committing implementation before oracle checks.
