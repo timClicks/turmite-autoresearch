@@ -1,0 +1,20 @@
+# Lab notebook: RLRLRLLL drift at larger areas
+
+Append-only. Newest entry last.
+
+### 2026-12-31T08:52:42+13:00 · 17547617 · intent
+
+Session start, before the first experiment command. Chose the RLRLRLLL drift question over the per-start RLLRRLLLLLLL prediction question because the former directly tests whether a rule departs from cube-root growth, and yesterday's data already support competing quantitative forecasts. Registered the test; no implementation or measurement yet.
+
+### 2026-12-31T08:52:42+13:00 · 17547617 · decision
+
+- Index revision and search commands: `17547617e488f7d7831a2b47b575991ff7f408a3`; `git rev-parse HEAD`, `rg --files notes/pruning-index/entries` (39 entries; inspected all titles and membership predicates, including the nonstandard cup calibrator), and `rg -n -i -F -e 'RLRLRLLL' -e 'RLRLRRL' -e 'local time' -e 'local-time' -e 'departure counts' -e 'logarithmic correction' -e '20261231' -e 'rotor' notes/pruning-index/entries`. Searches for `20261231` in the working tree and remote branches found no prior use.
+- Candidate signature IDs: NR-20261025-kappa-exposure-classes-exposed-edge, NR-20261026-wall-vs-memory-no-wall-porous, NR-20261028-excursion-score-compact-d-calibrators, NR-20261218-interior-area-spread, NR-20261224-contour-traffic, NR-20261224-fixed-exit-direction, NR-20261224-fixed-exit-disk, NR-20261225-phase-one, NR-20261230-ranked-local-times.
+- Scope comparison: the first eight concern other objectives (exposure, perturbed turns, excursion calibrators, interior spread, contour or fixed-exit forecasts) and other seeds or walkers. NR-20261230-ranked-local-times covers only the failed predictions on its 30 December seeds and windows up to A=2^17; it permits reopening for different starts and a registered larger horizon. Proved entries concern bounded passages, driven RRLLR squares or specific asymptotic orbit conditions, none of which excludes this panel.
+- Decision: run all 28 specs; reopen NR-20261230-ranked-local-times only for this new panel (without changing that record); skip none.
+- Run spec and exclusions: [specs.csv](specs.csv). Included: RLRLRLLL and comparator RLRLRRL on fresh radius-two patches, plus rotor and random-walk controls. Excluded: the rules and seeds reserved by open PR #57 (seeds 202612257…) and all other reserved confirmation cohorts. Those exclusions protect reserved inputs and are not pruning-index exclusions.
+- Compute/stopping budget: 28 runs, four worker threads, cap 4,000,000,000 steps per run; stop on discovering 2^22 cells or at the cap. Expected cost from the previous run's throughput is a few minutes. No replacements, extensions or tuning after seeing target data. Stop after scoring this single panel; any further run needs a new registration. If any oracle or calibration gate fails, stop before target data.
+
+### 2026-12-31T08:52:42+13:00 · 17547617 · assumption
+
+Extending the previous sampler to larger areas does not change its accounting. Per-cell departure counts fit in u32 because the run cap is below 2^32. Check with oracle tests and by asserting durations. Status: untested.
