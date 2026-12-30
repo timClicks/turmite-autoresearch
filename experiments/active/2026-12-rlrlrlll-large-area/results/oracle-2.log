@@ -1,0 +1,26 @@
+start_utc 2026-12-30T19:54:08.094539+00:00
+head 905662b7b2a7a6ba3b0e290148a944015c0031e5
+constant: slope=0.000000000000 category=flattened
+power: slope=-0.125000000000 category=steep continuing decline
+random-walk-like: slope=-0.400000000000 category=steep continuing decline
+inverse logarithm: slope=-0.076171225650 category=slowing decline
+forecast fixture flat: flat=0.000000 power=0.204103 log=0.113458 correction=0.120687
+forecast fixture power: flat=0.204103 power=0.000000 log=0.091718 correction=0.083518
+forecast fixture log: flat=0.113458 power=0.091718 log=0.000000 correction=0.014057
+forecast fixture correction: flat=0.120687 power=0.083518 log=0.014057 correction=0.000000
+$ cargo test --release --locked -j 4 --example 2026-12-rlrlrlll-large-area
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests examples/2026-12-rlrlrlll-large-area.rs (target/release/examples/2026_12_rlrlrlll_large_area-f92ab291d7efad6a)
+
+running 4 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit 0
+end_utc 2026-12-30T19:54:08.239938+00:00
+head 905662b7b2a7a6ba3b0e290148a944015c0031e5
+exit_status 0

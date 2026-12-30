@@ -997,3 +997,10 @@ Recorded 30 December 2026: the
 [finite ranked-departure test](../experiments/active/2026-12-ranked-local-times/README.md#completed-study--30-december-2026)
 found no growth of the normalized maximum across the two main windows of six rules.
 The bounds remain unproved. A per-start test is needed for the mixed behaviour of RLLRRLLLLLLL.
+
+Recorded 31 December 2026: the
+[larger-area RLRLRLLL test](../experiments/active/2026-12-rlrlrlll-large-area/README.md#completed-study--31-december-2026)
+found a continuing but slower decline in normalized doubling time on fresh starts.
+The frozen inverse-log forecast failed against a flat forecast. Open: whether the
+normalized time approaches a positive constant, and why the normalized maximum
+falls faster than the bulk.

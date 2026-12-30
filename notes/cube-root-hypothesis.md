@@ -175,3 +175,16 @@ while none of its individual starts met that test.
 These observations are compatible with a uniform upper envelope over the measured windows,
 but prove neither sufficient bound. See
 [NR-20261230-ranked-local-times](pruning-index/entries/NR-20261230-ranked-local-times.md).
+
+## 31 December 2026 · RLRLRLLL drift at larger areas
+
+[Registered follow-up](../experiments/active/2026-12-rlrlrlll-large-area/README.md#completed-study--31-december-2026),
+[evidence](https://github.com/timClicks/turmite-autoresearch/blob/8a81f6f07d4a90d156ecee8c9ee4f688fceda24c/experiments/active/2026-12-rlrlrlll-large-area/results/target_verdicts.csv). On eight fresh starts, RLRLRLLL's
+normalized doubling time kept decreasing over A=2^17 to 2^21, with log-log slope
+−0.0535, compared with −0.1119 over A=2^12 to 2^17. The bootstrap 95% interval
+[−0.0731, −0.0327] crosses the registered boundary between slowing decline and
+flattening. P1, P3 and P4 passed: the decline continued, affected bulk and maximum
+counts while old cells stayed active, and was steeper than for RLRLRRL and the rotor.
+P2 failed: the frozen inverse-log forecast had error 0.0671, worse than the flat
+forecast's 0.0493; the frozen power-law forecast was worst at 0.1577.
+See [NR-20261231-rlrlrlll-log-forecast](pruning-index/entries/NR-20261231-rlrlrlll-log-forecast.md). No asymptotic exponent is established.
