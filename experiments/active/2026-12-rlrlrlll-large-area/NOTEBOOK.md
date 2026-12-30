@@ -69,3 +69,9 @@ The faster decline of the normalized maximum is a post hoc clue only.
 Recorded the narrow empirical signature NR-20261231-rlrlrlll-log-forecast.
 Updated scientific notes, active index, atlas, reader guide, homepage and blog.
 No change to registration, rule family or conditions. Stop after this panel.
+
+### 2026-12-31T09:00:05+13:00 · 6a364591 · observation
+
+Shared notebook executed from a clean kernel. Full locked release suite: 237 passed,
+0 failed (results/full-tests.log). Recomputing both analyses from per-run files
+gave identical aggregate files. Session finished.
