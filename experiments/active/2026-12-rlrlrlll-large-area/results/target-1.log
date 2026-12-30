@@ -1,0 +1,48 @@
+start_utc 2026-12-30T19:54:37.236033+00:00
+head e73784c255e6921b639d46517e18927d2529561a
+constant: slope=0.000000000000 category=flattened
+power: slope=-0.125000000000 category=steep continuing decline
+random-walk-like: slope=-0.400000000000 category=steep continuing decline
+inverse logarithm: slope=-0.076171225650 category=slowing decline
+forecast fixture flat: flat=0.000000 power=0.204103 log=0.113458 correction=0.120687
+forecast fixture power: flat=0.204103 power=0.000000 log=0.091718 correction=0.083518
+forecast fixture log: flat=0.113458 power=0.091718 log=0.000000 correction=0.014057
+forecast fixture correction: flat=0.120687 power=0.083518 log=0.014057 correction=0.000000
+$ cargo test --release --locked -j 4 --example 2026-12-rlrlrlll-large-area
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running unittests examples/2026-12-rlrlrlll-large-area.rs (target/release/examples/2026_12_rlrlrlll_large_area-f92ab291d7efad6a)
+
+running 4 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2026-12-rlrlrlll-large-area
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit 0
+binary sha256 70bbf9bc59860a2c3a26044df9720c9f28716958642474fd5b69c768969d24be
+$ target/release/examples/2026-12-rlrlrlll-large-area experiments/active/2026-12-rlrlrlll-large-area target
+RLRLRLLL_20261231201: 12 bands, 1003278548 steps
+RLRLRLLL_20261231202: 12 bands, 1058066743 steps
+RLRLRLLL_20261231203: 12 bands, 1031409871 steps
+RLRLRLLL_20261231204: 12 bands, 1058704110 steps
+RLRLRLLL_20261231205: 12 bands, 1022569700 steps
+RLRLRLLL_20261231206: 12 bands, 1008772577 steps
+RLRLRLLL_20261231207: 12 bands, 1108134596 steps
+RLRLRLLL_20261231208: 12 bands, 1041053693 steps
+RLRLRRL_20261231201: 12 bands, 2369900153 steps
+RLRLRRL_20261231202: 12 bands, 2441307511 steps
+RLRLRRL_20261231203: 12 bands, 2410120373 steps
+RLRLRRL_20261231204: 12 bands, 2397365895 steps
+RLRLRRL_20261231205: 12 bands, 2429349606 steps
+RLRLRRL_20261231206: 12 bands, 2427721644 steps
+RLRLRRL_20261231207: 12 bands, 2359933127 steps
+RLRLRRL_20261231208: 12 bands, 2437426297 steps
+exit 0
+end_utc 2026-12-30T19:56:22.414062+00:00
+head e73784c255e6921b639d46517e18927d2529561a
+exit_status 0

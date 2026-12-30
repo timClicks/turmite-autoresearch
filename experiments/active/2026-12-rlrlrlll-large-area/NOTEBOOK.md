@@ -38,3 +38,16 @@ An accidental second oracle invocation (oracle-2) ran after committing the first
 ### 2026-12-31T08:54:33+13:00 · ab9af33b · observation
 
 calibration-1: all six rotor and six random-walk runs completed; gate PASS. Late G slopes: rotor -0.02363 (individual SD 0.01098), random walk -0.44367 (individual SD 0.04032). Rotor effective area exponent 0.68074, bias +0.01408 from 2/3 (between-seed SD 0.00488). No thresholds changed. Committing calibration before the frozen target panel.
+
+### 2026-12-31T08:56:33+13:00 · e73784c2 · observation
+
+target-1 completed all 16 ant starts without censoring, in 105 seconds wall time
+(about 7 CPU minutes). P1, P3 and P4 passed; P2 failed. RLRLRLLL late G slope
+was -0.0535, with 95% bootstrap interval [-0.0731, -0.0327], crossing the
+flattened/slowing boundary. Forecast errors: flat 0.0493, log 0.0671,
+correction 0.0756, power 0.1577. The fresh cohort was already above the previous
+cohort at k=17 (0.257 versus 0.2366). Retain all registered verdicts.
+The normalized maximum declined faster than total duration (late U0 slope
+-0.1577). Forecast errors are defined for RLRLRLLL only; the same columns
+computed for other walkers are not meaningful comparisons.
+Stopping at the registered panel; only verification follows.
