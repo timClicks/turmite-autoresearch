@@ -1,0 +1,13 @@
+start_utc 2026-12-30T19:56:44.365057+00:00
+head 4917daeb40311590249a54db90d0bc64f527373e
+RAYON_NUM_THREADS=1
+command uv run --frozen --offline experiments/active/2026-12-rlrlrlll-large-area/scripts/replay.py
+script sha256 2d0fc5d225ac746c7bce13c962f550af3d08bba391f583394bb9cff527f9db91
+git status --porcelain --untracked-files=all:
+?? experiments/active/2026-12-rlrlrlll-large-area/results/replay.log
+identical calibration/rotor_20261231101.csv sha256 5c876f9ebfeee09747618e49e9587cbe26b36a48741c8bc8094f1d0e4d37da9d
+identical calibration/rw_20261231101.csv sha256 bdd5f6f8c83c8c511e779cc945b5bd6dd11fe3b1c69150db231e744f4c697961
+identical target/RLRLRLLL_20261231201.csv sha256 5e46ded4199ee3f9df7d3ec2ffb66d1b2212c8055c543d715f53849ae78e9018
+identical target/RLRLRRL_20261231201.csv sha256 7f8dce6861ec2bd561e56009c09da222a54d9603cecdd910c333bd36f9ce4660
+end_utc 2026-12-30T19:57:41.553021+00:00
+exit_status 0

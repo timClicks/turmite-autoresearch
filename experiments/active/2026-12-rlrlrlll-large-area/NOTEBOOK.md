@@ -51,3 +51,21 @@ The normalized maximum declined faster than total duration (late U0 slope
 -0.1577). Forecast errors are defined for RLRLRLLL only; the same columns
 computed for other walkers are not meaningful comparisons.
 Stopping at the registered panel; only verification follows.
+
+### 2026-12-31T08:58:04+13:00 · 4917daeb · observation
+
+Tables generated with scripts/tables.py. Fresh single-thread replay reproduced
+one start of each of the four walkers byte for byte; see results/replay.log.
+
+### 2026-12-31T08:58:04+13:00 · 4917daeb · interpretation
+
+The decline slowed, but the inverse-log forecast was not supported. The fresh
+cohort's higher level at the start of the late window contributed to the absolute
+errors; the fitted slope itself was also between the flat and inverse-log values.
+The faster decline of the normalized maximum is a post hoc clue only.
+
+### 2026-12-31T08:58:04+13:00 · 4917daeb · decision
+
+Recorded the narrow empirical signature NR-20261231-rlrlrlll-log-forecast.
+Updated scientific notes, active index, atlas, reader guide, homepage and blog.
+No change to registration, rule family or conditions. Stop after this panel.

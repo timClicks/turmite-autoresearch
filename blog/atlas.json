@@ -21,7 +21,7 @@
       "reviewed": "2026-10-28",
       "claims": ["BO-01"],
       "evidence": [
-        {"ref": "2026-12-rlrlrlll-large-area", "why": "Registered test of whether the decline in normalized doubling time continues on fresh starts at larger areas."},
+        {"ref": "2026-12-rlrlrlll-large-area", "why": "RLRLRLLL's decline slowed but remained steeper than the controls. The frozen inverse-logarithmic forecast lost to a flat forecast."},
         {"ref": "2026-12-ranked-local-times", "why": "Most tested rules kept revisiting old cells. Individual starts of one rule split between continued return and abandonment, which its averaged result concealed."},
         {"ref": "2026-10-probe-growth-census"},
         {"ref": "2026-10-b1-exact-exponent"},
@@ -49,7 +49,7 @@
         "2026-10-occupancy-pages", "2026-10-mixing", "2026-10-layers-colours",
         "2026-10-c2-arrow-bias", "2026-10-literature-review", "2026-10-kappa-uniform-baseline",
         "2026-10-boundary-excursion-durations"],
-      "posts": ["2026-12-30-the-average-that-described-none.md", "2026-10-19-the-ant-below-every-walker.md", "2026-10-20-an-exponent-hiding-in-a-product.md", "2026-10-20-an-identity-that-cannot-fail.md", "2026-10-20-the-short-loops-kept-their-clocks.md", "2026-10-23-cost-of-a-new-cell.md", "2026-10-23-fewer-questions-open-at-once.md", "2026-10-26-the-wall-was-doing-the-work.md",
+      "posts": ["2026-12-31-the-flat-forecast-won.md", "2026-12-30-the-average-that-described-none.md", "2026-10-19-the-ant-below-every-walker.md", "2026-10-20-an-exponent-hiding-in-a-product.md", "2026-10-20-an-identity-that-cannot-fail.md", "2026-10-20-the-short-loops-kept-their-clocks.md", "2026-10-23-cost-of-a-new-cell.md", "2026-10-23-fewer-questions-open-at-once.md", "2026-10-26-the-wall-was-doing-the-work.md",
         "2026-10-27-when-the-diffusive-calibrator-refuses-to-grow.md", "2026-10-28-compact-is-not-enough.md", "2026-10-26-four-constants-that-came-before-their-theories.md",
         "2026-10-30-turning-up-the-leak.md"],
       "open": [
