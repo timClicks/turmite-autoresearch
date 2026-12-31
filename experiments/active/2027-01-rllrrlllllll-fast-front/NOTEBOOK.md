@@ -58,3 +58,7 @@ Tables generated with scripts/tables.py; the single-thread replay reproduced fou
 ### 2027-01-01T09:01:10+13:00 · 787aacb5 · decision
 
 Added no pruning signature because no registered prediction failed and P5 was inconclusive. Updated scientific notes, active index, atlas, reader guide, homepage and blog. No change to registration, rule family or conditions. Stop after this panel.
+
+### 2027-01-01T09:04:49+13:00 · d81ce9a6 · observation
+
+Shared notebook executed from a clean kernel. Locked release tests passed: 302 passed with --examples --lib --tests, and 237 passed with the default full suite; 0 failed (results/full-tests.log). Recomputing both analyses from per-run files gave 14 identical aggregate files. Atlas checks passed. Session finished.
