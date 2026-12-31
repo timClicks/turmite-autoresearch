@@ -1,0 +1,6 @@
+start_utc 2026-12-31T19:57:55.076521+00:00
+head 907354df296b91ccdf3722d4d64bbd3d462f5b1f
+error AssertionError: {'entered': 1, 'entered_by_17': 1, 'first_k': 12, 'transitions': 6, 'persisted': 6, 'established': 6, 'abandoned': 6, 'ordered': 6, 'E': 1, 'L': 1, 'final': 1}
+end_utc 2026-12-31T19:57:55.141905+00:00
+head 907354df296b91ccdf3722d4d64bbd3d462f5b1f
+exit_status 1

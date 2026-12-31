@@ -124,7 +124,7 @@ def analytic_checks():
     # Reuse the registered persistence and ordering predicates on synthetic trajectories.
     def band(k, fast, o=0.0, v2=0.9, n=0.9, q=0.8):
         return {"s": 2.0 if fast else 20.0, "z": 0.45 if fast else 0.01,
-                "box": 1.02, "o": o if fast else 1.5, "v2": v2, "n": n, "q": q,
+                "box": 1.02, "o": o if fast else 1.5, "v2": v2, "n": n, "q": q if fast else 0.2,
                 "g": (2.0 if fast else 20.0) / 2 ** (k / 2), "top2": 0.9}
     persistent = {k: band(k, k >= 12) for k in range(10, 19)}
     alternating = {k: band(k, k % 2 == 0) for k in range(10, 19)}
