@@ -46,3 +46,7 @@ target-1 completed all 40 baseline and intervention executions without censoring
 ### 2027-01-01T08:59:17+13:00 · e5ab0b20 · deviation
 
 target-2 resumed from checkpoints without new simulation and failed on the same indexing error for the final-band intervention fields. Fixed the four remaining fields together. No decision rule or data changed; retained results/target-2.*.
+
+### 2027-01-01T08:59:34+13:00 · 2415626a · observation
+
+target-3 scored the saved executions. All 24 baseline and 16 intervention executions completed. P1–P4 passed; P5 was inconclusive because only two starts were eligible for the fast-defect branch (minimum three). Six of 16 RLLRRLLLLLLL starts ended compact-fast; every observed subsequent band remained compact-fast (8/8). Neither registered predictor was very accurate: balanced accuracy E=0.5667, L=0.5833, with bootstrap interval for their difference crossing zero. Stopping at the registered panel; only verification and write-up follow.

@@ -1,0 +1,8 @@
+measure,estimate,ci_low,ci_high,undefined_resamples
+persistence,1.0,1.0,1.0,38
+ordering,0.875,0.0,1.0,38
+balanced_difference,0.01666666666666672,-0.2272727272727273,0.2833333333333333,1
+balanced_E,0.5666666666666667,nan,nan,
+balanced_L,0.5833333333333334,nan,nan,
+abandonment,1.0,nan,nan,
+false_positive_L,0,nan,nan,
