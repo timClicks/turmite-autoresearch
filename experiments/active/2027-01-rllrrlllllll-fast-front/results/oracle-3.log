@@ -1,0 +1,21 @@
+start_utc 2026-12-31T19:58:15.847525+00:00
+head c4e64075d5b98f003eb97c6806d462a10f749bb3
+analytic fixtures: compact-fast thresholds, slopes, persistence, ordering, predictors, balanced accuracy and Wilson interval passed
+$ cargo test --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests examples/2027-01-rllrrlllllll-fast-front.rs (target/release/examples/2027_01_rllrrlllllll_fast_front-15660b033ff4014c)
+
+running 6 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::front_fixture_and_thresholds ... ok
+test tests::synthetic_profiles ... ok
+test tests::edited_and_unedited_branches_match_reference ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+exit 0
+end_utc 2026-12-31T19:58:16.001430+00:00
+head c4e64075d5b98f003eb97c6806d462a10f749bb3
+exit_status 0

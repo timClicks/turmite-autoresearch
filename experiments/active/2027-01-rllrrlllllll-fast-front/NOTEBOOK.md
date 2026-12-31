@@ -30,3 +30,7 @@ oracle-1 failed before any walker check or measurement: a synthetic analytic fix
 ### 2027-01-01T08:58:10+13:00 · 4dbd085b · observation
 
 oracle-2 passed: all six Rust reference/synthetic tests, including edited and unedited branches, and all analytic fixtures passed. See results/oracle-2.log. Starting control calibration.
+
+### 2027-01-01T08:58:20+13:00 · c4e64075 · deviation
+
+An accidental third oracle invocation (oracle-3) ran after committing the second; the command I used named the oracle stage instead of calibration. Both successful logs are retained. Its exit status is recorded in results/oracle-3.log. No calibration or target measurement was involved.
