@@ -1004,3 +1004,9 @@ found a continuing but slower decline in normalized doubling time on fresh start
 The frozen inverse-log forecast failed against a flat forecast. Open: whether the
 normalized time approaches a positive constant, and why the normalized maximum
 falls faster than the bulk.
+Recorded 1 January 2027: the
+[fast-front test](../experiments/active/2027-01-rllrrlllllll-fast-front/README.md#completed-study--1-january-2027)
+found that six of sixteen fresh RLLRRLLLLLLL starts entered a compact fast mode that persisted
+through the remaining observed bands. Neither registered predictor reliably anticipated the
+switch. Open: which local event triggers it, and whether the slower interior-abandoning
+behaviour seen post hoc on seed 20270101210 is a distinct stable mode.

@@ -50,3 +50,11 @@ target-2 resumed from checkpoints without new simulation and failed on the same 
 ### 2027-01-01T08:59:34+13:00 · 2415626a · observation
 
 target-3 scored the saved executions. All 24 baseline and 16 intervention executions completed. P1–P4 passed; P5 was inconclusive because only two starts were eligible for the fast-defect branch (minimum three). Six of 16 RLLRRLLLLLLL starts ended compact-fast; every observed subsequent band remained compact-fast (8/8). Neither registered predictor was very accurate: balanced accuracy E=0.5667, L=0.5833, with bootstrap interval for their difference crossing zero. Stopping at the registered panel; only verification and write-up follow.
+
+### 2027-01-01T09:01:09+13:00 · 787aacb5 · interpretation
+
+Tables generated with scripts/tables.py; the single-thread replay reproduced four files byte for byte, including both branches of one target start. The fast colour field is mostly two colours, which limits what Q shows. Post hoc, seed 20270101210 abandoned old cells at about six steps per new cell. Corrected in the draft README the count of intervention branches from 16/16 to 18/18 before publishing.
+
+### 2027-01-01T09:01:10+13:00 · 787aacb5 · decision
+
+Added no pruning signature because no registered prediction failed and P5 was inconclusive. Updated scientific notes, active index, atlas, reader guide, homepage and blog. No change to registration, rule family or conditions. Stop after this panel.
