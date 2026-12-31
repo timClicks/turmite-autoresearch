@@ -1,0 +1,16 @@
+start_utc 2026-12-31T19:59:57.760060+00:00
+head 787aacb5b6eb1f1c82d6ddae9f2febc5bb4f207d
+RAYON_NUM_THREADS=1
+command uv run --frozen --offline experiments/active/2027-01-rllrrlllllll-fast-front/scripts/replay.py
+script sha256 7c9771944985c39c1983aa4ee963a72567eff9729a62f6f1300b64acc4cc2c65
+git status --porcelain --untracked-files=all:
+?? experiments/active/2027-01-rllrrlllllll-fast-front/results/replay.log
+?? experiments/active/2027-01-rllrrlllllll-fast-front/results/tables.md
+?? experiments/active/2027-01-rllrrlllllll-fast-front/scripts/replay.py
+?? experiments/active/2027-01-rllrrlllllll-fast-front/scripts/tables.py
+identical calibration/rotor_20270101101.csv sha256 808294bba0fcdac89c00ccbdb2164fc1a97c9604360f92ebbd54cf332461209d
+identical calibration/rw_20270101101.csv sha256 a9884e5581a588cd5150c427ad6020c754c180e35adb368a5b3bfc850488708b
+identical target/RLLRRLLLLLLL_20270101214.csv sha256 353d6cd157effd19a90a4315441ef16c749ec72b6c61d1ecd4f95c87982c4a4f
+identical target/RLRLRRL_20270101301.csv sha256 182db0af857228a79b1c02e2347d49950f38754c02c93717783d671ee517db8f
+end_utc 2026-12-31T20:00:00.438546+00:00
+exit_status 0

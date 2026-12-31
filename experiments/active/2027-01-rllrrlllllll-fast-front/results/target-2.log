@@ -1,0 +1,29 @@
+start_utc 2026-12-31T19:59:10.084588+00:00
+head e5ab0b2096b1a0986fa012ac77868365ce73110c
+analytic fixtures: compact-fast thresholds, slopes, persistence, ordering, predictors, balanced accuracy and Wilson interval passed
+$ cargo test --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running unittests examples/2027-01-rllrrlllllll-fast-front.rs (target/release/examples/2027_01_rllrrlllllll_fast_front-15660b033ff4014c)
+
+running 6 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::front_fixture_and_thresholds ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::edited_and_unedited_branches_match_reference ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit 0
+binary sha256 c42c796b8f325f39d851ad8ecafbd87c29cac7f05c039e3f7a5b8bc09a5108fe
+$ target/release/examples/2027-01-rllrrlllllll-fast-front experiments/active/2027-01-rllrrlllllll-fast-front target
+
+exit 0
+error KeyError: 18
+end_utc 2026-12-31T19:59:10.379799+00:00
+head e5ab0b2096b1a0986fa012ac77868365ce73110c
+exit_status 1

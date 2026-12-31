@@ -1,0 +1,52 @@
+start_utc 2026-12-31T19:58:38.016364+00:00
+head 9c7b9cdb5a0151c0e852dc169a9cc01168f5facc
+analytic fixtures: compact-fast thresholds, slopes, persistence, ordering, predictors, balanced accuracy and Wilson interval passed
+$ cargo test --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running unittests examples/2027-01-rllrrlllllll-fast-front.rs (target/release/examples/2027_01_rllrrlllllll_fast_front-15660b033ff4014c)
+
+running 6 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::front_fixture_and_thresholds ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::edited_and_unedited_branches_match_reference ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit 0
+binary sha256 c42c796b8f325f39d851ad8ecafbd87c29cac7f05c039e3f7a5b8bc09a5108fe
+$ target/release/examples/2027-01-rllrrlllllll-fast-front experiments/active/2027-01-rllrrlllllll-fast-front target
+RLLRRLLLLLLL_20270101201: 18 bands, 314032296 steps
+RLLRRLLLLLLL_20270101202: 18 bands, 135605255 steps
+RLLRRLLLLLLL_20270101203: 18 bands, 140189422 steps
+RLLRRLLLLLLL_20270101204: 18 bands, 156836912 steps
+RLLRRLLLLLLL_20270101205: 18 bands, 209363653 steps
+RLLRRLLLLLLL_20270101206: 18 bands, 303492142 steps
+RLLRRLLLLLLL_20270101207: 18 bands, 164398695 steps
+RLLRRLLLLLLL_20270101208: 18 bands, 159861545 steps
+RLLRRLLLLLLL_20270101209: 18 bands, 149917028 steps
+RLLRRLLLLLLL_20270101210: 18 bands, 6272951 steps
+RLLRRLLLLLLL_20270101211: 18 bands, 24484882 steps
+RLLRRLLLLLLL_20270101212: 18 bands, 302262884 steps
+RLLRRLLLLLLL_20270101213: 27 bands, 156574056 steps
+RLLRRLLLLLLL_20270101214: 27 bands, 6608724 steps
+RLLRRLLLLLLL_20270101215: 18 bands, 165054745 steps
+RLLRRLLLLLLL_20270101216: 18 bands, 308284840 steps
+RLRLRRL_20270101301: 9 bands, 112586745 steps
+RLRLRRL_20270101302: 9 bands, 111984096 steps
+RLRLRRL_20270101303: 9 bands, 117263318 steps
+RLRLRRL_20270101304: 9 bands, 120199533 steps
+RLRLRRL_20270101305: 9 bands, 116839235 steps
+RLRLRRL_20270101306: 9 bands, 107919271 steps
+RLRLRRL_20270101307: 9 bands, 112519332 steps
+RLRLRRL_20270101308: 9 bands, 115129948 steps
+exit 0
+error KeyError: 17
+end_utc 2026-12-31T19:58:52.052381+00:00
+head 9c7b9cdb5a0151c0e852dc169a9cc01168f5facc
+exit_status 1

@@ -1,0 +1,39 @@
+start_utc 2026-12-31T19:58:26.225335+00:00
+head f915b2be31249170967651b75e4d830981e59eac
+analytic fixtures: compact-fast thresholds, slopes, persistence, ordering, predictors, balanced accuracy and Wilson interval passed
+$ cargo test --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests examples/2027-01-rllrrlllllll-fast-front.rs (target/release/examples/2027_01_rllrrlllllll_fast_front-15660b033ff4014c)
+
+running 6 tests
+test tests::capped_run_retains_completed_bands ... ok
+test tests::front_fixture_and_thresholds ... ok
+test tests::synthetic_profiles ... ok
+test tests::control_walkers_match_reference_step_for_step ... ok
+test tests::edited_and_unedited_branches_match_reference ... ok
+test tests::ants_match_reference_step_for_step ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+exit 0
+$ cargo build --release --locked -j 4 --example 2027-01-rllrrlllllll-fast-front
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit 0
+binary sha256 c42c796b8f325f39d851ad8ecafbd87c29cac7f05c039e3f7a5b8bc09a5108fe
+$ target/release/examples/2027-01-rllrrlllllll-fast-front experiments/active/2027-01-rllrrlllllll-fast-front calibration
+rotor_20270101101: 9 bands, 28165407 steps
+rotor_20270101102: 9 bands, 27223861 steps
+rotor_20270101103: 9 bands, 28054491 steps
+rotor_20270101104: 9 bands, 27144296 steps
+rotor_20270101105: 9 bands, 26879053 steps
+rotor_20270101106: 9 bands, 28015407 steps
+rw_20270101101: 9 bands, 2727185 steps
+rw_20270101102: 9 bands, 3127641 steps
+rw_20270101103: 9 bands, 2447782 steps
+rw_20270101104: 9 bands, 2495285 steps
+rw_20270101105: 9 bands, 2936789 steps
+rw_20270101106: 9 bands, 2595127 steps
+exit 0
+end_utc 2026-12-31T19:58:27.461089+00:00
+head f915b2be31249170967651b75e4d830981e59eac
+exit_status 0

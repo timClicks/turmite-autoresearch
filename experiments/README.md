@@ -6,6 +6,7 @@ content belongs in each experiment's own README and notebooks, or in `notes/`.
 - [Experiment template](_template/README.md)
 - [Ranked departures across area doublings](active/2026-12-ranked-local-times/README.md)
 - [RLRLRLLL drift at larger areas](active/2026-12-rlrlrlll-large-area/README.md)
+- [RLLRRLLLLLLL fast front](active/2027-01-rllrrlllllll-fast-front/README.md)
 - [Depth reached and final return times](active/2026-12-depth-return/README.md)
 - [First-passage return transfer and start weighting](active/2026-12-return-transfer/README.md)
 - [Exact additive modular invariant miner](archive/2026-10-invariant-mining/README.md)

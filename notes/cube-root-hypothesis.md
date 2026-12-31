@@ -188,3 +188,13 @@ counts while old cells stayed active, and was steeper than for RLRLRRL and the r
 P2 failed: the frozen inverse-log forecast had error 0.0671, worse than the flat
 forecast's 0.0493; the frozen power-law forecast was worst at 0.1577.
 See [NR-20261231-rlrlrlll-log-forecast](pruning-index/entries/NR-20261231-rlrlrlll-log-forecast.md). No asymptotic exponent is established.
+## 1 January 2027 · RLLRRLLLLLLL compact fast front
+
+[Registered test](../experiments/active/2027-01-rllrrlllllll-fast-front/README.md#completed-study--1-january-2027),
+[evidence](https://github.com/timClicks/turmite-autoresearch/blob/787aacb5b6eb1f1c82d6ddae9f2febc5bb4f207d/experiments/active/2027-01-rllrrlllllll-fast-front/results/target_predictions.csv). On sixteen fresh starts, six RLLRRLLLLLLL starts switched to a
+compact mode using at most four steps per new cell; none of eight RLRLRRL starts did.
+Every observed band following a fast band remained fast (8/8 transitions, four starts),
+and most of those bands wrote each new cell twice and left a repetitive colour field.
+Both registered per-start predictors were weak, although the later predictor passed its
+narrow comparison. The defect test on the fast mode was inconclusive (two eligible starts).
+A compact territory therefore need not imply cube-root growth. No asymptotic conclusion follows.
