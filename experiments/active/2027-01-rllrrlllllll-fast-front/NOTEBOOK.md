@@ -38,3 +38,7 @@ An accidental third oracle invocation (oracle-3) ran after committing the second
 ### 2027-01-01T08:58:32+13:00 · f915b2be · observation
 
 calibration-1: all six rotor and six random-walk runs completed; gate PASS. Neither control had a compact-fast band. G slopes over k=12..18: rotor -0.05623, random walk -0.44538. Rotor effective area exponent 0.70913 (SD 0.01417), bias +0.04246 from 2/3. No thresholds changed. Committing calibration before the frozen target panel.
+
+### 2027-01-01T08:59:04+13:00 · 9c7b9cdb · deviation
+
+target-1 completed all 40 baseline and intervention executions without censoring, but scoring stopped with KeyError: 17 when writing the intervention table: the code indexed the arm record instead of its bands. Fixed that indexing only; no decision rule, threshold or measurement changed. Retained results/target-1.* and existing aggregate files. A diagnostic invocation raised the same error and also wrote nothing different. Will resume from verified checkpoints after committing the fix.

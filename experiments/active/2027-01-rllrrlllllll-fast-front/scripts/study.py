@@ -368,7 +368,7 @@ def analyse(stage):
             pairs_out.append({
                 "seed": seed, "arm": arm, "edit_k": edit_k,
                 "base_status": b["status"]["status"], "branch_status": x["status"]["status"],
-                "base_next_fast": b[edit_k + 1]["fast"] if edit_k + 1 in b["bands"] else "",
+                "base_next_fast": b["bands"][edit_k + 1]["fast"] if edit_k + 1 in b["bands"] else "",
                 "branch_next_fast": x["bands"][edit_k + 1]["fast"] if edit_k + 1 in x["bands"] else "",
                 "base_final_fast": b[18]["fast"] if 18 in b["bands"] else "",
                 "branch_final_fast": x["bands"][18]["fast"] if 18 in x["bands"] else "",
