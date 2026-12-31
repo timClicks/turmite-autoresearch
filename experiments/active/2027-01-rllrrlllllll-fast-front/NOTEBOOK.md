@@ -34,3 +34,7 @@ oracle-2 passed: all six Rust reference/synthetic tests, including edited and un
 ### 2027-01-01T08:58:20+13:00 · c4e64075 · deviation
 
 An accidental third oracle invocation (oracle-3) ran after committing the second; the command I used named the oracle stage instead of calibration. Both successful logs are retained. Its exit status is recorded in results/oracle-3.log. No calibration or target measurement was involved.
+
+### 2027-01-01T08:58:32+13:00 · f915b2be · observation
+
+calibration-1: all six rotor and six random-walk runs completed; gate PASS. Neither control had a compact-fast band. G slopes over k=12..18: rotor -0.05623, random walk -0.44538. Rotor effective area exponent 0.70913 (SD 0.01417), bias +0.04246 from 2/3. No thresholds changed. Committing calibration before the frozen target panel.
