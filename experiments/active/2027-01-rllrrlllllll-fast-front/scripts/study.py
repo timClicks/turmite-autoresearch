@@ -370,9 +370,9 @@ def analyse(stage):
                 "base_status": b["status"]["status"], "branch_status": x["status"]["status"],
                 "base_next_fast": b["bands"][edit_k + 1]["fast"] if edit_k + 1 in b["bands"] else "",
                 "branch_next_fast": x["bands"][edit_k + 1]["fast"] if edit_k + 1 in x["bands"] else "",
-                "base_final_fast": b[18]["fast"] if 18 in b["bands"] else "",
+                "base_final_fast": b["bands"][18]["fast"] if 18 in b["bands"] else "",
                 "branch_final_fast": x["bands"][18]["fast"] if 18 in x["bands"] else "",
-                "base_final_s": b[18]["s"] if 18 in b["bands"] else float("nan"),
+                "base_final_s": b["bands"][18]["s"] if 18 in b["bands"] else float("nan"),
                 "branch_final_s": x["bands"][18]["s"] if 18 in x["bands"] else float("nan"),
             })
             if both:

@@ -42,3 +42,7 @@ calibration-1: all six rotor and six random-walk runs completed; gate PASS. Neit
 ### 2027-01-01T08:59:04+13:00 · 9c7b9cdb · deviation
 
 target-1 completed all 40 baseline and intervention executions without censoring, but scoring stopped with KeyError: 17 when writing the intervention table: the code indexed the arm record instead of its bands. Fixed that indexing only; no decision rule, threshold or measurement changed. Retained results/target-1.* and existing aggregate files. A diagnostic invocation raised the same error and also wrote nothing different. Will resume from verified checkpoints after committing the fix.
+
+### 2027-01-01T08:59:17+13:00 · e5ab0b20 · deviation
+
+target-2 resumed from checkpoints without new simulation and failed on the same indexing error for the final-band intervention fields. Fixed the four remaining fields together. No decision rule or data changed; retained results/target-2.*.
