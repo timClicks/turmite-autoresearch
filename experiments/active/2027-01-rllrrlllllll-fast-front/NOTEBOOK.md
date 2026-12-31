@@ -26,3 +26,7 @@ Registration was drafted at 08:55:11 NZDT, committed alone at 08:55:29 NZDT as 6
 ### 2027-01-01T08:58:00+13:00 · 907354df · observation
 
 oracle-1 failed before any walker check or measurement: a synthetic analytic fixture expected E=0 for a trajectory whose non-fast bands nevertheless had Q=0.8. The implementation correctly returned E=1 under the registered definition. Corrected only the synthetic fixture so non-fast synthetic bands have Q=0.2. Retained results/oracle-1.*; no registered rule changed.
+
+### 2027-01-01T08:58:10+13:00 · 4dbd085b · observation
+
+oracle-2 passed: all six Rust reference/synthetic tests, including edited and unedited branches, and all analytic fixtures passed. See results/oracle-2.log. Starting control calibration.

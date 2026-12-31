@@ -1,0 +1,16 @@
+start_utc 2026-12-31T19:58:05.733697+00:00
+head 4dbd085b2485439b2b6025b56ee79b87c2c5460d
+command uv run --frozen --offline experiments/active/2027-01-rllrrlllllll-fast-front/scripts/study.py oracle
+script study.py
+sha256sum 7ceb3328a64b345fb9ea7ffb27a2f1df45b58dba59f6f72de07be2eef995900a
+sha256 fa258e8e2c03ee973ee1cb27707ef5e455da54af04de9b35995ac8aaf8a0060b examples/2027-01-rllrrlllllll-fast-front.rs
+sha256 1e4ffd3129dba31ec72b824880e3e05520cae5d323c0c6ce2fc27997fc71ec10 experiments/active/2027-01-rllrrlllllll-fast-front/specs.csv
+sha256 718e5ba667b3004da23e22518dd88bfc3051acfbda905fb14fe4dfaa000725e0 Cargo.lock
+sha256 b0af85354a09d06121fe92cd60978a9ba038c689b033be366796ebb83a0be142 uv.lock
+environment RAYON_NUM_THREADS=4 RUST_TEST_THREADS=4 PROPTEST_RNG_SEED=20270101 POLARS_MAX_THREADS=1
+parameters cap=1000000000 first_A=2^10 last_A=2^18
+git status --porcelain (including untracked):
+experiment status:
+?? experiments/active/2027-01-rllrrlllllll-fast-front/results/oracle-2.provenance.txt
+end_utc 2026-12-31T19:58:05.886466+00:00
+exit_status 0
