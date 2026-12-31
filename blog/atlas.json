@@ -21,6 +21,7 @@
       "reviewed": "2026-10-28",
       "claims": ["BO-01"],
       "evidence": [
+        {"ref": "2027-01-rllrrlllllll-fast-front", "why": "Registered test of whether RLLRRLLLLLLL switches persistently into a compact two-write front."},
         {"ref": "2026-12-rlrlrlll-large-area", "why": "RLRLRLLL's decline slowed but remained steeper than the controls. The frozen inverse-logarithmic forecast lost to a flat forecast."},
         {"ref": "2026-12-ranked-local-times", "why": "Most tested rules kept revisiting old cells. Individual starts of one rule split between continued return and abandonment, which its averaged result concealed."},
         {"ref": "2026-10-probe-growth-census"},
