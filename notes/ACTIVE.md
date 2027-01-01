@@ -1,6 +1,6 @@
 # Active work and open items
 
-Living index, last updated 2027-01-01 (RLLRRLLLLLLL fast front; phase priorities unchanged), previously 2026-12-31 (RLRLRLLL drift at larger areas; phase priorities unchanged), previously 2026-12-30 (ranked departure counts across area doublings; phase priorities unchanged), previously 2026-12-29 (highway census, finite colour exceptions and driven-square check of the weaker RRLLR bound; phase priorities unchanged), previously 2026-12-25 (weekly wrap-up; phase priorities unchanged), previously 2026-12-25 (slow-growth bounds); before that 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
+Living index, last updated 2027-01-01 (weekly wrap-up; phase priorities unchanged), previously 2027-01-01 (RLLRRLLLLLLL fast front; phase priorities unchanged), previously 2026-12-31 (RLRLRLLL drift at larger areas; phase priorities unchanged), previously 2026-12-30 (ranked departure counts across area doublings; phase priorities unchanged), previously 2026-12-29 (highway census, finite colour exceptions and driven-square check of the weaker RRLLR bound; phase priorities unchanged), previously 2026-12-25 (weekly wrap-up; phase priorities unchanged), previously 2026-12-25 (slow-growth bounds); before that 2026-12-18 (integrated PR queue; phase priorities unchanged); before that 2026-12-11 (weekly wrap-up; phase priorities unchanged); before that 2026-12-04 evening (weekly wrap-up; phase priorities unchanged); earlier 2026-12-04 (next-phase priorities changed); prior update 2026-12-03 (Rev5 evidence integrated; 27 November wrap-up added); before that 2026-11-27 (excursion Rev5 second-round review fixes applied, PR #42); before that 2026-11-26 (excursion Rev5 review fixes applied, PR #42); before that 2026-11-25 (excursion Rev5 excluded ant pilot ran: uninformative; PR #42); before that 2026-11-20 (reviewed PRs integrated; phase priorities unchanged); before that 2026-11-13 (weekly wrap-up); before that 2026-11-12 (leak-handedness cohort); before that 2026-11-09 (1e8/1e9 late-highway board check done); before that 2026-10-30 (leak titration write-up done, no new data); before that 2026-10-29 (excursion Revision 4 depth readout calibrated; ant pilot not run); earlier 2026-10-29 (excursion Revision 3 calibration passed; pilot not run); before that 2026-10-28 (bootstrap audit done; wall-vs-memory Stages 3-3c; priorities unchanged); before that 2026-10-25 (square-ring filler follow-ups added to the backlog); before that 2026-10-23: priorities narrowed after reviewing the record at
 `ac8d88dd8cb047b1a46fecdbade8b633b9165d59`. The current phase decision below governs new work;
 the retained backlog is context, not a list of simultaneous commitments. Remove an item when it is
 done or dropped; record the outcome in the experiment's NOTEBOOK and the relevant note, not here. Scientific claims belong in
@@ -42,20 +42,36 @@ remains open for Tim's decision on the S1 equivalence bound.
 ## Current focus
 
 Weekly notes: [6 November](summary-2026-11-06.md), [13 November](summary-2026-11-13.md),
-[27 November](summary-2026-11-27.md), [4 December](summary-2026-12-04.md), [11 December](summary-2026-12-11.md), [25 December](summary-2026-12-25.md). These are dated snapshots.
+[27 November](summary-2026-11-27.md), [4 December](summary-2026-12-04.md), [11 December](summary-2026-12-11.md), [25 December](summary-2026-12-25.md), [1 January](summary-2027-01-01.md). These are dated snapshots.
 No 18 December wrap-up was written; the 25 December note covers 11–25 December.
 
-- **Where work stands (2026-12-25):** [#46](https://github.com/timClicks/turmite-autoresearch/pull/46) (exact-highway
-  footprint pilot, with Liam Welsh's onset fixtures from [#49](https://github.com/timClicks/turmite-autoresearch/pull/49)),
-  [#50](https://github.com/timClicks/turmite-autoresearch/pull/50), [#51](https://github.com/timClicks/turmite-autoresearch/pull/51),
-  [#52](https://github.com/timClicks/turmite-autoresearch/pull/52) and [#53](https://github.com/timClicks/turmite-autoresearch/pull/53)
-  were merged on 18 December, and [#54](https://github.com/timClicks/turmite-autoresearch/pull/54) (fixed exits and colour
-  distributions) on 25 December 12:19. #46's registered verdicts were unchanged at merge: the anchor and controls C0-C3
-  passed, and the transfer case `RRLLRRLLLRLR` **failed** T2. Its position-only certificate gains 35 periods over the old
-  checker, which first accepts at K = 38. Since 18 December, direct commits added the record-speed study, the
-  return-transfer and depth-return studies, the turn-history and third-visit panels, and the RRRLL shift study
-  (see the 2026-12-25 section above). No pull requests or issues are open. Details are in the
-  [25 December wrap-up](summary-2026-12-25.md).
+- **Where work stands (2027-01-01):** This week's six merged pull requests were
+  [#56](https://github.com/timClicks/turmite-autoresearch/pull/56) (fixed-exit wording and intervals),
+  [#58](https://github.com/timClicks/turmite-autoresearch/pull/58) and [#59](https://github.com/timClicks/turmite-autoresearch/pull/59)
+  (driven `RRLLR` squares), [#60](https://github.com/timClicks/turmite-autoresearch/pull/60) (ranked departure counts),
+  [#61](https://github.com/timClicks/turmite-autoresearch/pull/61) (`RLRLRLLL` at larger areas) and
+  [#62](https://github.com/timClicks/turmite-autoresearch/pull/62) (`RLLRRLLLLLLL` fast front). Direct commits added the
+  fixed-exit third-visit, exit and re-entry forecasts, the Lean replay of Oliver Boersma's speed proof, and both
+  highway-persistence follow-ups left open on 25 December: the finite colour-exception certificate and the paired
+  571-highway census, now closed. `RRLLRRLLLRLR` still fails the original T2.
+  [#57](https://github.com/timClicks/turmite-autoresearch/pull/57) is the only open pull request; it waits on Tim's
+  decision on S1 and conflicts with `main`. No issues are open. Details are in the
+  [1 January wrap-up](summary-2027-01-01.md).
+- **Priorities (2027-01-01):** unchanged from the 2026-12-04 decision: exact highway persistence first, boundary access
+  as the fallback, Ant Escape deferred. The daily runs from 30 December to 1 January studied ranked departures and
+  the two outlying rules; no recorded decision changes the order.
+- **Gates this week.** Passed: oracle and calibration gates before target runs in #60, #61 and #62; all four panel
+  predictions in #60 at the minimum of five of six rules; P1, P3 and P4 in #61; P1–P4 in #62 (P4 narrowly); both
+  first-re-entry forecast tests. Failed or inconclusive: P2 in #61 (frozen inverse-log forecast); P5 in #62
+  (inconclusive, too few eligible starts); the first-crossing sufficiency tests; several early-turn and colour
+  forecast thresholds. The driven `RRLLR` squares rule out crossing-bound arguments that also hold for those
+  driven cases, not the blank-start bounds.
+- **Next concrete step:** write a bounded registration for the remaining highway question below, after a pruning-index
+  preflight. First test the necessary condition recorded in
+  [`notes/open-questions-hypotheses.md`](open-questions-hypotheses.md#2026-12-29--q24--how-long-does-the-rectangle-lag):
+  which partial-alphabet words admit a different initial colour whose remaining turns match those of the eventual
+  visits. Only if such words exist, consider whether a blank-start prefix can supply that colour. This is planning,
+  not a registration. If Tim chooses a different direction, including #57, follow that choice instead.
 - **Highway persistence, open question.** Can a blank-start highway whose eventual
   lap leaves a colour unused still need a turn-preserving colour exception one
   period after position onset? See the [paired census and scope](highway-persistence-priority-2026-12-04.md#2026-12-29--the-571-paired-highway-checks).
@@ -70,9 +86,19 @@ No 18 December wrap-up was written; the 25 December note covers 11–25 December
      `5C − 2U − B = 4n² − 13n + 2`, so they obstruct the weaker bound too: an argument for it that
      holds for the drive must also use a property such as continuity.
      [Note](../experiments/active/2026-12-rrrll-shifts/DRIVEN_LAYER.md).
-  2. A depth-before-third-write follow-up on the fixed-exit study, or a Q15/Q36 question.
+  2. The ranked-departure studies (see the 2026-12-30 section above): the trigger of `RLLRRLLLLLLL`'s switch,
+   and whether `RLRLRLLL`'s normalized doubling time approaches a positive limit. Register any per-start test
+   before using fresh starts.
+   3. A fixed-exit follow-up: the transfer registration [#57](https://github.com/timClicks/turmite-autoresearch/pull/57),
+         or the re-entry questions in [the mechanism note](kappa-mechanisms-2026-10-15.md#29-december-2026--what-can-the-field-behind-the-ant-predict),
+         or another Q15/Q36 question.
+   4. The written proofs listed under [proof priorities](open-questions-hypotheses.md#proof-priorities), starting with
+      formalising the strip bound, subject to the deferred-work limits below.
 
   Do not open reserved inputs or run a confirmation without a new registration.
+- **Decisions waiting on Tim (2027-01-01):** the next direction to register; the S1 equivalence bound in #57; Q33
+  design items 3 and 6; and, optionally, the remaining engineering suggestions from the #54 review and recording the
+  #42 A1 override decision. See [1 January decisions](summary-2027-01-01.md#decisions-waiting-on-tim).
 - **Publication and design queue:** The [board-size note #45](https://github.com/timClicks/turmite-autoresearch/pull/45)
   (merged 15 December) and [blank-start update #51](https://github.com/timClicks/turmite-autoresearch/pull/51) are working notes, not submitted
   or peer-reviewed papers. [#31](https://github.com/timClicks/turmite-autoresearch/pull/31) was merged on 18 December as an unrun Q33 proposal;
