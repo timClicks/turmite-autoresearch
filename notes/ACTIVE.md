@@ -87,13 +87,13 @@ No 18 December wrap-up was written; the 25 December note covers 11–25 December
      holds for the drive must also use a property such as continuity.
      [Note](../experiments/active/2026-12-rrrll-shifts/DRIVEN_LAYER.md).
   2. The ranked-departure studies (see the 2026-12-30 section above): the trigger of `RLLRRLLLLLLL`'s switch,
-   and whether `RLRLRLLL`'s normalized doubling time approaches a positive limit. Register any per-start test
-   before using fresh starts.
-   3. A fixed-exit follow-up: the transfer registration [#57](https://github.com/timClicks/turmite-autoresearch/pull/57),
-         or the re-entry questions in [the mechanism note](kappa-mechanisms-2026-10-15.md#29-december-2026--what-can-the-field-behind-the-ant-predict),
-         or another Q15/Q36 question.
-   4. The written proofs listed under [proof priorities](open-questions-hypotheses.md#proof-priorities), starting with
-      formalising the strip bound, subject to the deferred-work limits below.
+     and whether `RLRLRLLL`'s normalized doubling time approaches a positive limit. Register any per-start test
+     before using fresh starts.
+  3. A fixed-exit follow-up: the transfer registration [#57](https://github.com/timClicks/turmite-autoresearch/pull/57),
+     or the re-entry questions in [the mechanism note](kappa-mechanisms-2026-10-15.md#29-december-2026--what-can-the-field-behind-the-ant-predict),
+     or another Q15/Q36 question.
+  4. The written proofs listed under [proof priorities](open-questions-hypotheses.md#proof-priorities), starting with
+     formalising the strip bound, subject to the deferred-work limits below.
 
   Do not open reserved inputs or run a confirmation without a new registration.
 - **Decisions waiting on Tim (2027-01-01):** the next direction to register; the S1 equivalence bound in #57; Q33
